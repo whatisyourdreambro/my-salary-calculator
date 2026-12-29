@@ -10,7 +10,7 @@
 //   이 스크립트는 둘의 재발을 잡는다.
 // 방식: 선택적 edge-chunks 및 middleware-manifest가 배정한 파일의 소스맵을 검사한다.
 //   Next 15/OpenNext의 Node DSR는 app-paths-manifest와 NFT trace로 참조 서버 청크까지 검사한다.
-//   FAIL — /lib\/searchIndex(En)?\.ts|simpleCalculators\// 가 하나라도 있으면 exit 1.
+//   FAIL — 검색 목록(searchIndex·searchIndexEn·searchIndex.generated.json·searchLight)이나 simpleCalculators 가 하나라도 있으면 exit 1.
 //   INFO — krCompanies_Batch·guidesMeta.generated 는 edge 페이지가 실제로 쓸 수 있어 출력만 한다.
 // 사용: `npm run build` 뒤 `node scripts/verify-edge-bundle.mjs [.next 디렉터리]`.
 //   산출물·소스맵이 없으면 검사할 수 없으므로 exit 1(통과로 오인하지 않게).
@@ -24,7 +24,7 @@ const NEXT_DIR = resolve(process.argv[2] ?? join(ROOT, ".next"));
 const EDGE_CHUNKS = join(NEXT_DIR, "server", "edge-chunks");
 const MANIFEST = join(NEXT_DIR, "server", "middleware-manifest.json");
 
-const FAIL_RE = /lib\/searchIndex(En)?\.ts|simpleCalculators\//;
+const FAIL_RE = /lib\/searchIndex(En)?\.ts|lib\/searchIndex\.generated\.json|lib\/searchLight\.ts|simpleCalculators\//;
 const INFO_RES = [
   ["krCompanies_Batch", /krCompanies_Batch/],
   ["guidesMeta.generated", /guidesMeta\.generated/],

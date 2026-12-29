@@ -125,7 +125,7 @@ export default function HyundaiBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header className="mb-8">
+          <header data-ms-enter="each" className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Car className="w-3.5 h-3.5" />
               2026 임협 타결안(8/31 가결) + 2025 합의 비교 시나리오
@@ -139,10 +139,10 @@ export default function HyundaiBonusPage() {
               2026 임금협상 타결 보도 시나리오에 월 기준금액과 주가 가정을 입력해 성과금 400% + 정액 1,270만 + 주식 15주 + 복지포인트 50만 합산 가치와 예상 공제액을 비교합니다. 주식·포인트 평가액이 포함되며 개인별 현금 입금액은 아닙니다.
             </p>
             {/* 9/19 에 넣은 바로가기 버튼 줄은 첫 광고(CalcResultAd) 위라 광고 아래로 옮겼다(2026-10-05 운영자 승인 #6). 여기에 다시 넣지 말 것. */}
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <HyundaiBonusClient />

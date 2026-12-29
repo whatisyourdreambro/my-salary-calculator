@@ -29,6 +29,7 @@ import {
  eitcResult, type EitcHousehold, type EitcYear, type EitcZone,
 } from "@/lib/eitc";
 import { EARNED_INCOME_CREDIT_FAQ } from "./faq";
+import "./earned-income-credit.css";
 
 const HOUSEHOLDS: Record<EitcHousehold, { label: string; description: string; icon: ReactNode }> = {
  "single": {
@@ -136,11 +137,11 @@ export default function EarnedIncomeCreditContent({ children }: { children?: Rea
     <div className="space-y-2">
      {/* 소득 연도 단추(36px)는 이 줄(26px)의 위아래로 5px 씩 넘친다. 넘치는 자리는 카드 위 여백과 줄 사이라 높이가 늘지 않는다 */}
      <div className="flex h-[26px] flex-row-reverse items-center justify-between">
-      <div role="radiogroup" aria-label="어느 해에 번 소득인가요" className="flex -translate-y-[3px] rounded-lg border border-canvas-200 bg-canvas p-0.5">
+      <div role="radiogroup" aria-label="어느 해에 번 소득인가요" className="flex earned-translate-y-3px rounded-lg border border-canvas-200 bg-canvas p-0.5">
        {EITC_YEARS.map((y) => (
         <label
          key={y}
-         className={`relative flex h-[30px] cursor-pointer items-center rounded-md px-2.5 text-xs font-semibold transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-electric ${
+         className={`relative flex h-[30px] cursor-pointer items-center rounded-md px-2.5 text-xs font-semibold transition-colors focus-within:outline focus-within:outline-2 earned-outline-electric ${
           year === y ? "bg-white text-electric shadow-sm" : "text-muted-blue hover:text-navy"
          }`}
         >
@@ -161,7 +162,7 @@ export default function EarnedIncomeCreditContent({ children }: { children?: Rea
         className={`flex flex-col items-center gap-1 py-3 px-2 rounded-xl border-2 text-xs font-semibold transition-all ${
          household === type
           ? "border-electric bg-electric-5 text-electric"
-          : "border-canvas-200 text-muted-blue hover:border-electric-30"
+          : "border-canvas-200 text-muted-blue earned-electric-30"
         }`}
        >
         {HOUSEHOLDS[type].icon}

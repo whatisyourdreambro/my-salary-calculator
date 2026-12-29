@@ -40,8 +40,8 @@ describe("SK하이닉스 접힌 FAQ·입력 위생 (calc-04-F11·F12·F21·F22)"
     expect(client).toMatch(/<NumberInput\s+allowNegative=\{false\}\s+type="number"\s+value=\{opiTrillion\}/);
   });
 
-  it("세액공제 슬라이더 이름, 타결 안내 상자 이름", () => {
-    expect(client).toContain('aria-label="추가 세액공제 가정 (%)"');
+  it("세액공제 막대는 이름이 있는 공용 칸, 타결 안내 상자 이름", () => {
+    expect(client).toContain("<TaxAssumptions open={showAdvanced}");
     expect(page).toContain('aria-label={STATUS === "ratified" ? "2026 임단협 타결 안내" : "2026 임단협 잠정합의 안내"}');
   });
 });
@@ -49,7 +49,7 @@ describe("SK하이닉스 접힌 FAQ·입력 위생 (calc-04-F11·F12·F21·F22)"
 describe("SK하이닉스 주가 시뮬레이터 버튼 줄 (calc-04-F02)", () => {
   const sim = read("src/app/calc/sk-hynix-bonus/StockScenarioSimulator.tsx");
   it("슬라이더는 줄어들 수 있고(min-w-0), 버튼 묶음은 줄지 않는다(shrink-0)", () => {
-    expect(sim).toContain('className="min-w-0 flex-1 accent-primary"');
+    expect(sim).toMatch(/<div className="min-w-0 flex-1">\s*<Slider label=\{`\$\{t\.label\} 주가 변동률`\}/);
     expect(sim).toContain('<div className="flex shrink-0 gap-1">');
   });
   it("휴대폰에서는 -30·-10·+100 만 숨긴다(기본값 +20 과 0·-50·+50 은 보임)", () => {

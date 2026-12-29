@@ -139,7 +139,7 @@ export default function SkInnovationBonusPage() {
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Hero */}
-          <header className="mb-8">
+          <header data-ms-enter="each" className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Factory className="w-3.5 h-3.5" />
               FY2024 총 660% 지급 · 계열사 차등 0~800%
@@ -151,10 +151,10 @@ export default function SkInnovationBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               본인 월 기본급만 입력하면 PS 280% + LTI 70% + STI 190% + 하반기 120% = 총 660% (FY2024 실적분) 세전·세후 실수령액이 즉시 계산됩니다. SK엔무브 800%·SK어스온 400%·SK온 0% 계열사 차등 시나리오 비교 제공.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* Calculator */}

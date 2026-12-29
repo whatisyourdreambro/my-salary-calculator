@@ -1,0 +1,22 @@
+/* Q&A: the tile of an opened question turns over from Q to A, and the parts of the answer come in one after another. The box itself is open at
+   once, so the ads below stand still from the moment of the tap (what lies between slides: flip.ts). */
+.ms-qa { position: relative; perspective: 260px; }
+.ms-qa > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 1rem; font-size: 1.25rem; line-height: 1; font-weight: 900; backface-visibility: hidden; transition: transform 520ms var(--motion-spring); }
+.ms-qa > :first-child { background: hsl(var(--secondary)); color: hsl(var(--muted-foreground)); }
+.ms-qa > :last-child { background: hsl(var(--primary)); color: #fff; transform: rotateY(-180deg); }
+[aria-expanded="true"] .ms-qa > :first-child { transform: rotateY(180deg); }
+[aria-expanded="true"] .ms-qa > :last-child { transform: none; }
+.ms-qa-parts > * { animation: ms-appear 460ms var(--motion-ease) backwards; }
+.ms-qa-parts > :nth-child(2) { animation-delay: 110ms; }
+.ms-qa-parts > :nth-child(3) { animation-delay: 200ms; }
+.ms-qa-parts > :nth-child(n+4) { animation-delay: 280ms; }
+.qna-ring-primary-20 { @apply ring-primary/20; }
+.qna-duration-300 { @apply md:duration-300; }
+.qna-strong-text-foreground { @apply [&>strong]:text-foreground [&>strong]:bg-secondary/50 [&>strong]:px-1; }
+.qna-text-background { @apply text-background hover:shadow-primary/30; }
+/* In the dark theme the button of an answer was almost white, the brightest thing on the page; there it is the blue of the other buttons. */
+.dark .qna-text-background { background-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.qna-border-transparent { @apply focus:border-transparent; }
+.qna-scale-105 { @apply scale-105; }
+.qna-py-28 { @apply sm:py-28 rounded-b-[3rem] via-[#0950EE] to-[#0D5BFF]; }
+.qna-blur-100px { @apply blur-[100px]; }

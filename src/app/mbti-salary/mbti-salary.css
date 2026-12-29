@@ -1,0 +1,6 @@
+/* mbti-salary: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.mbti-3d7ff5 { @apply to-[#3D7FF5]; }
+.mbti-shadow-blue-500-30 { @apply shadow-blue-500/30; }
+.mbti-canvas-200 { @apply text-canvas-200; }
+.mbti-recharts-legend-item-t { @apply [&_.recharts-legend-item-text_span]:!text-muted-foreground; }
+.mbti-border-50 { @apply bg-border/50; }

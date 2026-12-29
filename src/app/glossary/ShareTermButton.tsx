@@ -4,12 +4,14 @@
 // navigator.share가 필요한 이 버튼만 클라이언트 아일랜드로 분리.
 // v2: alert() → 토스트, GA4 trackShare 계측 추가 (공유 코어와 UX 통일).
 import { useEffect, useRef, useState } from "react";
-import { Share2 } from "lucide-react";
+import { Check, Share2 } from "lucide-react";
+import { usePresence } from "@/hooks/usePresence";
 import { trackShare } from "@/lib/analytics";
 import { withUtm } from "@/lib/shareChannels";
 
 export default function ShareTermButton({ title }: { title: string }) {
   const [toast, setToast] = useState<string | null>(null);
+  const { shown, leaving } = usePresence(toast);
 
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clearToastTimer = () => {
@@ -53,20 +55,22 @@ export default function ShareTermButton({ title }: { title: string }) {
       <button
         type="button"
         onClick={handleShare}
-        className="p-2 text-muted-foreground hover:text-primary transition-colors"
+        // 손가락이 닿는 크기는 44px, 카드 안에서 차지하는 자리는 종전 그대로 32px
+        className="-m-1.5 inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-primary"
         aria-label={`${title} 공유하기`}
       >
-        <Share2 size={16} />
+        {toast?.startsWith("🔗") ? <Check data-ms-enter="pop" size={18} strokeWidth={3} aria-hidden="true" className="text-emerald-600" /> : <Share2 size={16} />}
       </button>
       {/* 용어 카드의 backdrop-blur 가 fixed 의 기준 상자가 되어 안내가 카드 아래쪽(휴대폰에서는 화면 밖)에
           떴다. 누른 버튼 바로 옆, 카드 위쪽에 띄운다 — 광고를 가리지 않는다. */}
-      {toast && (
+      {shown && (
         <div
           role="status"
           aria-live="polite"
+          data-leaving={leaving ? "" : undefined}
           className="share-toast absolute top-0 left-1/2 -translate-x-1/2 bg-navy text-white px-4 py-2 rounded-full text-sm font-bold shadow-xl z-20 whitespace-nowrap"
         >
-          {toast}
+          {shown}
         </div>
       )}
     </>

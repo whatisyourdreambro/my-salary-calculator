@@ -120,7 +120,7 @@ export default function NationalPensionEstimate2026Page() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <header className="mb-8">
+        <header data-ms-enter="each" className="mb-8">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-10 text-electric font-bold text-xs uppercase tracking-wider mb-3">
             노후 준비 핵심 도구
           </span>

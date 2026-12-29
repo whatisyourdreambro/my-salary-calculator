@@ -24,9 +24,9 @@ describe("not-found metadata", () => {
     expect(SRC).toContain('data-page-state="not-found"');
   });
 
-  it("import 는 타입(next)·AppLink·lucide-react 만 — 클라이언트 컴포넌트 직접 import 금지", () => {
+  it("import 는 타입(next)·AppLink 만 — 클라이언트 컴포넌트 직접 import 금지, 선 그림(lucide)도 모든 쪽에 실려 쓰지 않는다", () => {
     const specifiers = [...SRC.matchAll(/^import\s[^;]*?from\s+"([^"]+)";/gm)].map((m) => m[1]);
-    expect(specifiers.sort()).toEqual(["@/components/AppLink", "lucide-react", "next"]);
+    expect(specifiers.sort()).toEqual(["@/components/AppLink", "next"]);
     expect(SRC).toMatch(/^import type \{ Metadata \} from "next";/m);
     expect(SRC).not.toMatch(/^["']use client["']/m);
   });
@@ -34,7 +34,7 @@ describe("not-found metadata", () => {
   // infra-b02-F01 (2026-11-15): 404 추천 카드는 연도를 쓰지 않는다 — currentRates 를 import 할 수 없어(위 import 가드)
   // 1/1 요율 전환 때 '2026' 이 남는다. 홈 카드 설명은 연도 중립 문구.
   it("추천 카드 설명에 연도 숫자가 없다 (홈 카드 = 세후 실수령액 즉시 계산)", () => {
-    expect(SRC).toContain('{ href: "/", label: "연봉 계산기", icon: Home, description: "세후 실수령액 즉시 계산" }');
+    expect(SRC).toContain('{ href: "/", label: "연봉 계산기", icon: "🧮", description: "세후 실수령액 즉시 계산" }');
     const block = SRC.slice(SRC.indexOf("const SUGGESTED_LINKS"), SRC.indexOf("export default function NotFound"));
     expect(block).not.toMatch(/description: "[^"]*20\d\d/);
   });
@@ -48,7 +48,7 @@ describe("not-found metadata", () => {
     expect(new Set(hrefs).size).toBe(8);
     expect(hrefs).toContain("/calc/samsung-bonus");
     expect(hrefs).not.toContain("/fire-calculator");
-    expect(SRC).toContain('{ href: "/salary-db", label: "회사별 연봉", icon: Building2, description: "회사 이름으로 연봉 찾기" }');
+    expect(SRC).toContain('{ href: "/salary-db", label: "회사별 연봉", icon: "🏢", description: "회사 이름으로 연봉 찾기" }');
     type Key = { name: string | number };
     const { pathToRegexp } = createRequire(import.meta.url)("next/dist/compiled/path-to-regexp") as {
       pathToRegexp: (path: string, keys: Key[], options: { strict: boolean; sensitive: boolean; delimiter: string }) => RegExp;

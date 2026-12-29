@@ -7,13 +7,17 @@ import { describe, expect, it, vi } from "vitest";
 const nav = vi.hoisted(() => ({ pathname: null as string | null }));
 vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
 
-import CalcAfterAdsLink, { CALC_AFTER_ADS_LINKS } from "@/components/CalcAfterAdsLink";
+import CalcAfterAdsLink from "@/components/CalcAfterAdsLink";
+import LinksView from "@/components/calc-after/LinksView";
+import { CALC_AFTER_ADS_LINKS, calcAfterAdsFactsFor, calcAfterAdsLinkFor } from "@/components/calc-after/all";
 import { AGREEMENT_2026, PS_HISTORY } from "@/app/calc/sk-hynix-bonus/psData";
 import { TOPIC_NEXT_STEPS } from "@/lib/topicNextSteps";
 
 const render = (pathname: string) => {
   nav.pathname = pathname;
-  return renderToStaticMarkup(createElement(CalcAfterAdsLink));
+  const links = calcAfterAdsLinkFor(pathname), facts = calcAfterAdsFactsFor(pathname);
+  // 글이 있는 쪽은 자기 글만 next/dynamic 으로 받는다 — 여기서는 같은 그림(LinksView)에 글을 바로 넣어 본다
+  return renderToStaticMarkup(links || facts ? createElement(LinksView, { links, facts }) : createElement(CalcAfterAdsLink));
 };
 
 const BONUS_PAGES = [

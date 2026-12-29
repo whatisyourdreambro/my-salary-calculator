@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Copy, Check } from "lucide-react";
+import { usePresence } from "@/hooks/usePresence";
 import { trackEvent } from "@/lib/analytics";
 
 export default function EmbedSnippetClient({
@@ -18,6 +19,7 @@ export default function EmbedSnippetClient({
 }) {
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const { shown, leaving } = usePresence(toast);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -59,7 +61,7 @@ export default function EmbedSnippetClient({
           className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-electric text-white text-[13px] font-bold hover:opacity-90 active:scale-95 transition"
         >
           {copied ? (
-            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+            <Check data-ms-enter="pop" className="w-3.5 h-3.5" aria-hidden="true" />
           ) : (
             <Copy className="w-3.5 h-3.5" aria-hidden="true" />
           )}
@@ -70,13 +72,14 @@ export default function EmbedSnippetClient({
       <pre tabIndex={0} role="region" aria-label="임베드 코드" className="p-5 overflow-x-auto text-[12px] leading-[1.7] text-emerald-200">
         <code>{snippet}</code>
       </pre>
-      {toast && (
+      {shown && (
         <div
           role="status"
           aria-live="polite"
+          data-leaving={leaving ? "" : undefined}
           className="share-toast fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 bg-navy text-white px-6 py-3 rounded-full text-sm font-bold shadow-xl z-[100] whitespace-nowrap"
         >
-          {toast}
+          {shown}
         </div>
       )}
     </div>

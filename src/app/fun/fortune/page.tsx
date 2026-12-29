@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
-import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, RefreshCw, Scroll, Calendar, Clock, User, Star } from "lucide-react";
+import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
+import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import "./fortune.css";
 // --- Constants & Data ---
 
 const YEARS = Array.from({ length: 81 }, (_, i) => 2026 - i); // 2026 down to 1946
@@ -71,6 +74,10 @@ const getHash = (str: string) => {
  return Math.abs(hash);
 };
 
+/** 고리가 한 바퀴 그려지는 시간 */
+const READING_MS = 1500;
+const COLOR_DOTS: Record<string, string> = { 빨강: "#d32f2f", 파랑: "#1a66d6", 초록: "#2e7d32", 금색: "#d4a017", 하양: "#ffffff" };
+
 // --- Component ---
 
 export default function FortunePage() {
@@ -99,49 +106,46 @@ export default function FortunePage() {
  luckyNumber: number;
  } | null>(null);
 
+ const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+ useEffect(() => () => clearTimeout(timer.current), []);
+
  const handleAnalyze = () => {
  if (!name.trim()) return;
+ // 내용이 짧아지며 아래 광고가 손가락 밑으로 올라오지 않게, 바꾸기 전에 맨 위로 간다
+ window.scrollTo({ top: 0, behavior: "instant" });
  setStep("loading");
 
  // Generate Deterministic Result
  const inputString = `${name}-${gender}-${year}-${month}-${day}-${time}-${calendar}`;
  const hash = getHash(inputString);
 
- setTimeout(() => {
+ timer.current = setTimeout(() => {
  setResultData({
  title: SAJU_TITLES[hash % SAJU_TITLES.length],
  totalLuck: TOTAL_LUCK_TEXTS[hash % TOTAL_LUCK_TEXTS.length],
  wealthLuck: WEALTH_TEXTS[(hash + 1) % WEALTH_TEXTS.length],
  careerLuck: CAREER_TEXTS[(hash + 2) % CAREER_TEXTS.length],
  score: 70 + (hash % 30), // 70 ~ 99
- luckyColor: ["Red", "Blue", "Green", "Gold", "White"][hash % 5],
+ luckyColor: ["빨강", "파랑", "초록", "금색", "하양"][hash % 5],
  luckyNumber: (hash % 9) + 1,
  });
  setStep("result");
- }, 3000);
+ }, READING_MS);
  };
 
  return (
- <main className="w-full min-h-screen bg-[#1a1a1a] text-[#e5e5e5] pb-20 overflow-hidden relative font-sans pt-28">
+ <main className="w-full min-h-screen fortune-1a1a1a text-[#e5e5e5] pb-20 overflow-hidden relative font-sans pt-28">
  {/* 은은한 배경 그라데이션 (외부 텍스처 제거 — CSS 대체) */}
  <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_0%,rgba(220,38,38,0.08)_0%,transparent_60%)]" />
 
  <div className="max-w-xl mx-auto px-4 py-12 relative z-10">
- {/* initial={false}: 첫 화면(H1 포함 입력 단계)은 SSR에서 바로 보이게 — 단계 전환 애니메이션은 유지 */}
- <AnimatePresence mode="wait" initial={false}>
  {step === "input" && (
- <motion.div
- key="input"
- initial={{ opacity: 0, y: 20 }}
- animate={{ opacity: 1, y: 0 }}
- exit={{ opacity: 0, y: -20 }}
- className="space-y-8"
- >
+ <div key="input" className="space-y-8">
  <div className="text-center space-y-4 mb-12">
- <div className="inline-block p-4 rounded-full bg-primary/20 border border-canvas/50 mb-4">
+ <div className="inline-block p-4 rounded-full bg-primary/20 border fortune-canvas-50 mb-4">
  <Scroll className="w-10 h-10 text-primary" />
  </div>
- <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-red-400 to-red-700 tracking-tight">
+ <h1 className="text-4xl md:text-5xl font-bold text-transparent fortune-bg-gradient-to-b tracking-tight">
  2027 정미년<br />신년운세
  </h1>
  <p className="text-gray-400 text-lg">
@@ -149,7 +153,7 @@ export default function FortunePage() {
  </p>
  </div>
 
- <div className="bg-white backdrop-blur-md border border-canvas rounded-3xl p-8 shadow-2xl space-y-6">
+ <div className="bg-white backdrop-blur-md border border-canvas rounded-3xl p-8 shadow-2xl space-y-5">
  {/* Name Input */}
  <div className="space-y-2">
  <label htmlFor="fortune-name" className="flex items-center gap-2 text-sm font-medium text-faint-blue">
@@ -175,7 +179,7 @@ export default function FortunePage() {
  key={g}
  onClick={() => setGender(g)}
  aria-pressed={gender === g}
- className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all ${gender === g ? "bg-red-700 text-white shadow-md" : "text-faint-blue hover:text-muted-blue"
+ className={`flex-1 min-h-11 rounded-lg text-sm font-medium transition-all ${gender === g ? "bg-red-700 text-white shadow-md" : "text-faint-blue hover:text-muted-blue"
  }`}
  >
  {g === "male" ? "남성" : "여성"}
@@ -191,7 +195,7 @@ export default function FortunePage() {
  key={c}
  onClick={() => setCalendar(c)}
  aria-pressed={calendar === c}
- className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all ${calendar === c ? "bg-red-700 text-white shadow-md" : "text-faint-blue hover:text-muted-blue"
+ className={`flex-1 min-h-11 rounded-lg text-sm font-medium transition-all ${calendar === c ? "bg-red-700 text-white shadow-md" : "text-faint-blue hover:text-muted-blue"
  }`}
  >
  {c === "solar" ? "양력" : "음력"}
@@ -206,12 +210,12 @@ export default function FortunePage() {
  <label className="flex items-center gap-2 text-sm font-medium text-faint-blue">
  <Calendar size={16} /> 생년월일
  </label>
- <div className="grid grid-cols-3 gap-2">
+ <div className="grid fortune-grid-cols-1-35fr-1fr-1 gap-2">
  <select
  aria-label="생년"
  value={year}
  onChange={(e) => setYear(Number(e.target.value))}
- className="bg-secondary/60 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
+ className="min-w-0 rounded-xl border border-canvas bg-secondary/60 px-1 py-3 text-center text-base outline-none focus:border-primary min-[360px]:px-3"
  >
  {YEARS.map(y => <option key={y} value={y}>{y}년</option>)}
  </select>
@@ -219,7 +223,7 @@ export default function FortunePage() {
  aria-label="생월"
  value={month}
  onChange={(e) => setMonth(Number(e.target.value))}
- className="bg-secondary/60 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
+ className="min-w-0 rounded-xl border border-canvas bg-secondary/60 px-1 py-3 text-center text-base outline-none focus:border-primary min-[360px]:px-3"
  >
  {MONTHS.map(m => <option key={m} value={m}>{m}월</option>)}
  </select>
@@ -227,7 +231,7 @@ export default function FortunePage() {
  aria-label="생일"
  value={day}
  onChange={(e) => setDay(Number(e.target.value))}
- className="bg-secondary/60 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
+ className="min-w-0 rounded-xl border border-canvas bg-secondary/60 px-1 py-3 text-center text-base outline-none focus:border-primary min-[360px]:px-3"
  >
  {Array.from({ length: maxDay }, (_, i) => i + 1).map(d => <option key={d} value={d}>{d}일</option>)}
  </select>
@@ -252,69 +256,48 @@ export default function FortunePage() {
  <button
  onClick={handleAnalyze}
  disabled={!name.trim()}
- className="w-full py-4 bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-bold text-xl rounded-xl shadow-lg shadow-red-900/30 transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed mt-4"
+ className="mt-4 w-full rounded-xl bg-red-700 py-4 text-xl font-bold text-white shadow-lg fortune-shadow-red-900-30 transition active:scale-[0.98] disabled:opacity-60"
  >
- 운세 확인하기
+ {name.trim() ? "운세 확인하기" : "이름을 적으면 볼 수 있어요"}
  </button>
  </div>
 
- <div className="mt-8">
  </div>
- </motion.div>
  )}
 
  {step === "loading" && (
- <motion.div
- key="loading"
- initial={{ opacity: 0 }}
- animate={{ opacity: 1 }}
- exit={{ opacity: 0 }}
- className="flex flex-col items-center justify-center py-20 text-center"
- >
+ <div key="loading" role="status" className="flex flex-col items-center justify-center py-20 text-center">
  <div className="relative w-40 h-40 mb-12">
- <motion.div
- className="absolute inset-0 border-4 border-canvas/30 rounded-full"
- />
- <motion.div
- className="absolute inset-0 border-4 border-t-red-500 border-r-transparent border-b-transparent border-l-transparent rounded-full"
- animate={{ rotate: 360 }}
- transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
- />
- <div className="absolute inset-0 flex items-center justify-center">
- <span className="text-4xl">🔮</span>
- </div>
+ <svg aria-hidden="true" viewBox="0 0 100 100" className={styles.ring} style={{ "--v": 1, "--border": "0 0% 32%", "--link": "0 84% 60%" } as CSSProperties}><circle cx="50" cy="50" r="46" pathLength="100" /><circle cx="50" cy="50" r="46" pathLength="100" /></svg>
+ <span className={`absolute inset-0 flex items-center justify-center text-5xl ${styles.face}`}>🔮</span>
  </div>
  <h2 className="text-2xl font-bold mb-4 text-[#e5e5e5]">재미용 운세 문구를 준비하고 있습니다...</h2>
  <p className="text-gray-400 animate-pulse">
  {year}년 {month}월 {day}일의 기운을 읽는 중
  </p>
-
- 
- </motion.div>
+ </div>
  )}
 
  {step === "result" && resultData && (
- <motion.div
- key="result"
- initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
- animate={{ opacity: 1, scale: 1 }}
- className="space-y-8"
- >
+ // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 종이만 펼쳐진다
+ <div key="result" className="space-y-8">
+ <KeepPlace on />
  {/* Result Paper */}
- <div data-share-color-scope className="bg-[#f5f5f0] text-primary rounded-sm p-8 shadow-2xl relative overflow-hidden min-h-[600px] border-l-8 border-canvas">
+ <div data-share-color-scope className={`bg-[#f5f5f0] text-primary rounded-sm p-6 sm:p-8 shadow-2xl relative overflow-hidden min-h-[600px] border-l-8 border-canvas ${styles.unroll}`}>
  {/* 한지 느낌 오버레이 (외부 텍스처 제거 — CSS 그라데이션 대체) */}
  <div className="absolute inset-0 opacity-40 pointer-events-none bg-[linear-gradient(135deg,rgba(0,0,0,0.03)_0%,transparent_40%,rgba(0,0,0,0.04)_100%)]" />
 
  {/* Stamp */}
- <div className="absolute top-6 right-6 w-20 h-20 border-4 border-primary rounded-lg flex items-center justify-center opacity-80 rotate-[-10deg] mix-blend-multiply pointer-events-none">
- <span className="text-primary font-sans font-black text-2xl">大吉</span>
+ <div className={`absolute top-3 right-3 w-14 h-14 border-[3px] border-primary rounded-lg sm:top-6 sm:right-6 sm:w-20 sm:h-20 sm:border-4 flex items-center justify-center opacity-80 rotate-[-10deg] mix-blend-multiply pointer-events-none ${styles.stamp}`}>
+ <span className="text-primary font-sans font-black text-lg sm:text-2xl">大吉</span>
+ <Cheer after={1100} reach={70} />
  </div>
 
  <div className="relative z-10">
  <div className="text-center border-b-2 border-canvas pb-8 mb-8">
  {/* 연도 머리글: 한자(丁未年)는 사이트 서브셋 글꼴에 없어 싣지 않는다 — 검색 설명(layout)에만 (2026-11-15) */}
  <p className="text-stone-600 font-sans mb-2">2027 정미년</p>
- <h2 className="text-3xl md:text-4xl font-black mb-4 font-sans text-primary">
+ <h2 className="text-3xl fortune-text-4xl font-black mb-4 font-sans text-primary">
  {resultData.title}
  </h2>
  <div className="inline-flex items-center gap-2 px-4 py-1
@@ -330,7 +313,7 @@ export default function FortunePage() {
  <h3 className="flex items-center gap-2 text-xl font-bold text-primary mb-3 font-sans">
  <Sparkles size={20} /> 총운
  </h3>
- <p className="text-lg leading-relaxed text-primary text-justify">
+ <p className="text-lg leading-relaxed text-primary break-keep">
  {resultData.totalLuck}
  </p>
  </section>
@@ -340,7 +323,7 @@ export default function FortunePage() {
  <h3 className="flex items-center gap-2 text-lg font-bold text-primary mb-3 font-sans">
  💰 재물운
  </h3>
- <p className="text-stone-600 text-justify text-sm leading-relaxed">
+ <p className="text-stone-600 break-keep text-base leading-7">
  {resultData.wealthLuck}
  </p>
  </section>
@@ -348,7 +331,7 @@ export default function FortunePage() {
  <h3 className="flex items-center gap-2 text-lg font-bold text-primary mb-3 font-sans">
  💼 직장/사업운
  </h3>
- <p className="text-stone-600 text-justify text-sm leading-relaxed">
+ <p className="text-stone-600 break-keep text-base leading-7">
  {resultData.careerLuck}
  </p>
  </section>
@@ -360,7 +343,7 @@ export default function FortunePage() {
  <div className="flex justify-around text-center">
  <div>
  <p className="text-xs text-stone-600 mb-1">행운의 색</p>
- <p className="font-bold text-primary">{resultData.luckyColor}</p>
+ <p className="inline-flex items-center gap-1.5 font-bold text-primary"><i aria-hidden="true" className="h-4 w-4 rounded-full border fortune-stone-400" style={{ background: COLOR_DOTS[resultData.luckyColor] }} />{resultData.luckyColor}</p>
  </div>
  <div>
  <p className="text-xs text-stone-600 mb-1">행운의 숫자</p>
@@ -398,7 +381,7 @@ export default function FortunePage() {
  {/* 자매 콘텐츠 상호 링크 */}
  <Link
  href="/fortune-2026"
- className="w-full py-4 bg-red-900/30 hover:bg-red-900/50 border border-red-700/40 text-red-300 rounded-xl font-bold transition-colors flex items-center justify-center gap-2"
+ className="w-full py-4 bg-red-900/30 fortune-red-900-50 border border-red-700/40 rounded-xl font-bold transition-colors flex items-center justify-center gap-2"
  >
  <Star size={18} /> 직장인 재물운·연봉운도 보러가기
  </Link>
@@ -408,9 +391,8 @@ export default function FortunePage() {
  입력값을 일정한 규칙으로 조합해 미리 정한 문구와 점수를 고르는 재미용 콘텐츠입니다. 사주 명식 계산·음양력 날짜 변환이나 실제 미래 예측은 제공하지 않으며, 투자·금융 결정에 활용하지 마세요.
  </p>
  </div>
- </motion.div>
+ </div>
  )}
- </AnimatePresence>
  </div>
  </main>
  );

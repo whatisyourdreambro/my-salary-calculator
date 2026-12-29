@@ -16,6 +16,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, datasetLd, articleLd, faqLd } from "@/lib/structuredData";
 import PublishedMeta from "@/components/PublishedMeta";
+import ReadingProgressBar from "@/components/guides/ReadingProgressBar";
 import CitationCopyButton from "@/components/CitationCopyButton";
 import { InArticleAd, GuideMidAd, HomeTopAd, MultiplexAd } from "@/components/AdPlacement";
 import {
@@ -88,9 +89,19 @@ export const metadata: Metadata = buildPageMetadata({
   modifiedTime: report.updatedDate,
 });
 
+/** 따라오는 목차(ReadingBar) — id 와 제목은 아래(와 BonusSeasonTable)의 h2 와 같다 */
+const STOPS = [
+  { id: "basis-heading", text: "몇 %인지보다 무엇의 %인지가 먼저입니다" },
+  { id: "season-heading", text: "회사별 성과급 — 가장 최근에 받은 비율과 날짜", table: true },
+  { id: "public-heading", text: "공공기관은 6월 평가가 성과급을 정합니다", table: true },
+  { id: "method-heading", text: "이 표를 만든 방법" },
+  { id: "next-heading", text: "함께 보면 좋은 데이터" },
+  { id: "faq-heading", text: "자주 묻는 질문" },
+];
+
 export default function BonusPayoutHistoryReport() {
   return (
-    <main className="w-full bg-canvas min-h-screen pb-20">
+    <main data-reading="" className="w-full bg-canvas min-h-screen pb-20">
       <JsonLd
         data={[
           breadcrumbLd([
@@ -130,7 +141,7 @@ export default function BonusPayoutHistoryReport() {
       {/* Hero */}
       <section className="relative pt-28 pb-10 text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-primary/10 -z-10" />
-        <div className="max-w-3xl mx-auto px-4">
+        <div data-ms-enter="each" className="max-w-3xl mx-auto px-4">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-electric/20 text-electric font-bold text-sm mb-6">
             <BarChart3 className="w-4 h-4" />
             <span>머니샐러리 데이터 리포트 — 성과급 지급률 전수</span>
@@ -250,7 +261,7 @@ export default function BonusPayoutHistoryReport() {
         </div>
 
         {/* FAQ */}
-        <section className="mt-10" aria-labelledby="faq-heading">
+        <section data-reading-end="" className="mt-10" aria-labelledby="faq-heading">
           <h2 id="faq-heading" className="text-xl font-black text-navy mb-4">
             자주 묻는 질문
           </h2>
@@ -268,6 +279,7 @@ export default function BonusPayoutHistoryReport() {
           <HomeTopAd />
         </div>
       </div>
+      <ReadingProgressBar headings={STOPS} />
     </main>
   );
 }

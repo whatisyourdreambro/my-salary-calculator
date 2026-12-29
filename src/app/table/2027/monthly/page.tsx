@@ -6,6 +6,7 @@ import Link from "@/components/AppLink";
 import { generateAnnualSalaryTableData2027, MIN_WAGE_2027, MIN_WAGE_2027_MONTHLY } from "@/lib/generateData2027";
 import SalaryTable from "@/components/SalaryTable";
 import TableHero from "@/components/TableHero";
+import TableFinder, { MONTHLY_TICKS } from "@/components/pay/TableFinder";
 import { CalcResultAd, Display2Ad } from "@/components/AdPlacement";
 import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -102,18 +103,14 @@ function MonthlyTable2027() {
             </span>
           </>
         }
-        description={
-          <>
-            2027년 최저월급은 <span className="text-primary font-bold">{fmtWon(MIN_WAGE_2027_MONTHLY)}원</span>
-            (시급 {fmtWon(MIN_WAGE_2027)}원)입니다.
-            <br />
-            연금 인상까지 반영한 세후 월급을 확인해보세요.
-          </>
-        }
+        finder
+        description={<TableFinder word="월급" ticks={MONTHLY_TICKS} rows={TABLE_ROWS.map((row) => ({ shown: row.monthlyPreTax, annual: row.preTax, net: row.monthlyNet }))}
+          note={<>2027년 최저월급은 <span className="text-primary font-bold">{fmtWon(MIN_WAGE_2027_MONTHLY)}원</span> (시급 {fmtWon(MIN_WAGE_2027)}원)입니다.</>} />}
       />
 
       <div className="page-width -mt-8 relative z-10">
         <SalaryTable
+          rowAnchors
           headers={tableHeaders}
           data={TABLE_ROWS}
           linkColumnBaseHref="/salary"

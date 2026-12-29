@@ -116,9 +116,12 @@ export default function HolidayBonusPage() {
 
       <main className="min-h-screen pb-32 pt-24 px-4 font-sans bg-canvas dark:bg-canvas-950">
         <div className="max-w-3xl mx-auto">
-          <header className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
-              <Sparkles size={12} /> 설·추석 시즌
+          <header data-ms-enter="each" className="text-center mb-10">
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
+                <Sparkles size={12} /> 설·추석 시즌
+              </div>
+              <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               명절 상여금 세금 계산기
@@ -126,7 +129,6 @@ export default function HolidayBonusPage() {
             <p className="text-lg font-medium text-muted-blue dark:text-canvas-300">
               설·추석 보너스 <strong className="text-electric">실수령액 즉시 계산</strong>
             </p>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
           </header>
 
           <HolidayBonusClient />

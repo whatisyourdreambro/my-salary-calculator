@@ -222,7 +222,7 @@ export default function HomeLoanPage() {
 
       {/* sm 이상에서는 sm:p-6·lg:p-8 이 pt-24 를 덮어 맨 위 배지가 고정 머리글 뒤에 숨고 제목이 머리글에 붙었다.
           안 보이던 배지(55px)를 빼고 그만큼 제목을 내렸다 — 계산기·광고 위치는 그대로다(2026-12-25). */}
-      <header className="text-center mb-10 sm:mb-8">
+      <header data-ms-enter="each" className="text-center mb-10 sm:mb-8">
         <div className="inline-flex sm:hidden items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
           <Home size={12} aria-hidden /> 입력한 대출금리로 상환액 비교 · 2026
         </div>

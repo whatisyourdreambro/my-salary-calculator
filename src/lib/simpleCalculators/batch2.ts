@@ -5,6 +5,7 @@ import type { CalculatorDef } from "./types";
 import { EMPLOYER_ONLY_RATES_2026, INSURANCE_RATES_2026, RENT_CREDIT_2026, calcIncomeTax2026 } from "@/lib/taxConstants2026";
 import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { CUT_FROM, WITHHOLDING, grossFor, withheld, type WithholdingKind } from "@/lib/withholding";
 // 이자율 0% 극한 처리 정본 (batch1 과 동일 사유 — i=0 에서 NaN 방지)
 import { annuityPayment, annuityPrincipal, monthlyRate } from "./finance";
 
@@ -452,14 +453,18 @@ const BUSINESS: CalculatorDef[] = [
  },
  {
  slug: "employee-cost-quick",
- title: "직원 인건비 (회사 부담)",
- description: "월 급여 + 4대보험 회사 부담분 + 퇴직금 적립",
+ title: "인건비 계산기",
+ description: "월급 + 4대보험 회사 몫 + 퇴직금",
+ lead: "직원 한 명에게 드는 한 달 인건비를 계산합니다.",
+ seo: {
+ title: "인건비 계산기 2026: 4대보험·퇴직금까지 회사 부담",
+ description: "직원 월급을 넣으면 회사가 한 달에 쓰는 돈이 나옵니다. 월급에 국민연금·건강보험·고용보험·산재보험의 회사 몫과 퇴직금 적립액을 더합니다. 2026년 요율로 월급의 약 20%가 더 듭니다.",
+ },
  category: "business",
  categoryLabel: "사업자",
- keywords: ["인건비", "직원 비용"],
- // 사이트맵 lastmod(간이 계산기 유일한 날짜) — RL-10 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
- // 2026-11-17: n2 수리로 유의사항 문구를 다시 고친 날(enrichments-ext-b.ts, 320~325px 줄 수 복구).
+ keywords: ["인건비 계산기", "인건비 계산", "직원 인건비", "4대보험 회사 부담금", "알바 인건비", "직원 비용"],
  publishedAt: "2026-11-17",
+ modifiedAt: "2026-12-28",
  fields: [{ name: "monthly", label: "월 급여", defaultValue: 3000000, suffix: "원" }],
  compute: ({ monthly }) => {
  // 회사 부담 = 국민연금 + 건강보험(장기요양 포함) + 고용보험(실업급여 + 150인 미만 고용안정·직능개발) + 산재 평균 — 2026년 약 11.44%
@@ -501,23 +506,53 @@ const BUSINESS: CalculatorDef[] = [
  },
  },
  {
+ // 2026-12-27: '프리랜서 연 수입 시뮬'(찾는 사람이 없던 이름)을 원천징수 계산기로 바꿨다. 셈과 근거는 lib/withholding.ts
  slug: "freelancer-yearly-quick",
- title: "프리랜서 연 수입 시뮬",
- description: "월 수입 변동 → 연 평균",
+ title: "3.3% 계산기",
+ description: "프리랜서·알바 세금",
+ lead: "3.3%(2027년 지급분부터 2.2%)를 떼고 받는 돈을 계산합니다.",
+ seo: {
+ title: "3.3% 계산기: 프리랜서·알바 세금, 2027년부터 2.2%",
+ description: "금액을 넣으면 3.3%를 떼고 받는 돈과 소득세, 지방소득세가 나옵니다. 2027년 1월 1일 지급분부터는 2.2%, 강연료와 원고료는 8.8%입니다. 받을 돈에서 계약 금액을 거꾸로 구할 수도 있습니다.",
+ },
+ exact: true,
  category: "business",
  categoryLabel: "사업자",
- keywords: ["프리랜서 연봉", "프리랜서 수입"],
+ keywords: ["3.3% 계산기", "3.3 계산기", "프리랜서 3.3 계산기", "알바 세금 계산기", "원천징수 계산기", "사업소득세 계산기", "2.2% 계산기", "8.8% 계산기"],
+ modifiedAt: "2026-12-28",
  fields: [
- { name: "good", label: "성수기 월 수입", defaultValue: 8000000, suffix: "원" },
- { name: "low", label: "비수기 월 수입", defaultValue: 3000000, suffix: "원" },
- { name: "goodMonths", label: "성수기 개월", defaultValue: 6, suffix: "개월", max: 12 },
+ { name: "amount", label: "금액", defaultValue: 1000000, suffix: "원", max: 1e12 },
+ {
+ name: "way", label: "넣은 금액", defaultValue: 0, beside: "amount",
+ choices: [
+ { value: 0, label: "세금 떼기 전", say: "금액으로 받는 돈 계산" },
+ { value: 1, label: "통장에 받을 돈", say: "으로 계약 금액을 거꾸로 계산" },
  ],
- compute: ({ good, low, goodMonths }) => {
- const yearly = good * goodMonths + low * (12 - goodMonths);
- const monthlyAvg = yearly / 12;
+ },
+ {
+ name: "rate", label: "떼는 세율", hint: "돈 받는 날 기준", defaultValue: 33, later: { from: CUT_FROM, value: 22 },
+ choices: [
+ { value: 33, label: "3.3%", caption: "2026년", say: "12월 31일까지 받는 대금" },
+ { value: 22, label: "2.2%", caption: "2027년~", say: "1월 1일부터 받는 대금" },
+ { value: 34, label: "3.3%", caption: "병원·보험", say: "의료보건, 보험모집, 방문판매, 음료 배달은 2027년에도 3.3%" },
+ { value: 88, label: "8.8%", caption: "강연·원고", say: "강연료, 원고료 같은 기타소득" },
+ ],
+ },
+ ],
+ compute: ({ amount, way, rate }) => {
+ const kind = (Object.hasOwn(WITHHOLDING, rate) ? rate : 33) as WithholdingKind;
+ const cut = withheld(way === 1 ? grossFor(amount, kind) : amount, kind);
+ const { percent } = WITHHOLDING[kind];
+ // 8.8%: 한 번에 받는 돈이 12만 5,000원까지면 기타소득금액이 5만원 이하라 세금이 없다(소득세법 제84조)
+ const free = kind === 88 && cut.gross > 0 && cut.tax === 0;
  return {
- primary: { label: "연 수입", value: yearly, suffix: "원" },
- secondary: [{ label: "평균 월 수입", value: Math.round(monthlyAvg), suffix: "원" }],
+ primary: { label: way === 1 ? "계약할 금액 (세금 떼기 전)" : "통장에 들어오는 돈", value: way === 1 ? cut.gross : cut.net, suffix: "원" },
+ secondary: [
+ { label: free ? "소득세 (12만 5,000원까지 없음)" : `소득세 ${percent}%`, value: cut.income, suffix: "원" },
+ { label: `지방소득세 ${percent / 10}%`, value: cut.local, suffix: "원" },
+ { label: "1년(12번) 떼는 세금", value: cut.tax * 12, suffix: "원" },
+ { label: "1년(12번) 받는 돈", value: cut.net * 12, suffix: "원" },
+ ],
  };
  },
  },
@@ -1172,9 +1207,9 @@ const UNEMPLOYMENT: CalculatorDef[] = [
      "이직 전 18개월 중 피보험 단위기간 180일 이상, 비자발적 이직 등 수급 요건 충족 여부는 판단하지 않으며 자발적 이직은 원칙적으로 대상이 아닙니다.",
      "통상임금이 평균임금보다 많으면 통상임금으로 계산합니다(고용보험법 제45조).",
    ],
-   relatedSlugs: ["severance-pay-quick", "annual-leave-pay-quick", "earned-income-tax-quick"],
+   relatedSlugs: ["severance-pay-quick", "annual-leave-pay-quick", "unpaid-leave-budget"],
    details:
-     "고용보험 구직급여(실업급여)를 이직 전 3개월 평균 월급과 근무 기간만으로 어림하는 계산기입니다. 비자발적 이직을 앞두고 받을 금액의 규모를 먼저 보려는 근로자를 위한 것이며, 기본값은 평균 월급 300만원, 근무 24개월인 50세 미만 근로자의 경우입니다.\n\n기본값에서는 평균 월급 3,000,000원을 30일로 나눈 1일 평균임금의 60%가 2027년 하한액에 못 미쳐 일일 구직급여가 하한액인 68,480원으로 정해지고, 근무 24개월은 소정급여일수 150일 구간이라 예상 총 수급액은 10,272,000원, 월 환산 수급액은 2,054,400원입니다. 하한이 상한 68,100원보다 높아 평균 월급이 더 높아도 일액은 같습니다.\n\n고용보험법 제46조(2026년 8월 20일 시행 기준)는 구직급여일액을 기초일액의 60%로 하되 제45조 제4항에 따른 경우 기초일액의 80%를 최저구직급여일액으로 두고 60% 금액이 그보다 낮으면 최저구직급여일액을 지급하도록 정하며, 제40조는 기준기간의 피보험 단위기간 합산 180일 이상을 수급 요건으로, 제48조는 이직일 다음 날부터 12개월 안에서 소정급여일수를 한도로 지급하도록 정합니다. 고용노동부는 2025년 12월 16일 보도자료에서 2026년 최저임금 인상으로 하한액이 상한액을 넘게 되어 기초일액 상한을 11만원에서 11만3,500원으로 올리고 구직급여 상한액을 66,000원에서 68,100원으로 인상한다고 밝혔습니다. 하한 68,480원은 2027년 최저임금 시급 10,700원(고용노동부 고시)의 80%에 1일 8시간을 곱한 값입니다.\n\n50세 이상·장애인의 소정급여일수 가산, 일용·예술인·노무제공자 특례, 자발적 이직의 예외 사유, 대기기간과 실업인정, 조기재취업수당은 계산하지 않습니다. 실제 수급 자격과 일수는 고용24(고용센터)의 수급자격 인정으로 정해지므로, 나이별 수급 기간과 상한 적용은 실업급여 계산기 상세 페이지에서, 퇴직금은 퇴직금 간편 계산에서 이어서 확인하세요.",
+     "고용보험 구직급여(실업급여)를 이직 전 3개월 평균 월급과 근무 기간만으로 어림하는 계산기입니다. 비자발적 이직을 앞두고 받을 금액의 규모를 먼저 보려는 근로자를 위한 것이며, 기본값은 평균 월급 300만원, 근무 24개월인 50세 미만 근로자의 경우입니다.\n\n기본값에서는 평균 월급 3,000,000원을 30일로 나눈 1일 평균임금의 60%가 2027년 하한액에 못 미쳐 일일 구직급여가 하한액인 68,480원으로 정해지고, 근무 24개월은 소정급여일수 150일 구간이라 예상 총 수급액은 10,272,000원, 월 환산 수급액은 2,054,400원입니다. 하한이 상한 68,100원보다 높아 평균 월급이 더 높아도 일액은 같습니다.\n\n고용보험법 제46조(2026년 8월 20일 시행 기준)는 구직급여일액을 기초일액의 60%로 하되 제45조 제4항에 따른 경우 기초일액의 80%를 최저구직급여일액으로 두고 60% 금액이 그보다 낮으면 최저구직급여일액을 지급하도록 정하며, 제40조는 기준기간의 피보험 단위기간 합산 180일 이상을 수급 요건으로, 제48조는 이직일 다음 날부터 12개월 안에서 소정급여일수를 한도로 지급하도록 정합니다. 고용노동부는 2025년 12월 16일 보도자료에서 2026년 최저임금 인상으로 하한액이 상한액을 넘게 되어 기초일액 상한을 11만원에서 11만3,500원으로 올리고 구직급여 상한액을 66,000원에서 68,100원으로 인상한다고 밝혔습니다. 하한 68,480원은 2027년 최저임금 시급 10,700원(고용노동부 고시)의 80%에 1일 8시간을 곱한 값입니다.\n\n50세 이상·장애인의 소정급여일수 가산, 일용·예술인·노무제공자 특례, 자발적 이직의 예외 사유, 대기기간과 실업인정, 조기재취업수당은 계산하지 않습니다. 실제 수급 자격과 일수는 고용24(고용센터)의 수급자격 인정으로 정해지므로, 나이별 수급 기간과 상한 적용은 실업급여 계산기 상세 페이지에서, 퇴직금은 퇴직금 계산기에서 이어서 확인하세요.",
    sources: [
      { title: "고용노동부 — 고용보험법 시행령 개정안 국무회의 의결 보도자료, 구직급여 상한액 68,100원(2026)", url: "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18736" },
      { title: "법제처 국가법령정보센터 — 고용보험법 제46조 구직급여일액(2026)", url: "https://www.law.go.kr/법령/고용보험법/제46조" },

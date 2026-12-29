@@ -52,6 +52,7 @@ import {
 } from "@/lib/changes2027";
 import { PENSION_BASE_2026 } from "@/lib/taxConstants2026";
 import ReformMore from "./ReformMore";
+import "./tax-reform-2026.css";
 
 const PAGE_PATH = "/tax-reform-2026";
 const PAGE_NAME = "2027년 달라지는 제도";
@@ -252,7 +253,7 @@ export default function Changes2027Page() {
                       role="rowheader"
                       scope="rowgroup"
                       colSpan={3}
-                      className="border-0 border-t border-canvas-200 bg-electric-10 px-3 py-1.5 text-left text-sm font-black text-electric max-lg:block lg:px-4"
+                      className="border-0 border-t border-canvas-200 bg-electric-10 px-3 py-1.5 text-left text-sm font-black text-electric max-lg:block tax-px-4"
                     >
                       {group.label}
                     </th>
@@ -261,9 +262,9 @@ export default function Changes2027Page() {
                     <tr
                       key={row.id}
                       role="row"
-                      className="border-t border-canvas-200 align-baseline max-lg:grid max-lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] max-lg:gap-x-2 max-lg:px-3 max-lg:py-1.5"
+                      className="border-t border-canvas-200 align-baseline max-lg:grid max-lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] max-lg:gap-x-2 tax-px-3"
                     >
-                      <th role="rowheader" scope="row" className="break-keep border-0 bg-transparent p-0 text-left text-sm font-bold leading-5 text-navy lg:px-4 lg:py-2">
+                      <th role="rowheader" scope="row" className="break-keep border-0 bg-transparent p-0 text-left text-sm font-bold leading-5 text-navy tax-px-4-2">
                         {row.href?.startsWith("#") ? (
                           <a href={row.href} className="text-electric hover:underline">{row.change}</a>
                         ) : row.href ? (
@@ -272,10 +273,10 @@ export default function Changes2027Page() {
                           row.change
                         )}
                       </th>
-                      <td role="cell" className="break-keep border-0 p-0 text-sm leading-5 text-muted-blue tabular-nums lg:px-4 lg:py-2">
+                      <td role="cell" className="break-keep border-0 p-0 text-sm leading-5 text-muted-blue tabular-nums tax-px-4-2">
                         {row.before} <span className="inline-block">→ <strong className="text-navy">{row.after}</strong></span>
                       </td>
-                      <td role="cell" className="break-keep border-0 p-0 text-xs leading-[1.125rem] text-muted-blue max-lg:col-span-2 max-lg:pt-0.5 lg:px-4 lg:py-2">
+                      <td role="cell" className="break-keep border-0 p-0 text-xs leading-[1.125rem] text-muted-blue max-lg:col-span-2 max-lg:pt-0.5 tax-px-4-2">
                         {row.who}
                       </td>
                     </tr>
@@ -338,7 +339,7 @@ export default function Changes2027Page() {
           </p>
           <ul className="rounded-2xl border border-canvas-200 bg-white">
             {OPEN_ITEMS.map((item) => (
-              <li key={item.id} className="border-t border-canvas-200 px-4 py-2.5 first:border-t-0 sm:py-2">
+              <li key={item.id} className="border-t border-canvas-200 px-4 py-2.5 first:border-t-0 tax-py-2">
                 <h3 className="break-keep text-sm font-bold text-navy">{item.title}</h3>
                 <p className="mt-0.5 break-keep text-[13px] leading-5 text-muted-blue">
                   {item.text}{" "}

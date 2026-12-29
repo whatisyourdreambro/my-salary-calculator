@@ -4,7 +4,7 @@
 // 사실: 보수규정 제20조·별표 30, 수당규정 제7조·별표 2·제18조의3, 인사혁신처 공무원보수 등의 업무지침(예규 제226호).
 import type { ReactNode } from "react";
 import Link from "@/components/AppLink";
-import { DENSE_CELLS, cellName, glue } from "@/components/PayArticle";
+import { CellBar, DENSE_CELLS, cellName, cellShares, glue } from "@/components/PayArticle";
 import { PAY_2027_DATE, payCase, won, type PublicPayCase } from "@/lib/publicPay2027";
 import ArticleBody from "./ArticleBody";
 
@@ -17,9 +17,10 @@ const Item = ({ children }: { children: ReactNode }) => <li>{glue(children)}</li
 type TableProps = { label: string; head: readonly string[]; rows: readonly (readonly string[])[]; dense?: boolean };
 
 function Table({ label, head, rows, dense = false }: TableProps) {
+  const shares = cellShares(rows);
   return (
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${label} (가로 스크롤)`}>
-      <table className={`ms-tight-table w-full break-keep text-sm tabular-nums ${dense ? DENSE_CELLS : ""}`}>
+      <table data-ms-bars={shares ? "" : undefined} className={`ms-tight-table w-full break-keep text-sm tabular-nums ${dense ? DENSE_CELLS : ""}`}>
         <thead>
           <tr>
             {head.map((name) => (
@@ -33,7 +34,10 @@ function Table({ label, head, rows, dense = false }: TableProps) {
           {rows.map((row, r) => (
             <tr key={r}>
               {row.map((cell, c) => (
-                <td key={head[c]}>{cellName(cell)}</td>
+                <td key={head[c]}>
+                  {shares && c > 0 && <CellBar share={shares[r][c - 1]} />}
+                  {cellName(cell)}
+                </td>
               ))}
             </tr>
           ))}
@@ -141,10 +145,10 @@ export default function Article() {
         <Item>
           <strong>육아휴직</strong>: 1월 1일에 휴직 중이면 나오지 않습니다. 2026년 12월 1일까지 복직해 한 달 치 봉급을 받았다면 나오고, 휴직한 첫 1년은 일한
           기간으로 보므로 줄어들지 않습니다. 부모가 각각 석 달 이상 육아휴직을 했거나, 한부모이거나, 자녀에게 장애가 있으면 첫 1년 6개월까지, 셋째 자녀부터는
-          휴직 기간 전부를 그렇게 봅니다. 그보다 길게 쉰 기간은 한 달에 6분의 1씩 빠집니다.
+          휴직 기간 전부를 그렇게 봅니다. 그보다 길게 쉬는 기간은 한 달에 6분의 1씩 빠집니다.
         </Item>
         <Item>
-          <strong>질병휴직·가족돌봄휴직</strong>: 쉰 달마다 6분의 1씩 줄어듭니다. 공무상 질병이나 부상으로 쉰 기간은 일한 기간으로 봅니다. 봉급이 나오지 않는
+          <strong>질병휴직·가족돌봄휴직</strong>: 쉬는 달마다 6분의 1씩 줄어듭니다. 공무상 질병이나 부상으로 쉬는 기간은 일한 기간으로 봅니다. 봉급이 나오지 않는
           가족돌봄휴직은 1월 1일에 휴직 중이면 나오지 않습니다.
         </Item>
         <Item>

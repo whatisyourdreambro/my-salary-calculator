@@ -7,6 +7,7 @@ import NumberInput from "@/components/NumberInput";
 // 종전에는 구간표·근로소득공제를 이 파일에 따로 두고 "세액공제 20% 가정"(×0.8)으로 계산해
 // 연 실수령이 3,000만 −69만 ~ 1.5억 +516만 어긋났다(2026-09-25 감사 CALC-06).
 import { calcAnnualNet, fiveYearGain, netGain, RECENT_AVERAGE } from "./raiseMath";
+import Slider from "@/components/calc/Slider";
 
 // 11자리(999억)까지만 받는다 — 더 긴 숫자는 결과 상자를 넘치고 계산 정밀도도 잃는다
 function formatInput(raw: string): string {
@@ -64,6 +65,7 @@ export default function SalaryRaiseClient() {
           <div className="relative">
             <NumberInput
               id="current-salary"
+              manwonTo={1_000_000_000}
               type="text"
               inputMode="numeric"
               value={currentFmt}
@@ -96,7 +98,7 @@ export default function SalaryRaiseClient() {
                     className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-colors ${
                       active
                         ? "bg-electric text-white"
-                        : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
+                        : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-accent hover:text-link"
                     }`}
                   >
                     {(v / 10000).toLocaleString("ko-KR")}만
@@ -122,23 +124,7 @@ export default function SalaryRaiseClient() {
               {raisePct}%
             </span>
           </div>
-          <input
-            id="raise-pct"
-            type="range"
-            min={1}
-            max={50}
-            step={1}
-            value={raisePct}
-            onChange={(e) => setRaisePct(Number(e.target.value))}
-            className="w-full h-2 rounded-full appearance-none cursor-pointer"
-            style={{
-              background: `linear-gradient(to right, #0145F2 0%, #0145F2 ${
-                ((raisePct - 1) / 49) * 100
-              }%, #DDE4EC ${((raisePct - 1) / 49) * 100}%, #DDE4EC 100%)`,
-              accentColor: "#0145F2",
-            }}
-            aria-valuetext={`${raisePct}%`}
-          />
+          <Slider id="raise-pct" className="-my-2.5" label="인상률" value={raisePct} min={1} max={50} step={1} text={`${raisePct}%`} onChange={setRaisePct} />
           <div className="flex flex-wrap gap-1.5 mt-2" role="group" aria-label="인상률 빠른선택">
             {[3, 5, 10, 15, 20, 30].map((v) => {
               const active = raisePct === v;
@@ -151,7 +137,7 @@ export default function SalaryRaiseClient() {
                   className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-colors ${
                     active
                       ? "bg-electric text-white"
-                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
+                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-accent hover:text-link"
                   }`}
                 >
                   +{v}%

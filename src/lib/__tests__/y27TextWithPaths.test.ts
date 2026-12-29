@@ -62,9 +62,9 @@ describe("2026-12-25 화면 문구·값", () => {
 
   it("당직 추첨기: 광고를 감싼 결과 상자는 투명·이동 상태로 시작하지 않고, 인앱 브라우저에서는 저장 대신 미리보기를 연다", () => {
     const src = read("src/components/WeekendDutyGame.tsx");
-    const result = src.slice(src.indexOf("{/* Step 4: Result */}"));
-    expect(result.indexOf("<motion.div initial={false} animate={{ opacity: 1, y: 0 }}>")).toBeGreaterThan(0);
-    expect(result.indexOf("<motion.div initial={false}")).toBeLessThan(result.indexOf("<InArticleAd />"));
+    // 광고를 감싼 상자에 등장 움직임이 없는지는 y27FunRankAndGames.test.ts 가 태그를 따라가며 본다(2026-12-27)
+    expect(src).not.toContain("framer-motion");
+    expect(src.indexOf("{/* Step 4: Result */}")).toBeLessThan(src.indexOf("<InArticleAd />"));
     expect(src).toContain("isImageDownloadRestricted(navigator.userAgent)");
     expect(src).toContain("openPreviewRequest={previewRequest}");
     // 다시 시작하면 요청 횟수도 0 — 아니면 다음 결과에서 미리보기가 저절로 열린다

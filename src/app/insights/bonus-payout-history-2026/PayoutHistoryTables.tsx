@@ -3,6 +3,8 @@
 import Link from "@/components/AppLink";
 import { BONUS_PROFILES, type BonusPayout } from "@/data/bonusData";
 import { visibleBonusSource } from "../_lib/reportDatasetMeta";
+import "@/components/guides/article.css";
+import "@/components/motion/rows.css";
 
 interface FlatRow extends BonusPayout {
   nameKo: string;
@@ -60,7 +62,7 @@ function PayoutTable({
         {title}
       </h3>
       <p className="text-sm text-muted-blue mb-4 leading-relaxed">{subtitle}</p>
-      <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
+      <div data-ms-copy="" className="ms-more-right overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
         <table className="ms-tight-table w-full text-sm min-w-[640px]">
           <thead>
             <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">

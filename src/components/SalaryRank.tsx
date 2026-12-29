@@ -9,7 +9,8 @@ import { calculateRank, salaryData } from "@/lib/salaryData";
 import CurrencyInput from "./CurrencyInput";
 import type { StoredFinancialData, StoredRankData } from "@/app/types";
 import { Save, RotateCcw, Users, BarChart2 } from "lucide-react";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import Meter from "@/components/motion/Meter";
 import {
  BarChart,
  Bar,
@@ -19,6 +20,7 @@ import {
  ResponsiveContainer,
  Cell,
 } from "recharts";
+import "./pay/looks.css";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
@@ -33,7 +35,7 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
  const rank = payload[0].value; // 상위 %
 
  return (
- <div className="p-3 bg-background/90 border rounded-lg shadow-lg text-sm">
+ <div className="p-3 pay-background-90 border rounded-lg shadow-lg text-sm">
  <p className="font-bold text-lg">{`${formatNumber(
  parseInt(label) * 10000
  )}원`}</p>
@@ -141,7 +143,7 @@ export default function SalaryRank() {
  </div>
 
  <div className="bg-card p-6 rounded-2xl shadow-lg border">
- <h2 className="text-2xl font-bold text-center mb-4">
+ <h2 className="text-2xl font-bold text-center mb-2">
  💰 내 연봉 순위
  </h2>
  {rankResult && rankResult.rank !== null ? (
@@ -151,11 +153,16 @@ export default function SalaryRank() {
  </p>
  <p className="my-2">
  <span className="text-5xl font-bold text-primary">
- 상위 <CountUp end={rankResult.rank} duration={1.5} />%
+ 상위 <AnimatedNumber value={rankResult.rank} />%
  </span>
  </p>
+ {/* 백분율이 낯선 사람을 위해 100명으로 바꿔 말한다. 늘어난 56px 은 아래 여백과 차트 높이에서 뺐다 */}
+ <Meter value={(100 - rankResult.rank) / 100} color="var(--pay-net)" className="mt-4 h-3" />
+ <p className="mt-2 text-sm leading-5 text-muted-foreground">
+ 직장인 100명이라면 앞에서 <b className="text-foreground"><AnimatedNumber value={rankResult.rank} />번째</b>
+ </p>
 
- <div className="mt-6 pt-6 border-t">
+ <div className="mt-4 pt-4 border-t">
  <h3 className="text-lg font-bold text-center mb-2">
  <Users className="inline-block w-5 h-5 mr-2" />
  국세청 {OFFICIAL_WAGE_STATS.year}년 귀속
@@ -184,11 +191,11 @@ export default function SalaryRank() {
  <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
  <BarChart2 /> 연봉 분포 차트 (국세청)
  </h2>
- <div className="h-80">
+ <div className="h-72">
  <ResponsiveContainer width="100%" height="100%">
  <BarChart
  data={chartDistribution}
- margin={{ right: 20, left: -10 }}
+ margin={{ right: 20, left: 0 }}
  >
  <XAxis
  dataKey="salaryRange"
@@ -197,7 +204,9 @@ export default function SalaryRank() {
  interval="preserveStartEnd" // 좁은 화면에서 겹치는 눈금은 건너뛴다
  />
  <YAxis
- tickFormatter={(value) => `상위 ${value}%`}
+ tickFormatter={(value) => `${value}%`}
+ width={44}
+ tick={{ fontSize: 13 }}
  stroke="hsl(var(--muted-foreground))"
  domain={[0, 100]} // Y축 범위 0% ~ 100%
  />

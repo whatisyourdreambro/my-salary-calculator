@@ -1,11 +1,12 @@
 // 새 로고(2026-12-25) — 머리글 로고와 아이콘 파일이 같은 도형을 쓰는지, 첫 화면 장식이 자리를 차지하지 않는지 확인한다.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { siteCss } from "./siteCss";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const generator = read("scripts/brand/gen-brand-assets.mjs");
 const logo = read("src/components/Logo.tsx");
-const css = read("src/app/globals.css");
+const css = siteCss;
 const hero = read("src/components/home/HeroBrandMotion.tsx");
 
 const mark = (name: string) => generator.match(new RegExp(`${name}: "([^"]+)"`))?.[1] ?? "";
@@ -34,7 +35,8 @@ describe("브랜드 마크", () => {
 
   it("머리글 줄 움직임은 한 가지 키프레임뿐이라 마우스를 떼도 다시 그려지지 않는다", () => {
     expect(css).toContain("@keyframes ms-logo-bar-in");
-    expect(css).not.toMatch(/ms-logo-draw|ms-logo-redraw|stroke-dashoffset/);
+    // 월급 고리(.ms-ring)는 stroke-dashoffset 으로 채운다 — 로고 규칙에만 없으면 된다 (2026-12-27)
+    expect(css).not.toMatch(/ms-logo-draw|ms-logo-redraw|\.ms-logo[^{}]*\{[^}]*stroke-dashoffset/);
     expect(css).not.toMatch(/\.ms-logo:hover \.ms-logo-bar/);
     expect(css).toContain("footer .ms-logo-bar { animation: none; }");
     expect(css.slice(css.indexOf("Accessibility exceptions"))).toContain("animation-delay: 0s !important;");

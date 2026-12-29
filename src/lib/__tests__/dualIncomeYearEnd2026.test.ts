@@ -114,7 +114,7 @@ describe("맞벌이 기본공제와 연간 자녀세액공제 배분", () => {
 
   it("화면 고지는 부부 의료비 700만원 한도를 미적용이라고 하지 않는다 (광고 위 문단 — 글자 수는 줄기만)", () => {
     const client = readFileSync(join(process.cwd(), "src/app/calc/dual-income-year-end/Client.tsx"), "utf8");
-    const start = client.indexOf('<p className="text-[11px] leading-relaxed text-faint-blue">');
+    const start = client.indexOf('<p className="text-xs leading-[1.125rem] text-muted-blue">');
     const text = client.slice(client.indexOf(">", start) + 1, client.indexOf("</p>", start))
       .split("\n").map((s) => s.trim()).filter(Boolean).join(" ");
     expect(text).not.toContain("부양가족 의료비 공제대상 한도(연 700만원)");

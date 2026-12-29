@@ -1,55 +1,37 @@
-"use client";
+// 연봉 배틀의 방사 그래프 — 두 회사를 연봉·워라밸·문화·복지 네 갈래로 겹쳐 본다.
+// 2026-12-27: 네 점짜리 그림 하나에 recharts(약 100KB)를 받던 것을 SVG 로 바꿨다. 색은 줄다리기 막대와 같다(왼쪽 파랑, 오른쪽 주황).
+import type { CSSProperties } from "react";
+import styles from "@/components/play/play.module.css";
 
-// 연봉 배틀 RadarChart — recharts 지연 로드용 분리 컴포넌트.
-// /fun/salary-battle 에서 next/dynamic(ssr:false)으로 불러 First Load JS 에서 recharts 제외.
+interface RadarDatum { subject: string; A: number; B: number }
 
-import {
-  Radar,
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-  ResponsiveContainer,
-} from "recharts";
+const CX = 100, CY = 66, R = 50;
 
-interface RadarDatum {
-  subject: string;
-  A: number;
-  B: number;
-}
-
-export default function SalaryBattleRadar({
-  data,
-  nameA,
-  nameB,
-}: {
-  data: RadarDatum[];
-  nameA: string;
-  nameB: string;
-}) {
+export default function SalaryBattleRadar({ data, nameA, nameB }: { data: RadarDatum[]; nameA: string; nameB: string }) {
+  const at = (i: number, share: number) => {
+    const angle = (i / data.length) * Math.PI * 2 - Math.PI / 2;
+    return [CX + Math.cos(angle) * R * share, CY + Math.sin(angle) * R * share];
+  };
+  const shape = (share: (datum: RadarDatum) => number) => data.map((datum, i) => at(i, share(datum)).map((n) => n.toFixed(1)).join(",")).join(" ");
+  // "문화 (Culture)" 에서 우리말만 적는다
+  const label = (subject: string) => subject.replace(/\s*\(.*\)$/, "");
+  const words = (key: "A" | "B") => data.map((datum) => `${label(datum.subject)} ${Math.round(datum[key])}`).join(", ");
   return (
-    <ResponsiveContainer width="100%" height="100%">
-      <RadarChart cx="50%" cy="50%" outerRadius="80%" data={data}>
-        <PolarGrid stroke="#333" />
-        <PolarAngleAxis dataKey="subject" tick={{ fill: "#888", fontSize: 12 }} />
-        <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-        <Radar
-          name={nameA}
-          dataKey="A"
-          stroke="#3b82f6"
-          strokeWidth={3}
-          fill="#3b82f6"
-          fillOpacity={0.3}
-        />
-        <Radar
-          name={nameB}
-          dataKey="B"
-          stroke="#ef4444"
-          strokeWidth={3}
-          fill="#ef4444"
-          fillOpacity={0.3}
-        />
-      </RadarChart>
-    </ResponsiveContainer>
+    <svg viewBox="0 0 200 134" role="img" aria-label={`100점 만점. ${nameA} ${words("A")}. ${nameB} ${words("B")}`} className="h-full w-full">
+      {[0.25, 0.5, 0.75, 1].map((ring) => <polygon key={ring} points={shape(() => ring)} fill="none" stroke="hsl(var(--border))" strokeWidth="0.75" />)}
+      {data.map((datum, i) => {
+        const [x, y] = at(i, 1);
+        const [tx, ty] = at(i, 1.12);
+        return (
+          <g key={datum.subject}>
+            <path d={`M${CX} ${CY}L${x.toFixed(1)} ${y.toFixed(1)}`} stroke="hsl(var(--border))" strokeWidth="0.75" />
+            <text x={tx} y={ty + 3} textAnchor={Math.abs(tx - CX) < 5 ? "middle" : tx < CX ? "end" : "start"} fontSize="8.5" fontWeight="700" fill="hsl(var(--foreground))">{label(datum.subject)}</text>
+          </g>
+        );
+      })}
+      {([["A", "#1a66d6"], ["B", "#e8590c"]] as const).map(([key, color], i) => (
+        <polygon key={key} points={shape((datum) => datum[key] / 100)} fill={color} fillOpacity="0.24" stroke={color} strokeWidth="2" strokeLinejoin="round" className={styles.bloom} style={{ "--i": i } as CSSProperties} />
+      ))}
+    </svg>
   );
 }

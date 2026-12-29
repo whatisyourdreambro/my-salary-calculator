@@ -68,8 +68,10 @@ describe("대시보드 즐겨찾기·점수 게이지 (2026-11-15 감사 compone
   it("전체 삭제는 확인을 받고 saveFavorites([]) 로 저장해 FAVORITES_EVENT 를 낸다", () => {
     const src = readSrc("src/components/DashboardFavoritesSection.tsx");
     expect(src).toContain("if (!window.confirm(`즐겨찾기 ${favorites.length}개를 모두 삭제할까요?`)) return;");
-    expect(src).toContain("if (saveFavorites([])) setFavorites([]);");
-    expect(src).toContain("if (saveFavorites(next)) setFavorites(next);");
+    // 2026-12-27: 지우기·전체 삭제·되돌리기가 모두 한 곳(change)을 거쳐 saveFavorites 로 저장한다
+    expect(src).toContain("if (!saveFavorites(next)) return;");
+    expect(src).toContain("change([], favorites);");
+    expect(src.match(/saveFavorites\(/g)).toHaveLength(1);
     expect(src).not.toContain("localStorage.removeItem");
   });
   it("점수 게이지는 0~100 각도 축을 써서 점수만큼만 고리를 채운다", () => {

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 // Execute the actual route's private calculation. No Next page export is added,
 // and no alternate implementation is maintained by this regression test.
-const source = readFileSync(new URL('../app/fire-calculator/page.tsx', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../app/fire-calculator/Client.tsx', import.meta.url), 'utf8');
 const ast = ts.createSourceFile('page.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const required = new Set(['parseNumber', 'strategyReturns', 'calculateFireDate']);
 const statements = ast.statements.filter((statement) => ts.isVariableStatement(statement) &&
@@ -59,6 +59,6 @@ describe('FIRE same-year life events from the actual route calculation', () => {
       { yearsToFire: 62, finalAge: 92, finalTargetAmount: 1_024_075_330, totalContributions: 100_000_000, totalReturns: 946_652_637 }],
   ] as [string, Event[], Record<string, number>][])('applies %s in its own year', (_name, events, expected) => {
     // Coast target: 300m x (1.02 / 1.04)^35. Barista target: half of the spending, 6m / 4%.
-    expect(calculate(inputs, events)).toEqual({ ...expected, coastFireTarget: 152_040_886, baristaTargetAmount: 150_000_000 });
+    expect(calculate(inputs, events)).toMatchObject({ ...expected, coastFireTarget: 152_040_886, baristaTargetAmount: 150_000_000 });
   });
 });

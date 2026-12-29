@@ -3,6 +3,7 @@ import type { CompanyProfile } from "@/types/company";
 import { companyRepository, companyAlternateNames } from "@/lib/salary-data/CompanyRepository";
 import { permanentRedirect } from "next/navigation";
 import CompanyDetailClient from "./CompanyDetailClient";
+import { bodyCompany, bodyNumbers } from "./companyBody";
 import SamsungCompanySummary, { SamsungSectionAnchor } from "./SamsungCompanySummary";
 import CompanyInsights from "@/components/CompanyInsights";
 import CompanySalaryTable from "@/components/CompanySalaryTable";
@@ -116,6 +117,8 @@ export default async function CompanyDetailPage({
  const dartSalaryManwon = dartCompanyStatsById.get(company.id)?.dartSalaryManwon ?? null;
  const publicPay = getPublicPay(company.id);
  const officialEntryWon = publicEntryWon(company.id);
+ // 같은 기관의 알리오 공시 초임 — 직급 계단의 신입 단
+ const publicEntry = publicPay && officialEntryWon ? { base: officialEntryWon - publicPay.entryBonus * 1000, total: officialEntryWon } : undefined;
 
  return (
  <>
@@ -160,12 +163,12 @@ export default async function CompanyDetailPage({
  </div>
  {/* 첫 광고(CalcResultAd)는 CompanyDetailClient 내부 Quick Stats 직후에 배치 */}
  <CompanyDetailClient
- company={company}
+ company={bodyCompany(company)}
+ numbers={bodyNumbers(company, publicEntry)}
  summary={company.id === "samsung-electronics" ? <SamsungCompanySummary company={company} dartSalaryManwon={dartSalaryManwon} /> : undefined}
  publicCards={publicPay ? publicPayCards(publicPay) : undefined}
  entryHref={salaryReportHref(company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0)) ?? undefined}
  bonusHref={COMPANY_BONUS_SLUG[company.id] ? `/calc/${COMPANY_BONUS_SLUG[company.id]}` : undefined}
- publicEntry={publicPay && officialEntryWon ? { base: officialEntryWon - publicPay.entryBonus * 1000, total: officialEntryWon } : undefined}
  />
 
  {/* 회사 상단 광고 K1 — 신규 유닛 머니샐러리_회사상단(2026-09-27 운영자 승인·발급, docs/ad-experiments.md 실험 #3).

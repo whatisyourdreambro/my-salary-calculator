@@ -1,4 +1,4 @@
-// 통역사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 5ea538151268
+// 통역사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 bdf5584e6439
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -102,7 +102,7 @@ export const facts: OccupationFacts = {
     },
     {
       "href": "/calc/freelancer-yearly-quick",
-      "label": "바쁜 달과 한가한 달로 통역 연 수입 셈하기"
+      "label": "통역료에서 3.3%·2.2%를 떼면 얼마인지 보기"
     }
   ],
   "sources": [

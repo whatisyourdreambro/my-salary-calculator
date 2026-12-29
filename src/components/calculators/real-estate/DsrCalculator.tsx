@@ -1,99 +1,41 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Building2, Calculator, Info } from "lucide-react";
-import NumberInput from "@/components/NumberInput";
+import { Building2 } from "lucide-react";
+import WonField from "@/components/calc/WonField";
+import ToolAnswer from "@/components/calculators/ToolParts";
+import { digits } from "@/lib/moneyWords";
+
 export default function DsrCalculator() {
- const fieldId = useId();
- const [income, setIncome] = useState("");
- const [principal, setPrincipal] = useState(""); // Total annual principal repayment
- const [interest, setInterest] = useState(""); // Total annual interest repayment
- const [dsr, setDsr] = useState<number | null>(null);
+  const fieldId = useId();
+  const [income, setIncome] = useState("50,000,000");
+  const [principal, setPrincipal] = useState("10,000,000"); // 한 해 동안 갚는 원금
+  const [interest, setInterest] = useState("2,000,000"); // 한 해 동안 내는 이자
+  // 연소득이 비었거나 0이면 비율이 없다
+  const dsr = digits(income) > 0 ? (digits(principal) + digits(interest)) / digits(income) * 100 : null;
 
- const calculateDSR = () => {
- const annualIncome = Number(income);
- const totalRepayment = Number(principal) + Number(interest);
- // 연소득이 비었거나 0이면 앞서 계산한 비율을 남기지 않는다
- setDsr(annualIncome > 0 ? (totalRepayment / annualIncome) * 100 : null);
- };
-
- return (
- <div className="w-full max-w-2xl mx-auto bg-white rounded-3xl shadow-xl border border-canvas overflow-hidden">
- <div className="p-6 border-b border-canvas bg-canvas ">
- <h2 className="text-xl font-bold flex items-center gap-2">
- <Building2 className="w-5 h-5 text-electric" />
- DSR (총부채원리금상환비율) 계산기
- </h2>
- <p className="text-sm text-faint-blue mt-1">
- 연소득 대비 연간 대출 원리금 상환액 비율을 계산합니다.
- </p>
- </div>
-
- <div className="p-6 space-y-6">
- <div>
- <label htmlFor={`${fieldId}-income`} className="block text-sm font-bold mb-2">연소득 (원)</label>
- <NumberInput
- id={`${fieldId}-income`}
- type="text"
- inputMode="numeric"
- value={income}
- onChange={(e) => setIncome(e.target.value)}
- className="w-full p-3 rounded-xl border border-canvas bg-transparent text-foreground text-lg font-bold"
- placeholder="50,000,000"
- />
- </div>
-
- <div className="grid grid-cols-2 gap-4">
- <div>
- <label htmlFor={`${fieldId}-principal`} className="block text-sm font-bold mb-2">연간 원금 상환액</label>
- <NumberInput
- id={`${fieldId}-principal`}
- type="text"
- inputMode="numeric"
- value={principal}
- onChange={(e) => setPrincipal(e.target.value)}
- className="w-full p-3 rounded-xl border border-canvas bg-transparent text-foreground"
- placeholder="10,000,000"
- />
- </div>
- <div>
- <label htmlFor={`${fieldId}-interest`} className="block text-sm font-bold mb-2">연간 이자 상환액</label>
- <NumberInput
- id={`${fieldId}-interest`}
- type="text"
- inputMode="numeric"
- value={interest}
- onChange={(e) => setInterest(e.target.value)}
- className="w-full p-3 rounded-xl border border-canvas bg-transparent text-foreground"
- placeholder="2,000,000"
- />
- </div>
- </div>
-
- <button
- onClick={calculateDSR}
- className="w-full py-4 bg-primary hover:bg-electric text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2"
- >
- <Calculator className="w-5 h-5" /> 계산하기
- </button>
-
- {dsr !== null && (
- <div className="animate-fade-in-up bg-canvas rounded-xl p-6 text-center border border-electric">
- <p className="text-sm text-faint-blue mb-1">당신의 DSR은</p>
- <p className="text-4xl font-black text-electric">
- {dsr.toFixed(2)}%
- </p>
- <div className="mt-4 text-xs text-faint-blue text-left bg-white/20 p-3 rounded-lg">
- <p className="font-bold mb-1 flex items-center gap-1"><Info className="w-3 h-3" /> 참고</p>
- <p>입력한 연간 원금·이자의 합계를 연소득으로 나눈 비율입니다. 대출별 산입 기준·규제 상한·승인 한도는 자동 판정하지 않습니다.</p>
- </div>
- </div>
- )}
- </div>
-
- <div className="p-4 bg-canvas border-t border-canvas ">
- <p role="status" className="sr-only">{dsr !== null ? `DSR ${dsr.toFixed(2)}%` : ""}</p>
- </div>
- </div>
- );
+  return (
+    <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-3xl border border-canvas bg-white shadow-xl">
+      <div className="border-b border-canvas bg-canvas px-6 py-5">
+        <h2 className="flex items-center gap-1 text-xl font-bold">
+          <Building2 className="h-5 w-5 shrink-0 text-electric" />
+          DSR (총부채원리금상환비율) 계산기
+        </h2>
+        <p className="mt-1 text-sm text-muted-blue">
+          연소득 대비 연간 대출 원리금 상환액 비율을 계산합니다.
+        </p>
+      </div>
+      <div className="space-y-6 px-6 py-5">
+        <WonField id={`${fieldId}-income`} label="연소득 (원)" value={income} onChange={setIncome} max={200_000_000} step={1_000_000} strong />
+        <div className="grid grid-cols-2 gap-3">
+          <WonField id={`${fieldId}-principal`} label="연간 원금 상환액" value={principal} onChange={setPrincipal} max={50_000_000} step={500_000} tight />
+          <WonField id={`${fieldId}-interest`} label="연간 이자 상환액" value={interest} onChange={setInterest} max={50_000_000} step={500_000} tight />
+        </div>
+        <div className="pt-0.5">
+          <ToolAnswer label="당신의 DSR은" text={dsr === null ? null : `${dsr.toFixed(2)}%`} say={dsr === null ? undefined : `DSR ${dsr.toFixed(2)}%`} share={Math.min(1, (dsr ?? 0) / 100)}
+            sub="넣은 금액의 비율 · 승인은 금융기관에서 확인" hint="연소득과 상환액을 넣으면 비율이 나옵니다" />
+        </div>
+      </div>
+    </div>
+  );
 }

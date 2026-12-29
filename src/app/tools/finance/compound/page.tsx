@@ -1,10 +1,14 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
+import AnswerHead from "@/components/calc/AnswerHead";
+import SlideField from "@/components/calc/SlideField";
+import WonField from "@/components/calc/WonField";
+import { SplitBar } from "@/components/motion/Meter";
+import { digits, grouped } from "@/lib/moneyWords";
 import { compoundDisplayRatios } from "@/lib/compoundDisplay";
-import NumberInput from "@/components/NumberInput";
+import { fill } from "@/components/motion/Meter";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
 export default function CompoundCalculatorPage() {
@@ -41,57 +45,37 @@ export default function CompoundCalculatorPage() {
  <p className="text-faint-blue font-medium">원금 + 월 적립 + 복리 수익률로 미래 자산을 계산합니다</p>
  </div>
 
- <div className="bg-white border border-canvas rounded-2xl p-8 mb-6 shadow-sm space-y-5">
- <div className="grid grid-cols-2 gap-4">
+ <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-5">
+ <div className="grid grid-cols-2 gap-x-3 sm:gap-x-4">
  <div>
- <label htmlFor="compound-principal" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">초기 투자금 (원)</label>
- <NumberInput id="compound-principal" allowNegative={false} type="number" inputMode="numeric" value={principal} onChange={e => setPrincipal(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3 font-bold text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="compound-principal" label="초기 투자금 (원)" value={grouped(principal)} onChange={(v) => setPrincipal(digits(v))} max={500_000_000} step={5_000_000} tight />
  </div>
  <div>
- <label htmlFor="compound-monthly" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">월 적립금 (원)</label>
- <NumberInput id="compound-monthly" allowNegative={false} type="number" inputMode="numeric" value={monthly} onChange={e => setMonthly(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3 font-bold text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="compound-monthly" label="월 적립금 (원)" value={grouped(monthly)} onChange={(v) => setMonthly(digits(v))} max={5_000_000} step={50_000} tight />
  </div>
  </div>
  <div className="grid grid-cols-2 gap-4">
  <div>
- <label htmlFor="compound-rate" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">연 수익률 ({rate}%)</label>
- <input id="compound-rate" type="range" min={1} max={20} step={0.5} value={rate} onChange={e => setRate(Number(e.target.value))} className="w-full accent-primary" />
- <div className="flex justify-between text-xs text-faint-blue mt-1"><span>1%</span><span className="text-primary font-bold">{rate}%</span><span>20%</span></div>
+ <SlideField id="compound-rate" label="연 수익률" value={rate} min={1} max={20} step={0.5} text={`${rate}%`} onChange={setRate} />
  </div>
  <div>
- <label htmlFor="compound-years" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">투자 기간 ({years}년)</label>
- <input id="compound-years" type="range" min={1} max={40} value={years} onChange={e => setYears(Number(e.target.value))} className="w-full accent-primary" />
- <div className="flex justify-between text-xs text-faint-blue mt-1"><span>1년</span><span className="text-primary font-bold">{years}년</span><span>40년</span></div>
+ <SlideField id="compound-years" label="투자 기간" value={years} min={1} max={40} step={1} text={`${years}년`} onChange={setYears} />
  </div>
  </div>
  </div>
 
- <motion.div key={r.finalBalance} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <div className="bg-primary px-4 py-8 sm:px-8 text-center">
- <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">{years}년 후 최종 자산</p>
- <p className="text-3xl min-[360px]:text-4xl sm:text-5xl font-black text-navy tracking-tight">{fmt(r.finalBalance)}<span className="text-2xl ml-1">원</span></p>
- <div className="flex justify-center gap-2 min-[360px]:gap-3 sm:gap-8 mt-5 pt-5 border-t border-white/20">
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">총 납입원금</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{fmt(r.totalPrincipal)}원</p></div>
- <div className="w-px bg-white/20" />
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">이자·수익</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{fmt(r.totalInterest)}원</p></div>
- <div className="w-px bg-white/20" />
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">수익 배율</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{ratios.multiplier === null ? "—" : `${ratios.multiplier.toFixed(2)}배`}</p></div>
- </div>
- </div>
- <div className="bg-white p-6">
- <div className="h-2 bg-canvas-dark rounded-full overflow-hidden mb-2">
- <div className="h-full bg-primary rounded-full" style={{ width: `${ratios.principalPercent.toFixed(1)}%` }} />
- </div>
- <div className="flex justify-between text-xs text-faint-blue">
- <span>원금 비율: {ratios.principalPercent.toFixed(1)}%</span>
- <span>수익 비율: {ratios.interestPercent.toFixed(1)}%</span>
- </div>
+ <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
+ <AnswerHead id="compound-final" label={`${years}년 후 최종 자산`} live={`${years}년 후`} text={`${fmt(r.finalBalance)}원`} sub={ratios.multiplier === null ? "투자금을 넣어 보세요" : `넣은 돈의 ${ratios.multiplier.toFixed(2)}배`} />
+ <div className="bg-white p-5 sm:p-6">
+ <SplitBar pour className="mb-3 h-4" parts={[{ label: "총 납입원금", value: r.totalPrincipal, color: "var(--pay-pension)" }, { label: "이자·수익", value: r.totalInterest, color: "var(--pay-net)" }]} />
+ <dl className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-[13px]">
+ {([["총 납입원금", r.totalPrincipal, ratios.principalPercent, "var(--pay-pension)"], ["이자·수익", r.totalInterest, ratios.interestPercent, "var(--pay-net)"]] as const).map(([label, value, percent, color]) => (
+ <div key={label}><dt className="flex items-center gap-1.5 text-muted-blue"><i aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: color }} />{label} {percent.toFixed(1)}%</dt><dd className="font-black tabular-nums text-navy">{fmt(value)}원</dd></div>
+ ))}
+ </dl>
  {r.totalPrincipal === 0 && <p className="mt-3 text-sm text-faint-blue">투자금이 0원이므로 수익 배율은 계산하지 않습니다. 초기 투자금이나 월 적립금을 입력해보세요.</p>}
  </div>
- </motion.div>
+ </div>
 
  {/* 결과 직후 광고 */}
  <CalcResultAd />
@@ -107,7 +91,7 @@ export default function CompoundCalculatorPage() {
  <span className="text-xs font-bold text-faint-blue w-12">{d.year}년</span>
  <div className="flex-1">
  <div className="h-2 bg-canvas-dark rounded-full overflow-hidden">
- <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${Math.min(100, d.balance / barMax * 100).toFixed(1)}%` }} />
+ <div className="ms-fill h-full bg-primary rounded-full" data-ms-bar="" style={fill(d.balance / barMax)} />
  </div>
  </div>
  <span className="text-xs font-black text-navy w-28 text-right">{fmt(d.balance)}원</span>

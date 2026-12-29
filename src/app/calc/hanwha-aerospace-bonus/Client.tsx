@@ -1,10 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Settings, Lock } from "lucide-react";
-import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/lib/bonusTaxCalc";
+import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE } from "@/lib/bonusTaxCalc";
 import NumberInput from "@/components/NumberInput";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
+import AmountField from "@/components/calc/AmountField";
+import BonusResult from "@/components/calc/BonusResult";
+import TaxAssumptions from "@/components/calc/TaxAssumptions";
 
 // 한화에어로스페이스 BPI(전사 경영성과급) + VEI(조직별 성과급) 시나리오.
 // FY2025 실적분 사업부별 지급률: 한국경제TV 단독·알파경제 2026-02-13 보도.
@@ -125,10 +127,10 @@ export default function HanwhaAerospaceBonusClient() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:grid lg:grid-cols-2 lg:grid-rows-[repeat(4,min-content)_1fr] lg:items-start lg:gap-6 lg:space-y-0">
       <section {...measurement.inputProps} className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <h2 className="text-xl font-black mb-4">1단계 · 지급 연도 선택</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
           {SCENARIOS.map((s) => (
             <button
               key={s.id}
@@ -159,7 +161,7 @@ export default function HanwhaAerospaceBonusClient() {
               : "border-canvas-deep hover:border-primary/40"
           }`}
         >
-          🎛️ 직접 입력 (커스텀 시나리오)
+          직접 입력 (커스텀 시나리오)
         </button>
         {customMode && (
           <div className="mt-3 space-y-3 p-4 rounded-xl bg-canvas/30">
@@ -197,7 +199,7 @@ export default function HanwhaAerospaceBonusClient() {
             VEI(조직별 성과급)가 사업부·실별 KPI 달성도에 따라 차등 산정되어 사업부마다
             지급률이 다릅니다.
           </p>
-          <div className="grid sm:grid-cols-2 gap-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
             {DIVISIONS.map((d) => (
               <button
                 key={d.id}
@@ -227,30 +229,8 @@ export default function HanwhaAerospaceBonusClient() {
         <h2 className="text-xl font-black mb-4">
           {scenarioId === "fy2025" && !customMode ? "3단계" : "2단계"} · 본인 월 기본급
         </h2>
-        <label className="block">
-          <span className="text-sm font-bold">월 기본급 (만원)</span>
-          <NumberInput
-            allowNegative={false}
-            type="number"
-            value={monthlyBasicManwon}
-            onChange={(e) => setMonthlyBasicManwon(Number(e.target.value) || 0)}
-            step="10"
-            min="0"
-            className="w-full mt-2 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
-          />
-        </label>
-        <div className="mt-3 grid grid-cols-5 gap-2">
-          {[300, 400, 450, 550, 650].map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMonthlyBasicManwon(m)}
-              className="py-1.5 rounded-md border border-canvas-deep text-xs font-bold hover:border-primary/40 transition"
-            >
-              {m}만
-            </button>
-          ))}
-        </div>
+        <AmountField label="월 기본급 (만원)" value={monthlyBasicManwon} onChange={setMonthlyBasicManwon} unit="만원" min={100} max={1000} step={10}
+          chips={[300, 400, 450, 550, 650]} chipText={(m) => `${m}만`} />
         <p className="mt-2 text-xs text-faint">
           BPI·VEI는 <strong>월 기본급 대비 %</strong>로 지급됩니다. 급여명세서의 기본급
           항목을 입력하세요.
@@ -262,138 +242,30 @@ export default function HanwhaAerospaceBonusClient() {
           {scenarioId === "fy2025" && !customMode ? "4단계" : "3단계"} · 본인 연봉 (세금
           계산용)
         </h2>
-        <label className="block">
-          <span className="text-sm font-bold">연봉 (만원)</span>
-          <NumberInput
-            allowNegative={false}
-            type="number"
-            value={annualSalaryManwon}
-            onChange={(e) => setAnnualSalaryManwon(Number(e.target.value) || 0)}
-            step="100"
-            min="0"
-            className="w-full mt-2 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
-          />
-        </label>
-        <div className="mt-3 grid grid-cols-4 gap-2">
-          {[8_000, 10_000, 12_400, 15_000].map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setAnnualSalaryManwon(m)}
-              className="py-1.5 rounded-md border border-canvas-deep text-xs font-bold hover:border-primary/40 transition"
-            >
-              {m >= 10_000
-                ? `${(m / 10_000).toLocaleString("ko-KR", { maximumFractionDigits: 2 })}억`
-                : `${m.toLocaleString("ko-KR")}만`}
-            </button>
-          ))}
-        </div>
+        <AmountField label="연봉 (만원)" value={annualSalaryManwon} onChange={setAnnualSalaryManwon} unit="만원" min={2000} max={20000} step={100}
+          chips={[8_000, 10_000, 12_400, 15_000]}
+          chipText={(m) => (m >= 10_000 ? `${(m / 10_000).toLocaleString("ko-KR", { maximumFractionDigits: 2 })}억` : `${m.toLocaleString("ko-KR")}만`)} />
         <p className="mt-2 text-xs text-faint">
           누진세율 계산 기준. 기본값 1억 2,400만원은 FY2025 사업보고서(DART) 평균연봉
           공시값입니다.
         </p>
       </section>
 
-      <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
-        <button
-          type="button"
-          onClick={() => setShowAdvanced(!showAdvanced)}
-          aria-expanded={showAdvanced}
-          className="flex items-center gap-2 font-bold text-base"
-        >
-          <Settings className="w-4 h-4" />
-          세금 계산 가정 조정 {showAdvanced ? "▲" : "▼"}
-        </button>
-        {showAdvanced && (
-          <div {...measurement.inputProps} className="mt-4 space-y-4">
-            <div>
-              <label htmlFor="ms-hanwha-aerospace-bonus-credit" className="block text-sm font-bold mb-2">
-                추가 세액공제: <span className="text-primary">{creditRate}%</span>
-              </label>
-              <input
-                id="ms-hanwha-aerospace-bonus-credit"
-                type="range"
-                min={0}
-                max={50}
-                step={5}
-                value={creditRate}
-                onChange={(e) => setCreditRate(Number(e.target.value))}
-                className="w-full accent-primary"
-              />
-            </div>
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={applyInsurance}
-                onChange={(e) => setApplyInsurance(e.target.checked)}
-                className="w-4 h-4 accent-primary"
-              />
-              <span className="font-bold">4대보험 추가 부과 적용</span>
-            </label>
-          </div>
-        )}
-      </section>
+      <TaxAssumptions open={showAdvanced} onToggle={() => setShowAdvanced(!showAdvanced)}
+        creditRate={creditRate} onCreditRate={setCreditRate} applyInsurance={applyInsurance} onApplyInsurance={setApplyInsurance}
+        inputProps={measurement.inputProps} />
 
-      <section ref={measurement.resultRef} className="rounded-2xl border-2 border-primary bg-gradient-to-br from-primary/5 to-primary/10 p-6 sm:p-8">
-        <h2 className="text-xl font-black mb-4 flex items-center gap-2">
-          <Lock className="w-5 h-5 text-primary" />내 성과급 계산 결과
-        </h2>
-
-        <div className="grid sm:grid-cols-2 gap-3 mb-5">
-          <ResultCard
-            label="정률 성과급 (BPI+VEI)"
-            value={fmtManwon(calc.percentBonusWon)}
-            sub={`= 월 기본급 ${monthlyBasicManwon.toLocaleString("ko-KR")}만 × ${effectivePercent}%${
-              scenarioId === "fy2025" && !customMode ? ` (${division.label})` : ""
-            }`}
-          />
-          <ResultCard
-            label="정액 인센티브"
-            value={fmtManwon(calc.fixedBonusWon)}
-            sub={
-              customMode
-                ? "직접 입력값"
-                : scenarioId === "fy2025"
-                  ? "목표 영업이익 초과 달성 — 전 임직원 400만원"
-                  : "2025년 2월 일시금 500만원"
-            }
-          />
-        </div>
-
-        <div className="rounded-xl bg-white border border-primary/30 p-5">
-          <p className="text-xs font-bold text-faint mb-1">📊 총 성과급 (세전)</p>
-          <p className="text-3xl sm:text-4xl font-black text-primary tabular-nums">
-            {fmtEok(calc.totalGross)}
-          </p>
-          <p className="text-xs text-faint mt-1">
-            연봉 대비 <strong>{calc.bonusToSalaryRatio.toFixed(0)}%</strong>
-          </p>
-        </div>
-
-        <div className="mt-4 rounded-xl bg-white border border-canvas-deep p-5">
-          <p className="text-xs font-bold text-faint mb-1">💰 세후 실수령</p>
-          <p className="text-2xl sm:text-3xl font-black tabular-nums">
-            {fmtEok(calc.tax.net)}
-          </p>
-          <p className="text-xs text-faint mt-1">
-            세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
-          </p>
-        </div>
-
-        <details className="mt-4 text-xs">
-          <summary className="cursor-pointer font-bold text-faint">
-            🧾 세금 상세 공제 내역
-          </summary>
-          <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <DeductItem label="소득세" value={fmtManwon(calc.tax.incomeTaxDelta)} />
-            <DeductItem label="지방세" value={fmtManwon(calc.tax.localTaxDelta)} />
-            <DeductItem label="국민연금" value={fmtManwon(calc.tax.pensionDelta)} />
-            <DeductItem label="건강+요양" value={fmtManwon(calc.tax.healthDelta)} />
-            <DeductItem label="고용보험" value={fmtManwon(calc.tax.empInsDelta)} />
-          </div>
-        </details>
-      </section>
+      <BonusResult
+        resultRef={measurement.resultRef}
+        gross={calc.totalGross}
+        tax={calc.tax}
+        grossLabel="총 성과급 (세전)"
+        grossNote={<>연봉 대비 <strong>{calc.bonusToSalaryRatio.toFixed(0)}%</strong></>}
+        parts={[
+          { label: "정률 성과급 (BPI+VEI)", value: calc.percentBonusWon, note: `= 월 기본급 ${monthlyBasicManwon.toLocaleString("ko-KR")}만 × ${effectivePercent}%${scenarioId === "fy2025" && !customMode ? ` (${division.label})` : ""}` },
+          { label: "정액 인센티브", value: calc.fixedBonusWon, note: customMode ? "직접 입력값" : scenarioId === "fy2025" ? "목표 영업이익 초과 달성 — 전 임직원 400만원" : "2025년 2월 일시금 500만원" },
+        ]}
+      />
     </div>
   );
 }
@@ -403,27 +275,6 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
     <div className="flex items-center gap-2">
       <span className="text-xs font-bold text-faint w-32">{label}</span>
       {children}
-    </div>
-  );
-}
-
-function ResultCard({ label, value, sub }: { label: string; value: string; sub: string }) {
-  return (
-    <div className="rounded-xl bg-white border border-canvas-deep p-4">
-      <p className="text-[10px] font-bold text-faint uppercase tracking-wider mb-1">
-        {label}
-      </p>
-      <p className="text-xl font-black tabular-nums">{value}</p>
-      <p className="text-[10px] text-faint mt-1 leading-relaxed">{sub}</p>
-    </div>
-  );
-}
-
-function DeductItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="text-center p-2 rounded bg-canvas/40">
-      <p className="text-[10px] text-faint font-bold">{label}</p>
-      <p className="font-bold tabular-nums">{value}</p>
     </div>
   );
 }

@@ -174,7 +174,7 @@ export const YEAR_END_LIMIT_ROWS: readonly YearEndLimitRow[] = [
     item: "중소기업 취업자 소득세 감면",
     basis: "조세특례제한법 제30조",
     rateLabel: "감면율",
-    rate: `소득세의 ${pct(SMB_YOUTH.rate)}(청년: 근로계약 체결일 ${YOUTH_MIN_AGE}~${YOUTH_MAX_AGE}세, 병역 이행기간 최대 ${YOUTH_MILITARY_DEDUCT_MAX_MONTHS / 12}년은 나이에서 뺌, 취업일부터 ${SMB_YOUTH.years}년) · ${pct(SMB_OTHER.rate)}(60세 이상·장애인·경력단절 근로자, ${SMB_OTHER.years}년)`,
+    rate: `소득세의 ${pct(SMB_YOUTH.rate)}(청년: 근로계약 체결일 ${YOUTH_MIN_AGE}~${YOUTH_MAX_AGE}세, 병역 이행기간 최대 ${YOUTH_MILITARY_DEDUCT_MAX_MONTHS / 12}년은 나이에서 빼고, 취업일부터 ${SMB_YOUTH.years}년) · ${pct(SMB_OTHER.rate)}(60세 이상·장애인·경력단절 근로자, ${SMB_OTHER.years}년)`,
     limit: `과세기간별 ${man(SMB_BREAK_CAP_PER_YEAR)}까지 · 회사(퇴사자는 세무서)에 감면 신청 · 위 계산기는 감면을 반영하지 않아 감면 대상이면 결정세액이 더 낮습니다`,
     calc: { href: "/calc/smb-income-tax-break", label: "중소기업 감면 계산기 →" },
   },

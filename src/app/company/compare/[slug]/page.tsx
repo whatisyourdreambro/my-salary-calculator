@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ComparisonResultContent from "@/components/ComparisonResultContent";
+import Scenes from "@/components/motion/Scenes";
 import { companies } from "@/lib/companyData";
 import { buildPageMetadata } from "@/lib/seo";
 // 부활 팩 P2-B (운영자 승인 2026-08-31) — 2유닛 박약 해소: GuideMid 1개 추가
@@ -60,6 +61,7 @@ export default async function ComparisonResultPage({ params: pendingParams }: Pa
   const params = await pendingParams;
   return (
     <>
+      <Scenes />
       <ComparisonResultContent slug={params.slug} />
       {/* 부활 팩 P2-B (운영자 승인 2026-08-31): 비교 결과와 layout 푸터 광고 사이 */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 my-8">

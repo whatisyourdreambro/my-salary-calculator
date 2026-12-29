@@ -124,7 +124,7 @@ export default function CelltrionBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header className="mb-8">
+          <header data-ms-enter="each" className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <FlaskConical className="w-3.5 h-3.5" />
               2025년 실적분 최대 50% · 2024년 실적분 역대 최대 53%
@@ -136,10 +136,10 @@ export default function CelltrionBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               기본급 연봉만 입력하면 연봉의 최대 50%(2025년 실적분) · 최대 53%(2024년 실적분) · 42%(2023년 실적분) 시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 1월 약 43% 선지급 + 3월 평가 확정 후 잔여 지급 구조까지 반영.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <CelltrionBonusClient />

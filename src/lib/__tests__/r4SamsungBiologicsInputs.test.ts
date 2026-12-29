@@ -20,16 +20,17 @@ const tags = (tag: string) => {
 describe("삼성바이오로직스 입력 위생 (N2-calc-13 calc-03-F16·F17)", () => {
   it("모든 NumberInput 에 allowNegative={false}, 직접 OPI 칸은 이름·50 상한", () => {
     const inputs = tags("NumberInput");
-    expect(inputs).toHaveLength(2);
+    expect(inputs).toHaveLength(1); // 연봉 칸은 공용 AmountField(calcParts.test.ts)
+    expect(src).toContain('<AmountField label="연 기본 연봉 (만원)"');
     for (const body of inputs) expect(body).toContain("allowNegative={false}");
     const opi = inputs.find((b) => b.includes("customOpiPercent"))!;
     expect(opi).toContain('aria-label="OPI 지급률 (연봉 대비 %)"');
     expect(opi).toContain("setCustomOpiPercent(Math.min(50, Number(e.target.value) || 0))");
   });
 
-  it("칩·토글은 aria-pressed, 가정 조정 버튼은 aria-expanded", () => {
+  it("칩·토글은 aria-pressed, 가정 조정은 공용 칸(aria-expanded)", () => {
     expect(src).toContain("aria-pressed={scenarioId === s.id && !customMode}");
     expect(src).toContain("aria-pressed={customMode}");
-    expect(src).toContain("aria-expanded={showAdvanced}");
+    expect(src).toContain("<TaxAssumptions open={showAdvanced}"); // aria-expanded={open}
   });
 });

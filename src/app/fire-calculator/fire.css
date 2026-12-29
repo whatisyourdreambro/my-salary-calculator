@@ -1,0 +1,15 @@
+/* fire-calculator: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.fire-placeholder-stone-300 { @apply placeholder-stone-300; }
+.fire-shadow-xl { @apply hover:shadow-xl; }
+.fire-px-6 { @apply sm:p-20 max-sm:!px-6 sm:!px-12 sm:!py-14; }
+.fire-translate-y-1-2 { @apply translate-y-1/2; }
+.fire-shadow-xl-2 { @apply hover:shadow-xl hover:shadow-primary/20; }
+.fire-scale-110 { @apply scale-110; }
+.fire-space-y-9 { @apply space-y-9 md:space-y-8; }
+.fire-grid-cols-auto-1fr-aut { @apply grid-cols-[auto_1fr_auto] sm:space-y-4; }
+.fire-text-foreground { @apply focus:text-foreground; }
+.fire-py-9 { @apply sm:py-9; }
+.fire-justify-between { @apply max-md:justify-between; }
+.fire-0d5bff-10 { @apply bg-[#0D5BFF]/10 border-[#0D5BFF]/20; }
+.fire-0d5bff { @apply text-[#0D5BFF]; }
+.fire-0d5bff-20 { @apply bg-[#0D5BFF]/20; }

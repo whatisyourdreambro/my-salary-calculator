@@ -33,9 +33,9 @@ describe("SK이노베이션 국민연금 상한 용어 (calc-04-F21)", () => {
 });
 
 describe("SK이노베이션 입력 이름 (calc-04-F22)", () => {
-  it("슬라이더 2개와 직접 입력 칸에 aria-label", () => {
-    expect(client).toContain('aria-label="추가 세액공제 가정 (%)"');
-    expect(client).toContain('aria-label="지급률 (월 기본급 대비 %)"');
+  it("막대 2개와 직접 입력 칸에 이름 — 막대는 공용 부품이 이름 뒤에 '막대'를 붙여 읽는다(calcParts.test.ts)", () => {
+    expect(client).toContain("<TaxAssumptions open={showAdvanced}");
+    expect(client).toContain('<Slider label="지급률 (월 기본급 대비 %)"');
     expect(client).toContain('aria-label="지급률 직접 입력 (%)"');
   });
 });

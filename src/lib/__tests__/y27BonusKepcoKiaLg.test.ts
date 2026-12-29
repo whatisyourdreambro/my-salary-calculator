@@ -46,7 +46,9 @@ describe("선택·펼침 상태를 화면 읽기 프로그램에 알린다", () 
     const src = read(slug, "Client.tsx");
     expect(src).toContain("aria-pressed={scenarioId === s.id && !customMode}");
     expect(src).toContain("aria-pressed={customMode}");
-    expect(src).toContain("aria-expanded={showAdvanced}");
+    // 세금 가정 칸은 공용 부품이 여닫고 알린다 (2026-12-27)
+    expect(src).toContain("<TaxAssumptions open={showAdvanced}");
+    expect(readFileSync(resolve(process.cwd(), "src/components/calc/TaxAssumptions.tsx"), "utf8")).toContain("aria-expanded={open}");
   });
   it("다섯 계산기 모두 허브에 있다", () => {
     for (const slug of SLUGS) expect(BONUS_CALCS.some((c) => c.slug === slug), slug).toBe(true);

@@ -3,7 +3,7 @@
 // 다년도 RSU 매도 시뮬레이터 — Client.tsx 에서 next/dynamic(ssr:false) 으로 지연 로드.
 // 3,900줄 Client 본체에서 분리해 메인 계산기 First Load 를 경량화한다.
 
-import { useId, useState, useMemo } from "react";
+import { useId, useState, useMemo, type ReactNode } from "react";
 import { Coins, Plus, Trash2, TrendingUp } from "lucide-react";
 import {
   fmtManwon,
@@ -11,10 +11,11 @@ import {
   fmtPlain,
   formatNumberInput,
   parseNumberInput,
-  useCountUp,
   ResultNextLinks,
 } from "./shared";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import NumberInput from "@/components/NumberInput";
+import "./looks.css";
 
 // ────────────────────────────────────────────────────────────
 // 다년도 RSU 시뮬레이터 + 누적 그래프
@@ -153,8 +154,6 @@ export default function MultiYearRSUSimulator({
     };
   }, [rows, sellPrice]);
 
-  const animatedTotalSell = useCountUp(computed.totalSellAtPriceManwon);
-  const animatedVestedShares = useCountUp(computed.cumVestedShares);
 
   return (
     <section
@@ -211,7 +210,7 @@ export default function MultiYearRSUSimulator({
       </p>
 
       {/* 좌: 행 / 우: 누적 그래프 */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4">
+      <div className="grid grid-cols-1 sim-grid-cols-1fr-320px gap-4">
         <div className="space-y-3">
           {computed.enriched.map((r) => (
             <YearRowCard
@@ -259,7 +258,7 @@ export default function MultiYearRSUSimulator({
           />
           <Stat
             label="누적 매도 가능"
-            value={`${fmtPlain(animatedVestedShares)}주`}
+            value={<AnimatedNumber value={computed.cumVestedShares} suffix="주" />}
             highlight
           />
           <Stat
@@ -344,10 +343,10 @@ export default function MultiYearRSUSimulator({
             className="text-4xl sm:text-5xl font-black tabular-nums text-navy dark:text-canvas-50"
             aria-hidden
           >
-            {fmtManwon(animatedTotalSell)}
+            <AnimatedNumber value={computed.totalSellAtPriceManwon} format={fmtManwon} />
           </p>
           <p className="text-sm text-electric font-bold mt-1" aria-hidden>
-            {fmtEok(animatedTotalSell)}
+            <AnimatedNumber value={computed.totalSellAtPriceManwon} format={fmtEok} />
           </p>
           <p className="text-[11px] text-faint-blue mt-2 leading-relaxed">
             누적 매도 가능 {fmtPlain(computed.cumVestedShares)}주 ×{" "}
@@ -738,7 +737,7 @@ function YearRowCard({
     setYearDraft(null); // 범위 밖·미완성 입력은 기존 연도로 복귀
   }
   return (
-    <div className="rounded-xl border border-canvas-200 dark:border-canvas-800 bg-canvas-50 dark:bg-canvas-800 p-4 transition-all hover:border-electric/40">
+    <div className="rounded-xl border border-canvas-200 dark:border-canvas-800 bg-canvas-50 dark:bg-canvas-800 p-4 transition-all sim-electric-40">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <input data-number-format="calendar"
@@ -932,7 +931,7 @@ function Stat({
   highlight = false,
 }: {
   label: string;
-  value: string;
+  value: ReactNode;
   sub?: string;
   highlight?: boolean;
 }) {

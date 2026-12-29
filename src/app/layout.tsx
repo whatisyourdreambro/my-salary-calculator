@@ -20,6 +20,7 @@ import CopyAttribution from "@/components/CopyAttribution";
 import CalcFunnelTracker from "@/components/CalcFunnelTracker";
 import NavTypeTracker from "@/components/NavTypeTracker";
 import AutoAdsSeenTracker from "@/components/AutoAdsSeenTracker";
+import MotionRuntime from "@/components/motion/MotionRuntime";
 import SkipToContent from "@/components/SkipToContent";
 import { organizationLd, webSiteLd } from "@/lib/structuredData";
 import { RSS_FEED_ALTERNATES } from "@/lib/seo";
@@ -187,6 +188,8 @@ export default function RootLayout({
         <NavTypeTracker />
         {/* 착지 뷰 자동광고 자리·요청·채움 관측 → GA4 autoads_seen 1회(읽기 전용·무렌더, DOM 노드 0개) */}
         <AutoAdsSeenTracker />
+        {/* 카드·줄·막대·숫자의 움직임, 누름 반응, 접힌 칸, 다음 쪽 진행 줄 — 한가할 때 받는 무렌더 엔진(DOM 노드 0개, 광고는 움직이지 않는다) */}
+        <MotionRuntime />
 
         {/* 본문 100자+ 복사 시 출처 링크 자동 첨부 (펌글 → 자연 유입) */}
         <CopyAttribution />

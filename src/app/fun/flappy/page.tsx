@@ -3,12 +3,77 @@
 import { useState, useEffect, useRef } from "react";
 import { Play, RotateCcw, Trophy } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
+import styles from "@/components/play/play.module.css";
+import "./flappy.css";
 // Game Constants
 const GRAVITY = 0.4; // Reduced from 0.6
 const JUMP_STRENGTH = -8; // Reduced from -10 to match gravity
 const OBSTACLE_SPEED = 3;
 const OBSTACLE_SPAWN_RATE = 2500; // Slower spawn (was 2000)
 const GAP_SIZE = 180; // Wider gap (was 150)
+
+/** 구름 셋 — 천천히 흘러 앞으로 가는 느낌을 준다(부딪히지 않는 배경) */
+const CLOUDS = [[60, 110, 1], [250, 210, 0.7], [380, 70, 0.55]] as const;
+
+function drawSky(ctx: CanvasRenderingContext2D, width: number, height: number, time: number) {
+ const sky = ctx.createLinearGradient(0, 0, 0, height);
+ sky.addColorStop(0, "#0b3fc9");
+ sky.addColorStop(1, "#4d86ff");
+ ctx.fillStyle = sky;
+ ctx.fillRect(0, 0, width, height);
+ ctx.fillStyle = "rgba(255,255,255,0.22)";
+ for (const [x, y, size] of CLOUDS) {
+ const at = ((x - time * 0.02 * size) % (width + 120) + width + 120) % (width + 120) - 60;
+ ctx.beginPath();
+ ctx.arc(at, y, 18 * size, 0, Math.PI * 2);
+ ctx.arc(at + 20 * size, y - 9 * size, 22 * size, 0, Math.PI * 2);
+ ctx.arc(at + 44 * size, y, 17 * size, 0, Math.PI * 2);
+ ctx.fill();
+ }
+}
+
+/** 기둥 하나 — 무엇을 피하는지 글로 적는다 */
+function drawPillar(ctx: CanvasRenderingContext2D, x: number, y: number, height: number, color: string, name: string, lipAtBottom: boolean) {
+ ctx.fillStyle = color;
+ ctx.fillRect(x, y, 50, height);
+ ctx.fillStyle = "rgba(0,0,0,0.18)";
+ ctx.fillRect(x, lipAtBottom ? y + height - 12 : y, 50, 12);
+ if (height < 60) return;
+ ctx.fillStyle = "#ffffff";
+ ctx.font = "800 17px sans-serif";
+ ctx.textAlign = "center";
+ ctx.fillText(name, x + 25, lipAtBottom ? y + height - 26 : y + 38);
+}
+
+/** 날개 달린 직장인 — 오르면 위를, 떨어지면 아래를 본다 */
+function drawHero(ctx: CanvasRenderingContext2D, bird: { y: number; velocity: number; size: number }, time: number) {
+ const r = bird.size / 2;
+ ctx.save();
+ ctx.translate(50 + r, bird.y + r);
+ ctx.rotate(Math.max(-0.45, Math.min(0.7, bird.velocity * 0.055)));
+ const flap = bird.velocity < 0 ? Math.sin(time / 34) * 7 : 4;
+ ctx.fillStyle = "#dbe7ff";
+ ctx.beginPath();
+ ctx.ellipse(-9, flap, 11, 6, -0.5, 0, Math.PI * 2);
+ ctx.fill();
+ ctx.fillStyle = "#ffc53d";
+ ctx.beginPath();
+ ctx.arc(0, 0, r, 0, Math.PI * 2);
+ ctx.fill();
+ ctx.fillStyle = "#14213d";
+ ctx.beginPath();
+ ctx.arc(5, -4, 2.6, 0, Math.PI * 2);
+ ctx.fill();
+ ctx.fillStyle = "#d32f2f";
+ ctx.beginPath();
+ ctx.moveTo(1, 5);
+ ctx.lineTo(-3, 13);
+ ctx.lineTo(1, 17);
+ ctx.lineTo(5, 13);
+ ctx.closePath();
+ ctx.fill();
+ ctx.restore();
+}
 
 export default function FlappyGamePage() {
  const [gameState, setGameState] = useState<"start" | "playing" | "gameover">("start");
@@ -59,7 +124,7 @@ export default function FlappyGamePage() {
  lastFrameTime.current = time;
 
  // Clear canvas
- ctx.clearRect(0, 0, canvas.width, canvas.height);
+ drawSky(ctx, canvas.width, canvas.height, time);
 
  // Update Bird
  birdRef.current.velocity += GRAVITY * frames;
@@ -83,13 +148,8 @@ export default function FlappyGamePage() {
  obstaclesRef.current.forEach((obs) => {
  obs.x -= OBSTACLE_SPEED * frames;
 
- // Draw Top Obstacle (Tax Bill)
- ctx.fillStyle = "#ef4444"; // Red-500
- ctx.fillRect(obs.x, 0, 50, obs.topHeight);
-
- // Draw Bottom Obstacle (Inflation)
- ctx.fillStyle = "#f97316"; // Orange-500
- ctx.fillRect(obs.x, obs.topHeight + GAP_SIZE, 50, canvas.height - (obs.topHeight + GAP_SIZE));
+ drawPillar(ctx, obs.x, 0, obs.topHeight, "#dc2626", "세금", true);
+ drawPillar(ctx, obs.x, obs.topHeight + GAP_SIZE, canvas.height - (obs.topHeight + GAP_SIZE), "#c2410c", "물가", false);
 
  // Collision Detection (Forgiving Hitbox)
  const bird = birdRef.current;
@@ -121,16 +181,7 @@ export default function FlappyGamePage() {
  // Remove off-screen obstacles
  obstaclesRef.current = obstaclesRef.current.filter(obs => obs.x > -50);
 
- // Draw Bird (Salaryman)
- ctx.fillStyle = "#3b82f6"; // Blue-500
- ctx.beginPath();
- ctx.arc(50 + birdRef.current.size / 2, birdRef.current.y + birdRef.current.size / 2, birdRef.current.size / 2, 0, Math.PI * 2);
- ctx.fill();
- // Add eye for cuteness
- ctx.fillStyle = "white";
- ctx.beginPath();
- ctx.arc(50 + birdRef.current.size / 2 + 5, birdRef.current.y + birdRef.current.size / 2 - 5, 4, 0, Math.PI * 2);
- ctx.fill();
+ drawHero(ctx, birdRef.current, time);
 
  // Floor/Ceiling Collision
  if (birdRef.current.y > canvas.height || birdRef.current.y < 0) {
@@ -224,8 +275,9 @@ export default function FlappyGamePage() {
 
  {/* Score Overlay */}
  {gameState === "playing" && (
- <div className="absolute top-8 left-1/2 -translate-x-1/2 text-6xl font-black text-white/80 pointer-events-none select-none">
- {score}
+ <div className="pointer-events-none absolute inset-x-0 top-6 select-none text-center text-white">
+ <p key={score} className={`text-6xl font-black ${styles.shout}`}>{score}</p>
+ {score === 0 && <p className="text-base font-bold">톡톡 누르면 올라가요</p>}
  </div>
  )}
 
@@ -234,11 +286,12 @@ export default function FlappyGamePage() {
  <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-white p-8 text-center">
  <Trophy className="w-16 h-16 text-yellow-300 mb-4" />
  <h2 className="text-2xl font-bold mb-2">준비되셨나요?</h2>
- <p className="text-faint-blue mb-2">세금과 물가를 피해 월급을 지켜라!</p>
- <p className="text-faint-blue mb-8">화면을 터치하거나 스페이스바를 눌러 점프하세요.</p>
+ <p className="mb-2 text-lg font-bold text-white">세금과 물가를 피해 월급을 지켜라!</p>
+ <p className="mb-8 text-white">화면을 터치하거나 스페이스바를 눌러 점프하세요.</p>
  <button
  onClick={startGame}
- className="px-8 py-4 bg-primary hover:bg-primary text-white rounded-xl font-bold text-xl transition-colors flex items-center gap-2"
+ type="button"
+ className="flex min-h-14 items-center gap-2 rounded-2xl flappy-ffffff px-8 text-xl font-black shadow-lg transition active:scale-95"
  >
  <Play className="w-6 h-6 fill-current" />
  게임 시작
@@ -249,14 +302,16 @@ export default function FlappyGamePage() {
  {/* Game Over Screen */}
  {gameState === "gameover" && (
  <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-white p-8 text-center backdrop-blur-sm">
+ <div className={styles.face}>
  <h2 className="text-4xl font-black text-white mb-2">GAME OVER</h2>
+ </div>
  <div className="bg-electric p-6 rounded-xl border border-canvas mb-6 w-full">
  <div className="flex justify-between items-center mb-2">
- <span className="text-faint-blue">이번 기록</span>
+ <span className="font-bold text-white">이번 기록</span>
  <span className="text-2xl font-bold">{score}</span>
  </div>
  <div className="flex justify-between items-center">
- <span className="text-faint-blue">최고 기록</span>
+ <span className="font-bold text-white">{score > 0 && score >= highScore ? "최고 기록을 세웠어요!" : "최고 기록"}</span>
  <span className="text-2xl font-bold text-yellow-300">{highScore}</span>
  </div>
  </div>
@@ -264,15 +319,16 @@ export default function FlappyGamePage() {
  <div className="flex gap-3 w-full">
  <button
  onClick={startGame}
- className="flex-1 py-3 bg-primary hover:bg-primary rounded-xl font-bold transition-colors flex items-center justify-center gap-2"
+ type="button"
+ className="flex min-h-14 flex-1 items-center justify-center gap-2 rounded-2xl flappy-ffffff text-lg font-black transition active:scale-95"
  >
- <RotateCcw className="w-5 h-5" />
- 다시하기
+ <RotateCcw aria-hidden className="w-5 h-5" />
+ 다시 하기
  </button>
  </div>
 
  <div className="flex flex-col items-center gap-2 mt-4">
- <p className="text-sm font-bold text-faint-blue">점수 공유하기</p>
+ <p className="text-sm font-bold text-white">점수 공유하기</p>
  <ResultSharePanel resultKey={JSON.stringify([gameState, score])} title={`내 점수는 ${score}점! Flappy Salaryman으로 세금을 피해 월급을 지켰습니다.`} />
  </div>
  </div>

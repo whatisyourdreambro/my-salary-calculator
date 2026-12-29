@@ -1,0 +1,24 @@
+/* WeekendDutyGame.tsx: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.duty-emerald-400 { @apply text-emerald-400; }
+.duty-emerald-500-20 { @apply bg-emerald-500/20 border-emerald-500/40; }
+.duty-sky-400 { @apply text-sky-400; }
+.duty-sky-500-20 { @apply bg-sky-500/20 border-sky-500/40; }
+.duty-amber-500-20 { @apply bg-amber-500/20 border-amber-500/40; }
+.duty-red-400 { @apply text-red-400; }
+.duty-gray-300 { @apply text-gray-300; }
+.duty-0d1117 { @apply bg-[#0D1117]; }
+.duty-emerald-500-10 { @apply bg-emerald-500/10 border-emerald-500/30 text-emerald-400; }
+.duty-text-6xl { @apply md:text-6xl from-emerald-400 to-sky-400; }
+.duty-191d23 { @apply bg-[#191d23]; }
+.duty-gray-400 { @apply placeholder:text-gray-400 focus:border-emerald-500/50; }
+.duty-emerald-500-40 { @apply border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20; }
+.duty-gray-400-2 { @apply placeholder:text-gray-400 focus:border-sky-500/50; }
+.duty-emerald-500 { @apply from-emerald-500 to-sky-500 shadow-emerald-500/20 active:scale-[0.97]; }
+.duty-td-border-white-10 { @apply [&_td]:!border-white/10 [&_th]:!border-white/10 [&_th]:!bg-[#161b22]; }
+.duty-white-5 { @apply hover:bg-white/5; }
+.duty-emerald-500-2 { @apply from-emerald-500 to-sky-500 transition-[width] duration-500; }
+.duty-text-7xl { @apply md:text-7xl; }
+.duty-emerald-300 { @apply text-emerald-300; }
+.duty-emerald-500-3 { @apply from-emerald-500 to-sky-500 shadow-emerald-500/20; }
+.duty-emerald-500-4 { @apply bg-emerald-500 hover:bg-emerald-400; }
+.duty-gray-200 { @apply text-gray-200 hover:bg-white/15; }

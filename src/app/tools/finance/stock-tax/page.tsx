@@ -1,9 +1,11 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { TrendingUp, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
-import NumberInput from "@/components/NumberInput";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
+import { SplitBar } from "@/components/motion/Meter";
+import { digits, grouped } from "@/lib/moneyWords";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
 // 2026 주식 양도소득세 (국내 대주주 & 해외주식)
@@ -54,26 +56,22 @@ export default function StockTaxPage() {
  <p className="text-faint-blue font-medium">해외주식 및 국내 대주주의 2026년 주식 양도소득세를 계산합니다</p>
  </div>
 
- <div className="bg-white border border-canvas rounded-2xl p-8 mb-6 shadow-sm space-y-6">
+ <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-6">
  <div className="grid grid-cols-2 gap-3 mb-2" role="group" aria-label="과세 대상 주식">
  <button type="button" aria-pressed={isOverseas} onClick={() => setIsOverseas(true)} className={`py-3 rounded-xl text-sm font-black border transition-all ${isOverseas ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>해외주식</button>
  <button type="button" aria-pressed={!isOverseas} onClick={() => setIsOverseas(false)} className={`py-3 rounded-xl text-sm font-black border transition-all ${!isOverseas ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>국내 대주주</button>
  </div>
  <div className="grid grid-cols-2 gap-4">
  <div>
- <label htmlFor="stock-tax-profit" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">매매 차익 (원)</label>
- <NumberInput id="stock-tax-profit" allowNegative={false} type="number" inputMode="numeric" value={profit} onChange={e => setProfit(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="stock-tax-profit" label="매매 차익 (원)" value={grouped(profit)} onChange={(v) => setProfit(digits(v))} max={200_000_000} step={1_000_000} shortTo={100_000_000} tight />
  </div>
  <div>
- <label htmlFor="stock-tax-loss" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">손실 차감 (결손 통산)</label>
- <NumberInput id="stock-tax-loss" allowNegative={false} type="number" inputMode="numeric" value={loss} onChange={e => setLoss(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="stock-tax-loss" label="손실 차감 (결손 통산)" value={grouped(loss)} onChange={(v) => setLoss(digits(v))} max={100_000_000} step={1_000_000} shortTo={100_000_000} tight />
  </div>
  </div>
  {!isOverseas && (
  <div>
- <label id="stock-tax-hold-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">보유 기간</label>
+ <label id="stock-tax-hold-label" className="mb-2 block text-[13px] font-bold text-muted-blue">보유 기간</label>
  <div className="grid grid-cols-2 gap-3" role="group" aria-labelledby="stock-tax-hold-label">
  <button type="button" aria-pressed={holdPeriod === "short"} onClick={() => setHoldPeriod("short")} className={`py-3 rounded-xl text-sm font-bold border transition-all ${holdPeriod === "short" ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue"}`}>1년 미만 (30%)</button>
  <button type="button" aria-pressed={holdPeriod === "long"} onClick={() => setHoldPeriod("long")} className={`py-3 rounded-xl text-sm font-bold border transition-all ${holdPeriod === "long" ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue"}`}>1년 이상 (20~25%)</button>
@@ -82,15 +80,12 @@ export default function StockTaxPage() {
  )}
  </div>
 
- <motion.div key={r.total} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <div className="bg-primary p-8 text-center">
- <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">납부 세금 합계</p>
- <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.total)}<span className="text-2xl ml-1">원</span></p>
- <p className="text-muted-blue text-sm mt-2">실효세율: {r.effectiveRate.toFixed(1)}%</p>
- <p className="text-navy font-bold mt-1">순수익: {fmt(profit - loss - r.total)}원</p>
- </div>
- <div className="bg-white p-6 space-y-3">
+ <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
+ <AnswerHead dense id="stock-tax-total" label="납부 세금 합계" live="낼 세금" text={`${fmt(r.total)}원`} sub={`순수익 ${fmt(profit - loss - r.total)}원`}>
+ <SplitBar pour className="mt-4 h-4" parts={[{ label: "순수익", value: Math.max(0, profit - loss - r.total), color: "#fff" }, { label: "세금", value: r.total, color: "rgb(255 255 255 / 0.42)" }]} />
+ <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>내 몫 {(100 - r.effectiveRate).toFixed(1)}%</span><span className="text-white/90">세금 {r.effectiveRate.toFixed(1)}%</span></p>
+ </AnswerHead>
+ <div className="bg-white px-6 py-5 space-y-2">
  {[
  { label: "기본 공제 (250만원)", value: -r.basicDeduction },
  { label: "과세 대상 양도차익", value: r.taxableProfit },
@@ -106,7 +101,7 @@ export default function StockTaxPage() {
  </div>
  ))}
  </div>
- </motion.div>
+ </div>
 
  {/* 결과 직하 광고 */}
  <CalcResultAd />

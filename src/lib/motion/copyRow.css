@@ -1,0 +1,13 @@
+/* A row of a table that was tapped keeps its colour, and two small buttons float above it for a few seconds (src/lib/motion/copyRow.ts). */
+tr[data-ms-picked] > *, :root tr[data-ms-picked]:hover > * { background-color: hsl(var(--link) / 0.12); }
+tr[data-ms-picked] > :first-child { box-shadow: inset 3px 0 hsl(var(--link)); }
+.ms-copy { position: absolute; z-index: 30; display: flex; border-radius: 0.875rem; background: #0a1829; color: #fff; font-size: 0.875rem; font-weight: 650; box-shadow: 0 12px 28px -12px rgb(10 24 41 / 0.6); animation: ms-late 340ms var(--motion-spring) backwards; transform-origin: 50% 100%; }
+.ms-copy > button { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.375rem; padding: 0 0.875rem; white-space: nowrap; }
+.ms-copy[data-hint] { padding: 0.625rem 0.875rem; font-size: 0.8125rem; pointer-events: none; }
+.ms-copy > button + button { border-left: 1px solid rgb(255 255 255 / 0.18); }
+.ms-copy > button > svg { flex-shrink: 0; }
+.ms-copy [data-ms-enter="pop"] { color: #7cf0b8; }
+.dark .ms-copy { background: #fff; color: #0a1829; }
+.dark .ms-copy > button + button { border-color: rgb(10 24 41 / 0.15); }
+.dark .ms-copy [data-ms-enter="pop"] { color: #047857; }
+@media print { .ms-copy { display: none; } }

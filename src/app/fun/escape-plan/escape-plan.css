@@ -1,0 +1,5 @@
+/* fun/escape-plan: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.escape-text-6xl { @apply md:text-6xl; }
+.escape-min-360px-text-6xl { @apply min-[360px]:text-6xl; }
+.escape-max-359px-tracking-tig { @apply max-[359px]:tracking-tighter; }
+.escape-canvas-60 { @apply border-canvas/60; }

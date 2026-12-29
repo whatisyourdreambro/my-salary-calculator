@@ -24,7 +24,7 @@ export default function CivilPayHandoffDialog({ open, payYear = 2026, selectionL
     else if (!open && element.hasAttribute("open")) closeDialog(element);
   }, [open]);
   const close = () => { if (dialog.current) closeDialog(dialog.current); };
-  return <dialog ref={dialog} aria-labelledby={titleId} aria-describedby={descriptionId}
+  return <dialog ref={dialog} data-ms-dialog="" aria-labelledby={titleId} aria-describedby={descriptionId}
     onCancel={event => { event.preventDefault(); close(); onEdit(); }}
     className="m-auto max-h-[85dvh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-2xl border border-canvas-200 bg-white p-5 text-navy shadow-xl backdrop:bg-black/50 dark:border-canvas-700 dark:bg-canvas-900 dark:text-canvas-50 sm:p-6">
     <h2 id={titleId} className="text-lg font-black">{selectionLabel}</h2>

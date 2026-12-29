@@ -16,16 +16,15 @@ vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
 
 import nextConfig from "../../../next.config.mjs";
 import CalcAfterAdsBody from "@/components/CalcAfterAdsBody";
-import CalcAfterAdsLink, {
-  CALC_AFTER_ADS_FACTS,
-  CALC_AFTER_ADS_LINKS,
-  calcAfterAdsBodySlugFor,
-} from "@/components/CalcAfterAdsLink";
+import CalcAfterAdsLink, { calcAfterAdsBodySlugFor } from "@/components/CalcAfterAdsLink";
+import LinksView from "@/components/calc-after/LinksView";
+import { CALC_AFTER_ADS_FACTS, CALC_AFTER_ADS_LINKS, calcAfterAdsFactsFor, calcAfterAdsLinkFor } from "@/components/calc-after/all";
 import { allCalculators, getCalculatorBySlug, toClientCalculator } from "@/lib/simpleCalculators";
 import { CALC_AFTER_ADS_BODIES } from "@/lib/simpleCalculators/afterAdsBodies";
 import { CALC_AFTER_ADS_BODY_SLUGS } from "@/lib/simpleCalculators/afterAdsBodySlugs";
 import { isOfficialSourceUrl } from "@/lib/simpleCalculators/sourcePolicy";
 import type { CalcAfterAdsBody as Body } from "@/lib/simpleCalculators/types";
+import { allGlyphs } from "./fontPieces";
 
 const ROOT = process.cwd();
 const APP_DIR = path.join(ROOT, "src/app");
@@ -34,7 +33,9 @@ const BODIES: Readonly<Record<string, Body>> = CALC_AFTER_ADS_BODIES;
 
 const render = (pathname: string | null) => {
   nav.pathname = pathname;
-  return renderToStaticMarkup(createElement(CalcAfterAdsLink));
+  const links = calcAfterAdsLinkFor(pathname), facts = calcAfterAdsFactsFor(pathname);
+  // 글이 있는 쪽은 자기 글만 next/dynamic 으로 받는다 — 여기서는 같은 그림(LinksView)에 글을 바로 넣어 본다
+  return renderToStaticMarkup(links || facts ? createElement(LinksView, { links, facts }) : createElement(CalcAfterAdsLink));
 };
 
 const H1 = [
@@ -55,18 +56,7 @@ const H1 = [
 ];
 
 /** 사이트 글꼴 서브셋(siteFonts.generated.ts 6종 unicode-range)의 코드포인트 */
-function subsetCodePoints(): Set<number> {
-  const source = read("src/app/fonts/siteFonts.generated.ts");
-  const ranges = [...source.matchAll(/prop: "unicode-range", value: "([^"]+)"/g)];
-  expect(ranges.length).toBe(6);
-  const cps = new Set<number>();
-  for (const r of ranges)
-    for (const part of r[1].split(",")) {
-      const [first, last = first] = part.trim().slice(2).split("-").map((v) => parseInt(v, 16));
-      for (let c = first; c <= last; c++) cps.add(c);
-    }
-  return cps;
-}
+const subsetCodePoints = () => allGlyphs;
 const missingGlyphs = (text: string, cps: Set<number>) =>
   [...new Set([...text].filter((ch) => ch.codePointAt(0)! > 127 && !cps.has(ch.codePointAt(0)!)))];
 
@@ -209,7 +199,9 @@ describe("화면", () => {
     expect(src).not.toMatch(/from "@\/lib\/simpleCalculators"/);
     expect(src).not.toMatch(/from "@\/lib\/bonusHome\/opActuals"/);
     const at = src.indexOf("{bodySlug && <CalcAfterAdsBody slug={bodySlug} />}");
-    expect(at).toBeGreaterThan(src.indexOf("{items?.map("));
+    expect(at).toBeGreaterThan(src.indexOf("{Lines && <Lines />}"));
+    const view = read("src/components/calc-after/LinksView.tsx");
+    expect(view.indexOf("{items?.map(")).toBeGreaterThan(view.indexOf("{facts && ("));
     expect(src.slice(at).replace(/\s+/g, "")).toBe("{bodySlug&&<CalcAfterAdsBodyslug={bodySlug}/>}</>);}");
   });
 
@@ -280,7 +272,7 @@ describe("레지스트리 전체 — 항목이 없는 /calc 쪽은 빈 출력", 
 
 describe("레지스트리 전체 — 대상·문구 규칙", () => {
   it("한 경로는 목록에 한 번만 적는다 — Map 은 뒤 항목이 앞 항목을 말없이 덮어 표나 링크 줄이 사라진다", () => {
-    const src = read("src/components/CalcAfterAdsLink.tsx").replace(/\r\n/g, "\n");
+    const src = read("src/components/calc-after/all.ts").replace(/\r\n/g, "\n");
     for (const [name, map] of [["CALC_AFTER_ADS_LINKS", CALC_AFTER_ADS_LINKS], ["CALC_AFTER_ADS_FACTS", CALC_AFTER_ADS_FACTS]] as const) {
       const start = src.indexOf(`export const ${name}`);
       const block = src.slice(start, src.indexOf("\n]);", start));

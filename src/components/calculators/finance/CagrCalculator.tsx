@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { TrendingUp } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
+import { readWon } from "@/lib/parseMoney";
 
 export default function CagrCalculator() {
  const fieldId = useId();
@@ -32,9 +33,11 @@ export default function CagrCalculator() {
  <div>
  <label htmlFor={`${fieldId}-start`} className="block text-sm font-medium text-muted-blue mb-2">시작 금액</label>
  <NumberInput
+ readText={readWon}
  id={`${fieldId}-start`}
  type="number"
  value={startValue}
+ placeholder="10,000,000"
  onChange={(e) => setStartValue(e.target.value === "" ? "" : Number(e.target.value))}
  className="w-full bg-canvas border border-canvas rounded-xl py-3 px-4 text-navy focus:ring-2 focus:ring-primary outline-none"
  />
@@ -42,9 +45,11 @@ export default function CagrCalculator() {
  <div>
  <label htmlFor={`${fieldId}-end`} className="block text-sm font-medium text-muted-blue mb-2">종료 금액</label>
  <NumberInput
+ readText={readWon}
  id={`${fieldId}-end`}
  type="number"
  value={endValue}
+ placeholder="15,000,000"
  onChange={(e) => setEndValue(e.target.value === "" ? "" : Number(e.target.value))}
  className="w-full bg-canvas border border-canvas rounded-xl py-3 px-4 text-navy focus:ring-2 focus:ring-primary outline-none"
  />
@@ -56,6 +61,7 @@ export default function CagrCalculator() {
  id={`${fieldId}-years`}
  type="number"
  value={years}
+ placeholder="5"
  onChange={(e) => setYears(e.target.value === "" ? "" : Number(e.target.value))}
  className="w-full bg-canvas border border-canvas rounded-xl py-3 px-4 text-navy focus:ring-2 focus:ring-primary outline-none"
  />

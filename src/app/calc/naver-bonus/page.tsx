@@ -119,7 +119,7 @@ export default function NaverBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header className="mb-8">
+          <header data-ms-enter="each" className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Search className="w-3.5 h-3.5" />
               2025년분 A등급 최소 연봉의 16% (보도)
@@ -131,10 +131,10 @@ export default function NaverBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               네이버는 정기 PI(10~40%) + 자사주 RSU 구조. 본인 연봉·평가·RSU 부여 주식 수만 입력하면 가득 시점 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <NaverBonusClient />

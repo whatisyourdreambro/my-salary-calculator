@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { HOME_SEASON_EXTRA_CHIPS, homeSeasonExtraChips } from "@/components/home/HomeSeoSection";
 import { SEASON_KEY } from "@/config/seasonKey.generated";
+import { baseGlyphs } from "./fontPieces";
 
 const pageExists = (href: string) => existsSync(resolve(process.cwd(), "src/app", href.slice(1), "page.tsx"));
 
@@ -29,14 +30,7 @@ describe("홈 시즌 피크 칩 (SEASONA components ideas[4])", () => {
   });
 
   it("라벨 글자는 기본 한국어·라틴 서브셋 안", () => {
-    const source = readFileSync("src/app/fonts/siteFonts.generated.ts", "utf8");
-    const base = new Set<number>();
-    for (const m of source.matchAll(/const (latin|korean) = localFont\(\{[\s\S]*?prop: "unicode-range", value: "([^"]+)"/g)) {
-      for (const part of m[2].split(",")) {
-        const [first, last = first] = part.trim().slice(2).split("-").map((v) => parseInt(v, 16));
-        for (let c = first; c <= last; c++) base.add(c);
-      }
-    }
+    const base = baseGlyphs;
     const labels = Object.values(HOME_SEASON_EXTRA_CHIPS).flatMap((chips) => chips!.map((c) => c.label)).join("");
     expect([...labels].filter((ch) => ch.codePointAt(0)! > 127 && !base.has(ch.codePointAt(0)!))).toEqual([]);
   });

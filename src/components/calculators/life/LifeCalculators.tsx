@@ -1,222 +1,62 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Users, Fuel, Ruler } from "lucide-react";
+import { Users, Fuel } from "lucide-react";
+import WonField from "@/components/calc/WonField";
 import NumberInput from "@/components/NumberInput";
+import ToolAnswer, { TOOL_INPUT, TOOL_LABEL, ToolCard } from "@/components/calculators/ToolParts";
+import { digits } from "@/lib/moneyWords";
+
+const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
+const STEP = "h-[3.375rem] w-12 shrink-0 rounded-xl border border-canvas bg-white text-xl font-black text-electric transition-transform active:scale-90 disabled:opacity-40";
+
 // --- Dutch Pay Calculator ---
 export function DutchPayCalculator() {
- const inputId = useId();
- const [amount, setAmount] = useState("");
- const [people, setPeople] = useState("");
- const [result, setResult] = useState<number | null>(null);
-
- const calculate = () => {
- const total = Number(amount);
- const count = Number(people);
- // 금액·인원이 비었거나 0이면 앞서 계산한 결과를 남기지 않는다
- setResult(total > 0 && count > 0 ? Math.ceil(total / count / 10) * 10 : null); // 10원 단위 올림
- };
-
- return (
- <div className="bg-white rounded-3xl p-8 border border-canvas shadow-xl">
- <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-2">
- <Users className="text-primary" /> N빵 (더치페이) 계산기
- </h2>
- <div className="space-y-6">
- <div>
- <label htmlFor={`${inputId}-amount`} className="block text-sm font-bold text-muted-blue mb-2">총 금액 (원)</label>
- <NumberInput
- id={`${inputId}-amount`}
- type="text"
- inputMode="numeric"
- value={amount}
- onChange={(e) => setAmount(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- placeholder="0"
- />
- </div>
- <div>
- <label htmlFor={`${inputId}-people`} className="block text-sm font-bold text-muted-blue mb-2">인원 수 (명)</label>
- <NumberInput
- id={`${inputId}-people`}
- type="number"
- allowDecimal={false}
- allowNegative={false}
- value={people}
- onChange={(e) => setPeople(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- placeholder="0"
- />
- </div>
- <button
- onClick={calculate}
- className="w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-primary/100 transition-colors"
- >
- 계산하기
- </button>
- {result !== null && (
- <div className="mt-6 p-6 bg-electric rounded-xl border border-canvas text-center">
- <p className="text-muted-blue mb-2">1인당 부담금 (10원 단위 올림)</p>
- <p className="text-5xl font-black text-white">{result.toLocaleString('ko-KR')}원</p>
- </div>
- )}
- </div>
- <div className="mt-8">
- <p role="status" className="sr-only">{result !== null ? `1인당 부담금 ${result.toLocaleString("ko-KR")}원` : ""}</p>
- </div>
- </div>
- );
+  const inputId = useId();
+  const [amount, setAmount] = useState("");
+  const [people, setPeople] = useState("4");
+  const total = digits(amount), count = Number(people) || 0;
+  // 10원 단위 올림 — 금액·인원이 비었거나 0이면 답이 없다
+  const each = total > 0 && count > 0 ? Math.ceil(total / count / 10) * 10 : null;
+  const extra = each === null ? 0 : each * count - total;
+  return (
+    <ToolCard icon={<Users className="text-primary" />} title="N빵 (더치페이) 계산기">
+      <div>
+        <label htmlFor={`${inputId}-amount`} className={TOOL_LABEL}>총 금액 (원)</label>
+        <NumberInput id={`${inputId}-amount`} type="text" inputMode="numeric" value={amount} placeholder="88,000" onChange={(e) => setAmount(e.target.value)} className={TOOL_INPUT} />
+      </div>
+      <div>
+        <label htmlFor={`${inputId}-people`} className={TOOL_LABEL}>인원 수 (명)</label>
+        <div className="flex gap-2">
+          <button type="button" aria-label="한 명 줄이기" disabled={count <= 1} onClick={() => setPeople(String(Math.max(1, count - 1)))} className={STEP}>−</button>
+          <NumberInput id={`${inputId}-people`} type="number" allowDecimal={false} allowNegative={false} value={people} placeholder="4" onChange={(e) => setPeople(e.target.value)} className={`${TOOL_INPUT} text-center`} />
+          <button type="button" aria-label="한 명 늘리기" onClick={() => setPeople(String(count + 1))} className={STEP}>+</button>
+        </div>
+      </div>
+      <ToolAnswer label="1인당 부담금 (10원 단위 올림)" text={each === null ? null : won(each)} say={each === null ? undefined : `1인당 부담금 ${won(each)}`}
+        sub={extra > 0 ? `${count}명이 내면 ${won(extra)}이 남습니다` : `${count}명이 내면 딱 맞습니다`} hint="총 금액과 인원을 넣으면 한 사람 몫이 나옵니다" />
+    </ToolCard>
+  );
 }
 
 // --- Fuel Cost Calculator ---
 export function FuelCostCalculator() {
- const inputId = useId();
- const [distance, setDistance] = useState("");
- const [efficiency, setEfficiency] = useState("");
- const [price, setPrice] = useState("");
- const [result, setResult] = useState<number | null>(null);
-
- const calculate = () => {
- const d = Number(distance);
- const e = Number(efficiency);
- const p = Number(price);
- setResult(d > 0 && e > 0 && p > 0 ? Math.round((d / e) * p) : null);
- };
-
- return (
- <div className="bg-white rounded-3xl p-8 border border-canvas shadow-xl">
- <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-2">
- <Fuel className="text-primary" /> 유류비 계산기
- </h2>
- <div className="space-y-6">
- <div>
- <label htmlFor={`${inputId}-distance`} className="block text-sm font-bold text-muted-blue mb-2">이동 거리 (km)</label>
- <NumberInput
- id={`${inputId}-distance`}
- type="number"
- value={distance}
- onChange={(e) => setDistance(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- />
- </div>
- <div>
- <label htmlFor={`${inputId}-efficiency`} className="block text-sm font-bold text-muted-blue mb-2">연비 (km/L)</label>
- <NumberInput
- id={`${inputId}-efficiency`}
- type="number"
- value={efficiency}
- onChange={(e) => setEfficiency(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- />
- </div>
- <div>
- <label htmlFor={`${inputId}-price`} className="block text-sm font-bold text-muted-blue mb-2">리터당 가격 (원)</label>
- <NumberInput
- id={`${inputId}-price`}
- type="number"
- value={price}
- onChange={(e) => setPrice(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- />
- </div>
- <button
- onClick={calculate}
- className="w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-primary/50 transition-colors"
- >
- 계산하기
- </button>
- {result !== null && (
- <div className="mt-6 p-6 bg-electric rounded-xl border border-canvas text-center">
- <p className="text-muted-blue mb-2">예상 유류비</p>
- <p className="text-5xl font-black text-white">{result.toLocaleString('ko-KR')}원</p>
- </div>
- )}
- </div>
- <div className="mt-8">
- <p role="status" className="sr-only">{result !== null ? `예상 유류비 ${result.toLocaleString("ko-KR")}원` : ""}</p>
- </div>
- </div>
- );
-}
-
-// --- Unit Converter ---
-export function UnitConverter() {
- const inputId = useId();
- const [value, setValue] = useState("");
- const [type, setType] = useState<"length" | "weight">("length");
- const [result, setResult] = useState<string | null>(null);
-
- const calculate = () => {
- const val = Number(value);
- if (value.trim() === "" || !Number.isFinite(val)) {
- setResult(null);
- return;
- }
-
- if (type === "length") {
- // cm -> inch, feet
- const inch = val * 0.393701;
- const feet = val * 0.0328084;
- setResult(`${inch.toFixed(2)} inch / ${feet.toFixed(2)} feet`);
- } else {
- // kg -> lb
- const lb = val * 2.20462;
- setResult(`${lb.toFixed(2)} lb`);
- }
- };
-
- return (
- <div className="bg-white rounded-3xl p-8 border border-canvas shadow-xl">
- <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-2">
- <Ruler className="text-primary" /> 단위 변환기
- </h2>
- <div className="space-y-6">
- <div className="flex gap-4 p-1 bg-canvas rounded-xl border border-canvas">
- <button
- type="button"
- aria-pressed={type === "length"}
- onClick={() => { setType("length"); setResult(null); }}
- className={`flex-1 py-2 rounded-lg font-bold transition-colors ${type === "length" ? "bg-primary text-white" : "text-faint-blue hover:text-navy"}`}
- >
- 길이 (cm)
- </button>
- <button
- type="button"
- aria-pressed={type === "weight"}
- onClick={() => { setType("weight"); setResult(null); }}
- className={`flex-1 py-2 rounded-lg font-bold transition-colors ${type === "weight" ? "bg-primary text-white" : "text-faint-blue hover:text-navy"}`}
- >
- 무게 (kg)
- </button>
- </div>
- <div>
- <label htmlFor={inputId} className="block text-sm font-bold text-muted-blue mb-2">
- {type === "length" ? "센티미터 (cm)" : "킬로그램 (kg)"}
- </label>
- <NumberInput
- id={inputId}
- type="number"
- value={value}
- onChange={(e) => setValue(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- />
- </div>
- <button
- onClick={calculate}
- className="w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-primary/50 transition-colors"
- >
- 변환하기
- </button>
- {result && (
- <div className="mt-6 p-6 bg-electric rounded-xl border border-canvas text-center">
- <p className="text-muted-blue mb-2">변환 결과</p>
- <p className="text-3xl font-black text-white">{result}</p>
- </div>
- )}
- </div>
- <div className="mt-8">
- <p role="status" className="sr-only">{result ? `변환 결과 ${result}` : ""}</p>
- </div>
- </div>
- );
+  const inputId = useId();
+  const [distance, setDistance] = useState("300");
+  const [efficiency, setEfficiency] = useState("12");
+  const [price, setPrice] = useState("1,700");
+  const d = digits(distance), e = digits(efficiency), p = digits(price);
+  const cost = d > 0 && e > 0 && p > 0 ? Math.round((d / e) * p) : null;
+  return (
+    <ToolCard icon={<Fuel className="text-primary" />} title="유류비 계산기">
+      <div className="space-y-6">
+        <WonField id={`${inputId}-distance`} label="이동 거리 (km)" unit="km" plain value={distance} onChange={setDistance} max={1000} step={5} strong />
+        <WonField id={`${inputId}-efficiency`} label="연비 (km/L)" unit="km/L" plain value={efficiency} onChange={setEfficiency} max={30} step={0.1} />
+        <WonField id={`${inputId}-price`} label="리터당 가격 (원)" value={price} onChange={setPrice} max={3000} step={10} />
+      </div>
+      <div className="pt-1.5">
+        <ToolAnswer label="예상 유류비" text={cost === null ? null : won(cost)} sub={cost === null ? undefined : `기름 ${(d / e).toFixed(1)}L · 1km에 ${won(Math.round(p / e))}`} hint="거리·연비·기름값을 넣으면 예상 유류비가 나옵니다" />
+      </div>
+    </ToolCard>
+  );
 }

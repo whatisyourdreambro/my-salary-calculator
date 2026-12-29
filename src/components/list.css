@@ -1,0 +1,25 @@
+/* Lists that are searched and filtered: rows of chips, suggestions, letters that match. Loaded by ListSearch.tsx, CompanySearch.tsx, RankFilter.tsx and the search window. */
+/* One row of chips that scrolls sideways, fading at the edges. */
+.ms-chip-row { display: flex; gap: 0.5rem; overflow-x: auto; margin: -4px calc(var(--page-gutter) * -1); padding: 4px var(--page-gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+.ms-chip-row::-webkit-scrollbar { display: none; }
+/* A row of choices is one line on phones and scrolls sideways; from 640px it is the wrapped row it was. */
+@media (max-width: 639.98px) {
+  .ms-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .ms-chips::-webkit-scrollbar { display: none; }
+  .ms-chips > * { flex-shrink: 0; white-space: nowrap; }
+}
+/* Suggestions under a search field come in one after another. */
+.ms-suggest { animation: ms-appear 180ms var(--motion-ease) backwards; }
+.ms-suggest li { animation: ms-appear 260ms var(--motion-ease) calc(40ms + var(--ms-i, 0) * 34ms) backwards; }
+/* Answers do not wait for the font files with rare syllables (90 KB each; the first typed letter, a lone consonant, would ask for one).
+   Such a syllable takes the system font here. */
+.ms-quick-font { font-family: var(--font-pretendard-latin), var(--font-pretendard-local), "Apple SD Gothic Neo", "MSY Malgun", "MSY Noto", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; }
+/* The letters that match light up once after every keystroke: one number (--ms-lit, 1 to 0) on the list drives all of them. */
+@property --ms-lit { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes ms-lit-a { from { --ms-lit: 1; } to { --ms-lit: 0; } }
+@keyframes ms-lit-b { from { --ms-lit: 1; } to { --ms-lit: 0; } }
+.ms-mark { border-radius: 3px; background-color: hsl(var(--link) / 0.13); color: hsl(var(--link)); }
+[data-lit="0"] { animation: ms-lit-a 760ms ease-out; }
+[data-lit="1"] { animation: ms-lit-b 760ms ease-out; }
+[data-lit] .ms-mark { background-color: color-mix(in srgb, hsl(48 100% 56% / 0.95) calc(var(--ms-lit) * 100%), hsl(var(--link) / 0.13)); }
+.dark [data-lit] .ms-mark { background-color: color-mix(in srgb, hsl(38 90% 40% / 0.9) calc(var(--ms-lit) * 100%), hsl(var(--link) / 0.13)); }

@@ -49,7 +49,9 @@ import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { ShieldCheck, TrendingUp } from "lucide-react";
 import { GuideMidAd, CalcResultAd } from "@/components/AdPlacement";
 import CitationCopyButton from "@/components/CitationCopyButton";
+import { Medal, RowBar } from "@/components/motion/RowBar";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "../../../looks.css";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -63,13 +65,14 @@ type Props = { params: Promise<{ industryId: string }> };
 /**
  * 휴대폰에서는 네 칸이 한 화면에 들어간다. 줄 높이는 35px — 이름이 길어 두 줄이 되어도 같다(15px 두 줄 + 위아래 2px).
  * 글자 크기는 칸마다 적는다: globals.css 의 td 기본값(15px)이 table 에 적은 크기를 덮는다.
+ * 줄 뒤의 막대는 이 업종 1위(top, 적지 않으면 첫 줄)가 가득이고, 1~3위는 메달이다 — 메달은 줄 높이(35px) 안의 20px 원이다(2026-12-27).
  */
-function IndustryRankTable({ rows, caption = "평균연봉 순위와 신입 연봉 어림" }: { rows: RankingRow[]; caption?: string }) {
-  const text = "text-xs leading-5 min-[360px]:text-[13px] min-[390px]:text-sm sm:text-[15px]";
+function IndustryRankTable({ rows, top = rows[0].avgSalaryManwon, caption = "평균연봉 순위와 신입 연봉 어림" }: { rows: RankingRow[]; top?: number; caption?: string }) {
+  const text = "text-xs leading-5 min-[360px]:text-[13px] firm-min-390px-text-sm";
   const name = "flex min-h-[34px] items-center px-1.5 py-0.5 leading-[15px] sm:px-3";
   return (
-    <div className="overflow-hidden rounded-2xl border border-canvas-200 bg-white">
-      <table className="w-full">
+    <div className="ms-bars overflow-hidden rounded-2xl border border-canvas-200 bg-white">
+      <table data-ms-still="" className="w-full">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="whitespace-nowrap border-b border-canvas-200 text-left text-xs text-faint-blue">
@@ -86,8 +89,11 @@ function IndustryRankTable({ rows, caption = "평균연봉 순위와 신입 연�
             const entry = entryEstimate(row);
             const tenure = averageTenure(row, getStaffPayByCorp(row.corpCode));
             return (
-              <tr key={row.stockCode} className="border-b border-canvas-200/60 last:border-0">
-                <td className={`${text} py-[7px] pl-2.5 pr-1 font-bold tabular-nums text-faint-blue sm:px-3`}>{row.rank}</td>
+              <tr key={row.stockCode} data-ms-scene="" className="border-b border-canvas-200/60 last:border-0">
+                <td className={`${text} relative py-[7px] pl-2.5 pr-1 font-bold tabular-nums text-faint-blue sm:px-3`}>
+                  <RowBar value={row.avgSalaryManwon / top} />
+                  <Medal rank={row.rank} />
+                </td>
                 <td className={`${text} w-full p-0 font-bold text-navy sm:w-auto`}>
                   {row.href ? (
                     <Link href={row.href} className={`${name} hover:text-electric hover:underline`}>
@@ -237,7 +243,7 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
               <h3 className="text-base font-black text-navy mt-2 mb-3">
                 21위 ~ {r.topRows.length}위
               </h3>
-              <IndustryRankTable rows={r.topRows.slice(20)} caption={`${word} 평균연봉 순위 21위부터`} />
+              <IndustryRankTable rows={r.topRows.slice(20)} top={r.topRows[0].avgSalaryManwon} caption={`${word} 평균연봉 순위 21위부터`} />
             </>
           )}
         </section>

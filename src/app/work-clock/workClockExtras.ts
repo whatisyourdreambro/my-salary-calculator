@@ -1,4 +1,4 @@
-import { getPayRates, type WorkBreak, type WorkSession } from "@/lib/workClock";
+import { getKstDayRange, getPayRates, isValidWorkSession, type WorkBreak, type WorkSession } from "@/lib/workClock";
 
 export const WORK_CLOCK_EXTRAS_KEY = "moneysalary:work-clock:extras:v1";
 export const MAX_FAVORITES = 8;
@@ -72,4 +72,35 @@ export function getBreakReceipt(session: WorkSession, pause: WorkBreak, now: num
   const gross = elapsedMs / 3_600_000 * getPayRates(session.profile).workHourlyGross;
   const net = gross * (1 - session.profile.deductionPercent / 100);
   return { elapsedMs, hypotheticalGross: gross, hypotheticalNet: net, accruedGross: pause.paid ? gross : 0, accruedNet: pause.paid ? net : 0 };
+}
+
+const HOUR = 60 * MINUTE;
+/** 회사에 머무는 시간 — 하루 근무에 법정 휴게(4시간 이상 30분, 8시간 이상 1시간)를 더한다 */
+export const shiftLength = (dailyHours: number) => (dailyHours + (dailyHours >= 8 ? 1 : dailyHours >= 4 ? 0.5 : 0)) * HOUR;
+
+export type StartChoice = { label: string; startAt: number; endAt: number; done: boolean };
+/**
+ * 한 번 눌러 시작하는 출근 시각. 이미 지난 정각 가운데 근무가 아직 끝나지 않았고 다른 기록과 겹치지 않는 것만 내놓는다.
+ * 9시 출근의 하루가 이미 끝난 저녁에는 그날을 통째로 넣는 것 하나만(하루 8시간일 때).
+ */
+export function startChoices(now: number, dailyHours: number, sessions: WorkSession[]): StartChoice[] {
+  const day = getKstDayRange(now).startAt;
+  const hour = Math.floor((now - day) / HOUR);
+  const at = (h: number): StartChoice => ({ label: `${h}시`, startAt: day + h * HOUR, endAt: day + h * HOUR + shiftLength(dailyHours), done: false });
+  const free = ({ startAt, endAt }: StartChoice) => !sessions.some((session) => startAt < (session.endAt ?? session.scheduledEndAt) && endAt > session.startAt);
+  const nine = at(9);
+  if (dailyHours === 8 && nine.endAt <= now && free(nine)) return [{ ...nine, label: "오늘 9~18시", done: true }];
+  return (hour >= 7 && hour < 19 ? [7, 8, 9, 10] : [hour - 2, hour - 1, hour]).filter((h) => h >= 0).map(at)
+    .filter((choice) => choice.startAt <= now && choice.endAt > now && free(choice));
+}
+
+/** 이미 지나간 점심(12~1시)을 무급 휴게로 넣는다. 그 시간이 근무 안에 있고 다른 휴게와 겹치지 않을 때만 — 아니면 null */
+export function withLunch(session: WorkSession, now: number): WorkSession | null {
+  const startAt = getKstDayRange(session.startAt).startAt + 12 * HOUR;
+  const endAt = startAt + HOUR;
+  if (session.startAt > startAt || endAt > Math.min(now, session.endAt ?? now, session.scheduledEndAt)) return null;
+  if (session.breaks.some((pause) => pause.startAt < endAt && (pause.endAt ?? now) > startAt)) return null;
+  const lunch: WorkBreak = { id: `lunch-${startAt}`, startAt, endAt, kind: "meal", paid: false };
+  const next = { ...session, breaks: [...session.breaks, lunch].sort((a, b) => a.startAt - b.startAt) };
+  return isValidWorkSession(next, now) ? next : null;
 }

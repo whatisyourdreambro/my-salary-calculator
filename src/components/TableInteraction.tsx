@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { clampTablePage, formatTableSearch, normalizeTableSearch, safeTablePageCount } from "@/lib/tableQueryState";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
+import "./pay/looks.css";
 
 interface TableInteractionProps {
  totalPages: number;
@@ -77,7 +78,7 @@ export default function TableInteraction({
  />
  <button
  type="submit"
- className="ms-focus-inset absolute inset-y-1.5 right-1.5 rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 [--focus-inset-color:#fff]"
+ className="ms-focus-inset absolute inset-y-1.5 right-1.5 rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 pay-focus-inset-color-fff"
  >
  검색
  </button>
@@ -88,7 +89,7 @@ export default function TableInteraction({
  type="button"
  onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
  disabled={currentPage === 1}
- className="px-4 py-2 text-sm font-medium rounded-lg disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"
+ className="min-h-11 px-4 py-2 text-sm font-medium rounded-lg disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"
  >
  이전
  </button>
@@ -99,7 +100,7 @@ export default function TableInteraction({
  type="button"
  onClick={() => handlePageChange(Math.min(pageCount, currentPage + 1))}
  disabled={currentPage >= pageCount}
- className="px-4 py-2 text-sm font-medium rounded-lg disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"
+ className="min-h-11 px-4 py-2 text-sm font-medium rounded-lg disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"
  >
  다음
  </button>

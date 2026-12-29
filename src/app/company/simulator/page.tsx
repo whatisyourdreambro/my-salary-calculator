@@ -1,15 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, Calculator, Info } from "lucide-react";
+import { ArrowLeft, Calculator, Info, X } from "lucide-react";
 import Link from "@/components/AppLink";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { CalcResultAd } from "@/components/AdPlacement";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import Slider from "@/components/calc/Slider";
+import { fill } from "@/components/motion/Meter";
+import "../../salary-db/looks.css";
 
 export default function SimulatorPage() {
  const [smeSalary, setSmeSalary] = useState(35000000);
  const [largeSalary, setLargeSalary] = useState(45000000);
  const [isYouth, setIsYouth] = useState(true); // SME Youth Tax Exemption (90% reduction up to 2M)
+ const [tip, setTip] = useState(false);
 
  // 메인 계산기와 동일한 2026 정식 세법 로직(TaxLogic) 재사용 —
  // 근로소득공제·근로소득세액공제 포함, 비과세 식대 20만원·본인 1인 공제 기준.
@@ -33,17 +38,18 @@ export default function SimulatorPage() {
  const largeNet = calculateNetPay(largeSalary, false);
 
  const formatCurrency = (val: number) => Math.round(val / 10000).toLocaleString('ko-KR');
+ const top = Math.max(smeNet, largeNet);
 
  return (
- <div className="min-h-screen py-12">
+ <div className="min-h-screen pt-[76px] pb-12">
  <div className="page-width">
- <Link href="/salary-db" className="inline-flex items-center text-muted-foreground hover:text-primary mb-8 transition-colors">
+ <Link href="/salary-db" className="inline-flex items-center text-muted-foreground hover:text-primary mb-0 transition-colors">
  <ArrowLeft className="w-4 h-4 mr-2" />
  기업 데이터베이스로
  </Link>
 
  <div className="text-center mb-12">
- <h1 className="text-3xl md:text-5xl font-black mb-2 bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-600">
+ <h1 className="text-3xl md:text-5xl font-black mb-2 text-link">
  중소기업 vs 대기업 실수령액 비교
  </h1>
  <p className="text-sm font-bold text-faint-blue tracking-wide mb-4">
@@ -66,64 +72,46 @@ export default function SimulatorPage() {
 
  <div className="space-y-6">
  <div>
- <label htmlFor="ms-simulator-field-0" className="block text-sm font-medium text-muted-foreground mb-2">
+ <label htmlFor="ms-simulator-field-0" className="block text-sm font-medium text-muted-foreground -mb-1.5">
  중소기업 연봉 (David)
  </label>
- <div className="flex items-center gap-2">
- <input id="ms-simulator-field-0"
- type="range"
- min="24000000"
- max="60000000"
- step="1000000"
- value={smeSalary}
- onChange={(e) => setSmeSalary(Number(e.target.value))}
- aria-valuetext={`${formatCurrency(smeSalary)}만원`}
- className="w-full accent-emerald-500"
- />
- </div>
- <div className="text-right font-bold text-primary text-lg mt-1">
+ <Slider id="ms-simulator-field-0" label="중소기업 연봉" value={smeSalary} min={24000000} max={60000000} step={1000000} text={`${formatCurrency(smeSalary)}만원`} onChange={setSmeSalary} />
+ <div className="pointer-events-none -mt-3.5 text-right font-bold text-primary text-lg tabular-nums">
  {formatCurrency(smeSalary)}만원
  </div>
  </div>
 
  <div>
- <label htmlFor="ms-simulator-field-1" className="block text-sm font-medium text-muted-foreground mb-2">
+ <label htmlFor="ms-simulator-field-1" className="block text-sm font-medium text-muted-foreground -mb-1.5">
  대기업 연봉 (Goliath)
  </label>
- <div className="flex items-center gap-2">
- <input id="ms-simulator-field-1"
- type="range"
- min="30000000"
- max="80000000"
- step="1000000"
- value={largeSalary}
- onChange={(e) => setLargeSalary(Number(e.target.value))}
- aria-valuetext={`${formatCurrency(largeSalary)}만원`}
- className="w-full accent-blue-500"
- />
- </div>
- <div className="text-right font-bold text-electric text-lg mt-1">
+ <Slider id="ms-simulator-field-1" label="대기업 연봉" value={largeSalary} min={30000000} max={80000000} step={1000000} text={`${formatCurrency(largeSalary)}만원`} onChange={setLargeSalary} />
+ <div className="pointer-events-none -mt-3.5 text-right font-bold text-electric text-lg tabular-nums">
  {formatCurrency(largeSalary)}만원
  </div>
  </div>
 
  <div className="pt-4 border-t border-canvas-200">
- <div className="flex items-center justify-between">
- <label htmlFor="ms-simulator-field-2" className="text-sm font-medium text-foreground flex items-center gap-2">
- 청년 소득세 감면 (90%)
- <div className="group relative">
- <Info className="w-4 h-4 text-muted-foreground cursor-help" />
- <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-card text-xs text-card-foreground ring-1 ring-border rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
- 감면 대상·기간·신청 조건을 별도로 확인한 경우의 비교입니다. 소득세 90% 감면·연 200만원 한도를 월균등 적용하고, 비과세 월 20만원·본인 1인·자녀 0명으로 계산합니다.
- </div>
- </div>
- </label>
+ {/* 감면 조건은 눌러서 본다 — 종전에는 마우스를 올려야만 보여 휴대폰에서는 읽을 수 없었다(2026-12-27). 위로 겹쳐 떠서 아래 것이 움직이지 않는다 */}
+ <div className="relative flex items-center" onKeyDown={(event) => { if (event.key === "Escape") setTip(false); }}>
+ <label htmlFor="ms-simulator-field-2" className="text-sm font-medium text-foreground">청년 소득세 감면 (90%)</label>
+ <button type="button" aria-expanded={tip} aria-label="감면 조건 보기" onClick={() => setTip((v) => !v)} className="-my-3 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-link firm-text-link">
+ <Info className="w-4 h-4" aria-hidden="true" />
+ </button>
+ <label htmlFor="ms-simulator-field-2" className="-my-3 -mr-3 ml-auto inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center">
  <input id="ms-simulator-field-2"
  type="checkbox"
  checked={isYouth}
  onChange={(e) => setIsYouth(e.target.checked)}
  className="w-5 h-5 rounded border-canvas text-primary focus:ring-primary"
  />
+ </label>
+ {tip && (
+ <div data-ms-enter="new" role="note" className="absolute inset-x-0 bottom-full z-10 mb-3 rounded-xl border border-border bg-card py-3 pl-3.5 pr-11 text-[13px] leading-5 text-card-foreground firm-shadow-0-14px-36px-14p">
+ 감면 대상·기간·신청 조건을 별도로 확인한 경우의 비교입니다. 소득세 90% 감면·연 200만원 한도를 월균등 적용하고, 비과세 월 20만원·본인 1인·자녀 0명으로 계산합니다.
+ <button type="button" onClick={() => setTip(false)} aria-label="감면 조건 닫기" className="absolute right-0 top-0 inline-flex h-11 w-11 items-center justify-center text-muted-foreground"><X className="h-4 w-4" aria-hidden="true" /></button>
+ </div>
+ )}
  </div>
  </div>
  </div>
@@ -133,25 +121,28 @@ export default function SimulatorPage() {
 
  {/* Results */}
  <div className="lg:col-span-8 space-y-6">
- <div className="bg-white border border-canvas-200 rounded-3xl p-8 min-h-[500px] flex flex-col">
- <h3 className="text-xl font-bold mb-8 text-center">월 실수령액 비교</h3>
+ <div className="bg-white border border-canvas-200 rounded-3xl p-5 sm:p-8 min-h-[500px] flex flex-col">
+ <h3 className="text-xl font-bold mb-5 text-center">월 실수령액 비교</h3>
 
  {/* 빈 칸만 둔다: 막대 차트(recharts)는 아래 광고 자리 때문에 높이가 늘 0 이라 보인 적 없이 내려받기만 했다
  (2026-12-25 확인). 여기에 높이를 주면 바로 아래 CalcResultAd 가 밀리므로 차트를 되살리지 않는다. */}
  <div className="flex-1 w-full" aria-hidden="true" />
 
- <div className="mt-8 grid grid-cols-2 gap-4">
- <div className="p-4 bg-primary/10 border border-primary/20 rounded-2xl text-center">
+ {/* 금액은 어느 폭에서도 한 줄(종전에는 '원'만 다음 줄로 떨어졌다). 칸 아래 막대는 두 금액을 견준 길이이고, 슬라이더를 밀면 함께 미끄러진다 */}
+ <div className="ms-big-one grid grid-cols-2 gap-3 sm:gap-4">
+ <div className="relative overflow-hidden p-3 sm:p-4 bg-primary/10 border border-primary/20 rounded-2xl text-center">
+ <span className="ms-fill absolute inset-x-0 bottom-0 block h-1.5 bg-primary" style={fill(smeNet / top)} />
  <div className="text-sm text-primary font-bold mb-1">David (중소기업)</div>
- <div className="text-2xl font-black text-foreground">
- {smeNet.toLocaleString('ko-KR')}원
+ <div className="whitespace-nowrap text-[length:min(1.5rem,calc((50vw-66px)/6.3))] font-black leading-8 text-foreground">
+ <AnimatedNumber value={smeNet} suffix="원" />
  </div>
  {isYouth && <div className="text-xs text-primary mt-1">✨ 세금 감면 적용됨</div>}
  </div>
- <div className="p-4 bg-primary/10 border border-electric/20 rounded-2xl text-center">
+ <div className="relative overflow-hidden p-3 sm:p-4 bg-primary/10 border border-electric/20 rounded-2xl text-center">
+ <span className="ms-fill absolute inset-x-0 bottom-0 block h-1.5 bg-primary" style={fill(largeNet / top)} />
  <div className="text-sm text-electric font-bold mb-1">Goliath (대기업)</div>
- <div className="text-2xl font-black text-foreground">
- {largeNet.toLocaleString('ko-KR')}원
+ <div className="whitespace-nowrap text-[length:min(1.5rem,calc((50vw-66px)/6.3))] font-black leading-8 text-foreground">
+ <AnimatedNumber value={largeNet} suffix="원" />
  </div>
  </div>
  </div>
@@ -163,7 +154,7 @@ export default function SimulatorPage() {
 
  <div className="mt-6 text-center">
  <p className="text-lg">
- 실수령액 차이: <span className="font-bold text-electric">{Math.abs(largeNet - smeNet).toLocaleString('ko-KR')}원</span>
+ 실수령액 차이: <AnimatedNumber value={Math.abs(largeNet - smeNet)} suffix="원" className="font-bold text-electric" />
  </p>
  {Math.abs(largeNet - smeNet) < 300000 && (
  <div className="mt-2 text-sm text-muted-foreground bg-secondary/50 inline-block px-4 py-2 rounded-full">

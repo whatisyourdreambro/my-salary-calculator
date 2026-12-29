@@ -1,9 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Crown, RefreshCw } from "lucide-react";
+import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
+import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
+import "./IdealTypeWorldCup.css";
 
 // 서버(page.tsx)가 내려주는 경량 인덱스 — 회사 전체 프로필(~860KB)을 클라 번들에
 // 싣지 않기 위한 5필드 축약형 (SalaryDbClient 경량 인덱스 패턴).
@@ -33,17 +36,15 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  const [winner, setWinner] = useState<WorldcupCompany | null>(null);
  const [roundName, setRoundName] = useState("16강");
  const [isTransitioning, setIsTransitioning] = useState(false);
+ const [picked, setPicked] = useState<"left" | "right" | null>(null);
  const transitionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
- const confettiRun = useRef(0); // 값이 바뀌면 진행 중인 축하 효과가 멈춘다
 
- // 다른 페이지로 옮기면 대기 중인 다음 대결과 축하 효과를 멈춘다.
+ // 다른 페이지로 옮기면 대기 중인 다음 대결을 멈춘다(축하 색종이는 Cheer 가 스스로 정리한다)
  useEffect(() => () => {
  clearTimeout(transitionTimer.current);
- confettiRun.current += 1;
  }, []);
 
  const startNewGame = useCallback(() => {
- confettiRun.current += 1;
  // Pick 16 random companies
  const selected = shuffle(companies).slice(0, 16);
  setCandidates(selected);
@@ -53,6 +54,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  setWinner(null);
  setRoundName("16강");
  setIsTransitioning(false);
+ setPicked(null);
  }, [companies]);
 
  // Initialize Game
@@ -60,9 +62,10 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  startNewGame();
  }, [startNewGame]);
 
- const handleSelect = (selected: WorldcupCompany) => {
+ const handleSelect = (selected: WorldcupCompany, side: "left" | "right") => {
  if (isTransitioning) return;
  setIsTransitioning(true);
+ setPicked(side);
 
  // Add winner to next round
  const newNextRound = [...nextRound, selected];
@@ -75,7 +78,6 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  if (newNextRound.length === 1) {
  // Game Over - We have a winner!
  setWinner(newNextRound[0]);
- fireConfetti();
  } else {
  // Proceed to next round
  setCurrentRound(newNextRound);
@@ -92,39 +94,8 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  setCurrentPairIndex(prev => prev + 2);
  }
  setIsTransitioning(false);
+ setPicked(null);
  }, 600); // Transition delay
- };
-
- const fireConfetti = async () => {
- const run = ++confettiRun.current;
- const { default: confetti } = await import("canvas-confetti");
- const duration = 3000;
- const end = Date.now() + duration;
-
- const frame = () => {
- if (run !== confettiRun.current) return;
- confetti({
- particleCount: 2,
- angle: 60,
- spread: 55,
- origin: { x: 0 },
- colors: ["#10b981", "#3b82f6", "#f59e0b"],
- disableForReducedMotion: true,
- });
- confetti({
- particleCount: 2,
- angle: 120,
- spread: 55,
- origin: { x: 1 },
- colors: ["#10b981", "#3b82f6", "#f59e0b"],
- disableForReducedMotion: true,
- });
-
- if (Date.now() < end) {
- requestAnimationFrame(frame);
- }
- };
- frame();
  };
 
  // SSR·하이드레이션 첫 렌더: 셔플 전이라 후보가 없다 — 게임 영역과 같은 높이(위아래 32px + 600px)의 빈 자리만 잡아
@@ -148,24 +119,20 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
 
  {/* Game Area */}
  <div className="relative min-h-[600px] flex flex-col justify-center">
- <AnimatePresence mode="wait">
  {winner ? (
  // Winner View
- <motion.div
- key="winner"
- initial={{ scale: 0.8, opacity: 0 }}
- animate={{ scale: 1, opacity: 1 }}
- className="flex flex-col items-center justify-center space-y-8 py-12"
- >
+ <div key="winner" className={`flex flex-col items-center justify-center space-y-8 py-12 ${styles.reveal}`}>
+ <KeepPlace on />
  <div className="relative">
- <Crown className="w-24 h-24 text-primary absolute -top-16 left-1/2 -translate-x-1/2 animate-bounce" />
- <div className="text-[120px] leading-none filter drop-shadow-2xl">
+ <Crown aria-hidden className={`absolute -top-16 left-1/2 -ml-12 h-24 w-24 cup-e0a100 ${styles.crown}`} />
+ <Cheer after={900} reach={120} />
+ <div className="text-[120px] leading-none cup-drop-shadow-2xl" aria-hidden="true">
  {winner.logo}
  </div>
  </div>
 
  <div className="text-center space-y-2">
- <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary/50 to-primary/80">
+ <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary cup-primary-50">
  {winner.nameKo}
  </h2>
  <p className="text-xl text-muted-foreground">{winner.industry}</p>
@@ -175,7 +142,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  <div className="flex flex-col items-center gap-5">
  <button
  onClick={startNewGame}
- className="flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-bold text-lg hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/25"
+ className="flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-bold text-lg hover:bg-primary/90 transition-all shadow-lg cup-shadow-primary-25"
  >
  <RefreshCw size={20} />
  다시 하기
@@ -187,9 +154,9 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  />
  </div>
  </div>
- </motion.div>
+ </div>
  ) : (
- // Match View
+ // Match View — 카드의 단추는 대결이 바뀌어도 그대로 둔다(키보드 초점이 고른 쪽에 남는다). 들어오는 움직임은 turn 이 다시 돌린다
  <div className="w-full">
  {/* Round Indicator */}
  <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 bg-card px-6 py-2 rounded-full border border-border text-card-foreground font-bold text-xl shadow-xl">
@@ -203,87 +170,69 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  {/* Left Card */}
  <ContenderCard
  company={leftContender}
- onClick={() => handleSelect(leftContender)}
+ onClick={() => handleSelect(leftContender, "left")}
  position="left"
+ turn={currentPairIndex / 2 % 2}
+ state={picked && (picked === "left" ? "win" : "lose")}
  />
 
  {/* VS Badge (Desktop) */}
- <div className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-canvas-deeper rounded-full items-center justify-center z-30 font-black italic text-2xl text-navy border-4 border-background shadow-xl transform rotate-12">
+ <div className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-canvas-deeper rounded-full items-center justify-center z-30 font-black italic text-2xl text-navy border-4 cup-border-background shadow-xl transform rotate-12">
  VS
  </div>
 
  {/* Right Card */}
  <ContenderCard
  company={rightContender}
- onClick={() => handleSelect(rightContender)}
+ onClick={() => handleSelect(rightContender, "right")}
  position="right"
+ turn={currentPairIndex / 2 % 2}
+ state={picked && (picked === "right" ? "win" : "lose")}
  />
  </div>
  </div>
  )}
- </AnimatePresence>
  </div>
  </div>
  );
 }
 
-function ContenderCard({ company, onClick, position }: { company: WorldcupCompany, onClick: () => void, position: "left" | "right" }) {
+function ContenderCard({ company, onClick, position, turn, state }: { company: WorldcupCompany; onClick: () => void; position: "left" | "right"; turn: number; state: "win" | "lose" | null }) {
  if (!company) return null;
 
  return (
- <motion.div
- initial={{ opacity: 0, x: position === "left" ? -50 : 50 }}
- animate={{ opacity: 1, x: 0 }}
- exit={{ opacity: 0, scale: 0.9 }}
- whileHover={{ scale: 1.02 }}
- whileTap={{ scale: 0.98 }}
- tabIndex={-1}
- className={`
- relative h-full rounded-3xl overflow-hidden cursor-pointer group
- ${position === "left" ? "bg-gradient-to-br from-primary/20 to-blue-600/5 border-electric/20" : "bg-gradient-to-br from-red-500/10 to-red-600/5 border-canvas/20"}
- border-2 hover:border-primary transition-colors
- `}
+ <div className={`${position === "left" ? styles.fromLeft : styles.fromRightSide} ${turn ? styles.again : ""}`}>
+ {/* 고르면 고른 카드는 커지며 빛나고, 다른 카드는 기울며 물러난다 */}
+ <div
+ data-state={state ?? undefined}
+ className={`${styles.contender} group relative h-full cursor-pointer overflow-hidden rounded-3xl border-2 ${position === "left" ? "border-electric/30 bg-gradient-to-br cup-primary-20" : "border-red-500/30 bg-gradient-to-br cup-red-500-15"} hover:border-primary`}
  >
- {/* Background Effect */}
- <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
- <div className={`absolute inset-0 bg-gradient-to-t ${position === "left" ? "from-primary/20" : "from-red-900/80"} via-transparent to-transparent opacity-60`} />
-
- <div className="relative z-10 h-full flex flex-col items-center justify-center p-8 text-center">
- <motion.div
- className="text-8xl mb-8 transform group-hover:scale-110 transition-transform duration-300 drop-shadow-2xl"
- >
+ <div className={`flex h-full flex-col items-center justify-center p-4 text-center md:p-8 ${position === "left" ? "max-md:pt-11" : ""}`}>
+ <div aria-hidden="true" className="mb-2 text-5xl transition-transform duration-300 group-hover:scale-110 md:mb-8 md:text-8xl">
  {company.logo}
- </motion.div>
+ </div>
 
- <h3 className="text-3xl md:text-4xl font-black mb-2 text-foreground group-hover:text-primary transition-colors">
+ <h3 className="text-2xl font-black text-foreground md:mb-2 cup-text-4xl">
  {company.nameKo}
  </h3>
 
- <p className="text-lg text-muted-foreground font-medium mb-6">
+ <p className="mb-3 text-sm font-medium text-muted-foreground md:mb-6 md:text-lg">
  {company.industry}
  </p>
 
- <div className="grid grid-cols-2 gap-4 w-full max-w-xs">
- <div className="bg-background/50 backdrop-blur-sm p-3 rounded-xl border border-border/50">
- <div className="text-xs text-muted-foreground uppercase mb-1">신입 기본급 참고</div>
- <div className="font-bold text-lg">
- {(company.entryBase / 10000).toLocaleString('ko-KR')}만원~
+ <div className="grid w-full max-w-xs grid-cols-2 gap-2 md:gap-4">
+ <p className="rounded-xl border border-border/50 cup-background-60 p-2 md:p-3">
+ <span className="block text-xs text-muted-foreground">신입 기본급 참고</span>
+ <b className="block text-base md:text-lg">{(company.entryBase / 10000).toLocaleString('ko-KR')}만원~</b>
+ </p>
+ <p className="rounded-xl border border-border/50 cup-background-60 p-2 md:p-3">
+ <span className="block text-xs text-muted-foreground">조직문화 참고 점수</span>
+ <b className="block text-base md:text-lg"><span className="text-primary">★</span> {company.cultureScore}</b>
+ </p>
  </div>
- </div>
- <div className="bg-background/50 backdrop-blur-sm p-3 rounded-xl border border-border/50">
- <div className="text-xs text-muted-foreground uppercase mb-1">조직문화 참고 점수</div>
- <div className="font-bold text-lg flex items-center justify-center gap-1">
- <span className="text-primary">★</span>
- {company.cultureScore}
- </div>
- </div>
- </div>
-
- <div className="mt-8 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0">
- <span className="px-6 py-3 bg-primary text-primary-foreground rounded-full font-bold shadow-lg">
- 선택하기 👆
+ <span className="mt-3 inline-flex items-center rounded-full bg-primary px-5 py-1.5 text-sm font-bold text-primary-foreground md:mt-8 md:px-6 cup-py-3">
+ 이 회사 고르기
  </span>
- </div>
  </div>
  <button
  type="button"
@@ -291,6 +240,7 @@ function ContenderCard({ company, onClick, position }: { company: WorldcupCompan
  onClick={onClick}
  className="ms-focus-card absolute inset-0 z-20 rounded-3xl bg-transparent"
  />
- </motion.div>
+ </div>
+ </div>
  );
 }

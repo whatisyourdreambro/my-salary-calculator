@@ -92,7 +92,7 @@ describe("/work-clock", () => {
 
   it("has no unused class in the stylesheet", () => {
     const css = read("src/app/work-clock/work-clock.module.css").replace(/\{[^{}]*\}/g, " ");
-    const code = ["page.tsx", "WorkClockClient.tsx", "WorkCalendar.tsx"].map((f) => read(`src/app/work-clock/${f}`)).join("\n");
+    const code = ["page.tsx", "WorkClockClient.tsx", "ClockHero.tsx", "WorkCalendar.tsx"].map((f) => read(`src/app/work-clock/${f}`)).join("\n");
     const names = new Set([...css.matchAll(/\.([a-z][A-Za-z]+)/g)].map((m) => m[1]));
     for (const name of names) expect(code, name).toMatch(new RegExp(`styles\\.${name}\\b`));
   });

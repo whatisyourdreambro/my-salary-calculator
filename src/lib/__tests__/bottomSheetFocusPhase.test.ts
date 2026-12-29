@@ -30,7 +30,6 @@ vi.mock("react", async original => {
     useEffect: (create: Effect["create"], dependencies?: readonly unknown[]) => register(hooks.passive, create, dependencies),
   };
 });
-vi.mock("framer-motion", () => ({ motion: { div: "div" }, AnimatePresence: "presence", useReducedMotion: () => true }));
 vi.mock("@/lib/bottomSheetLayout", () => ({
   // Fixed synthetic geometry: no ad detection, timer, browser, or network access.
   observeBottomSheetSpace: (receive: (value: unknown) => void) => {
@@ -103,10 +102,10 @@ function mount(queue: Effect[]) {
   }
 }
 
-// Execute the actual component and modal focus implementation, but explicitly
-// model the relevant installed React/Framer ordering: exiting DOM is retained,
+// Execute the actual component, its presence hook and the modal focus implementation, but
+// explicitly model React's ordering: the leaving sheet stays in the tree (usePresence, 0.2 s),
 // layout cleanup runs during mutation, React restores a still-connected previous
-// focus, then layout setup and passive effects run. Geometry's setSpace(null)
+// focus, then layout setup and passive effects run. The presence timer
 // removes the retained DOM in another commit. This is a deterministic phase
 // fixture, not an actual React renderer, animation, or browser scheduling proof.
 function fixture() {
@@ -138,9 +137,8 @@ function fixture() {
       const shade = tree.find(node => node.props["aria-hidden"] === "true")!;
       (shade.props.ref as { current: unknown }).current = backdrop;
       clickClose = tree.find(node => node.type === "button")!.props.onClick as () => void;
-    } else if (sheet && !tree.some(node => node.type === "presence")) {
-      // AnimatePresence retains an exiting child while it remains mounted.
-      // The later geometry update unmounts AnimatePresence itself.
+    } else if (sheet) {
+      // The presence timer has run out: the component no longer draws the sheet.
       if (sheet.contains(doc.activeElement)) doc.activeElement = doc.body;
       page.children = page.children.filter(node => node !== sheet && node !== backdrop);
       sheet.parentElement = null; backdrop!.parentElement = null;
@@ -165,13 +163,20 @@ function fixture() {
     record("passive-effects");
     if (hooks.dirty) commit(open);
   }
+  /** The 0.2 s of the leaving sheet are over */
+  function leave() {
+    vi.runOnlyPendingTimers();
+    if (hooks.dirty) commit(open);
+  }
   function settle() {
+    for (let i = 0; hooks.passive.length && i < 8; i++) passive();
+    leave();
     for (let i = 0; hooks.passive.length && i < 8; i++) passive();
     expect(hooks.passive).toHaveLength(0);
   }
   commit(false); settle();
   return {
-    doc, opener, other, phases, selectionRestorations, commit, passive, settle,
+    doc, opener, other, phases, selectionRestorations, commit, passive, settle, leave,
     openBeforePassiveFocus() { commit(true); passive(); expect(sheet).not.toBeNull(); },
     get sheet() { return sheet; }, get close() { return close; },
     clickClose() { expect(clickClose).toBeTypeOf("function"); clickClose!(); },
@@ -179,6 +184,8 @@ function fixture() {
 }
 
 beforeEach(() => {
+  vi.useFakeTimers();
+  vi.stubGlobal("window", { matchMedia: () => ({ matches: false }) });
   hooks.slots = []; hooks.cursor = 0; hooks.layout = []; hooks.passive = []; hooks.dirty = false;
   vi.stubGlobal("HTMLElement", NodeStub); vi.stubGlobal("HTMLInputElement", InputStub);
   vi.stubGlobal("MutationObserver", class { observe() {} disconnect() {} });
@@ -187,6 +194,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   for (const slot of hooks.slots.toReversed()) slot.cleanup?.();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -214,11 +222,14 @@ describe("BottomSheet focus commit boundary (offline phase fixture)", () => {
     expect(app.phases.find(phase => phase.name === "passive-effects")).toMatchObject({
       active: app.opener, retainedSheet: exitingSheet,
     });
-    expect(app.sheet).toBeNull();
+    // The page is usable at once, while the sheet is still going down.
+    expect(app.sheet).toBe(exitingSheet);
     expect(app.doc.activeElement).toBe(app.opener);
     expect(app.opener.hasAttribute("inert")).toBe(false);
     expect(app.doc.body.style.overflow).toBe("");
     app.settle();
+    expect(app.sheet).toBeNull();
+    expect(app.doc.activeElement).toBe(app.opener);
   });
   it("does not capture a sheet control when activation runs after it receives focus", () => {
     const app = fixture(); app.openBeforePassiveFocus();

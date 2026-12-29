@@ -21,6 +21,7 @@ import Link from "@/components/AppLink";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { UNEMPLOYMENT_BENEFIT_FAQ } from "./faq";
+import "./unemployment-benefit.css";
 
 const formatNumber = (n: number) => Math.round(n).toLocaleString("ko-KR");
 const parseNumber = (s: string) => Number(s.replace(/,/g, "")) || 0;
@@ -128,6 +129,7 @@ export default function UnemploymentBenefitContent() {
       <div className="relative">
        <NumberInput id="ms-unemployment-benefit-field-0"
         type="text"
+        manwonTo={100_000_000}
         value={Number(monthlyWage).toLocaleString("ko-KR")}
         onChange={(e) =>
          setMonthlyWage(String(parseNumber(e.target.value)))
@@ -236,10 +238,10 @@ export default function UnemploymentBenefitContent() {
         {formatNumber(result.dailyBenefit)}원
        </p>
        {result.isUpperLimit && (
-        <p className="text-xs text-orange-500 mt-1">상한액 적용</p>
+        <p className="text-xs unemployment-orange-500 mt-1">상한액 적용</p>
        )}
        {result.isLowerLimit && (
-        <p className="text-xs text-blue-500 mt-1">하한액 적용</p>
+        <p className="text-xs unemployment-blue-500 mt-1">하한액 적용</p>
        )}
       </div>
       <div className="bg-background rounded-xl p-4 text-center border border-border">
@@ -259,7 +261,7 @@ export default function UnemploymentBenefitContent() {
       </div>
      </div>
 
-     <div className="bg-background/70 rounded-xl p-4 text-sm text-muted-foreground">
+     <div className="unemployment-background-70 rounded-xl p-4 text-sm text-muted-foreground">
       <p className="flex items-start gap-2">
        <Info className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
        2027년 이직자 기준: 하한액은 최저시급(10,700원)의 80% × 1일 소정근로시간으로
@@ -314,7 +316,7 @@ export default function UnemploymentBenefitContent() {
    {/* 자진 퇴사 예외 */}
    <section className="bg-card rounded-2xl border border-border p-6 mb-6">
     <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-     <AlertCircle className="w-5 h-5 text-orange-500" />
+     <AlertCircle className="w-5 h-5 unemployment-orange-500" />
      자진 퇴사도 받을 수 있는 예외 조건
     </h2>
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -332,7 +334,7 @@ export default function UnemploymentBenefitContent() {
        key={item}
        className="flex items-center gap-2 p-3 bg-orange-50 dark:bg-orange-950/20 rounded-xl text-sm border border-orange-200 dark:border-orange-900/30"
       >
-       <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0" />
+       <CheckCircle2 className="w-4 h-4 unemployment-orange-500 shrink-0" />
        {item}
       </div>
      ))}

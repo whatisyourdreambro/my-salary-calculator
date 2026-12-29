@@ -124,6 +124,7 @@ export default function MedicalTaxCreditClient() {
           </label>
           <NumberInput
             id="mtc-salary"
+            manwonTo={1_000_000_000}
             type="number"
             value={salary}
             onChange={(e) => setSalary(toAmount(e.target.value))}
@@ -150,6 +151,7 @@ export default function MedicalTaxCreditClient() {
             </label>
             <NumberInput
               id="mtc-general"
+              manwonTo={100_000_000}
               type="number"
               value={generalMed}
               onChange={(e) => setGeneralMed(toAmount(e.target.value))}
@@ -171,6 +173,7 @@ export default function MedicalTaxCreditClient() {
             </label>
             <NumberInput
               id="mtc-special"
+              manwonTo={100_000_000}
               type="number"
               value={specialMed}
               onChange={(e) => setSpecialMed(toAmount(e.target.value))}
@@ -191,6 +194,7 @@ export default function MedicalTaxCreditClient() {
             </label>
             <NumberInput
               id="mtc-premature"
+              manwonTo={100_000_000}
               type="number"
               value={prematureMed}
               onChange={(e) => setPrematureMed(toAmount(e.target.value))}
@@ -207,6 +211,7 @@ export default function MedicalTaxCreditClient() {
             </label>
             <NumberInput
               id="mtc-fertility"
+              manwonTo={100_000_000}
               type="number"
               value={fertilityMed}
               onChange={(e) => setFertilityMed(toAmount(e.target.value))}
@@ -228,6 +233,7 @@ export default function MedicalTaxCreditClient() {
           </label>
           <NumberInput
             id="mtc-insurance"
+            manwonTo={100_000_000}
             type="number"
             value={insurance}
             onChange={(e) => setInsurance(toAmount(e.target.value))}

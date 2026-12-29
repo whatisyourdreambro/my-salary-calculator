@@ -5,7 +5,7 @@ import Link from "@/components/AppLink";
 import { ArrowRight } from "lucide-react";
 import YearEndTaxCalculator from "@/components/YearEndTaxCalculator";
 import RelatedCalculators from "@/components/RelatedCalculators";
-import YearEndTaxCluster from "@/components/YearEndTaxCluster";
+import YearEndTaxClusterView from "@/components/YearEndTaxClusterView";
 import YearEndDatedFaq from "@/components/YearEndDatedFaq";
 import JsonLd from "@/components/JsonLd";
 import ShareSection from "@/components/ShareSection";
@@ -119,7 +119,7 @@ export default function YearEndTaxPage() {
  연말정산 환급금<br />
  <span className="text-primary">미리 계산해보세요</span>
  </h1>
- <YearEndTaxCluster />
+ <YearEndTaxClusterView current="/year-end-tax" />
  <p className="text-lg max-sm:tracking-[-0.015em] sm:text-xl text-faint-blue leading-relaxed font-medium">
  2026년 귀속 연말정산, 예상 환급금을 미리 계산하고{" "}<br className="hidden sm:block" />
  절세 전략을 세워보세요.

@@ -1,0 +1,19 @@
+/* fun/tetris: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.tetris-22d3ee { @apply bg-[#22d3ee]; }
+.tetris-facc15 { @apply bg-[#facc15]; }
+.tetris-a855f7 { @apply bg-[#a855f7]; }
+.tetris-22c55e { @apply bg-[#22c55e]; }
+.tetris-ef4444 { @apply bg-[#ef4444]; }
+.tetris-3b82f6 { @apply bg-[#3b82f6]; }
+.tetris-f97316 { @apply bg-[#f97316]; }
+.tetris-slate-950 { @apply bg-slate-950; }
+.tetris-bg-gradient-to-b { @apply bg-gradient-to-b via-blue-500/5 to-transparent; }
+.tetris-slate-800-50 { @apply bg-slate-800/50 border-canvas/50; }
+.tetris-slate-300 { @apply text-slate-300; }
+.tetris-slate-800-50-2 { @apply bg-slate-800/50 text-slate-300; }
+.tetris-duration-75 { @apply duration-75; }
+.tetris-brightness-90 { @apply brightness-90; }
+.tetris-slate-950-80 { @apply bg-slate-950/80; }
+.tetris-slate-200 { @apply text-slate-200; }
+.tetris-border-primary { @apply active:border-primary active:bg-primary/40; }
+.tetris-slate-200-2 { @apply text-slate-200 active:bg-white/10; }

@@ -21,9 +21,10 @@ const LABELS = {
     'src/components/calculators/LoanCalculator.tsx': ['상환 방식', 'loan-input-error'],
     'src/components/calculators/DepositCalculator.tsx': ['저축 방식', '과세 구분', 'deposit-input-error'],
     'src/components/PrivateFeedback.tsx': ['헷갈려요', '가장 가까운 이유 하나를 골라 주세요'],
-    'src/components/header/HeaderSearch.tsx': ['검색 열기', '사이트 검색', '회사·계산기·가이드 검색', '검색 결과가 없습니다. 다른 키워드로 검색해 보세요.', 'site-search-results'],
+    'src/components/header/HeaderSearch.tsx': ['검색 열기', '사이트 검색', '회사·계산기·가이드 검색'],
+    'src/components/header/SearchBody.tsx': ['검색 결과가 없습니다. 다른 키워드로 검색해 보세요.', 'site-search-results'],
     'src/components/Header.tsx': ['메뉴 열기', '모바일 메뉴', '메뉴 닫기'],
-    'src/app/fun/salary-battle/SalaryBattleClient.tsx': ['FIGHT!'],
+    'src/app/fun/salary-battle/SalaryBattleClient.tsx': ['대결 시작'],
     'src/components/BoxingGame.tsx': ['연봉 비교 게임', '애니메이션 건너뛰고 결과 보기', '게임이 끝났습니다.', '재미용 게임 결과이며 실제 보상 비교 결과와 별개입니다.'],
     'src/app/contact/ContactForm.tsx': ['운영자에게 비공개로 보내기', 'inquiry-page', 'inquiry-body', '접수 확인'],
     'src/app/company/simulator/page.tsx': ['ms-simulator-field-2', '소득세 90% 감면·연 200만원 한도'],
@@ -34,7 +35,7 @@ const LABELS = {
       '연금저축 납입액', 'IRP·퇴직연금 본인 납입액', '조정할 연금계좌', '일반·특례 기부금 공제대상액'],
   },
   'scripts/qa-focus-input.mjs': {
-    'src/app/fire-calculator/page.tsx': ['시뮬레이션 시작', '다음 단계', '이벤트 추가'],
+    'src/app/fire-calculator/Client.tsx': ['시뮬레이션 시작', '다음 단계', '이벤트 추가'],
     'src/app/calc/bonus-home-plan/Client.tsx': ['가정 바꾸기'],
   },
   'scripts/qa-pages-navigation.mjs': {

@@ -5,6 +5,8 @@ import Link from "@/components/AppLink";
 import { HomeTopAd, InArticleAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import JsonLd from "@/components/JsonLd";
+import LateScenes from "@/components/motion/LateScenes";
+import PenText from "@/components/PenText";
 import ShareSection from "@/components/ShareSection";
 import { autoBreadcrumbLd, faqLd } from "@/lib/structuredData";
 import { buildPageMetadata } from "@/lib/seo";
@@ -103,7 +105,7 @@ export default function TipsPage() {
  ]}
  />
  {/* Hero */}
- <div className="max-w-4xl mx-auto text-center mb-16 pb-12 border-b border-canvas">
+ <div data-ms-enter="each" className="max-w-4xl mx-auto text-center mb-16 pb-12 border-b border-canvas">
  <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary text-sm font-bold rounded-sm mb-6 uppercase tracking-widest">
  <BookOpen size={16} /> 직장인 필수 금융 지식
  </div>
@@ -143,7 +145,7 @@ export default function TipsPage() {
  {section.items.map((item, ii) => (
  <div key={ii} className="p-6 rounded-xl border border-canvas bg-white hover:border-primary/30 hover:shadow-sm transition-all">
  <h3 className="font-bold text-navy text-base mb-2 leading-snug">{item.title}</h3>
- <p className="text-muted-blue text-sm leading-relaxed">{item.desc}</p>
+ <p className="ms-pens text-muted-blue text-sm leading-relaxed"><PenText scene="" max={2}>{item.desc}</PenText></p>
  </div>
  ))}
  </div>
@@ -171,6 +173,7 @@ export default function TipsPage() {
  <MultiplexAd />
  </div>
    <TopicNextSteps path="/tips" />
+ <LateScenes />
  </main>
  );
 }

@@ -11,6 +11,7 @@ import { GUIDE_CONTENT_REVISED_PAY_STATS } from "@/lib/guideContentRevisions.pay
 import { guideSupplements } from "@/lib/guides/supplements";
 import { koGuideCards } from "@/lib/guidesData";
 import { fitPhoneTables } from "@/lib/phoneTables";
+import { readingMarks } from "@/lib/readingMarks";
 import GuideBelow from "@/app/guides/@below/[slug]/page";
 
 /** 항목 하나의 상한 (2026-12-25 최대 nurse-salary) */
@@ -51,8 +52,8 @@ describe("가이드 보강 — 쪽마다 자기 항목만", () => {
         continue;
       }
       expect(html.startsWith('<div><section data-msy-module="guide-supplement" aria-label="추가로 확인할 내용"'), slug).toBe(true);
-      // 표에 다는 휴대폰용 클래스(phoneTables)만 다르다
-      expect(html.endsWith(`>${fitPhoneTables(item, 32)}</div></section></div>`), slug).toBe(true);
+      // 표에 다는 휴대폰용 클래스(phoneTables)와 형광펜·막대 표시(readingMarks)만 다르다 — 글자는 그대로다(readingMarks.test.ts)
+      expect(html.endsWith(`>${readingMarks(fitPhoneTables(item, 32))}</div></section></div>`), slug).toBe(true);
     }
     expect(empty).toBeGreaterThan(100);
   }, 20_000);

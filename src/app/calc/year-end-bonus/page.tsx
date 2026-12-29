@@ -101,9 +101,12 @@ export default function YearEndBonusPage() {
       <main className="min-h-screen pb-32 pt-24 px-4 font-sans bg-canvas dark:bg-canvas-950">
         <div className="max-w-3xl mx-auto">
           {/* Hero */}
-          <header className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
-              <Sparkles size={12} /> {CURRENT_RATES_YEAR} 기본세율 · 간이 추정
+          <header data-ms-enter="each" className="text-center mb-10">
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
+                <Sparkles size={12} /> {CURRENT_RATES_YEAR} 기본세율 · 간이 추정
+              </div>
+              <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               성과급 세금 계산기
@@ -111,7 +114,6 @@ export default function YearEndBonusPage() {
             <p className="text-lg font-medium text-muted-blue dark:text-canvas-300">
               가상 연봉·성과급 조합으로 <strong className="text-electric">예상 세후 금액 비교</strong>
             </p>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
           </header>
 
           {/* Client Calculator */}

@@ -1,9 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
-import { motion, AnimatePresence } from "framer-motion";
-import { RefreshCw, Target, TrendingUp } from "lucide-react";
+import { ArrowLeft, RefreshCw, Target, TrendingUp } from "lucide-react";
+import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
+import Mark from "@/components/play/Mark";
+import Trail from "@/components/play/Trail";
+import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
 const questions = [
@@ -60,17 +64,23 @@ const MBTI_RESULTS: Record<string, { title: string; desc: string; strategy: stri
  ISFP: { title: "대체 자산 투자자", desc: "전통적 자산을 넘어 아름다움과 희소성에 투자합니다.", strategy: "아트, 명품 등 실물 기반 자산" },
 };
 
+/** 글자마다 무엇을 고른 것인지 — 질문의 답을 줄인 말 */
+const LETTERS: Record<string, string> = { E: "교류", I: "혼자 분석", S: "실적·숫자", N: "성장·흐름", T: "논리", F: "가치관", J: "계획", P: "유연함" };
+
 export default function FinancialMBTIPage() {
  const [step, setStep] = useState(0);
  const activeStepRef = useRef(0);
  const [answers, setAnswers] = useState<Record<string, string>>({});
  const [result, setResult] = useState<string | null>(null);
 
+ const [back, setBack] = useState(false);
+
  const handleAnswer = (axis: string, value: string) => {
   if (step !== activeStepRef.current || step >= questions.length) return;
   activeStepRef.current = step + 1;
  const newAnswers = { ...answers, [axis]: value };
  setAnswers(newAnswers);
+ setBack(false);
  if (step < questions.length - 1) {
  setStep(step + 1);
  } else {
@@ -83,10 +93,18 @@ export default function FinancialMBTIPage() {
  }
  };
 
+ // 잘못 눌렀을 때 — 앞 질문으로 돌아가면 고른 답이 표시되어 있다
+ const goBack = () => {
+  activeStepRef.current = step - 1;
+ setBack(true);
+ setStep(step - 1);
+ };
+
  const reset = () => {
   activeStepRef.current = 0;
  setStep(0);
  setAnswers({});
+ setBack(true);
  setResult(null);
  };
 
@@ -105,29 +123,14 @@ export default function FinancialMBTIPage() {
  </div>
 
  <div className="max-w-3xl mx-auto relative min-h-[500px]">
- <AnimatePresence mode="wait" initial={false}>
  {!result ? (
- <motion.div
- key={"question-" + step}
- initial={{ opacity: 0, y: 15 }}
- animate={{ opacity: 1, y: 0 }}
- exit={{ opacity: 0, y: -15 }}
- className="duotone-card p-8 sm:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
- >
- <div className="flex justify-between items-center mb-10">
- <span className="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-sm uppercase tracking-widest">
- STEP {step + 1} / {questions.length}
- </span>
- <div className="w-32 h-1.5 bg-canvas-dark rounded-full overflow-hidden">
- <motion.div
- className="h-full bg-primary"
- initial={{ width: 0 }}
- animate={{ width: ((step + 1) / questions.length * 100) + "%" }}
- />
- </div>
- </div>
+ // 처음 여는 질문은 움직이지 않는다(글이 바로 보인다)
+ <div key={"question-" + step} className={`duotone-card p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-10 ${back ? styles.prev : step ? styles.next : ""}`}>
+ <KeepPlace on={back || step > 0} />
+ <p className="mb-2 text-sm font-bold text-primary">질문 {step + 1} / {questions.length}</p>
+ <Trail step={step} total={questions.length} />
 
- <h2 className="text-2xl font-bold text-navy mb-10">
+ <h2 className="mb-7 mt-8 min-h-16 break-keep text-2xl font-bold leading-8 text-navy">
  {questions[step].question}
  </h2>
 
@@ -135,38 +138,49 @@ export default function FinancialMBTIPage() {
  {questions[step].answers.map((answer, idx) => (
  <button
  key={idx}
+ type="button"
+ aria-pressed={answers[questions[step].axis] === answer.value}
  onClick={() => handleAnswer(questions[step].axis, answer.value)}
- className="w-full text-left p-5 rounded-xl border border-canvas bg-white hover:border-primary hover:bg-canvas font-medium text-muted-blue transition-all"
+ className={styles.choice}
+ style={{ "--i": idx } as CSSProperties}
  >
  {answer.text}
+ <Mark />
  </button>
  ))}
  </div>
- </motion.div>
- ) : (
- <motion.div
- key="result"
- initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
- animate={{ opacity: 1, scale: 1 }}
- className="space-y-6"
- >
- <div className="duotone-card p-10 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] border-t-4 border-t-primary">
- <div className="inline-block px-4 py-1.5 bg-canvas-dark text-muted-blue text-sm font-bold tracking-widest uppercase mb-4 rounded-sm">
- {result} TYPE
+ {step > 0 && (
+ <button type="button" onClick={goBack} className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-muted-blue">
+ <ArrowLeft aria-hidden size={16} /> 앞 질문으로
+ </button>
+ )}
  </div>
- <h2 className="text-3xl font-black mb-4 text-primary">{resultData?.title}</h2>
- <p className="text-muted-blue text-lg mb-8 font-medium">{resultData?.desc}</p>
- <div className="bg-canvas rounded-xl p-6 text-left border border-canvas ">
- <p className="text-xs font-bold text-faint-blue mb-2 uppercase tracking-widest">캐릭터의 관심 분야 예시 (투자 권유 아님)</p>
+ ) : (
+ // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 결과 카드만 움직인다
+ <div key="result" className="space-y-6">
+ <KeepPlace on />
+ <div className={`duotone-card relative border-t-4 border-t-primary px-6 py-5 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] ${styles.reveal}`}>
+ <p className="mb-2 text-sm font-bold text-muted-blue">나의 투자 성향</p>
+ <p className="relative mx-auto mb-4 grid max-w-xs grid-cols-4 gap-2" aria-label={`${result} 유형`}>
+ {Array.from(result, (letter, i) => (
+ <span key={i} aria-hidden="true" className={`rounded-xl bg-primary py-2 text-white ${styles.tile}`} style={{ "--i": i } as CSSProperties}>
+ <span className="block text-3xl font-black leading-10">{letter}</span>
+ <span className="block text-xs font-semibold">{LETTERS[letter]}</span>
+ </span>
+ ))}
+ <Cheer after={820} />
+ </p>
+ <h2 className="text-3xl font-black mb-1 text-primary">{resultData?.title}</h2>
+ <p className="text-muted-blue text-lg mb-4 font-medium break-keep">{resultData?.desc}</p>
+ <div className="bg-canvas rounded-xl p-4 text-left border border-canvas ">
+ <p className="text-xs font-bold text-faint-blue mb-2">캐릭터의 관심 분야 예시 (투자 권유 아님)</p>
  <p className="font-bold text-navy ">{resultData?.strategy}</p>
  </div>
  </div>
 
- <div className="flex gap-3">
- <button onClick={reset} className="toss-button-secondary flex-1 rounded-sm border-none shadow-sm">
- <RefreshCw size={18} /> Re-test
+ <button type="button" onClick={reset} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-canvas-200 bg-white font-bold text-navy transition-colors hover:border-primary">
+ <RefreshCw aria-hidden size={18} /> 다시 해 보기
  </button>
- </div>
 
  {/* 다음 콘텐츠 유도: MBTI 연봉 분석 */}
  <Link
@@ -185,9 +199,8 @@ export default function FinancialMBTIPage() {
  결과·공유 아래 배치 (운영자 일괄 승인 2026-08-23) */}
  <InArticleAd />
 
- </motion.div>
+ </div>
  )}
- </AnimatePresence>
  </div>
  </main>
  );

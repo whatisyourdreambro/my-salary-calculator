@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { BONUS_CALCS, BONUS_NEWS_2026 } from "@/data/bonusCalcHub";
-import { CALC_NEWS_NOTES } from "@/components/CalcNewsNote";
+import { CALC_NEWS_NOTES } from "@/components/calc-after/all";
 
 const read = (p: string) => readFileSync(p, "utf-8").replace(/\r\n/g, "\n");
 
@@ -53,8 +53,8 @@ describe("계산기 소식 요약", () => {
 describe("연말 성과급·추석 상여 문구", () => {
   it("4대보험이 들어간 합계를 세금이라 부르지 않는다", () => {
     const tax = read("src/app/calc/year-end-bonus-tax/Client.tsx");
-    expect(tax).not.toContain("세금 -{fmt(result.total");
-    expect(tax.match(/공제 -\{fmt\(result\.total[AB]\)\}원/g)).toHaveLength(2);
+    expect(tax).not.toMatch(/세금 [-−]/);
+    expect(tax).toContain("`공제 −${fmt(cost)}원 (${rate.toFixed(1)}%)`"); // 두 방법이 같은 줄을 쓴다
     expect(read("src/app/calc/year-end-bonus/Client.tsx")).not.toMatch(/원 차감|실효세율/);
   });
 

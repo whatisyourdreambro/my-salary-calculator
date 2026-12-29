@@ -50,14 +50,14 @@ describe("simple-calc-b05a-F01 입력 범위 안내 — 조사·상한 표기", 
     expect(checked).toBeGreaterThan(20);
   });
 
-  it("예: 무급 처리 일수 32 · 현재 월 통근비 1조 초과 · 전체 만기 빈칸", () => {
+  it("예: 무급·결근한 날 32 · 현재 월 통근비 1조 초과 · 전체 만기 빈칸", () => {
     const byslug = (slug: string) => expandedFinanceCalculators.find((c) => c.slug === slug)!;
     const run = (slug: string, over: Record<string, number>) => {
       const c = byslug(slug);
       return c.compute({ ...Object.fromEntries(c.fields.map((f) => [f.name, f.defaultValue])), ...over });
     };
     const field = (slug: string, label: string) => byslug(slug).fields.find((f) => f.label === label)!.name;
-    expect(run("unpaid-leave-budget", { [field("unpaid-leave-budget", "무급 처리 일수")]: 32 }).note).toBe("무급 처리 일수는 0~31일 범위로 입력하세요.");
+    expect(run("unpaid-leave-budget", { [field("unpaid-leave-budget", "무급·결근한 날")]: 32 }).note).toBe("무급·결근한 날은 0~31일 범위로 입력하세요.");
     expect(run("commute-adjusted-offer", { [field("commute-adjusted-offer", "현재 월 통근비")]: 1e12 + 1 }).note).toBe("현재 월 통근비는 0~1조원 범위로 입력하세요.");
     expect(run("loan-balance-after-payments", { [field("loan-balance-after-payments", "전체 만기")]: 0 }).note).toBe("전체 만기는 1~600개월 범위로 입력하세요.");
   });

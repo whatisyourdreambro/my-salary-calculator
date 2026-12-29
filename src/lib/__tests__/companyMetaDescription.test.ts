@@ -280,8 +280,12 @@ const withFixtureBasisNote = (html: string) =>
     .replace("사업부문·성별을 합쳐서 1인평균급여액을 회사 측이 계산한 값", "사업부문·성별로 공시된 1인평균급여액을 인원 가중 평균한 값")
     .replace("1인평균급여액을 회사 측이 계산한 값", "1인평균급여액을 인원 가중 평균한 값")
     .replace("1인평균급여액을 회사 측이 계산(", "1인평균급여액을 인원 가중 평균(");
-const renderCard = (c: CompanyProfile) =>
-  withFixtureBasisNote(renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: c })));
+/** 공시 카드의 HTML. 처음 볼 때 금액이 한 번 올라간다는 표시(data-ms-count, 2026-12-26)는 글자·높이와 무관해 빼고 견준다 */
+const renderCard = (c: CompanyProfile) => {
+  const html = withFixtureBasisNote(renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: c })));
+  expect(html.match(/ data-ms-count=""/g) ?? []).toHaveLength(c.disclosed ? 1 : 0);
+  return html.replace(' data-ms-count=""', "");
+};
 
 /** CM-04(2026-09-29) 의도된 공시 카드 변경 — 지주회사 본사 공시의 note 문구(같은 폭 교체)만.
  *  2026-10-30 A8: HD한국조선해양(중간지주 본사 1,543명) 추가. */

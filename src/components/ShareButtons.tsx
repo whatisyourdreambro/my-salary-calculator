@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { Link as LinkIcon, Facebook, Instagram, Share2, Send, AtSign, Users, MoreHorizontal } from "lucide-react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { Check, Link as LinkIcon, Facebook, Instagram, Share2, Send, AtSign, Users, MoreHorizontal } from "lucide-react";
 import { trackShare, trackShareOutcome, trackEvent } from "@/lib/analytics";
 import { SHARE_CHANNELS, channelLabel, openShareWindow, tryKakaoFeedShare, type ShareChannelId } from "@/lib/shareChannels";
 import { registerPrimary } from "@/lib/shareRegistry";
 import { useSharePageContext } from "@/hooks/useSharePageContext";
 import { resolvePublicShare, resolveResultShareTarget, type ShareMode } from "@/lib/sharePolicy";
 import { createShareRequestGuard, sendShare } from "@/lib/shareTransport";
+import { lateStyles } from "@/lib/lateStyles";
 
 export interface ShareButtonsProps {
   url?: string;
@@ -111,10 +112,15 @@ export default function ShareButtons({
   const [expanded, setExpanded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [canWebShare, setCanWebShare] = useState(false);
+  /** 방금 복사한 채널 — 그 단추의 그림이 1.6초 동안 체크로 바뀐다 */
+  const [copied, setCopied] = useState<ShareChannelId | null>(null);
+  /** 알림 말풍선이 뜰 자리 — 누른 단추의 왼쪽(px)과, 줄의 위·아래 어느 쪽 */
+  const [note, setNote] = useState({ at: 0, side: "" });
   const guard = useRef(createShareRequestGuard());
   const inFlight = useRef(false);
   const latest = useRef("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const tickTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const shouldRegister = register ?? variant === "row";
   const page = context ? resolvePublicShare(context, shareMode === "page" ? { url, title, description, imageUrl, locale: explicitLocale } : { locale: explicitLocale }) : null;
   const locale = page?.locale ?? explicitLocale ?? (/^\/en(?:\/|$)/.test(pathname) ? "en" : "ko");
@@ -133,12 +139,12 @@ export default function ShareButtons({
   useEffect(() => {
     setCanWebShare(typeof navigator.share === "function");
     const requestGuard = guard.current;
-    return () => { requestGuard.invalidate(); clearTimeout(timer.current); };
+    return () => { requestGuard.invalidate(); clearTimeout(timer.current); clearTimeout(tickTimer.current); };
   }, []);
   useEffect(() => {
     guard.current.invalidate();
     inFlight.current = false;
-    setBusy(false); setManual(null); setToast(null); setExpanded(false);
+    setBusy(false); setManual(null); setToast(null); setExpanded(false); setCopied(null);
   }, [identity]);
   useEffect(() => {
     if (shouldRegister && context) return registerPrimary(pathname);
@@ -149,6 +155,17 @@ export default function ShareButtons({
     setToast(message);
     timer.current = setTimeout(() => setToast(null), 3500);
   }
+
+  /** 말풍선은 누른 단추 바로 위에 뜬다. 거기에 광고가 있으면 아래에, 아래도 광고면 단추 줄 위에 겹쳐 — 광고는 가리지 않는다 */
+  const place = (event: MouseEvent<HTMLDivElement>) => {
+    const button = event.target instanceof Element && event.target.closest("button");
+    if (!button) return;
+    lateStyles();
+    const row = event.currentTarget.getBoundingClientRect();
+    const ads = Array.from(document.querySelectorAll(".ad-container,.google-auto-placed,ins,iframe,[data-affiliate-offer],.coupang-banner-wrapper"), (ad) => ad.getBoundingClientRect());
+    const free = (top: number) => !ads.some((ad) => ad.height > 0 && ad.bottom > top && ad.top < top + 80 && ad.right > row.left && ad.left < row.right);
+    setNote({ at: Math.max(0, button.getBoundingClientRect().left - row.left), side: free(row.top - 80) ? "" : free(row.bottom) ? "below" : "over" });
+  };
 
   async function handleShare(channel: ShareChannelId) {
     if (!payload || !context || inFlight.current) return;
@@ -179,8 +196,12 @@ export default function ShareButtons({
       });
       if (!isCurrent() || result.outcome === "discarded") return;
       trackShareOutcome(channel, contentType, result.outcome, pathname, shareMode, result.errorKind);
-      if (result.outcome === "clipboard_success") showToast(shareMode === "result" ? (en ? "Result text and link copied." : "결과 문구와 링크가 복사됐어요.") : channel === "instagram" ? (en ? "Link copied. Paste it in Instagram." : "링크를 복사했습니다. 인스타그램에 붙여 넣으세요.") : channel === "kakao" ? (en ? "Link copied. Paste it in KakaoTalk." : "링크를 복사했습니다. 카카오톡에 붙여 넣으세요.") : (en ? "Link copied." : "링크가 복사됐어요."));
-      else if (result.outcome === "aborted") showToast(en ? "Sharing was cancelled or no target was available." : "공유를 취소했거나 사용할 공유 앱이 없습니다.");
+      if (result.outcome === "clipboard_success") {
+        setCopied(channel);
+        clearTimeout(tickTimer.current);
+        tickTimer.current = setTimeout(() => setCopied(null), 1600);
+        showToast(shareMode === "result" ? (en ? "Result text and link copied." : "결과 문구와 링크가 복사됐어요.") : channel === "instagram" ? (en ? "Link copied. Paste it in Instagram." : "링크를 복사했습니다. 인스타그램에 붙여 넣으세요.") : channel === "kakao" ? (en ? "Link copied. Paste it in KakaoTalk." : "링크를 복사했습니다. 카카오톡에 붙여 넣으세요.") : (en ? "Link copied." : "링크가 복사됐어요."));
+      } else if (result.outcome === "aborted") showToast(en ? "Sharing was cancelled or no target was available." : "공유를 취소했거나 사용할 공유 앱이 없습니다.");
       else if (result.outcome === "native_handoff") showToast(en ? "Handed to your device's share dialog." : "기기의 공유 기능으로 전달했습니다.");
       else if (result.outcome === "sdk_requested" || result.outcome === "intent_requested") showToast(en ? "Share window requested. Complete it in the other app." : "공유 창을 요청했습니다. 해당 앱에서 마무리해 주세요.");
       else if (result.outcome === "error") showToast(en ? "Sharing was unavailable. You can copy the link below." : "공유를 실행하지 못했습니다. 아래 링크를 직접 복사할 수 있어요.");
@@ -203,28 +224,31 @@ export default function ShareButtons({
     if (!pending || variant === "floating" || (shareMode === "result" && !resultKey)) return null;
     return <ShareButtonsReserve variant={variant} className={className} en={en} />;
   }
+  // 알림은 누른 단추 바로 위에 말풍선으로 뜬다 — 종전에는 줄이 하나 생겨 아래 글과 광고를 밀었다(2026-12-27).
+  // 떠 있는 공유 막대는 화면 맨 아래라 막대 안에 그대로 적는다.
   const status = <>
-    {toast && <p role="status" aria-live="polite" className="mt-3 text-sm text-slate-700 dark:text-slate-200">{toast}</p>}
+    {toast && <p key={toast} role="status" aria-live="polite" data-side={note.side || undefined} className={variant === "floating" ? "mt-3 text-sm text-slate-700 dark:text-slate-200" : "ms-note absolute z-20 rounded-xl bg-card px-3 py-2 text-sm text-foreground shadow-lg"} style={{ "--at": `${note.at}px` } as CSSProperties}>{toast}</p>}
     {manual && <div className="mt-3 w-full rounded-xl border border-slate-300 p-3 dark:border-slate-600">
       <label htmlFor={`${panelId}-copy`} className="block text-sm font-semibold mb-2">{en ? "Select and copy the content below" : "아래 내용을 선택해 직접 복사하세요"}</label>
       <textarea id={`${panelId}-copy`} readOnly value={manual} onFocus={(event) => event.currentTarget.select()} rows={3} className="w-full rounded border border-slate-300 bg-white p-2 text-sm text-slate-900 dark:bg-slate-900 dark:text-white" />
       <button type="button" className="min-h-11 px-3 underline" onClick={() => setManual(null)}>{en ? "Close" : "닫기"}</button>
     </div>}
   </>;
-  if (variant === "compact") return <div className={className}>
-    <button type="button" disabled={busy} onClick={() => void handleShare(canWebShare ? "webshare" : "copy")} aria-label={en ? "Share page link" : "페이지 링크 공유"} title={en ? "Share page link" : "페이지 링크 공유"} className={COMPACT_BUTTON}><Share2 className="w-5 h-5 text-faint-blue" /></button>
+  const tick = (id: ShareChannelId) => <Check data-ms-enter="pop" className={`w-5 h-5 ${id === "copy" ? "text-emerald-600" : id === "kakao" ? "text-[#371D1E]" : "text-white"}`} strokeWidth={3} aria-hidden="true" />;
+  if (variant === "compact") return <div className={className}><div onClickCapture={place} className="relative">
+    <button type="button" disabled={busy} onClick={() => void handleShare(canWebShare ? "webshare" : "copy")} aria-label={en ? "Share page link" : "페이지 링크 공유"} title={en ? "Share page link" : "페이지 링크 공유"} className={COMPACT_BUTTON}>{copied ? tick("copy") : <Share2 className="w-5 h-5 text-faint-blue" />}</button>
     {status}
-  </div>;
+  </div></div>;
   const primary: ShareChannelId[] = primaryShareChannels(variant, en, canWebShare);
   const more = (Object.keys(SHARE_CHANNELS) as ShareChannelId[]).filter((id) => !primary.includes(id) && (id !== "webshare" || canWebShare));
   const label = (id: ShareChannelId) => id === "copy" && shareMode === "result" ? (en ? "Copy result text and link" : "결과 문구·링크 복사") : id === "webshare" && shareMode === "result" && (imageBlob || getShareImage) ? (en ? "Share result image" : "결과 이미지 공유") : channelLabel(id, locale);
-  const button = (id: ShareChannelId) => <button key={id} type="button" disabled={busy} onClick={() => void handleShare(id)} aria-label={label(id)} title={label(id)} className={`${CIRCLE} ${id === "copy" ? "bg-canvas-dark border border-canvas" : ""}`} style={id === "instagram" ? INSTAGRAM_STYLE : { backgroundColor: SHARE_CHANNELS[id].bg }}><ChannelIcon id={id} /></button>;
-  return <div className={className} data-share-root={variant === "floating" ? undefined : shouldRegister ? "primary" : "fallback"} data-share-mode={shareMode}>
+  const button = (id: ShareChannelId) => <button key={id} type="button" disabled={busy} onClick={() => void handleShare(id)} aria-label={label(id)} title={label(id)} className={`${CIRCLE} ${id === "copy" ? "bg-canvas-dark border border-canvas" : ""}`} style={id === "instagram" ? INSTAGRAM_STYLE : { backgroundColor: SHARE_CHANNELS[id].bg }}>{copied === id ? tick(id) : <ChannelIcon id={id} />}</button>;
+  return <div className={className} data-share-root={variant === "floating" ? undefined : shouldRegister ? "primary" : "fallback"} data-share-mode={shareMode}><div onClickCapture={place} className="relative">
     <div className="flex flex-wrap items-center gap-3">
       {primary.map(button)}
       {variant !== "floating" && <button type="button" aria-expanded={expanded} aria-controls={panelId} aria-label={en ? (expanded ? "Hide share options" : "More share options") : (expanded ? "공유 옵션 접기" : "더 많은 공유 옵션")} onClick={() => { if (!expanded) trackEvent("share_expand", { content_type: "page", share_mode: shareMode, event_version: 2 }); setExpanded(!expanded); }} className={`${CIRCLE} border border-canvas bg-canvas-dark`}><MoreHorizontal className="w-5 h-5 text-faint-blue" /></button>}
     </div>
-    {expanded && <div id={panelId} className="flex flex-wrap gap-3 mt-3">{more.map((id) => <div key={id} className="flex flex-col items-center gap-1">{button(id)}<span className="text-xs text-faint-blue">{label(id)}</span></div>)}</div>}
+    {expanded && <div id={panelId} className="flex flex-wrap gap-3 mt-3">{more.map((id, i) => <div key={id} data-ms-enter="pop" style={{ "--ms-i": i / 2 } as CSSProperties} className="flex flex-col items-center gap-1">{button(id)}<span className="text-xs text-faint-blue">{label(id)}</span></div>)}</div>}
     {status}
-  </div>;
+  </div></div>;
 }

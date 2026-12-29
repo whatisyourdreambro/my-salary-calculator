@@ -1,10 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Settings, Lock } from "lucide-react";
-import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/lib/bonusTaxCalc";
+import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok } from "@/lib/bonusTaxCalc";
 import NumberInput from "@/components/NumberInput";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
+import AmountField from "@/components/calc/AmountField";
+import BonusResult from "@/components/calc/BonusResult";
+import TaxAssumptions from "@/components/calc/TaxAssumptions";
 
 // 현대로템 임단협 경영성과금 시나리오 — "월 기본급 × N% + 정액금" 구조.
 // 연 1회, 임단협 타결(통상 연말) 후 지급.
@@ -81,10 +83,10 @@ export default function HyundaiRotemBonusClient() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:grid lg:grid-cols-2 lg:grid-rows-[repeat(3,min-content)_1fr] lg:items-start lg:gap-6 lg:space-y-0">
       <section {...measurement.inputProps} className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <h2 className="text-xl font-black mb-4">1단계 · 시나리오 선택</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
           {SCENARIOS.map((s) => (
             <button
               key={s.id}
@@ -113,7 +115,7 @@ export default function HyundaiRotemBonusClient() {
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
           }`}
         >
-          🎛️ 직접 입력 (커스텀 시나리오)
+          직접 입력 (커스텀 시나리오)
         </button>
         {customMode && (
           <div className="mt-3 space-y-3 p-4 rounded-xl bg-canvas/30">
@@ -146,30 +148,8 @@ export default function HyundaiRotemBonusClient() {
 
       <section {...measurement.inputProps} className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <h2 className="text-xl font-black mb-4">2단계 · 본인 월 기본급</h2>
-        <label className="block">
-          <span className="text-sm font-bold">월 기본급 (만원)</span>
-          <NumberInput
-            allowNegative={false}
-            type="number"
-            value={monthlyBasicManwon}
-            onChange={(e) => setMonthlyBasicManwon(Number(e.target.value) || 0)}
-            step="10"
-            min="0"
-            className="w-full mt-2 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
-          />
-        </label>
-        <div className="mt-3 grid grid-cols-5 gap-2">
-          {[300, 400, 500, 600, 700].map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMonthlyBasicManwon(m)}
-              className="py-1.5 rounded-md border border-canvas-deep text-xs font-bold hover:border-primary/40 transition"
-            >
-              {m}만
-            </button>
-          ))}
-        </div>
+        <AmountField label="월 기본급 (만원)" value={monthlyBasicManwon} onChange={setMonthlyBasicManwon} unit="만원" min={100} max={1000} step={10}
+          chips={[300, 400, 500, 600, 700]} chipText={(m) => `${m}만`} />
         <p className="mt-2 text-xs text-faint">
           세율 추정용 연봉 = <strong>{fmtEok(calc.estimatedAnnualSalary)}</strong>
           {annualOverrideManwon > 0 ? " (직접 입력값)" : " (기본급 × 18 자동 추정)"}
@@ -178,116 +158,36 @@ export default function HyundaiRotemBonusClient() {
         </p>
       </section>
 
-      <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
-        <button
-          type="button"
-          onClick={() => setShowAdvanced(!showAdvanced)}
-          aria-expanded={showAdvanced}
-          className="flex items-center gap-2 font-bold text-base"
-        >
-          <Settings className="w-4 h-4" />
-          세금 계산 가정 조정 {showAdvanced ? "▲" : "▼"}
-        </button>
-        {showAdvanced && (
-          <div {...measurement.inputProps} className="mt-4 space-y-4">
-            <div>
-              <label htmlFor="ms-hyundai-rotem-bonus-credit" className="block text-sm font-bold mb-2">
-                추가 세액공제: <span className="text-primary">{creditRate}%</span>
-              </label>
-              <input id="ms-hyundai-rotem-bonus-credit"
-                type="range"
-                min={0}
-                max={50}
-                step={5}
-                value={creditRate}
-                onChange={(e) => setCreditRate(Number(e.target.value))}
-                className="w-full accent-primary"
-              />
-            </div>
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={applyInsurance}
-                onChange={(e) => setApplyInsurance(e.target.checked)}
-                className="w-4 h-4 accent-primary"
-              />
-              <span className="font-bold">4대보험 추가 부과 적용</span>
-            </label>
-            <Row label="연봉 직접 입력 (만원)">
-              <NumberInput
-                allowNegative={false}
-                aria-label="연봉 직접 입력 (만원)"
-                type="number"
-                value={annualOverrideManwon}
-                onChange={(e) => setAnnualOverrideManwon(Number(e.target.value) || 0)}
-                step="100"
-                min="0"
-                className="w-40 p-2 rounded border border-canvas-deep tabular-nums"
-              />
-              <span className="text-xs text-faint">0 = 기본급 × 18 자동 추정</span>
-            </Row>
-          </div>
-        )}
-      </section>
-
-      <section ref={measurement.resultRef} className="rounded-2xl border-2 border-primary bg-gradient-to-br from-primary/5 to-primary/10 p-6 sm:p-8">
-        <h2 className="text-xl font-black mb-4 flex items-center gap-2">
-          <Lock className="w-5 h-5 text-primary" />
-          내 성과급 계산 결과
-        </h2>
-
-        <div className="grid sm:grid-cols-3 gap-3 mb-5">
-          <ResultCard
-            label="정률 성과금"
-            value={fmtManwon(calc.percentBonusWon)}
-            sub={`= 월 기본급 ${monthlyBasicManwon}만 × ${customMode ? bonusPctOverride : scenario.bonusPercent}%`}
+      <TaxAssumptions open={showAdvanced} onToggle={() => setShowAdvanced(!showAdvanced)}
+        creditRate={creditRate} onCreditRate={setCreditRate} applyInsurance={applyInsurance} onApplyInsurance={setApplyInsurance}
+        inputProps={measurement.inputProps}>
+        <Row label="연봉 직접 입력 (만원)">
+          <NumberInput
+            allowNegative={false}
+            aria-label="연봉 직접 입력 (만원)"
+            type="number"
+            value={annualOverrideManwon}
+            onChange={(e) => setAnnualOverrideManwon(Number(e.target.value) || 0)}
+            step="100"
+            min="0"
+            className="w-40 p-2 rounded border border-canvas-deep tabular-nums"
           />
-          <ResultCard
-            label="정액 성과금"
-            value={fmtManwon(calc.fixedBonusWon)}
-            sub="임단협 합의 명시 정액"
-          />
-          <ResultCard
-            label="온누리상품권"
-            value={fmtManwon(calc.voucherWon)}
-            sub={calc.voucherWon > 0 ? "2025 타결안 포함분" : "해당 시나리오 없음"}
-          />
-        </div>
+          <span className="text-xs text-faint">0 = 기본급 × 18 자동 추정</span>
+        </Row>
+      </TaxAssumptions>
 
-        <div className="rounded-xl bg-white border border-primary/30 p-5">
-          <p className="text-xs font-bold text-faint mb-1">📊 총 성과급 (세전)</p>
-          <p className="text-3xl sm:text-4xl font-black text-primary tabular-nums">
-            {fmtEok(calc.totalGross)}
-          </p>
-          <p className="text-xs text-faint mt-1">
-            추정 연봉 대비 <strong>{calc.bonusToSalaryRatio.toFixed(0)}%</strong>
-          </p>
-        </div>
-
-        <div className="mt-4 rounded-xl bg-white border border-canvas-deep p-5">
-          <p className="text-xs font-bold text-faint mb-1">💰 세후 실수령</p>
-          <p className="text-2xl sm:text-3xl font-black tabular-nums">
-            {fmtEok(calc.tax.net)}
-          </p>
-          <p className="text-xs text-faint mt-1">
-            세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
-          </p>
-        </div>
-
-        <details className="mt-4 text-xs">
-          <summary className="cursor-pointer font-bold text-faint">
-            🧾 세금 상세 공제 내역
-          </summary>
-          <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <DeductItem label="소득세" value={fmtManwon(calc.tax.incomeTaxDelta)} />
-            <DeductItem label="지방세" value={fmtManwon(calc.tax.localTaxDelta)} />
-            <DeductItem label="국민연금" value={fmtManwon(calc.tax.pensionDelta)} />
-            <DeductItem label="건강+요양" value={fmtManwon(calc.tax.healthDelta)} />
-            <DeductItem label="고용보험" value={fmtManwon(calc.tax.empInsDelta)} />
-          </div>
-        </details>
-      </section>
+      <BonusResult
+        resultRef={measurement.resultRef}
+        gross={calc.totalGross}
+        tax={calc.tax}
+        grossLabel="총 성과급 (세전)"
+        grossNote={<>추정 연봉 대비 <strong>{calc.bonusToSalaryRatio.toFixed(0)}%</strong></>}
+        parts={[
+          { label: "정률 성과금", value: calc.percentBonusWon, note: `= 월 기본급 ${monthlyBasicManwon}만 × ${customMode ? bonusPctOverride : scenario.bonusPercent}%` },
+          { label: "정액 성과금", value: calc.fixedBonusWon, note: "임단협 합의 명시 정액" },
+          { label: "온누리상품권", value: calc.voucherWon, note: calc.voucherWon > 0 ? "2025 타결안 포함분" : "해당 시나리오 없음" },
+        ]}
+      />
     </div>
   );
 }
@@ -297,27 +197,6 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
     <div className="flex items-center gap-2">
       <span className="text-xs font-bold text-faint w-32">{label}</span>
       {children}
-    </div>
-  );
-}
-
-function ResultCard({ label, value, sub }: { label: string; value: string; sub: string }) {
-  return (
-    <div className="rounded-xl bg-white border border-canvas-deep p-4">
-      <p className="text-[10px] font-bold text-faint uppercase tracking-wider mb-1">
-        {label}
-      </p>
-      <p className="text-xl font-black tabular-nums">{value}</p>
-      <p className="text-[10px] text-faint mt-1 leading-relaxed">{sub}</p>
-    </div>
-  );
-}
-
-function DeductItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="text-center p-2 rounded bg-canvas/40">
-      <p className="text-[10px] text-faint font-bold">{label}</p>
-      <p className="font-bold tabular-nums">{value}</p>
     </div>
   );
 }

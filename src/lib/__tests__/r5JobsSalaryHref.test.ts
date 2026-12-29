@@ -115,6 +115,8 @@ describe("R5 JOBS — jobSalaryHref", () => {
   it("직업 페이지 소스의 /salary 링크는 전부 jobSalaryHref 를 거친다", () => {
     const src = readFileSync(resolve(process.cwd(), "src/app/job/[slug]/page.tsx"), "utf8");
     expect(src).not.toMatch(/`\/salary\/\$\{/);
-    expect(src.match(/jobSalaryHref\(/g)?.length).toBe(5);
+    // 2026-12-27: 머리의 단추 하나는 바로 부르고, 경력 계단(CareerSteps)과 막대(PaySlide)에는 함수를 넘긴다 — 두 그림의 주소는 statsPictures.test.ts 가 본다
+    expect(src.match(/jobSalaryHref\(/g)).toHaveLength(1);
+    expect(src.match(/href=\{jobSalaryHref\}/g)).toHaveLength(2);
   });
 });

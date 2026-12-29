@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import styles from "@/components/play/play.module.css";
 import { Trophy, Play, RotateCcw, Users, Sparkles, Gift, Plus, Trash2 } from "lucide-react";
 import { InArticleAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import "./RandomDrawGame.css";
 
 // --- Types ---
 interface Ball {
@@ -54,6 +55,10 @@ const COLORS = [
  "#06b6d4", "#3b82f6", "#6366f1", "#8b5cf6", "#d946ef", "#f43f5e"
 ];
 
+/** 명단 — 엔터나 쉼표로 나눈다 */
+const namesOf = (text: string) => text.split(/[\n,]/).map((name) => name.trim()).filter(Boolean);
+const EXAMPLE = "김철수\n이영희\n박지성\n최민준\n정하늘\n한바다";
+
 const IMPACT_WORDS = ["POW!", "BAM!", "CRASH!", "BOOM!", "OUCH!"];
 
 export default function RandomDrawGame() {
@@ -91,7 +96,7 @@ export default function RandomDrawGame() {
 
  // --- Game Logic ---
  const startGame = () => {
- const names = candidatesText.split("\n").filter(n => n.trim() !== "");
+ const names = namesOf(candidatesText);
  if (names.length === 0) return alert("참가자를 입력해주세요!");
  // 칸을 비우면 Number('') = 0 — 특별상도 없으면 당첨자 없는 레이스가 돌았다(N2-components-11)
  if (!Number.isInteger(winnerCount) || winnerCount < 0 || (winnerCount === 0 && specialPrizes.length === 0)) return alert("당첨자 수를 1명 이상 입력해주세요!");
@@ -144,6 +149,8 @@ export default function RandomDrawGame() {
  shakeRef.current = 0;
 
  setWinners([]);
+ // 긴 입력 화면이 짧은 레이스 판으로 바뀐다 — 판이 보이게, 그리고 아래 광고가 손가락 밑으로 올라오지 않게 먼저 맨 위로 간다
+ window.scrollTo({ top: 0, behavior: "instant" });
  setGameState("racing");
  requestRef.current = requestAnimationFrame(gameLoop);
  };
@@ -438,21 +445,17 @@ export default function RandomDrawGame() {
  <div className="w-full max-w-6xl mx-auto">
  {/* Setup Screen */}
  {gameState === "setup" && (
- <motion.div
- initial={{ opacity: 0, y: 20 }}
- animate={{ opacity: 1, y: 0 }}
- className="bg-card/60 backdrop-blur-xl border border-border rounded-3xl p-8 shadow-2xl relative overflow-hidden"
- >
+ <div className="bg-card/60 backdrop-blur-xl border border-border rounded-3xl p-5 shadow-2xl relative overflow-hidden sm:p-8">
  {/* Background Glow */}
  <div className="absolute -top-20 -left-20 w-64 h-64 bg-primary/30 rounded-full blur-3xl pointer-events-none" />
  <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-primary/30 rounded-full blur-3xl pointer-events-none" />
 
- <div className="text-center mb-10 relative z-10">
- <h2 className="text-5xl font-black text-navy mb-4 tracking-tight">
+ <div className="text-center mb-6 relative z-10">
+ <h2 className="mb-2 text-3xl font-black leading-tight tracking-tight text-navy sm:text-5xl">
  NEON MARBLE RACE
- <span className="block text-lg font-bold text-navy mt-2 tracking-widest opacity-80">GOD MODE EDITION</span>
+ <span className="block text-sm font-bold tracking-widest text-navy">GOD MODE EDITION</span>
  </h2>
- <p className="text-faint-blue text-lg">
+ <p className="text-base text-foreground">
  운명을 건 한판 승부! 참가자를 입력하고 레이스를 시작하세요.
  </p>
  </div>
@@ -461,7 +464,7 @@ export default function RandomDrawGame() {
  {/* Left Column: Inputs */}
  <div className="space-y-6">
  <div>
- <label htmlFor="random-draw-title" className="block text-sm font-bold text-faint-blue mb-2">추첨 제목</label>
+ <label htmlFor="random-draw-title" className="block text-sm font-bold text-foreground mb-2">추첨 제목</label>
  <input
  id="random-draw-title"
  type="text"
@@ -473,33 +476,33 @@ export default function RandomDrawGame() {
  </div>
 
  <div>
- <label htmlFor="random-draw-candidates" className="block text-sm font-bold text-faint-blue mb-2">참가자 명단</label>
+ <label htmlFor="random-draw-candidates" className="block text-sm font-bold text-foreground mb-2">참가자 명단</label>
  <textarea
  id="random-draw-candidates"
  value={candidatesText}
  onChange={(e) => setCandidatesText(e.target.value)}
  placeholder="김철수&#13;&#10;이영희&#13;&#10;박지성&#13;&#10;..."
- className="w-full h-60 bg-card border border-canvas rounded-xl p-4 text-foreground focus:ring-2 focus:ring-primary outline-none resize-none font-sans leading-relaxed"
+ className="w-full h-44 lg:h-60 bg-card border border-canvas rounded-xl p-4 text-foreground focus:ring-2 focus:ring-primary outline-none resize-none font-sans leading-relaxed"
  />
- <div className="flex justify-between text-xs text-faint-blue mt-2 px-1">
- <span>엔터로 구분해주세요</span>
- <span>총 {candidatesText.split("\n").filter(n => n.trim()).length}명</span>
+ <div className="mt-2 flex items-center justify-between gap-2 text-sm text-foreground">
+ <span className="break-keep">한 줄에 한 명씩 <b className="whitespace-nowrap">총 {namesOf(candidatesText).length}명</b></span>
+ <button type="button" onClick={() => setCandidatesText(EXAMPLE)} className="min-h-11 shrink-0 rounded-xl border border-border bg-card px-3 font-bold text-card-foreground transition active:scale-95">예시로 채우기</button>
  </div>
  </div>
  </div>
 
  {/* Right Column: Settings */}
- <div className="space-y-8">
+ <div className="space-y-5">
  {/* Winner Count */}
  <div>
- <label htmlFor="random-draw-winners" className="block text-sm font-bold text-faint-blue mb-2">당첨자 수</label>
+ <label htmlFor="random-draw-winners" className="block text-sm font-bold text-foreground mb-2">당첨자 수</label>
  <div className="flex items-center gap-4 bg-card border border-canvas rounded-xl p-4">
  <Users className="text-faint-blue" />
  <NumberInput
  id="random-draw-winners"
  type="number"
  min="1"
- max={candidatesText.split("\n").filter(n => n.trim()).length || 1}
+ max={namesOf(candidatesText).length || 1}
  allowNegative={false}
  value={winnerCount}
  onChange={(e) => setWinnerCount(Number(e.target.value))}
@@ -510,14 +513,15 @@ export default function RandomDrawGame() {
  </div>
 
  {/* Special Prizes */}
- <div className="bg-white/30 border border-canvas rounded-xl p-5">
- <div className="flex items-center justify-between mb-4">
+ <div className="bg-white/30 border border-canvas rounded-xl p-4">
+ <div className="flex items-center justify-between mb-2">
  <p className="text-sm font-bold text-navy flex items-center gap-2">
  <Gift className="w-4 h-4" /> 특별상 설정
  </p>
  <button
  onClick={addSpecialPrize}
- className="text-xs bg-canvas-dark hover:bg-canvas-deeper text-secondary-foreground px-3 py-1 rounded-lg flex items-center gap-1 transition-colors"
+ type="button"
+ className="flex min-h-11 items-center gap-1 rounded-xl bg-card px-4 text-sm font-bold text-foreground transition active:scale-95"
  >
  <Plus className="w-3 h-3" /> 추가
  </button>
@@ -541,7 +545,7 @@ export default function RandomDrawGame() {
  value={prize.name}
  onChange={(e) => updateSpecialPrize(idx, "name", e.target.value)}
  placeholder="상품명 (예: 치킨)"
- className="min-w-0 flex-1 bg-canvas border border-canvas rounded-lg px-3 py-2 text-navy text-sm outline-none focus:border-primary/50 transition-colors"
+ className="min-w-0 flex-1 bg-canvas border border-canvas rounded-lg px-3 py-2 text-navy text-sm outline-none draw-primary-50 transition-colors"
  />
  <button
  aria-label={`${idx + 1}번째 특별상 삭제`}
@@ -553,7 +557,7 @@ export default function RandomDrawGame() {
  </div>
  ))}
  {specialPrizes.length === 0 && (
- <p className="text-xs text-muted-blue text-center py-2">
+ <p className="text-sm text-foreground text-center py-1">
  특정 등수에게 줄 특별한 선물이 있나요?
  </p>
  )}
@@ -562,30 +566,27 @@ export default function RandomDrawGame() {
 
  <button
  onClick={startGame}
- className="w-full py-5 bg-gradient-to-r from-primary to-primary/80 text-navy font-black text-2xl rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_0_30px_rgba(168,85,247,0.4)] flex items-center justify-center gap-3 group"
+ type="button"
+ className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-primary text-2xl font-black text-white shadow-lg transition hover:bg-primary/90 active:scale-[0.98]"
  >
- <Play className="fill-current group-hover:animate-pulse" /> RACE START
+ <Play aria-hidden className="fill-current" /> 레이스 시작
  </button>
  </div>
  </div>
- </motion.div>
+ </div>
  )}
 
  {/* Game Screen */}
  <div className={`relative ${gameState === "setup" ? "hidden" : "block"}`}>
  {/* Header Overlay */}
  <div className="absolute top-6 left-0 right-0 text-center z-10 pointer-events-none">
- <h1 className="text-5xl font-black text-navy drop-shadow-[0_0_20px_rgba(255,255,255,0.8)] tracking-tight">
+ <h1 className="px-4 text-2xl font-black text-white tracking-tight sm:text-5xl">
  {title || "NEON MARBLE RACE"}
  </h1>
  {gameState === "finished" && (
- <motion.div
- initial={{ scale: 0, rotate: -10 }}
- animate={{ scale: 1, rotate: 0 }}
- className="mt-4 inline-block px-8 py-3 bg-gradient-to-r from-red-600 to-primary/80 text-navy font-black text-xl rounded-full shadow-[0_0_30px_rgba(220,38,38,0.6)]"
- >
+ <p className={`mt-3 inline-block rounded-full bg-red-600 px-6 py-2 text-lg font-black text-white ${styles.face}`}>
  레이스 종료!
- </motion.div>
+ </p>
  )}
  </div>
 
@@ -594,7 +595,7 @@ export default function RandomDrawGame() {
  ref={canvasRef}
  role="img"
  aria-label="구슬 레이스 화면. 순위는 실시간 순위 목록에 나옵니다."
- className="w-full h-[600px] md:h-[800px] bg-[#0a0a0a] rounded-3xl border-4 border-canvas shadow-2xl cursor-crosshair"
+ className="w-full h-[600px] md:h-[800px] draw-0a0a0a rounded-3xl border-4 border-canvas shadow-2xl cursor-crosshair"
  />
 
  {/* Live Leaderboard — 판 높이 안에서만(max-h). 판이 휴대폰·태블릿 폭에서 낮아져 당첨자가 많으면 상자가 판 아래 광고 위로 넘쳤다(pointer-events-none 이라 탭이 광고로 감) */}
@@ -603,21 +604,18 @@ export default function RandomDrawGame() {
  <Trophy className="w-5 h-5" /> 실시간 순위
  </h3>
  <div aria-live="polite" className="space-y-2 max-h-[500px] overflow-hidden">
- <AnimatePresence>
  {winners.map((ball) => {
  const specialPrize = specialPrizes.find(p => p.rank === ball.rank);
  return (
- <motion.div
+ <div
  key={ball.id}
- initial={{ x: 50, opacity: 0 }}
- animate={{ x: 0, opacity: 1 }}
- className={`flex items-center gap-3 rounded-xl p-3 border ${specialPrize
- ? "bg-primary/20 border-primary/50"
+ className={`flex items-center gap-2 rounded-xl border p-2 sm:gap-3 sm:p-3 ${styles.fromRightSide} ${specialPrize
+ ? "bg-primary/20 draw-primary-50-2"
  : "bg-white/5 border-white/5"
  }`}
  >
  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-black shadow-lg ${ball.rank === 1 ? "bg-gradient-to-br from-primary to-primary/80 text-primary-foreground" :
- ball.rank === 2 ? "bg-gradient-to-br from-gray-300 to-gray-500 text-black" :
+ ball.rank === 2 ? "bg-gradient-to-br draw-gray-300 text-black" :
  ball.rank === 3 ? "bg-gradient-to-br from-primary to-primary/80 text-white" :
  "bg-canvas-dark text-secondary-foreground"
  }`}>
@@ -625,21 +623,20 @@ export default function RandomDrawGame() {
  </div>
  <div className="flex-1 min-w-0">
  <div className="flex items-center gap-2">
- <span className="text-white font-bold text-lg truncate">{ball.name}</span>
+ <span className="text-white font-bold text-base sm:text-lg truncate">{ball.name}</span>
  {specialPrize && (
- <span className="text-[10px] font-bold bg-secondary text-secondary-foreground px-1.5 py-0.5 rounded-full animate-pulse">
+ <span className="truncate rounded-full bg-secondary px-1.5 py-0.5 text-xs font-bold text-secondary-foreground">
  {specialPrize.name || "특별상"}
  </span>
  )}
  </div>
  </div>
- {ball.rank === 1 && <Sparkles className="w-4 h-4 text-white ml-auto animate-pulse" />}
- </motion.div>
+ {ball.rank === 1 && <Sparkles aria-hidden className="ml-auto h-4 w-4 shrink-0 text-[#ffc53d]" />}
+ </div>
  );
  })}
- </AnimatePresence>
  {winners.length === 0 && (
- <div className="text-slate-300 text-sm text-center py-8 italic">
+ <div className="draw-slate-300 text-sm text-center py-4">
  {gameState === "finished" ? "당첨자가 없습니다" : "레이스 진행 중"}
  </div>
  )}

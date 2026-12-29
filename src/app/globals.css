@@ -1,7 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
 /* fallback-faces:start
    웹 글꼴이 도착하기 전에 잠깐 보이는 시스템 글꼴(맑은 고딕·Noto Sans CJK KR)을 Pretendard 폭에 맞춘다(2026-12-25).
    폭이 달라 줄 수가 바뀌면 글꼴이 바뀌는 순간 화면 전체가 밀린다(CLS). 웹 글꼴이 도착한 뒤의 배치는 종전과 같다.
@@ -35,7 +34,6 @@
 @font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansKR-Bold"); font-weight: 600 930; size-adjust: 103.2%; ascent-override: 92.3%; descent-override: 23.4%; unicode-range: U+21-2B,U+2D,U+2F,U+3A-40,U+5B-60,U+7B-7E; }
 @font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansKR-Bold"); font-weight: 600 930; size-adjust: 93.9%; ascent-override: 101.4%; descent-override: 25.7%; unicode-range: U+AC00-D7A3; }
 /* fallback-faces:end */
-
 /* MoneySalary foundation: theme tokens, low-specificity defaults, opt-in components.
    Numbered legacy colors and result-image palettes remain explicit. */
 @layer base {
@@ -74,6 +72,13 @@
     --motion-fast: 140ms;
     --motion-normal: 200ms;
     --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    /* The same values live in src/lib/motion/core.ts for element.animate (motionLimits.test.ts compares them). */
+    --motion-spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+    --motion-enter: 520ms;
+    --motion-grow: 760ms;
+    --motion-open: 280ms;
+    --motion-close: 200ms;
+    --motion-rise: 24px;
     --shadow-card: 0 1px 2px hsl(215 40% 12% / 0.035), 0 6px 20px -16px hsl(215 40% 12% / 0.2);
     --shadow-raised: 0 2px 4px hsl(215 40% 12% / 0.04), 0 12px 28px -16px hsl(215 40% 12% / 0.22);
     --chart-1: 223 99% 48%;
@@ -81,7 +86,6 @@
     --chart-3: 158 65% 33%;
     --chart-4: 265 55% 53%;
     --chart-5: 32 85% 42%;
-
     /* Public aliases used by existing inline styles. */
     --color-primary: #0145f2;
     --color-on-primary: #fff;
@@ -102,7 +106,6 @@
     /* Compatibility for the SVG wordmark and older inline styles. */
     --font-pretendard: var(--font-site-sans);
   }
-
   .dark {
     color-scheme: dark;
     --background: 220 12% 7%;
@@ -131,7 +134,6 @@
     --shadow-card: 0 1px 2px hsl(220 60% 3% / 0.16);
     --shadow-raised: 0 10px 28px -14px hsl(220 60% 3% / 0.6);
   }
-
   *, *::before, *::after {
     box-sizing: border-box;
     border-color: hsl(var(--border));
@@ -172,7 +174,6 @@
   :where(a:not([class])) { color: hsl(var(--content-link, var(--link))); text-decoration: underline; text-underline-offset: 0.2em; }
   :where(a:not([class])):hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
-
   /* Native and shared fields use the same light/dark surface as their content. */
   input:where(:not([type="range"], [type="checkbox"], [type="radio"], [type="hidden"], [type="color"], [type="button"], [type="submit"], [type="reset"])), select, textarea {
     color: hsl(var(--card-foreground));
@@ -192,7 +193,6 @@
   /* Match Preflight's element specificity so the semantic color wins. */
   input::placeholder, textarea::placeholder { color: hsl(var(--muted-foreground)); opacity: 1; }
   :where(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: hsl(var(--primary)); }
-
   :where(table) { border-collapse: collapse; }
   :where(th) { padding: 0.875rem 1rem; background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); text-align: start; font-size: 0.8125rem; font-weight: 650; border-bottom: 1px solid hsl(var(--border)); }
   :where(td) { padding: 0.75rem 1rem; color: inherit; font-size: 0.9375rem; border-bottom: 1px solid hsl(var(--border)); }
@@ -202,7 +202,6 @@
      전면 오버레이로 남지 않게 한다. 지원 브라우저는 UA 스타일이 이미 같은 규칙이라 영향 없음. */
   dialog:not([open]) { display: none; }
 }
-
 @layer components {
   /* New contract. Component defaults can be overridden by ordinary utilities. */
   .ms-page, .page-width {
@@ -249,7 +248,6 @@
   }
   .ms-field[aria-invalid="true"], .duotone-input[aria-invalid="true"] { border-color: hsl(var(--destructive)); }
   .ms-field:disabled, .duotone-input:disabled { background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); opacity: 0.7; }
-
   .ms-button, .btn-primary, .btn-secondary, .btn-ghost {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
     min-height: 2.75rem; padding: 0.6875rem 1.125rem;
@@ -289,7 +287,6 @@
   .dark .ms-status-warning { color: #f5cf85; }
   .dark .ms-status-error { color: #ffb4ac; }
   .ms-interactive { transition: transform var(--motion-normal) var(--motion-ease), border-color var(--motion-fast), box-shadow var(--motion-normal); }
-
   /* Former class names remain compatible; no global descendant color resets. */
   .toss-card, .glass, .glass-card { @apply duotone-card; }
   .toss-input, .glass-input { @apply duotone-input; }
@@ -298,7 +295,6 @@
   .duotone-badge { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.25rem 0.625rem; border: 1px solid hsl(var(--link) / 0.18); border-radius: 999px; background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); font-size: 0.75rem; line-height: 1.5; font-weight: 650; }
   .duotone-divider { height: 1px; background: hsl(var(--border)); }
   .hero-section { min-height: 60vh; }
-
   .skip-to-content {
     position: absolute; top: 0; left: 1rem; z-index: 100;
     padding: 0.75rem 1rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
@@ -306,16 +302,13 @@
     transform: translateY(-120%); transition: transform var(--motion-fast);
   }
   .skip-to-content:focus { transform: translateY(0); }
-
   .skeleton-shimmer { background: linear-gradient(90deg, hsl(var(--secondary)), hsl(var(--background)), hsl(var(--secondary))); background-size: 200% 100%; animation: shimmer 1.5s ease-in-out infinite; }
   .footer-link:hover { color: hsl(var(--link)); }
   .footer-social-icon:hover { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: hsl(var(--primary)); }
-
   /* Radix state is shared by other widgets; scope switch color to its actual role. */
   [role="switch"][data-state="checked"] { background-color: hsl(var(--primary)); }
   [role="switch"][data-state="unchecked"] { background-color: hsl(var(--input)); }
 }
-
 @layer utilities {
   .bg-canvas { background-color: hsl(var(--background)); color: hsl(var(--foreground)); }
   .bg-canvas-dark { background-color: hsl(var(--secondary)); }
@@ -357,7 +350,6 @@
   .ad-slot-result { min-height: 280px; }
   .ad-slot-sidebar { min-height: 600px; }
   .ad-slot-fluid { min-height: 200px; }
-
   /* Explicit background contexts inherit a foreground instead of painting every
      descendant. A nested card restores its own semantic foreground. */
   :where(.bg-primary, .bg-electric) {
@@ -377,7 +369,6 @@
   }
   :where(.dark) .text-primary:where(:not(.bg-primary, .bg-electric, .bg-primary *, .bg-electric *, [data-share-color-scope], [data-share-color-scope] *)) { color: hsl(var(--link)); }
   :where(.dark) .border-canvas-200 { border-color: hsl(var(--border)); }
-
   /* Older page templates use literal light utility colors. Adapt only those
      without an explicit dark counterpart; exported result images retain their palette. */
   :where(.dark) :is(.bg-canvas-50, .bg-canvas-100, .bg-canvas-200, .bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-slate-50, .bg-slate-100, .bg-slate-200, .bg-zinc-50, .bg-zinc-100):where(:not([class*="dark:bg-"], [data-share-color-scope], [data-share-color-scope] *)) {
@@ -402,7 +393,6 @@
   :where(.dark) :is(.text-red-600, .text-red-700, .text-red-800, .text-red-900, .text-rose-600, .text-rose-700, .text-rose-800):where(:not([class*="dark:text-"], [data-share-color-scope], [data-share-color-scope] *)) { color: #ffb4ac; }
   :where(.dark) :is(.border-red-200, .border-rose-200):where(:not([class*="dark:border-"], [data-share-color-scope], [data-share-color-scope] *)) { border-color: #804952; }
 }
-
 @media (hover: hover) and (pointer: fine) {
   .ms-interactive:hover { transform: translateY(-2px); border-color: hsl(var(--link) / 0.4); box-shadow: var(--shadow-raised); }
   .ms-button-primary:not(:disabled, [aria-disabled="true"]):hover, .btn-primary:not(:disabled):hover { background-color: hsl(var(--primary-hover)); }
@@ -412,9 +402,6 @@
 }
 .ms-button:not(:disabled, [aria-disabled="true"]):active,
 .btn-primary:not(:disabled):active, .btn-secondary:not(:disabled):active, .btn-ghost:not(:disabled):active { transform: translateY(1px); }
-/* Touch screens have no hover, so a tapped card answers with a slight press. */
-@media (hover: none) { .ms-interactive:active { transform: scale(0.985); } }
-
 @supports (height: 100dvh) { .min-h-screen { min-height: 100dvh; } }
 @media (min-width: 768px) { .hero-section { min-height: 80vh; } }
 @media (min-width: 1024px) { .ad-slot-result { min-height: 250px; } }
@@ -422,53 +409,80 @@
   .footer-accordion summary::-webkit-details-marker { display: none; }
   .footer-accordion:not([open]) > ul { display: flex !important; }
 }
-
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: hsl(var(--background)); }
 ::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground) / 0.45); border: 2px solid hsl(var(--background)); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.7); }
-
 /* Chart library paints inline attributes; these limited overrides are intentional. */
 .recharts-wrapper :is(.recharts-text, .recharts-label, .recharts-legend-item-text, .recharts-cartesian-axis-tick-value) { fill: hsl(var(--content-muted, var(--muted-foreground))); color: hsl(var(--content-muted, var(--muted-foreground))); }
 .recharts-tooltip-wrapper .recharts-default-tooltip { background-color: hsl(var(--card)) !important; color: hsl(var(--card-foreground)); border: 1px solid hsl(var(--border)) !important; border-radius: 0.625rem; }
-
 /* Overlay motion is brief and only affects opacity/transform. No first-render
    heading/body invisibility or retained transform containing blocks. */
 @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
 @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes share-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes share-toast-in { from { opacity: 0; transform: translate(-50%, 8px) scale(0.9); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes share-bar-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes search-fade-in { from { opacity: 0; } to { opacity: 1; } }
-.share-toast { animation: share-toast-in 180ms ease-out backwards; }
+.share-toast { animation: share-toast-in 260ms var(--motion-spring) backwards; transition: opacity 180ms ease-in, translate 180ms ease-in; }
+/* It leaves upwards, away from the anchor ad at the bottom edge. */
+.share-toast[data-leaving] { opacity: 0; translate: 0 -8px; }
+/* A notice that is always taken away after 3 s comes in and leaves in one run, without script (data-ms-stay).
+   The run is a little longer than the timer, so the notice never flashes back. */
+@keyframes share-toast-stay { from { opacity: 0; transform: translate(-50%, 8px) scale(0.9); } 5% { opacity: 1; transform: translate(-50%, -2px) scale(1.02); } 8%, 90% { opacity: 1; transform: translate(-50%, 0); } 95%, to { opacity: 0; transform: translate(-50%, -8px); } }
+.share-toast[data-ms-stay] { animation: share-toast-stay 3150ms ease-out backwards; }
 .share-bar-in { animation: share-bar-in 180ms ease-out backwards; }
 .page-fade { animation: page-fade-in 140ms ease-out backwards; }
 .search-overlay-in { animation: search-fade-in 140ms ease-out backwards; }
 .search-panel-in { animation: search-fade-in 180ms ease-out backwards; }
 .ms-logo-icon { transform-box: fill-box; transform-origin: center; transition: transform var(--motion-normal) var(--motion-ease); }
 .ms-logo-word { transition: transform var(--motion-normal) var(--motion-ease); }
-/* Home hero mark: out of flow, so the hero, the title and the ad below keep their exact size and place.
-   Below 352px there is no free room beside the title, so it is not shown. */
-.ms-hero-mark { position: absolute; z-index: -1; display: none; pointer-events: none; }
-.ms-hero-mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
-@media (min-width: 352px) {
-  .ms-hero-mark { display: block; right: -0.5rem; top: 0.25rem; width: clamp(4.75rem, calc(100vw - 17.25rem), 9rem); aspect-ratio: 1; }
+/* ── Motion language (2026-12-26). What moves, how far and when: ops plan/ux/design.md · src/lib/motion/core.ts ──
+   Cards, rows, bars, lines and numbers below the first screen are moved by src/lib/motion/reveal.ts with element.animate:
+   no class and no node changes here, so the stored auto-ad paths stay valid. .ms-rise-list marks lists of link cards;
+   never put an ad, a form or a position:fixed child inside one. Keyframes only move, scale or fade, and end at none. */
+[data-ms-bar] { transform-origin: 0 50%; }
+[data-ms-bar="y"] { transform-origin: 50% 100%; }
+[data-ms-number] { font-variant-numeric: tabular-nums; }
+/* First screen: the text is there from the first paint and only settles into place (no fading, so LCP is not delayed).
+   Opt in by hand, and only where no ad is within one card. --ms-i is the order. "each" moves the children one after another;
+   a child that is "each" itself stays put and moves its own children (for a row whose badge is placed from further out). */
+@keyframes ms-settle { from { translate: 0 20px; } to { translate: none; } }
+:where([data-ms-enter]:not([data-ms-enter="each"]), [data-ms-enter="each"] > :not([data-ms-enter])) { animation: ms-settle 640ms var(--motion-ease) calc((var(--ms-i, 0) + var(--ms-after, 0)) * 70ms) backwards; }
+[data-ms-enter="each"] > :nth-child(2) { --ms-i: 1; }
+[data-ms-enter="each"] > :nth-child(3) { --ms-i: 2; }
+[data-ms-enter="each"] > :nth-child(4) { --ms-i: 3; }
+[data-ms-enter="each"] > :nth-child(n+5) { --ms-i: 4; }
+/* Something that appears because the reader asked for it (a result, a panel). */
+@keyframes ms-appear { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
+[data-ms-enter="new"] { animation-name: ms-appear; animation-duration: var(--motion-enter); }
+/* A small round thing that pops up (a face, a badge, a tick). */
+@keyframes ms-pop { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: none; } }
+[data-ms-enter="pop"] { animation-name: ms-pop; animation-duration: 420ms; animation-timing-function: var(--motion-spring); }
+/* An error message shakes once; a new key mounts it again after every wrong attempt. */
+@keyframes ms-shake { from { translate: -6px 0; } 30% { translate: 5px 0; } 65% { translate: -3px 0; } to { translate: none; } }
+[data-ms-enter="shake"] { animation-name: ms-shake; animation-duration: 320ms; }
+/* The main button of the first screen catches the light once, a second after the page opens. The light lives in the
+   keyframes only, so nothing is left on the button afterwards (or with reduced motion). It has no "backwards": the gradient
+   must not be part of the first picture — a phone that has never drawn one needs 260 ms to learn it, and the headline waits. */
+@keyframes ms-sheen { from { background-image: linear-gradient(105deg, transparent 43%, rgb(255 255 255 / 0.3) 50%, transparent 57%); background-size: 220% 100%; background-repeat: no-repeat; background-position: 160% 0; } to { background-image: linear-gradient(105deg, transparent 43%, rgb(255 255 255 / 0.3) 50%, transparent 57%); background-size: 220% 100%; background-repeat: no-repeat; background-position: -60% 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-ms-enter] .ms-button-primary { animation: ms-sheen 1200ms ease-in-out 800ms; }
 }
-@media (min-width: 640px) { .ms-hero-mark { right: 0; top: -0.5rem; width: 10rem; } }
-@media (min-width: 768px) { .ms-hero-mark { width: 11rem; } }
-@media (min-width: 1024px) { .ms-hero-mark { top: -1rem; right: 2.5rem; width: 12.5rem; } }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .ms-hero-mark { pointer-events: auto; } }
-@media print { .ms-hero-mark { display: none; } }
-/* Link cards below the content rise a little while they scroll into view. Pure CSS scroll timeline: no script, no
-   layout change, and the text keeps its full contrast (no fading). Use only on lists that hold links, never on a list or
-   wrapper that contains an ad, a form or a position:fixed child. Only a and li children move, so an element that a
-   third-party script inserts into the list is never faded or shifted. */
-@keyframes ms-rise { from { transform: translateY(14px); } to { transform: none; } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (update: fast) {
-    .ms-rise-list > :is(a, li) { animation: ms-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 85%; }
-  }
+/* A bar whose length follows a value from 0 to 1 (--v). Clipped, not resized: rounded at both ends, no layout.
+   src/components/motion/Meter.tsx has the components. */
+:where(.ms-meter) { position: relative; display: block; height: 0.5rem; overflow: hidden; border-radius: 999px; background: hsl(var(--secondary)); }
+.ms-meter > .ms-fill { display: block; height: 100%; background: hsl(var(--link)); }
+.ms-fill { clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 0 round 999px); transition: clip-path 520ms var(--motion-ease); }
+/* The box does not clip: a part that reaches an end of the bar is cut round there (--l from 0, --r up to 1). Clipped parts inside a clipped
+   rounded box kept the first frame of the home page 120 ms longer in the graphics process, and the headline waits for that frame. */
+.ms-split { overflow: visible; }
+.ms-split > span { --l: max(0px, (0.0001 - var(--from, 0)) * 9999999px); --r: max(0px, (var(--v, 0) - 0.9999) * 9999999px); position: absolute; inset: 0; clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 calc(var(--from, 0) * 100%) round var(--l) var(--r) var(--r) var(--l)); transition: clip-path 520ms var(--motion-ease); }
+/* Pressed things answer at once; src/lib/motion/touch.ts adds the way back. Low specificity: utilities win. */
+:where(#main-content, header, footer, dialog) :where(a[class], button, summary, [role="button"], [role="tab"]):where(:not(:disabled, [data-affiliate-offer] *)):active { scale: 0.985; }
+:where(#main-content, footer) :where(.lucide-arrow-right, .lucide-chevron-right):where(:not([class*="translate-x"], [class*="rotate-"])) { transition: translate var(--motion-normal) var(--motion-ease); }
+@media (hover: hover) and (pointer: fine) {
+  :where(#main-content, footer) :where(a, button):hover :where(.lucide-arrow-right, .lucide-chevron-right):where(:not([class*="translate-x"], [class*="rotate-"])) { translate: 3px 0; }
 }
 /* The two won bars of the header logo grow in once per page load. Only a transform inside the picture changes. */
 @keyframes ms-logo-bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -477,17 +491,6 @@
 footer .ms-logo-bar { animation: none; }
 .dark .ms-logo-word-money { fill: hsl(var(--foreground)); }
 .dark .ms-logo-word-salary { fill: hsl(var(--link)); }
-/* A recalculated amount fades in for a moment. Opacity only: the digits keep their place, so nothing below moves. */
-@keyframes ms-result-tick { from { opacity: 0.25; } to { opacity: 1; } }
-.ms-result-tick { animation: ms-result-tick 240ms ease-out backwards; }
-/* Share of the total deduction, drawn over the row divider. It takes no height. */
-.ms-share-row { position: relative; }
-/* On the icon box, not on the row: the CI contrast check cannot judge text whose ancestor paints a pseudo-element. */
-.ms-share-row > dt > div::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
-  background: hsl(var(--link) / 0.45); transform: scaleX(var(--share, 0)); transform-origin: 0 50%;
-  transition: transform 320ms var(--motion-ease);
-}
 /* The small arrow above the salary tables rises once. Never animate the table header itself: the table overlaps it. */
 @keyframes ms-icon-rise { from { opacity: 0; transform: translate(-4px, 4px); } to { opacity: 1; transform: none; } }
 .ms-icon-rise { animation: ms-icon-rise 360ms ease-out 80ms backwards; }
@@ -495,7 +498,9 @@ footer .ms-logo-bar { animation: none; }
   .ms-logo:hover .ms-logo-icon { transform: scale(1.04); }
   .ms-logo:hover .ms-logo-word-money { transform: translateY(-1px); }
 }
-
+/* What a menu item or a search result is: a soft square with a picture. --c is one of the chart colours. */
+.ms-tile { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: hsl(var(--c) / 0.12); color: hsl(var(--c)); }
+.dark .ms-tile { background: hsl(var(--c) / 0.4); color: #fff; }
 /* Two opaque bands keep keyboard focus visible on light and dark surfaces.
    This specificity also outranks legacy focus:outline-none/ring utilities.
    Ordinary unfocused shadows and pointer interactions retain their styling. */
@@ -519,7 +524,6 @@ footer .ms-logo-bar { animation: none; }
   outline-offset: -4px;
   box-shadow: inset 0 0 0 2px #000;
 }
-
 /* Accessibility exceptions intentionally outrank animated component utilities. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -529,9 +533,11 @@ footer .ms-logo-bar { animation: none; }
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  dialog::backdrop { animation: none !important; }
   .skeleton-shimmer { animation: none; }
   .ms-interactive:hover, .ms-interactive:active, .ms-logo:hover .ms-logo-icon,
   .ms-logo:hover .ms-logo-word-money { transform: none; }
+  :where(a, button, summary, [role="button"], [role="tab"]):active, a:hover :where(svg), button:hover :where(svg) { scale: none !important; translate: none !important; }
 }
 @media print {
   header, footer, .ad-slot-home-top, .ad-slot-result, .ad-slot-sidebar, .ad-slot-fluid { display: none !important; }

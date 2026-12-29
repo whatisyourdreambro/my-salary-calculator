@@ -1,0 +1,21 @@
+/* global: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.world-a-border-border { @apply [&_a]:border-border [&_a]:px-3; }
+.world-a-transition-colors { @apply [&_a]:transition-colors; }
+.world-text-base { @apply lg:text-base lg:leading-7; }
+.world-space-y-14 { @apply space-y-14; }
+.world-thead-th-text-muted-fo { @apply [&_thead_th]:text-muted-foreground [&_tbody_th]:font-normal; }
+.world-a-decoration-muted-for { @apply [&_a]:decoration-muted-foreground/40 [&_a]:underline-offset-2; }
+/* The switch above the table takes 46 px; the rows give them back, or the ad below would move down. */
+.world-td-py-2px { @apply [&_td]:py-[1.75px] [&_td:first-child]:text-left; }
+.world-thead-th-bg-transparen { @apply [&_thead_th]:bg-transparent [&_thead_th]:pb-0.5 [&_thead_th]:align-bottom [&_thead_th]:text-[11px] [&_thead_th]:leading-[14px] [&_thead_th]:text-muted-foreground; }
+.world-tbody-th-truncate { @apply [&_tbody_th]:truncate [&_tbody_th]:py-[1.75px] [&_tbody_th]:text-foreground; }
+.world-tbody-tr-last-child-bo { @apply [&_tbody_tr:last-child>*]:border-b-0 min-[600px]:[&_td]:py-[1.5px] min-[600px]:[&_tbody_th]:py-[1.5px] lg:[&_td]:py-[3.5px] lg:[&_td]:text-sm lg:[&_tbody_th]:py-[3.5px] lg:[&_tbody_th]:text-sm; }
+.world-e8590c-15 { @apply bg-[#e8590c]/15; }
+.world-min-600px-grid-cols-2 { @apply min-[600px]:grid-cols-2; }
+.world-decoration-muted-foreg { @apply decoration-muted-foreground/40; }
+.world-thead-th-text-muted-fo-2 { @apply [&_thead_th]:text-muted-foreground [&_thead_th+th]:pl-3; }
+.world-tbody-th-text-foregrou { @apply [&_tbody_th]:text-foreground; }
+.world-small-leading-18px { @apply [&_small]:leading-[18px]; }
+.world-tbody-tr-first-child-b { @apply [&_tbody_tr:first-child>*]:border-b-0 [&_tbody_tr:first-child>*]:pb-0 [&_tbody_tr:last-child>td]:pt-0.5; }
+.world-tbody-th-font-normal { @apply [&_tbody_th]:font-normal; }
+.world-grid-cols-12rem-1fr { @apply sm:grid-cols-[12rem_1fr]; }

@@ -3,11 +3,12 @@
 // /qna 클라이언트 — 검색/카테고리 필터 + 아코디언만 담당.
 // qnaData(80KB)는 더 이상 import하지 않고, 서버에서 slug까지 계산된
 // items를 props로 받는다 → 클라이언트 번들 경량화.
-import { useState, useMemo } from "react";
+// 2026-12-27: 누르면 답이 그 자리에서 바로 열리고(아래 광고가 0.3초 동안 밀리지 않는다) 아래 질문들은 미끄러져 내려간다. Q 가 뒤집혀 A 가 된다.
+//   다른 질문을 열면 위의 긴 답이 닫히며 누른 질문이 화면 밖으로 올라가 버렸다 → 이제 그만큼 쪽을 밀어 누른 질문이 손가락 밑에 그대로 있다.
+import { memo, useCallback, useState, useMemo, useRef } from "react";
 import Link from "@/components/AppLink";
 import {
   HelpCircle,
-  Search,
   Wallet,
   Landmark,
   Briefcase,
@@ -22,9 +23,17 @@ import type { ElementType } from "react";
 import type { QnaItem } from "@/data/qnaData";
 import { HomeTopAd, InArticleAd, GuideMidAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
-import { matchesSearch, normalizeSearch } from "@/lib/searchMatch";
+import ListSearch, { Marked } from "@/components/ListSearch";
+import PenMarks from "@/components/PenMarks";
+import { useListTools, type ListTools } from "@/hooks/useListTools";
+import { normalizeSearch } from "@/lib/normalizeSearch";
+import "./qna.css";
 
-export type QnaListItem = QnaItem & { slug: string };
+/** pens: 결론에서 형광펜을 그을 자리(readingMarks.ts figureSpans) */
+export type QnaListItem = QnaItem & { slug: string; pens?: number[] };
+const NO_PENS: number[] = [];
+
+const TRY_WORDS = ["퇴직금", "실업급여", "연말정산", "연차"];
 
 const categories: {
   id: string;
@@ -43,12 +52,158 @@ const categories: {
   { id: "사회초년생 & 재테크", name: "재테크", icon: TrendingUp },
 ];
 
-export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
-  const [activeSlug, setActiveSlug] = useState<string | null>(
-    items[0]?.slug ?? null
+interface EntryProps {
+  item: QnaListItem;
+  isActive: boolean;
+  /** 방금 연 답 — 차례로 떠오르고 형광펜이 그어진다 */
+  fresh: boolean;
+  query: string;
+  tools: ListTools | null;
+  load: () => void;
+  onToggle: (slug: string, button: HTMLElement) => void;
+}
+
+/** 질문 하나. 다른 질문을 열 때 나머지 쉰여 개를 다시 그리지 않는다(memo) */
+const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, onToggle }: EntryProps) {
+  return (
+    <div
+      data-qna=""
+      // 닫히는 질문의 테두리는 바로 바뀐다(대개 화면 밖이다) — 한꺼번에 움직이는 것을 12개 안으로
+      className={`group rounded-3xl border overflow-hidden ${
+        isActive
+          ? "transition-[border-color,background-color,box-shadow] duration-300 bg-card border-primary shadow-xl ring-1 qna-ring-primary-20"
+          : "md:transition-[border-color,background-color,box-shadow] qna-duration-300 bg-card/50 border-border hover:border-primary/50 hover:bg-card hover:shadow-lg"
+      }`}
+    >
+      <button
+        type="button"
+        onPointerDown={load}
+        onClick={(event) => onToggle(item.slug, event.currentTarget)}
+        aria-expanded={isActive}
+        aria-controls={`qna-panel-${item.slug}`}
+        className="w-full flex justify-between items-center p-6 sm:p-8 text-left"
+      >
+        <div className="flex items-start gap-5 pr-4">
+          {/* 열면 뒤집혀 A 가 된다. 색과 뒤집기는 qna.css .ms-qa — 단추의 aria-expanded 를 따른다 */}
+          <span className="ms-qa flex-shrink-0 w-10 h-10">
+            <span>Q</span>
+            <span aria-hidden="true">A</span>
+          </span>
+          <h3
+            className={`text-lg sm:text-xl font-bold leading-relaxed ${
+              isActive
+                ? "text-primary"
+                : "text-foreground group-hover:text-primary"
+            }`}
+          >
+            <Marked text={item.question} query={query} tools={tools} />
+          </h3>
+        </div>
+        <ChevronDown
+          className={`w-6 h-6 text-muted-foreground transition-transform duration-300 flex-shrink-0 ${
+            isActive
+              ? "rotate-180 text-primary"
+              : "group-hover:text-primary"
+          }`}
+        />
+      </button>
+
+      {/* 답변은 항상 DOM에 렌더하고 CSS로만 접는다 — FAQPage 구조화 데이터와 실콘텐츠 일치.
+          접힌 답은 inert 로 탭 순서·보조기기에서 뺀다(DOM 은 그대로, 클래스·배치 불변 — N2-app-pages-04). */}
+      <div
+        id={`qna-panel-${item.slug}`}
+        inert={!isActive}
+        className={`grid ${
+          isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden min-h-0">
+          <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-border/50">
+            <div className={`space-y-8 ${fresh ? "ms-qa-parts" : ""}`}>
+              {/* Conclusion Box */}
+              <div data-key-point="" className="scroll-mb-6 p-6 bg-primary/5 rounded-2xl border border-primary/10 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-4 opacity-5">
+                  <GraduationCap className="w-24 h-24" />
+                </div>
+                <div className="flex gap-4 relative z-10">
+                  <span className="text-3xl">💡</span>
+                  <div>
+                    <p className="font-bold text-primary mb-2 text-sm uppercase tracking-wider">
+                      Key Point
+                    </p>
+                    <p className="ms-pens text-foreground font-bold text-lg leading-relaxed">
+                      <PenMarks text={item.answer.conclusion} spans={item.pens ?? NO_PENS} scene={fresh ? "go" : ""} />
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Details */}
+              <div className="pl-2 sm:pl-4 border-l-2 border-border space-y-6">
+                <h4 className="font-bold text-foreground flex items-center gap-2 text-lg">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                  상세 설명
+                </h4>
+                <ul className="space-y-4 text-muted-foreground">
+                  {item.answer.details.map((detail, i) => (
+                    <li
+                      key={i}
+                      dangerouslySetInnerHTML={{
+                        __html: detail,
+                      }}
+                      className="text-base leading-relaxed qna-strong-text-foreground [&>strong]:font-bold [&>strong]:rounded"
+                    />
+                  ))}
+                </ul>
+              </div>
+
+              {/* Tip */}
+              {item.answer.tip && (
+                <div className="p-5 bg-primary/10 rounded-2xl border border-primary/20">
+                  <p className="text-base">
+                    <span className="font-bold text-primary mr-2 flex items-center gap-2 mb-2">
+                      <Sparkles className="w-4 h-4" />
+                      알아두기
+                    </span>
+                    <span className="text-foreground/90 leading-relaxed block">
+                      {item.answer.tip}
+                    </span>
+                  </p>
+                </div>
+              )}
+
+              {/* Action Button */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href={item.answer.action.href}
+                  className="group/btn flex items-center justify-center px-8 py-4 bg-foreground hover:bg-primary qna-text-background hover:text-white font-bold rounded-2xl transition-all duration-300 gap-2 shadow-lg hover:-translate-y-1"
+                >
+                  {item.answer.action.text}
+                  <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  href={`/qna/${item.slug}`}
+                  className="flex items-center justify-center px-6 py-4 bg-secondary text-foreground font-bold rounded-2xl border border-border hover:border-primary transition-colors gap-2"
+                >
+                  이 질문 전용 페이지 보기
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
+});
+
+export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
+  const [openSlug, setOpenSlug] = useState(items[0]?.slug ?? "");
+  /** 방금 연 답 — 이것만 차례로 떠오르고 형광펜이 그어진다(처음부터 열려 있던 답은 가만히 있다) */
+  const [fresh, setFresh] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("전체");
+  const list = useRef<HTMLDivElement>(null);
+  const { tools, load, glide } = useListTools(list, "[data-qna]", "hsl(var(--card))");
 
   // 데이터에 실제로 존재하는 카테고리만 칩으로 노출한다.
   // 하드코딩 id 에 오타가 나면 종전에는 "누르면 항상 0건"인 죽은 칩이 조용히
@@ -80,10 +235,19 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
     const inCategory = items.filter((item) => activeCategory === "전체" || item.category === activeCategory);
     const textOf = (item: (typeof items)[number]) => searchTexts.get(item.slug) ?? "";
     const found = inCategory.filter((item) => q === "" || textOf(item).includes(q));
-    // 한 개도 없으면 낱말로 나눠 다시 찾는다
-    return found.length > 0 ? found : inCategory.filter((item) => matchesSearch(searchTerm, [textOf(item)]));
-  }, [items, searchTexts, searchTerm, activeCategory]);
+    if (found.length > 0 || !tools) return found;
+    // 한 개도 없으면 치는 도중의 한글, 낱말로 나눠 다시 찾는다(listTools.ts)
+    const fits = tools.findLoose(searchTerm, inCategory.map((item) => [item.question, textOf(item)]));
+    return inCategory.filter((_, i) => fits[i]);
+  }, [items, searchTexts, searchTerm, activeCategory, tools]);
   const isFiltered = searchTerm.trim() !== "" || activeCategory !== "전체";
+  // 찾기 칸 바로 아래에 뜨는 것 — 질문에 있는 것이 앞서고, 결론 한 줄이 함께 보인다
+  const hits = useMemo(() => {
+    const q = normalizeSearch(searchTerm);
+    const asked = (item: QnaListItem) => normalizeSearch(item.question).includes(q);
+    return q ? [...filteredData.filter(asked), ...filteredData.filter((item) => !asked(item))].slice(0, 5)
+      .map((item) => ({ href: `/qna/${item.slug}`, name: item.question, sub: item.answer.conclusion })) : [];
+  }, [filteredData, searchTerm]);
 
   const groupedByCategory = useMemo(() => {
     return filteredData.reduce((acc, item) => {
@@ -92,41 +256,55 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
     }, {} as Record<string, QnaListItem[]>);
   }, [filteredData]);
 
-  const toggleAccordion = (slug: string) => {
-    setActiveSlug(activeSlug === slug ? null : slug);
-  };
+  const toggleAccordion = useCallback((slug: string, button: HTMLElement) => {
+    const opening = button.getAttribute("aria-expanded") !== "true";
+    const { top } = button.getBoundingClientRect();
+    // 브라우저가 스스로 하는 보정(Safari 에는 없다)과 겹치지 않게 그동안만 끈다
+    const anchor = (value: string) => list.current?.style.setProperty("overflow-anchor", value);
+    anchor("none");
+    glide(() => {
+      setFresh(opening ? slug : "");
+      setOpenSlug(opening ? slug : "");
+    }, () => window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" }));
+    requestAnimationFrame(() => requestAnimationFrame(() => anchor("")));
+    // 화면 맨 아래의 질문을 열면 답이 화면 밖에 있다 — 결론이 보일 만큼만 민다
+    if (opening) requestAnimationFrame(() => {
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      button.parentElement?.querySelector("[data-key-point]")?.scrollIntoView({ block: "nearest", behavior: smooth ? "smooth" : "auto" });
+    });
+  }, [glide]);
 
   return (
     <>
       {/* Search & Filter Section — sticky 제거: 고정 시 광고·본문을 가려 이탈 유발 */}
-      <section className="relative z-30 -mt-16 px-4">
+      <section className="relative z-30 -mt-16 px-4" onPointerDown={load} onFocus={load}>
         <div className="max-w-4xl mx-auto">
-          <div className="glass-card p-6 rounded-3xl shadow-2xl border border-white/20 backdrop-blur-xl bg-white/80">
-            <div className="relative mb-6">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-5">
-                <Search className="h-6 w-6 text-muted-foreground" />
-              </div>
-              <label htmlFor="qna-search" className="sr-only">금융 질문 검색</label>
-              <input
-                id="qna-search"
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="궁금한 점을 검색해보세요 (예: 퇴직금, 연말정산)"
-                className="w-full pl-14 pr-4 py-4 bg-secondary/50 border border-border rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-lg font-medium"
-              />
-            </div>
+          <div className="glass-card p-6 rounded-3xl shadow-2xl border border-white/20 backdrop-blur-xl bg-white/80 dark:bg-card">
+            <ListSearch
+              id="qna-search"
+              label="금융 질문 검색"
+              placeholder="예: 퇴직금, 연말정산"
+              value={searchTerm}
+              onChange={setSearchTerm}
+              tools={tools}
+              count={`${filteredData.length}개`}
+              spoken={isFiltered ? `질문 ${filteredData.length}개를 찾았습니다` : ""}
+              hits={hits}
+              all={`질문 ${filteredData.length}개 모두 보기`}
+              className="mb-4 sm:mb-6"
+              inputClassName="w-full pl-12 pr-4 py-4 bg-secondary/50 border border-border rounded-2xl focus:ring-2 focus:ring-primary qna-border-transparent transition-all text-lg font-medium"
+            />
 
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="ms-chips flex flex-wrap justify-center gap-2 [--page-gutter:1.5rem]">
               {visibleCategories.map(({ id, name, icon: Icon }) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={activeCategory === id}
-                  onClick={() => setActiveCategory(id)}
+                  onClick={() => glide(() => setActiveCategory(id))}
                   className={`px-4 py-3 text-sm font-bold rounded-xl transition-all duration-200 flex items-center gap-2 border ${
                     activeCategory === id
-                      ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/25 scale-105"
+                      ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/25 qna-scale-105"
                       : "bg-background hover:bg-secondary text-muted-foreground border-border hover:border-primary/50"
                   }`}
                 >
@@ -135,10 +313,6 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                 </button>
               ))}
             </div>
-            {/* 검색·분류 결과 수를 화면낭독기에 알린다(화면에는 보이지 않음) */}
-            <p role="status" className="sr-only">
-              {isFiltered ? `질문 ${filteredData.length}개를 찾았습니다` : ""}
-            </p>
           </div>
         </div>
       </section>
@@ -150,7 +324,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
 
       {/* Q&A List Section */}
       <section className="max-w-4xl mx-auto px-4">
-        <div className="space-y-16">
+        <div ref={list} className="space-y-16">
           {Object.entries(groupedByCategory).map(([category, categoryItems], groupIdx) => (
             <div key={category}>
               <h2 className="flex items-center gap-3 text-2xl font-bold text-foreground mb-8 pl-4 border-l-4 border-primary">
@@ -161,141 +335,18 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
               </h2>
 
               <div className="space-y-4">
-                {categoryItems.map((item) => {
-                  const isActive = activeSlug === item.slug;
-
-                  return (
-                    <div
-                      key={item.slug}
-                      className={`group rounded-3xl border transition-all duration-300 overflow-hidden ${
-                        isActive
-                          ? "bg-card border-primary shadow-xl ring-1 ring-primary/20"
-                          : "bg-card/50 border-border hover:border-primary/50 hover:bg-card hover:shadow-lg"
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleAccordion(item.slug)}
-                        aria-expanded={isActive}
-                        aria-controls={`qna-panel-${item.slug}`}
-                        className="w-full flex justify-between items-center p-6 sm:p-8 text-left"
-                      >
-                        <div className="flex items-start gap-5 pr-4">
-                          <span
-                            className={`flex-shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center font-black text-xl transition-all shadow-sm ${
-                              isActive
-                                ? "bg-primary text-primary-foreground scale-110"
-                                : "bg-secondary text-muted-foreground group-hover:text-primary group-hover:bg-primary/10"
-                            }`}
-                          >
-                            Q
-                          </span>
-                          <h3
-                            className={`text-lg sm:text-xl font-bold transition-colors leading-relaxed ${
-                              isActive
-                                ? "text-primary"
-                                : "text-foreground group-hover:text-primary"
-                            }`}
-                          >
-                            {item.question}
-                          </h3>
-                        </div>
-                        <ChevronDown
-                          className={`w-6 h-6 text-muted-foreground transition-transform duration-300 flex-shrink-0 ${
-                            isActive
-                              ? "rotate-180 text-primary"
-                              : "group-hover:text-primary"
-                          }`}
-                        />
-                      </button>
-
-                      {/* 답변은 항상 DOM에 렌더하고 CSS로만 접는다 — FAQPage 구조화 데이터와 실콘텐츠 일치.
-                          접힌 답은 inert 로 탭 순서·보조기기에서 뺀다(DOM 은 그대로, 클래스·배치 불변 — N2-app-pages-04). */}
-                      <div
-                        id={`qna-panel-${item.slug}`}
-                        inert={!isActive}
-                        className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
-                          isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                        }`}
-                      >
-                        <div className="overflow-hidden min-h-0">
-                          <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-border/50">
-                            <div className="space-y-8">
-                              {/* Conclusion Box */}
-                              <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10 relative overflow-hidden">
-                                <div className="absolute top-0 right-0 p-4 opacity-5">
-                                  <GraduationCap className="w-24 h-24" />
-                                </div>
-                                <div className="flex gap-4 relative z-10">
-                                  <span className="text-3xl">💡</span>
-                                  <div>
-                                    <p className="font-bold text-primary mb-2 text-sm uppercase tracking-wider">
-                                      Key Point
-                                    </p>
-                                    <p className="text-foreground font-bold text-lg leading-relaxed">
-                                      {item.answer.conclusion}
-                                    </p>
-                                  </div>
-                                </div>
-                              </div>
-
-                              {/* Details */}
-                              <div className="pl-2 sm:pl-4 border-l-2 border-border space-y-6">
-                                <h4 className="font-bold text-foreground flex items-center gap-2 text-lg">
-                                  <Sparkles className="w-5 h-5 text-primary" />
-                                  상세 설명
-                                </h4>
-                                <ul className="space-y-4 text-muted-foreground">
-                                  {item.answer.details.map((detail, i) => (
-                                    <li
-                                      key={i}
-                                      dangerouslySetInnerHTML={{
-                                        __html: detail,
-                                      }}
-                                      className="text-base leading-relaxed [&>strong]:text-foreground [&>strong]:font-bold [&>strong]:bg-secondary/50 [&>strong]:px-1 [&>strong]:rounded"
-                                    />
-                                  ))}
-                                </ul>
-                              </div>
-
-                              {/* Tip */}
-                              {item.answer.tip && (
-                                <div className="p-5 bg-primary/10 rounded-2xl border border-primary/20">
-                                  <p className="text-base">
-                                    <span className="font-bold text-primary mr-2 flex items-center gap-2 mb-2">
-                                      <Sparkles className="w-4 h-4" />
-                                      알아두기
-                                    </span>
-                                    <span className="text-foreground/90 leading-relaxed block">
-                                      {item.answer.tip}
-                                    </span>
-                                  </p>
-                                </div>
-                              )}
-
-                              {/* Action Button */}
-                              <div className="flex flex-col sm:flex-row gap-3">
-                                <Link
-                                  href={item.answer.action.href}
-                                  className="group/btn flex items-center justify-center px-8 py-4 bg-foreground hover:bg-primary text-background hover:text-white font-bold rounded-2xl transition-all duration-300 gap-2 shadow-lg hover:shadow-primary/30 hover:-translate-y-1"
-                                >
-                                  {item.answer.action.text}
-                                  <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
-                                </Link>
-                                <Link
-                                  href={`/qna/${item.slug}`}
-                                  className="flex items-center justify-center px-6 py-4 bg-secondary text-foreground font-bold rounded-2xl border border-border hover:border-primary transition-colors gap-2"
-                                >
-                                  이 질문 전용 페이지 보기
-                                </Link>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+                {categoryItems.map((item) => (
+                  <Entry
+                    key={item.slug}
+                    item={item}
+                    isActive={openSlug === item.slug}
+                    fresh={fresh === item.slug}
+                    query={searchTerm}
+                    tools={tools}
+                    load={load}
+                    onToggle={toggleAccordion}
+                  />
+                ))}
               </div>
               {/* 2번째 카테고리 그룹 뒤 중간 광고 — GUIDE_MID 는 이 페이지·qna/layout(PageFooterAds) 미사용 슬롯. 그룹 3개 이상일 때만 노출(2개면 하단 InArticleAd 와 연속 배치되므로 제외) — 전면 최적화 (운영자 지시 2026-09-02) */}
               {groupIdx === 1 && Object.keys(groupedByCategory).length > 2 && (
@@ -323,16 +374,21 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
           )}
 
           {filteredData.length === 0 && (
-            <div className="text-center py-32">
-              <div className="w-24 h-24 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6">
-                <Search className="w-10 h-10 text-muted-foreground" />
+            <div data-ms-enter="new" className="text-center py-16 sm:py-24">
+              <div className="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                <HelpCircle className="w-9 h-9 text-muted-foreground" aria-hidden="true" />
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-3">
                 검색 결과가 없습니다
               </h3>
               <p className="text-lg text-muted-foreground">
-                다른 키워드로 검색해보시거나 카테고리를 변경해보세요.
+                낱말을 짧게 줄여 보거나, 많이 찾는 말을 눌러 보세요.
               </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                {TRY_WORDS.map((word) => (
+                  <button key={word} type="button" onClick={() => { setActiveCategory("전체"); setSearchTerm(word); }} className="ms-button ms-button-secondary text-sm">{word}</button>
+                ))}
+              </div>
             </div>
           )}
         </div>

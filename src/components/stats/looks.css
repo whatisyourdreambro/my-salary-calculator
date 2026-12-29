@@ -1,0 +1,62 @@
+/* Statistics pages (jobs, regions, industries, ages, public bodies): looks that no other page has, one class for the utilities of one element. They stay out of the sheet that every page waits
+   for (globals.css). A class of the site itself (text-navy, bg-card …) cannot be used with @apply here. */
+.wage-max-359px-leading-1-12 { @apply max-[359px]:leading-[1.125rem]; }
+.wage-blue-50-60 { @apply hover:bg-blue-50/60; }
+.wage-blue-600 { @apply aria-pressed:border-blue-600 aria-pressed:bg-blue-600; }
+.wage-blue-600-2 { @apply from-blue-600 to-blue-700; }
+.wage-min-460px-grid-cols-0 { @apply min-[460px]:grid-cols-[0.85fr_1.15fr] min-[460px]:py-5 sm:grid-cols-2; }
+.wage-blue-100 { @apply text-blue-100; }
+/* Darker, not lighter: white letters on the light end of this gradient have no contrast to spare. */
+.wage-black-15 { @apply bg-black/15 hover:bg-black/25; }
+.wage-a-underline-offset-4 { @apply [&_a]:underline-offset-4; }
+.wage-tbody-th-font-medium { @apply [&_tbody_th]:font-medium [&_td]:tabular-nums [&_thead_th:nth-child(n+3)]:text-right; }
+.wage-tr-first-child-w-10 { @apply [&_tr>:first-child]:w-10 [&_tr>:first-child]:text-left; }
+.wage-emerald-100 { @apply border-emerald-100; }
+.wage-divide-gray-100 { @apply divide-gray-100; }
+.wage-electric-10 { @apply from-electric/10 to-primary/10; }
+.wage-min-360px-text-5xl { @apply min-[360px]:text-5xl min-[360px]:leading-[3rem]; }
+.wage-blue-50 { @apply to-blue-50; }
+.wage-min-375px-text-sm { @apply min-[375px]:text-sm min-[375px]:leading-5 sm:text-sm sm:leading-6 md:text-[15px]; }
+.wage-td-tabular-nums { @apply [&_td]:tabular-nums; }
+.wage-grid-cols-4-5rem-1fr-2 { @apply grid-cols-[4.5rem_1fr_2.75rem]; }
+.wage-blue-500 { @apply bg-blue-500; }
+/* 640~767px 에서는 평균 금액과 단추를 조금 작게: 숫자 칸이 고정 폭이라 넓어진 9px 때문에 긴 직업 이름이 두 줄이 되고 아래 광고가 내려갔다(임상연구원 641~649px +13px) */
+.wage-min-360px-text-3xl { @apply min-[360px]:text-3xl sm:max-md:text-[1.7rem]; }
+.wage-py-1-5 { @apply sm:py-1.5 sm:max-md:px-2; }
+.wage-py-4 { @apply sm:max-lg:py-4; }
+.wage-min-1013px-text-3xl { @apply min-[1013px]:text-3xl min-[1013px]:leading-9; }
+.wage-min-1013px-text-sm { @apply min-[1013px]:text-sm min-[1013px]:leading-5; }
+.wage-blue-300 { @apply hover:border-blue-300; }
+.wage-py-3-5 { @apply sm:max-lg:py-3.5; }
+
+.wage-grid-rows-auto-1fr { @apply lg:grid-rows-[auto_1fr]; }
+/* /fun/salary-rank: the hill is as tall as it is wide, and the first ad stands right below this form. */
+.wage-hill { max-width: 15rem; margin-inline: auto; }
+@media (min-width: 360px) { .wage-hill { max-width: 20rem; } }
+/* From 768 px the hill stands beside the fields; from 1024 px, where the table takes the other half of the page, beside the answer. */
+@media (min-width: 768px) {
+  .wage-hill { width: 100%; max-width: 25rem; }
+  .wage-wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .wage-wide > :nth-child(3) { grid-area: 1 / 2 / 3 / 3; align-self: end; margin-top: 0; }
+  .wage-wide > :nth-child(4) { grid-area: 3 / 2 / 5 / 3; }
+  .wage-wide > :nth-child(5) { grid-area: 5 / 2; }
+  .wage-wide > :nth-child(6) { grid-area: 3 / 1; display: block; }
+  .wage-wide > :nth-child(6) > :last-child { margin-top: 0.5rem; }
+  .wage-wide > :nth-child(7) { grid-area: 4 / 1 / 6 / 2; align-self: end; }
+}
+@media (min-width: 1024px) {
+  .wage-wide { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 1.25rem; }
+  .wage-wide > * { grid-column: 1 / -1; }
+  .wage-wide > :nth-child(3) { grid-area: 3 / 2; flex-direction: column; align-items: flex-start; justify-content: center; margin: 0; }
+  .wage-wide > :nth-child(3) > p { text-align: left; }
+  .wage-wide > :nth-child(4) { grid-area: 3 / 1; }
+  .wage-wide > :nth-child(5) { display: none; }
+}
+.wage-grid-cols-2 { @apply sm:max-lg:grid-cols-2; }
+.wage-min-360px-grid-cols-6 { @apply min-[360px]:grid-cols-6; }
+.wage-grid-cols-1-2fr-1fr { @apply grid-cols-[1.2fr_1fr]; }
+.wage-border-primary { @apply focus-within:border-primary; }
+.wage-a-text-link { @apply [&_a]:text-link [&_a]:underline-offset-4 [&_td]:tabular-nums; }
+.wage-max-389px-break-all { @apply max-[389px]:!break-all; }

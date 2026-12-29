@@ -141,7 +141,7 @@ export default function SOilBonusPage() {
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Hero */}
-          <header className="mb-8">
+          <header data-ms-enter="each" className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Fuel className="w-3.5 h-3.5" />
               연 1회 경영성과급 · 1,500% → 800% → 250% 변동
@@ -153,10 +153,10 @@ export default function SOilBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               본인 월 기본급만 입력하면 최근 지급 실적 250% · 800% · 1,500% 시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 2025년 실적분(2026년 지급)은 지급률 보도 없음.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* 2025년 실적분(2026년 지급) 지급률 보도 없음 안내 — 지급률이 보도되면 이 상자를 그 값으로 교체 */}

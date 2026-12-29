@@ -19,18 +19,18 @@ const MODULES: Record<string, string[]> = {
   "src/components/RelatedCompanies.tsx": ["related-companies"],
   "src/components/CompanyConnections.tsx": ["company-connections"],
   "src/components/BonusClusterLinks.tsx": ["bonus-cluster"],
-  "src/components/YearEndTaxCluster.tsx": ["year-end-cluster"],
+  "src/components/YearEndTaxClusterView.tsx": ["year-end-cluster"],
   "src/components/SiblingHubsNav.tsx": ["sibling-hubs"],
   "src/components/ListedSalaryBandTable.tsx": ["listed-band"],
   // 2026-11-15 N2-perf-02 — RelatedCalculators 서버 컴포넌트 전환: onClick 직접 계측 → section 모듈 속성 위임(같은 position 값)
   "src/components/RelatedCalculators.tsx": ["related-calc"],
   // 2026-09-11 S1-0/S1-2: 계산기 결과 핀·성과급 22쪽 결과 직하(광고 아래) 링크
-  "src/components/SimpleCalculatorView.tsx": ["calc-next-pins"],
+  "src/components/SimpleCalculatorArticle.tsx": ["calc-next-pins"],
   "src/components/BonusNextLinks.tsx": ["bonus-next-links"],
   // 2026-09-12 S2-2: 회사 표 '연 실수령' 셀 → /salary 리포트 hop (행당 1, 높이 0)
   "src/components/CompanySalaryTable.tsx": ["company-salary-net"],
   // 2026-10-09 삼성 DS 특별성과급 세부안 보도 요약 — calc/layout 맨 끝(모든 광고 아래), 새 글 링크 1개
-  "src/components/CalcNewsNote.tsx": ["calc-news-note"],
+  "src/components/calc-after/NewsView.tsx": ["calc-news-note"],
   // 2026-12-26 계산기별 글(CalcArticle, 광고 아래)과 회사 쪽의 성과급 한 문단
   "src/components/calc-articles/ArticleBody.tsx": ["calc-article"],
   "src/components/CompanyBonusLine.tsx": ["company-bonus-line"],
@@ -45,13 +45,16 @@ const MODULES: Record<string, string[]> = {
   "src/components/BigCompanyRankingMore.tsx": ["ranking-more"],
   // 2026-11-18 R5 AFTERADS(RL-29·RL-30, 10월 S18·CS-27 재착지) — calc/layout 의 CalcNewsNote 뒤·TopicNextSteps 앞(모든 광고 아래)
   // 페이지별 링크 줄과 같은 자리의 공식 기준표
-  "src/components/CalcAfterAdsLink.tsx": ["calc-after-ads", "calc-after-ads-facts"],
+  "src/components/calc-after/LinksView.tsx": ["calc-after-ads", "calc-after-ads-facts"],
   // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-14) — /guides 인덱스 PageFooterAds·보강·공유 뒤 주제별 허브 7곳
   "src/components/GuideIndexHubLinks.tsx": ["guides-hub-links"],
   // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-15) — 주제 허브 3곳 MultiplexAd·공유 뒤 새로 추가된 계산기·안내
   "src/app/hub/[id]/page.tsx": ["hub-after-ads"],
   // 2026-12-25 회사·비교 페이지 비교·성과급·순위 링크와 공시 평균연봉 표 — salary-db/layout 의 PageFooterAds 아래
   "src/components/CompanyNextSteps.tsx": ["company-after-ads"],
+  // 2026-12-27 머리글 검색 결과(친 말이 주소에 담기는 회사 목록 링크는 뺀다)와 없는 쪽(404)의 비슷한 쪽 셋
+  "src/components/header/SearchBody.tsx": ["header-search"],
+  "src/components/header/MissingPageHelp.tsx": ["missing-page"],
   // 2026-11-01 G4 '만든 사람과 확인 방법' — 핵심 페이지·layout 맨 끝(모든 광고 아래), /about·/contact 링크 2개
   "src/components/EditorialTrustNote.tsx": ["editorial-trust-note"],
   // 2026-11-15 RL-12 T14f (10월 c5ef14c80 W3-I RPM-08) — 봉급표 2026 4쪽의 기존 교차 링크·전체표 각주 링크에 링크 단위로 단다.
@@ -95,6 +98,8 @@ const MODULES: Record<string, string[]> = {
   "src/components/Breadcrumbs.tsx": ["breadcrumbs"],
   "src/components/Footer.tsx": ["footer"],
   "src/app/salary-db/SalaryDbClient.tsx": ["salary-db-hub"],
+  // 2026-12-27 — 회사 찾기 칸 아래에 뜨는 다섯 곳
+  "src/app/salary-db/CompanySearch.tsx": ["salary-db-search"],
   "src/app/salary-db/ranking/page.tsx": ["ranking-list"],
   // 2026-12-26 — 상단의 상위 10개 표도 job-hub, 마지막 광고 아래 461개 전체 순위는 job-ranking
   "src/app/job/page.tsx": ["job-hub"],
@@ -124,14 +129,14 @@ const P1_FOLLOW_UP_FILES: Record<string, string[]> = {
   "/calc/samsung-bonus": [
     "src/app/calc/samsung-bonus/page.tsx",
     "src/app/calc/samsung-bonus/shared.tsx", // ResultNextLinks — onClick 직접 계측
-    "src/components/CalcNewsNote.tsx", // 2026-10-09 calc/layout 맨 끝 보도 요약(data-msy-module)
-    "src/components/CalcAfterAdsLink.tsx", // 2026-11-18 R5 AFTERADS(RL-31·RL-32) calc/layout 보도 요약 뒤 영업이익표·링크 줄(data-msy-module)
+    "src/components/calc-after/NewsView.tsx", // 2026-10-09 calc/layout 맨 끝 보도 요약(data-msy-module)
+    "src/components/calc-after/LinksView.tsx", // 2026-11-18 R5 AFTERADS(RL-31·RL-32) calc/layout 보도 요약 뒤 영업이익표·링크 줄(data-msy-module)
     "src/components/RelatedCalculators.tsx",
     "src/components/EditorialTrustNote.tsx", // 2026-11-01 G4 calc/layout 맨 끝 확인 방법 상자(data-msy-module)
   ],
   "/calc/bonus-calculators": [
     "src/app/calc/bonus-calculators/page.tsx",
-    "src/components/CalcAfterAdsLink.tsx", // 2026-11-18 R5 AFTERADS(RL-32) 마지막 광고 아래 실지급률 리포트 줄(data-msy-module)
+    "src/components/calc-after/LinksView.tsx", // 2026-11-18 R5 AFTERADS(RL-32) 마지막 광고 아래 실지급률 리포트 줄(data-msy-module)
     "src/components/RelatedCalculators.tsx",
   ],
   "/salary-db/[id]": [
@@ -173,7 +178,8 @@ const SELF_TRACKED = [
 // 수십 종은 (other) 로 묶이지 않는다. 운영 중인 id 를 합치면 클릭 집계가 끊기므로 상한만 올린다.
 // 2026-12-25: 50 → 60. 마지막 광고 아래 새 표·링크(회사·지역·업종·직업 가이드·2027 봉급표)로 51종 — 근거는 위와 같다.
 // 2026-12-26: 60 → 70. 국세청 통계 표 여섯과 직업·업계의 한 줄(모두 마지막 광고 아래) — 근거는 위와 같다.
-// 2026-12-27: 70 → 75. 회사 84곳의 급여 사실(마지막 광고 아래)로 71종 — 근거는 위와 같다.
+// 2026-12-27: 70 → 75. 회사 84곳의 급여 사실(마지막 광고 아래)과 회사 찾기 칸 아래의 다섯 곳(salary-db-search — 카드 목록 salary-db-hub 와
+// 목적지가 같아 id 로만 갈린다). 근거는 위와 같다.
 const MAX_MODULE_IDS = 75;
 const ATTR_RE = /data-msy-module="([a-z0-9-]+)"/g;
 

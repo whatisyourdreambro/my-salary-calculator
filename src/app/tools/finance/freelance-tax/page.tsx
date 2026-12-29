@@ -1,9 +1,11 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { Laptop, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
-import NumberInput from "@/components/NumberInput";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
+import { SplitBar } from "@/components/motion/Meter";
+import { digits, grouped } from "@/lib/moneyWords";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
 // 2026 프리랜서/사업소득 종합소득세
@@ -51,39 +53,25 @@ export default function FreelanceTaxPage() {
  <p className="text-faint-blue font-medium">사업소득·프리랜서 수입의 2026년 종합소득세를 계산합니다</p>
  </div>
 
- <div className="bg-white border border-canvas rounded-2xl p-8 mb-6 shadow-sm space-y-5">
+ <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-5">
  <div>
- <label htmlFor="freelance-revenue" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">연간 수입 (매출)</label>
- <NumberInput id="freelance-revenue" allowNegative={false} type="number" inputMode="numeric" value={revenue} onChange={e => setRevenue(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 text-xl font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="freelance-revenue" label="연간 수입 (매출)" value={grouped(revenue)} onChange={(v) => setRevenue(digits(v))} max={200_000_000} step={1_000_000} strong />
  </div>
  <div>
- <label htmlFor="freelance-expenses" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">필요경비 (장비, 통신비 등 업무 관련 비용)</label>
- <NumberInput id="freelance-expenses" allowNegative={false} type="number" inputMode="numeric" value={expenses} onChange={e => setExpenses(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
- <p className="text-xs text-faint-blue mt-1">증빙 있는 경비 또는 경비율 금액</p>
+ <WonField id="freelance-expenses" label="필요경비 (장비, 통신비 등 업무 관련 비용)" value={grouped(expenses)} onChange={(v) => setExpenses(digits(v))} max={100_000_000} step={1_000_000} />
+ <p className="mt-5 text-xs text-muted-blue">증빙 있는 경비 또는 경비율 금액</p>
  </div>
  <div>
- <label htmlFor="freelance-deductions" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">추가 소득공제액 (세액공제 제외)</label>
- <NumberInput id="freelance-deductions" allowNegative={false} type="number" inputMode="numeric" value={deductions} onChange={e => setDeductions(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="freelance-deductions" label="추가 소득공제액 (세액공제 제외)" value={grouped(deductions)} onChange={(v) => setDeductions(digits(v))} max={50_000_000} step={500_000} />
  </div>
  </div>
 
- <motion.div key={r.totalTax} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <div className="bg-primary p-8 text-center">
- <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">실수령 순이익 (세후)</p>
- <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.netIncome2)}<span className="text-2xl ml-1">원</span></p>
- <div className="flex justify-center gap-6 mt-5 pt-5 border-t border-white/20">
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">순이익(세전)</p><p className="text-navy font-black">{fmt(r.netIncome)}원</p></div>
- <div className="w-px bg-white/20" />
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">세금 합계</p><p className="text-navy font-black">{fmt(r.totalTax)}원</p></div>
- <div className="w-px bg-white/20" />
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">실효세율</p><p className="text-navy font-black">{r.effectiveRate.toFixed(1)}%</p></div>
- </div>
- </div>
- <div className="bg-white p-6 space-y-3">
+ <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
+ <AnswerHead dense id="freelance-net" label="실수령 순이익 (세후)" live="세후 순이익" text={`${fmt(r.netIncome2)}원`} sub={`순이익(세전) ${fmt(r.netIncome)}원`}>
+ <SplitBar pour className="mt-4 h-4" parts={[{ label: "실수령", value: r.netIncome2, color: "#fff" }, { label: "세금", value: r.totalTax, color: "rgb(255 255 255 / 0.42)" }]} />
+ <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>실수령 {(100 - r.effectiveRate).toFixed(1)}%</span><span className="text-white/90">세금 합계 {fmt(r.totalTax)}원 · {r.effectiveRate.toFixed(1)}%</span></p>
+ </AnswerHead>
+ <div className="bg-white px-6 py-5 space-y-2">
  {[
  { label: "연간 수입", value: revenue },
  { label: "필요경비 차감", value: -expenses },
@@ -100,7 +88,7 @@ export default function FreelanceTaxPage() {
  </div>
  ))}
  </div>
- </motion.div>
+ </div>
 
  {/* 결과 직후 광고 */}
  <CalcResultAd />

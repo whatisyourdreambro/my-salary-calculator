@@ -1,4 +1,4 @@
-// 사진작가 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 72f039ff7501
+// 사진작가 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 a5a343565d72
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -89,7 +89,7 @@ export const facts: OccupationFacts = {
     },
     {
       "href": "/calc/freelancer-yearly-quick",
-      "label": "예식철과 비수기로 연 수입 셈해 보기"
+      "label": "촬영비에서 3.3%·2.2%를 떼면 얼마인지 보기"
     }
   ],
   "sources": [

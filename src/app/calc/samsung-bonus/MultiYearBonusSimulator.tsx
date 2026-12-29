@@ -30,14 +30,17 @@ import {
   fmtManwonKo,
   parseNumberInput,
   sanitizeDecimalInput,
-  useCountUp,
   ResultNextLinks,
 } from "./shared";
 import { PEER_AGES } from "@/data/officialWageCurve.generated";
 import { OFFICIAL_WAGE_STATS, grossOfSalary, salaryAtTop, salaryTopPercent, topPercentLabel } from "@/data/officialWageStats";
 import { netWorthForAge, NET_WORTH_SURVEY_LABEL } from "@/data/netWorthData";
 import { TOP_BRACKET_FROM, peerTopPercent } from "@/lib/salaryRankText";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { fill } from "@/components/motion/Meter";
 import NumberInput from "@/components/NumberInput";
+import Slider from "@/components/calc/Slider";
+import "./looks.css";
 
 // ────────────────────────────────────────────────────────────
 // 다년도 누적 성과급 시뮬레이터
@@ -420,10 +423,6 @@ export default function MultiYearBonusSimulator({
     };
   }, [rows, counts, ratios, targetDivId, salary, creditRate, applyInsurance, salaryMode, growthRate, evalEnabled, divEvalCounts, myCl, perYearClEnabled, opi1Rate]);
 
-  const animCumOpi1 = useCountUp(computed.cumOpi1);
-  const animCumOpi2 = useCountUp(computed.cumOpi2);
-  const animCumGross = useCountUp(computed.cumGross);
-  const animCumNet = useCountUp(computed.cumNet);
 
   return (
     <section className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6">
@@ -461,7 +460,7 @@ export default function MultiYearBonusSimulator({
                 aria-pressed={active}
                 onClick={() => setTargetDivId(d.id)}
                 className={`rounded-xl px-3 py-2 text-xs font-black border transition-all inline-flex items-center justify-center gap-1.5 ${
-                  active ? "text-white scale-[1.02] shadow-md" : "bg-white dark:bg-canvas-900 hover:scale-[1.01]"
+                  active ? "text-white scale-[1.02] shadow-md" : "bg-white dark:bg-canvas-900 sim-scale-1-01"
                 }`}
                 style={{
                   backgroundColor: active ? "hsl(var(--primary))" : "hsl(var(--card))",
@@ -500,7 +499,7 @@ export default function MultiYearBonusSimulator({
                 aria-pressed={active}
                 onClick={() => setMyCl(c.id)}
                 className={`rounded-xl px-2 py-2 text-center border-2 transition-all ${
-                  active ? "border-electric bg-electric-10 scale-[1.02]" : "border-canvas-200 bg-white dark:bg-canvas-900 hover:border-electric/40"
+                  active ? "border-electric bg-electric-10 scale-[1.02]" : "border-canvas-200 bg-white dark:bg-canvas-900 sim-electric-40"
                 }`}
               >
                 <div className={`text-[13px] font-black ${active ? "text-electric" : "text-navy dark:text-canvas-50"}`}>
@@ -528,14 +527,14 @@ export default function MultiYearBonusSimulator({
           aria-pressed={evalEnabled}
           className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 transition-all ${
             evalEnabled
-              ? "border-amber-400 bg-amber-50 dark:bg-amber-950/20"
+              ? "sim-amber-400 bg-amber-50 dark:bg-amber-950/20"
               : "border-canvas-200 bg-white dark:bg-canvas-900 hover:border-amber-300"
           }`}
         >
           <div className="flex items-center gap-2.5">
             <div
               className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                evalEnabled ? "bg-amber-500 text-white" : "bg-canvas-100 dark:bg-canvas-800 text-faint-blue"
+                evalEnabled ? "sim-amber-500 text-white" : "bg-canvas-100 dark:bg-canvas-800 text-faint-blue"
               }`}
             >
               <AlertCircle size={16} aria-hidden />
@@ -544,7 +543,7 @@ export default function MultiYearBonusSimulator({
               <p className="text-sm font-black text-navy dark:text-canvas-50">
                 CL4 가/나고과 분포 설정
                 <span className={`ml-2 text-[10px] font-black px-1.5 py-0.5 rounded ${
-                  evalEnabled ? "bg-amber-500 text-[#111827]" : "bg-canvas-200 text-faint-blue"
+                  evalEnabled ? "sim-amber-500-2" : "bg-canvas-200 text-faint-blue"
                 }`}>
                   {evalEnabled ? "ON" : "OFF"}
                 </span>
@@ -558,7 +557,7 @@ export default function MultiYearBonusSimulator({
           </div>
           <div
             className={`w-10 h-5 rounded-full transition-colors relative ${
-              evalEnabled ? "bg-amber-500" : "bg-canvas-300 dark:bg-canvas-700"
+              evalEnabled ? "sim-amber-500" : "sim-canvas-300 dark:bg-canvas-700"
             }`}
             aria-hidden
           >
@@ -589,7 +588,7 @@ export default function MultiYearBonusSimulator({
                 const restNum = Math.max(0, totalCount - gaNum - naNum);
                 const exceed = gaNum + naNum > totalCount;
                 return (
-                  <div key={d.id} className="grid grid-cols-[60px_1fr_1fr_1fr] gap-2 items-center">
+                  <div key={d.id} className="grid sim-grid-cols-60px-1fr-1fr gap-2 items-center">
                     <span
                       className="text-[11px] font-black text-center py-1.5 rounded-md"
                       style={{ backgroundColor: `${d.color}15`, color: "hsl(var(--link))" }}
@@ -610,7 +609,7 @@ export default function MultiYearBonusSimulator({
                             [d.id]: { ...prev[d.id], gaCount: e.target.value.replace(/[^0-9,]/g, "") },
                           }))
                         }
-                        className="w-full px-2 py-1 rounded text-xs font-bold tabular-nums bg-white dark:bg-canvas-900 border border-amber-300 focus:outline-none focus:border-amber-500"
+                        className="w-full px-2 py-1 rounded text-xs font-bold tabular-nums bg-white dark:bg-canvas-900 border sim-amber-300 focus:outline-none"
                         aria-label={`${d.label} 가고과 인원`}
                       />
                     </div>
@@ -628,7 +627,7 @@ export default function MultiYearBonusSimulator({
                             [d.id]: { ...prev[d.id], naCount: e.target.value.replace(/[^0-9,]/g, "") },
                           }))
                         }
-                        className="w-full px-2 py-1 rounded text-xs font-bold tabular-nums bg-white dark:bg-canvas-900 border border-emerald-300 focus:outline-none focus:border-emerald-500"
+                        className="w-full px-2 py-1 rounded text-xs font-bold tabular-nums bg-white dark:bg-canvas-900 border sim-emerald-300 focus:outline-none"
                         aria-label={`${d.label} 나고과 인원`}
                       />
                     </div>
@@ -697,7 +696,7 @@ export default function MultiYearBonusSimulator({
         {/* growth 모드 — 인상률 슬라이더 */}
         {salaryMode === "growth" && (
           <div
-            className="mt-3 rounded-xl bg-gradient-to-br from-electric-5 to-electric-10 border border-electric-20 p-4"
+            className="mt-3 rounded-xl bg-gradient-to-br sim-electric-5 border border-electric-20 p-4"
             role="region"
             aria-label="평균 인상률 조정"
           >
@@ -709,16 +708,7 @@ export default function MultiYearBonusSimulator({
                 +{growthRate}%/년
               </span>
             </div>
-            <input
-              type="range"
-              min={0}
-              max={15}
-              step={0.5}
-              value={growthRate}
-              onChange={(e) => setGrowthRate(Number(e.target.value))}
-              className="w-full accent-electric"
-              aria-label="평균 인상률"
-            />
+            <Slider label="평균 인상률" value={growthRate} min={0} max={15} step={0.5} text={`${growthRate}%`} onChange={setGrowthRate} />
             <div className="mt-2 flex flex-wrap gap-1.5">
               {[2, 3, 5, 7, 10].map((r) => (
                 <button
@@ -766,7 +756,7 @@ export default function MultiYearBonusSimulator({
           className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl border-2 transition-all ${
             bulkExpanded
               ? "border-electric bg-electric-10"
-              : "border-canvas-200 bg-white dark:bg-canvas-900 hover:border-electric/40"
+              : "border-canvas-200 bg-white dark:bg-canvas-900 sim-electric-40"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -787,7 +777,7 @@ export default function MultiYearBonusSimulator({
             </p>
             <div className="space-y-2">
               {bulkRanges.map((b) => (
-                <div key={b.id} className="grid grid-cols-[1fr_auto_1fr_1fr_auto] gap-2 items-center">
+                <div key={b.id} className="grid sim-grid-cols-1fr-auto-1fr gap-2 items-center">
                   {/* 입력 중에는 자유 타이핑 허용, blur 시점에만 2026~2035 클램프
                       (키 입력마다 즉시 클램프하면 '2030' 타이핑이 불가능해짐) */}
                   <input data-number-format="calendar"
@@ -878,7 +868,7 @@ export default function MultiYearBonusSimulator({
               <button
                 type="button"
                 onClick={expandBulkToRows}
-                className="px-3 py-2 rounded-lg text-[11px] font-black bg-amber-500 text-[#111827] hover:opacity-90 transition-opacity"
+                className="px-3 py-2 rounded-lg text-[11px] font-black sim-amber-500-2 hover:opacity-90 transition-opacity"
               >
                 🔄 구간 → 연도 자동 생성
               </button>
@@ -900,7 +890,7 @@ export default function MultiYearBonusSimulator({
           onClick={() => setPerYearClEnabled(!perYearClEnabled)}
           aria-pressed={perYearClEnabled}
           className={`w-9 h-5 rounded-full transition-colors relative ${
-            perYearClEnabled ? "bg-electric" : "bg-canvas-300 dark:bg-canvas-700"
+            perYearClEnabled ? "bg-electric" : "sim-canvas-300 dark:bg-canvas-700"
           }`}
           aria-label="연도별 CL 옵션"
         >
@@ -970,7 +960,7 @@ export default function MultiYearBonusSimulator({
               누적 세전 (합산)
             </p>
             <p className="whitespace-nowrap text-2xl sm:text-3xl font-black tabular-nums text-navy dark:text-canvas-50">
-              {fmtManwonKo(animCumGross)}
+              <AnimatedNumber value={computed.cumGross} format={fmtManwonKo} />
             </p>
           </div>
           <div
@@ -987,7 +977,7 @@ export default function MultiYearBonusSimulator({
               className={`whitespace-nowrap text-3xl ${computed.cumNet >= 100000 ? "sm:text-3xl" : "sm:text-4xl"} font-black tabular-nums`}
               style={{ color: "hsl(var(--link))" }}
             >
-              {fmtManwonKo(animCumNet)}
+              <AnimatedNumber value={computed.cumNet} format={fmtManwonKo} />
             </p>
             <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
               공제 -{fmtManwonKo(computed.cumDeduct)}
@@ -999,7 +989,7 @@ export default function MultiYearBonusSimulator({
         <div className="px-5 py-4 bg-canvas-50 dark:bg-canvas-800/50 space-y-3">
           <div className="flex items-center justify-between py-1.5">
             <div className="flex items-center gap-2">
-              <span className="w-1 h-7 rounded-full bg-faint-blue/40" aria-hidden />
+              <span className="w-1 h-7 rounded-full sim-bg-faint-blue-40" aria-hidden />
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-faint-blue">
                   OPI1 누적
@@ -1010,7 +1000,7 @@ export default function MultiYearBonusSimulator({
               </div>
             </div>
             <p className="text-base font-black tabular-nums text-navy dark:text-canvas-50">
-              {fmtManwon(animCumOpi1)}
+              <AnimatedNumber value={computed.cumOpi1} format={fmtManwon} />
             </p>
           </div>
 
@@ -1030,7 +1020,7 @@ export default function MultiYearBonusSimulator({
                 </p>
               </div>
               <p className="text-base font-black tabular-nums text-navy dark:text-canvas-50">
-                {fmtManwon(animCumOpi2)}
+                <AnimatedNumber value={computed.cumOpi2} format={fmtManwon} />
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -1253,7 +1243,7 @@ function YearProfitRowCard({
                   const v = e.target.value.replace(/[^0-9,]/g, "");
                   onUpdate({ yearlySalaryManwonFmt: v });
                 }}
-                className="w-full rounded-md px-2 py-1.5 pr-9 text-base font-black tabular-nums focus:outline-none focus:border-electric border border-amber-300 dark:border-amber-700 bg-white dark:bg-canvas-900 text-navy dark:text-canvas-50"
+                className="w-full rounded-md px-2 py-1.5 pr-9 text-base font-black tabular-nums focus:outline-none focus:border-electric border sim-amber-300-2 dark:border-amber-700 bg-white dark:bg-canvas-900 text-navy dark:text-canvas-50"
                 aria-label={`${row.year}년 본인 연봉 (만원)`}
               />
               <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-faint-blue pointer-events-none">
@@ -1321,7 +1311,7 @@ function YearProfitRowCard({
                 className={`px-2 py-0.5 rounded text-[10px] font-black border transition-all ${
                   active
                     ? "border-electric bg-electric text-white"
-                    : "border-canvas-200 bg-white dark:bg-canvas-900 text-faint-blue hover:border-electric/40"
+                    : "border-canvas-200 bg-white dark:bg-canvas-900 text-faint-blue sim-electric-40"
                 }`}
               >
                 {c.label}
@@ -1356,7 +1346,7 @@ function YearProfitRowCard({
                 aria-pressed={active}
                 onClick={() => onUpdate({ myEvalGrade: ev.id })}
                 className={`px-2.5 py-1 rounded-md text-[10px] font-black border transition-all ${
-                  active ? "text-white scale-[1.02] shadow-sm" : "bg-white dark:bg-canvas-900 hover:scale-[1.01]"
+                  active ? "text-white scale-[1.02] shadow-sm" : "bg-white dark:bg-canvas-900 sim-scale-1-01"
                 }`}
                 style={{
                   backgroundColor: active ? "hsl(var(--primary))" : "hsl(var(--card))",
@@ -1382,7 +1372,7 @@ function YearProfitRowCard({
       )}
 
       {/* OPI1 / OPI2 분리 — OPI2는 부문·사업부 세부 */}
-      <div className="mt-3 grid grid-cols-1 sm:grid-cols-[1fr_1.4fr] gap-2 text-[11px]">
+      <div className="mt-3 grid grid-cols-1 sim-grid-cols-1fr-1-4fr gap-2 text-[11px]">
         <div className="rounded-lg px-3 py-2 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
           <p className="text-[9px] font-bold uppercase tracking-widest text-faint-blue mb-0.5">
             OPI1 · 기존 OPI
@@ -1818,7 +1808,7 @@ function ChartViewToggle({
             type="button"
             aria-pressed={active}
             onClick={() => setView(o.key)}
-            className="ms-focus-inset px-2.5 py-1 rounded-md text-[11px] font-black transition-colors [--focus-inset-color:currentColor]"
+            className="ms-focus-inset px-2.5 py-1 rounded-md text-[11px] font-black transition-colors sim-focus-inset-color-curr"
             style={{
               backgroundColor: active ? "hsl(var(--primary))" : "hsl(var(--card))",
               color: active ? "hsl(var(--primary-foreground))" : "hsl(var(--foreground))",
@@ -2058,7 +2048,6 @@ function AgeCompareView({
       {/* 백분위 가로 막대 */}
       <div className="space-y-1.5">
         {pct.map((v, i) => {
-          const w = Math.min(100, (v / axisMax) * 100);
           return (
             <div key={i} className="flex items-center gap-2">
               <span className="text-[10px] text-faint-blue w-16 flex-shrink-0 text-right">
@@ -2066,8 +2055,9 @@ function AgeCompareView({
               </span>
               <div className="flex-1 h-4 rounded bg-canvas-100 dark:bg-canvas-800 relative overflow-hidden">
                 <div
-                  className="h-full rounded"
-                  style={{ width: `${w}%`, backgroundColor: color, opacity: 0.3 }}
+                  className="ms-fill h-full rounded"
+                  data-ms-bar=""
+                  style={fill(v / axisMax, { backgroundColor: color, opacity: 0.3 })}
                 />
               </div>
               <span className="text-[10px] tabular-nums text-muted-blue w-14 flex-shrink-0">
@@ -2086,11 +2076,9 @@ function AgeCompareView({
           </span>
           <div className="flex-1 h-4 rounded bg-canvas-100 dark:bg-canvas-800 relative overflow-hidden">
             <div
-              className="h-full rounded"
-              style={{
-                width: `${Math.min(100, (myComp / axisMax) * 100)}%`,
-                backgroundColor: color,
-              }}
+              className="ms-fill h-full rounded"
+              data-ms-bar=""
+              style={fill(myComp / axisMax, { backgroundColor: color })}
             />
           </div>
           <span
@@ -2183,7 +2171,7 @@ function SalaryModeCard({
       className={`relative rounded-xl px-3 py-3 text-left transition-all border-2 group ${
         active
           ? "bg-electric shadow-md scale-[1.02]"
-          : "bg-white dark:bg-canvas-900 hover:scale-[1.01] hover:shadow-sm"
+          : "bg-white dark:bg-canvas-900 sim-scale-1-01 hover:shadow-sm"
       }`}
       style={{
         backgroundColor: active ? "hsl(var(--primary))" : "hsl(var(--card))",

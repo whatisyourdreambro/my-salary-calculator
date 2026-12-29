@@ -33,6 +33,7 @@ import {
 } from "@/lib/bonusHome/plan";
 import { FISCAL_YEARS, q1q3Tril, SCENARIO_LABELS, SCENARIO_RULES, type ScenarioId } from "@/lib/bonusHome/scenarios";
 import { SAMSUNG_OPI1_MAX_PCT, SAMSUNG_WAGE_2026, TAI_BASE_SHARE_OF_SALARY, type CompanyId, type DivisionId } from "@/lib/bonusHome/compEngines";
+import "../samsung-bonus/looks.css";
 
 const COMPANY_OPTIONS: { id: CompanyId; label: string }[] = [
   { id: "samsung", label: "삼성전자 DS" },
@@ -231,7 +232,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
                 <label htmlFor="bhp-custom-bonus" className={LABEL}>연 성과급 (연봉 대비 %)</label>
                 <div className="relative">
                   <NumberInput id="bhp-custom-bonus" inputMode="decimal" allowNegative={false} maxLength={6} value={raw.customBonusPct} onValueChange={(v) => set("customBonusPct", v)} className={INPUT} />
-                  <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">%</span>
+                  <span className="pointer-events-none absolute right-1.5 top-1/2 sim-translate-y-40 sm:right-3 text-xs font-bold text-electric">%</span>
                 </div>
               </>
             )}
@@ -240,7 +241,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
             <label htmlFor="bhp-salary" className={LABEL}>연봉 (세전, 2026년)</label>
             <div className="relative">
               <NumberInput id="bhp-salary" inputMode="numeric" maxLength={11} value={raw.salary} onValueChange={(v) => set("salary", v)} className={INPUT} />
-              <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">원</span>
+              <span className="pointer-events-none absolute right-1.5 top-1/2 sim-translate-y-40 sm:right-3 text-xs font-bold text-electric">원</span>
             </div>
           </div>
           <div className="min-w-0">
@@ -255,14 +256,14 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
             <label htmlFor="bhp-assets" className={LABEL}>현재 모은 돈</label>
             <div className="relative">
               <NumberInput id="bhp-assets" inputMode="numeric" maxLength={12} value={raw.startAssets} onValueChange={(v) => set("startAssets", v)} className={INPUT} />
-              <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">원</span>
+              <span className="pointer-events-none absolute right-1.5 top-1/2 sim-translate-y-40 sm:right-3 text-xs font-bold text-electric">원</span>
             </div>
           </div>
           <div className="min-w-0">
             <label htmlFor="bhp-savings" className={LABEL}>월 저축률 (실수령 대비)</label>
             <div className="relative">
               <NumberInput id="bhp-savings" inputMode="decimal" allowNegative={false} maxLength={5} value={raw.savingsRate} onValueChange={(v) => set("savingsRate", v)} className={INPUT} />
-              <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">%</span>
+              <span className="pointer-events-none absolute right-1.5 top-1/2 sim-translate-y-40 sm:right-3 text-xs font-bold text-electric">%</span>
             </div>
           </div>
         </div>
@@ -293,10 +294,10 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
       {/* 2) 결과 카드 — 고정 줄 */}
       <section ref={measurement.resultRef} aria-live="polite" aria-label="구매 가능 연도" className="overflow-hidden rounded-2xl" style={{ boxShadow: "0 8px 40px #0145F225" }}>
         <div className="px-4 pb-4 pt-5 sm:px-6" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
-          <p className="h-10 break-keep text-sm font-bold leading-5 text-white/80 line-clamp-2 sm:h-5 sm:line-clamp-1">{priceLine}</p>
-          <p className="mt-3 h-5 truncate text-xs font-bold leading-5 text-white/70">{scenarioText(raw.company, plan.scenario)} 기준 구매 가능 시점</p>
+          <p className="h-10 break-keep text-sm font-bold leading-5 text-white/90 line-clamp-2 sm:h-5 sm:line-clamp-1">{priceLine}</p>
+          <p className="mt-3 h-5 truncate text-xs font-bold leading-5 text-white/90">{scenarioText(raw.company, plan.scenario)} 기준 구매 가능 시점</p>
           <p className="h-8 truncate text-xl font-black leading-8 tracking-tight text-white sm:text-3xl sm:leading-8">{buyText(afford.buyYear)}</p>
-          <p className="h-5 truncate text-xs font-bold leading-5 text-white/80">{headlineBuy}</p>
+          <p className="h-5 truncate text-xs font-bold leading-5 text-white/90">{headlineBuy}</p>
         </div>
         <div className="grid grid-cols-3 gap-2 bg-white p-3 dark:bg-canvas-900">
           <Kpi label="5년 누적 세후 성과급" value={fmtEokShort(comp.fiveYearNet)} sub="2027~2031 · 가정" />

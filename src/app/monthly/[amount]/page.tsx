@@ -40,6 +40,7 @@ import { PENSION_BASE_2026 } from "@/lib/taxConstants2026";
 import { CURRENT_RATES_YEAR, CURRENT_RATE_LABELS } from "@/config/currentRates";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { SALARY_MODEL_2026 } from "@/lib/salaryModelContent";
+import "../../../components/pay/looks.css";
 
 /** 이 페이지 전 계산의 비과세 식대 기준 (calculateSalary2026 호출과 공유) */
 const NON_TAXABLE_MONTHLY = 200_000;
@@ -192,7 +193,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} className="mb-6" />
 
-        <h1 className="text-3xl sm:text-4xl font-black text-navy text-center mb-4 leading-tight">
+        <h1 data-ms-enter="" className="text-3xl sm:text-4xl font-black text-navy text-center mb-4 leading-tight">
           월급 <span className="text-primary">{m}만원</span>의
           <br />
           실수령액 분석
@@ -222,6 +223,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
             incomeTax: tax.incomeTax,
             localTax: tax.localIncomeTax,
           }}
+          adjustAnnual={annual}
         />
 
         <div className="mt-6">
@@ -242,7 +244,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
             큽니다. 본인 회사의 상여 비율(기본급 대비 연간 %)로 확인하세요.
           </p>
           <div className="overflow-x-auto">
-            <table className="ms-tight-table w-full text-sm max-sm:[&_td]:px-2 max-sm:[&_td]:text-sm max-sm:[&_th]:px-2">
+            <table className="ms-tight-table w-full text-sm max-sm:[&_td]:px-2 pay-td-text-sm max-sm:[&_th]:px-2">
               <thead>
                 <tr className="border-b border-canvas-200 text-left text-faint-blue">
                   <th className="py-2 pr-4">상여 비율</th>
@@ -300,19 +302,19 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
           <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center mb-5">
             <div className="px-0.5 py-4 sm:px-4 bg-canvas-50 rounded-xl">
               <p className="text-xs text-faint-blue mb-1">시급 (209시간)</p>
-              <p className="whitespace-nowrap text-xs min-[360px]:text-[13px] min-[400px]:text-sm sm:text-base font-black text-navy tabular-nums">
+              <p className="whitespace-nowrap text-xs min-[360px]:text-[13px] pay-min-400px-text-sm font-black text-navy tabular-nums">
                 {hourly.toLocaleString("ko-KR")}원
               </p>
             </div>
             <div className="px-0.5 py-4 sm:px-4 bg-canvas-50 rounded-xl">
               <p className="text-xs text-faint-blue mb-1">일급 (8시간)</p>
-              <p className="whitespace-nowrap text-xs min-[360px]:text-[13px] min-[400px]:text-sm sm:text-base font-black text-navy tabular-nums">
+              <p className="whitespace-nowrap text-xs min-[360px]:text-[13px] pay-min-400px-text-sm font-black text-navy tabular-nums">
                 {daily.toLocaleString("ko-KR")}원
               </p>
             </div>
             <div className="px-0.5 py-4 sm:px-4 bg-canvas-50 rounded-xl">
               <p className="text-xs text-faint-blue mb-1">주급 (40시간)</p>
-              <p className="whitespace-nowrap text-xs min-[360px]:text-[13px] min-[400px]:text-sm sm:text-base font-black text-navy tabular-nums">
+              <p className="whitespace-nowrap text-xs min-[360px]:text-[13px] pay-min-400px-text-sm font-black text-navy tabular-nums">
                 {weekly.toLocaleString("ko-KR")}원
               </p>
             </div>
@@ -397,9 +399,11 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
                 <Link
                   key={n}
                   href={`/monthly/${n}`}
-                  className="p-3 bg-white rounded-xl border border-canvas-200 text-center text-sm font-bold text-navy hover:border-primary transition"
+                  className="flex h-[46px] flex-col justify-center bg-white rounded-xl border border-canvas-200 text-center text-[13px] leading-[17px] font-bold text-navy hover:border-primary transition"
                 >
-                  월급 {fmtManwon(n)}만원
+                  <span>월급 {fmtManwon(n)}만원</span>
+                  {/* 아래에 광고 둘이 있어 상자 높이(46px)는 그대로 두고 두 줄로 나눈다 */}
+                  <span className="text-xs font-semibold tabular-nums text-link">{`실수령 ${fmtManwon(calculateSalary2026(n * 12, NON_TAXABLE_MONTHLY, 1, 0).netPay)}만원`}</span>
                 </Link>
               ))}
             </div>

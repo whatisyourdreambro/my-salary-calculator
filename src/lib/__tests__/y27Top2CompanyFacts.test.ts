@@ -20,6 +20,7 @@ vi.mock("@/components/AppLink", () => ({
 }));
 
 import CompanyDetailClient from "@/app/salary-db/[id]/CompanyDetailClient";
+import { bodyNumbers } from "@/app/salary-db/[id]/companyBody";
 import { DEFAULT_PROFIT_TRILLION, EMPLOYEES } from "@/app/calc/sk-hynix-bonus/psData";
 import CompanyDisclosedSalary from "@/components/CompanyDisclosedSalary";
 import { companyPayNotes } from "@/data/companyPay";
@@ -85,7 +86,7 @@ describe("회사 자료", () => {
   });
 
   it("인센티브 칸: 상한이 없거나 보도된 최고 지급률은 그대로, 근거가 없는 회사는 '추정'이라고 적는다", () => {
-    const card = (id: string) => renderToStaticMarkup(createElement(CompanyDetailClient, { company: get(id) })).replace(/<[^>]+>/g, "|");
+    const card = (id: string) => renderToStaticMarkup(createElement(CompanyDetailClient, { company: get(id), numbers: bodyNumbers(get(id)) })).replace(/<[^>]+>/g, "|");
     expect(card("sk-hynix")).toMatch(/인센티브 범위\|+상한 없음\|+2025년분 연봉의 148%/);
     expect(card("lgensol")).toMatch(/인센티브 범위\|+최대 45%\|+2022년분 지급 기준/); // 기본급의 900% ÷ 20
     expect(card("lgelectronics")).toMatch(/인센티브 범위\|+최대 36%\|+2021년분 지급 기준/); // 기본급의 710% ÷ 20

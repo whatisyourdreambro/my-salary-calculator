@@ -3,7 +3,10 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import CurrencyInput from "./CurrencyInput";
+import AnswerHead from "@/components/calc/AnswerHead";
+import SlideField from "@/components/calc/SlideField";
+import WonField from "@/components/calc/WonField";
+import Meter, { SplitBar } from "@/components/motion/Meter";
 import type { StoredFinancialData, StoredHomeLoanData } from "@/app/types";
 import { useRouter } from "next/navigation";
 import Link from "@/components/AppLink";
@@ -14,6 +17,21 @@ const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 const parseNumber = (str: string) => Number(str.replace(/,/g, ""));
 
 type UserType = "none" | "newlywed" | "firstTimeBuyer";
+
+/** 해마다 갚는 돈에서 원금이 차지하는 몫(0~1). 마지막 해까지 years 개 */
+function principalShares(ratePercent: number, years: number, type: HomeLoanRepaymentType): number[] {
+ const r = ratePercent / 1200, n = years * 12;
+ return Array.from({ length: years }, (_, year) => {
+ let principal = 0, interest = 0;
+ for (let k = year * 12 + 1; k <= year * 12 + 12; k++) {
+ // 원금 1을 빌렸을 때: 원리금균등은 k번째 달 원금 = r(1+r)^(k−1) ÷ ((1+r)^n − 1), 원금균등은 언제나 1/n
+ const p = type === "equalPrincipal" || r === 0 ? 1 / n : r * (1 + r) ** (k - 1) / ((1 + r) ** n - 1);
+ const total = type === "equalPrincipal" ? p + r * (1 - (k - 1) / n) : r === 0 ? 1 / n : r * (1 + r) ** n / ((1 + r) ** n - 1);
+ principal += p; interest += total - p;
+ }
+ return principal / (principal + interest);
+ });
+}
 
 export default function HomeLoanSimulator() {
  const [homePrice, setHomePrice] = useState("600,000,000");
@@ -38,6 +56,9 @@ export default function HomeLoanSimulator() {
  : userType === "none"
  ? "입력한 대출금리를 전 기간 고정한 상환 예시입니다. 대출 승인·한도를 심사하지 않습니다."
  : `${userType === "newlywed" ? "신혼부부" : "생애최초"} 조건은 상품별 심사가 필요합니다. 선택만으로 우대금리를 적용하지 않습니다.`;
+ const loan = Math.max(0, parseNumber(homePrice) - parseNumber(downPayment));
+ const shares = useMemo(() => principalShares(interestRate, loanTerm, repaymentType), [interestRate, loanTerm, repaymentType]);
+ const turn = shares.findIndex((share) => share > 0.5);
  const income = parseNumber(annualIncome);
  const paymentIncomeRatio = income > 0 ? monthlyPayment * 12 / income * 100 : null;
 
@@ -78,65 +99,22 @@ export default function HomeLoanSimulator() {
  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
  <div className="ms-panel space-y-6">
  <h2 className="text-xl sm:text-2xl font-bold">대출 정보 입력</h2>
- <p className="text-sm leading-6 text-muted-foreground">주택 가격에서 자기 자본을 뺀 금액으로 상환액을 계산합니다. 실제 대출 가능 금액은 별도 심사가 필요합니다.</p>
- <CurrencyInput
- label="주택 가격"
- value={homePrice}
- onValueChange={setHomePrice}
- quickAmounts={[100000000, 50000000, 10000000]}
- />
- <CurrencyInput
- label="자기 자본"
- value={downPayment}
- onValueChange={setDownPayment}
- quickAmounts={[50000000, 10000000, 5000000]}
- />
- <div>
- <label htmlFor="home-loan-term" className="text-sm font-semibold text-foreground">
- 대출 기간: <strong>{loanTerm}년</strong>
- </label>
- <input
- id="home-loan-term"
- type="range"
- min="5"
- max="40"
- value={loanTerm}
- aria-valuetext={`${loanTerm}년`}
- onChange={(e) => setLoanTerm(Number(e.target.value))}
- className="mt-2 min-h-11 w-full cursor-pointer accent-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
- />
+ <p className="!mt-3 text-sm leading-6 text-muted-foreground">주택 가격에서 자기 자본을 뺀 금액으로 상환액을 계산합니다. 실제 대출 가능 금액은 별도 심사가 필요합니다.</p>
+ <WonField id="home-loan-price" label="주택 가격" value={homePrice} onChange={setHomePrice} max={2_000_000_000} step={10_000_000} strong />
+ <WonField id="home-loan-down" label="자기 자본" value={downPayment} onChange={setDownPayment} max={1_000_000_000} step={10_000_000} />
+ <SlideField id="home-loan-term" label="대출 기간" value={loanTerm} min={5} max={40} step={1} text={`${loanTerm}년`} onChange={setLoanTerm} />
+ <div className="!mt-3">
+ <SlideField id="home-loan-rate" label="적용할 대출금리(연)" value={interestRate} min={0} max={20} step={0.1} text={`${interestRate}%`} onChange={setInterestRate} describedBy="home-loan-rate-help" />
+ <p id="home-loan-rate-help" className="text-[13px] leading-5 text-muted-foreground">한국은행 기준금리가 아닌 은행에서 안내받은 실제 대출금리 또는 비교할 가정 금리를 입력하세요.</p>
  </div>
- <div>
- <label htmlFor="home-loan-rate" className="text-sm font-semibold text-foreground">
- 적용할 대출금리(연): <strong>{interestRate}%</strong>
- </label>
- <input
- id="home-loan-rate"
- type="range"
- min="0"
- max="20"
- step="0.1"
- value={interestRate}
- aria-valuetext={`연 ${interestRate}%`}
- aria-describedby="home-loan-rate-help"
- onChange={(e) => setInterestRate(Number(e.target.value))}
- className="mt-2 min-h-11 w-full cursor-pointer accent-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
- />
- <p id="home-loan-rate-help" className="mt-2 text-sm leading-6 text-muted-foreground">한국은행 기준금리가 아닌 은행에서 안내받은 실제 대출금리 또는 비교할 가정 금리를 입력하세요.</p>
- </div>
- <CurrencyInput
- label="나의 세전 연소득"
- value={annualIncome}
- onValueChange={setAnnualIncome}
- quickAmounts={[10000000, 5000000, 1000000]}
- />
- <SegmentedControl label="상환 방식" value={repaymentType} onChange={setRepaymentType} options={[
+ <WonField id="home-loan-income" label="나의 세전 연소득" value={annualIncome} onChange={setAnnualIncome} max={200_000_000} step={1_000_000} />
+ <SegmentedControl pair label="상환 방식" value={repaymentType} onChange={setRepaymentType} options={[
  { value: "equalPrincipalAndInterest", label: "원리금 균등" },
  { value: "equalPrincipal", label: "원금 균등" },
  ]} />
  <div>
  <p className="text-sm font-semibold text-foreground">확인할 정책상품 조건 · 금리 자동 변경 없음</p>
- <div className="flex flex-col sm:flex-row gap-3 mt-1">
+ <div className="mt-1 flex gap-2">
  <button
  type="button"
  aria-pressed={userType === "newlywed"}
@@ -168,37 +146,38 @@ export default function HomeLoanSimulator() {
  </p>
  </div>
  </div>
- <div className="ms-result space-y-6 p-5 sm:p-6 flex flex-col text-primary-foreground lg:sticky lg:top-24 lg:self-start">
- <h2 className="text-xl sm:text-2xl font-bold">상환 예상 결과</h2>
- <div className="rounded-lg border border-primary-foreground/30 p-4 text-sm leading-6">
- {loanSuggestion}
+ <div className="flex flex-col overflow-hidden rounded-2xl bg-[#0145F2] text-white shadow-[0_8px_40px_#0145F225] lg:sticky lg:top-24 lg:self-start">
+ <h2 className="px-5 pt-5 text-xl font-bold sm:px-6 sm:text-2xl">상환 예상 결과</h2>
+ <AnswerHead narrow tone="clear" id="home-loan-monthly" label={`${repaymentType === "equalPrincipal" ? "첫 달 " : ""}월 상환액`} text={`${formatNumber(Math.round(monthlyPayment))}원`}
+ sub={repaymentType === "equalPrincipal" && monthlyPayment > 0
+ ? `매달 줄어 마지막 달에는 ${formatNumber(Math.round(loan / (loanTerm * 12) * (1 + interestRate / 1200)))}원`
+ : `${loanTerm}년 동안 매달 같은 금액`}>
+ <SplitBar pour className="mt-4 h-4" parts={[{ label: "빌린 돈", value: loan, color: "#fff" }, { label: "총 예상 이자", value: totalInterest, color: "rgb(255 255 255 / 0.42)" }]} />
+ <dl className="mt-2 grid grid-cols-[1fr_auto] text-left text-[13px] font-bold tabular-nums">
+ <dt>빌린 돈</dt><dd className="text-right">{formatNumber(loan)}원</dd>
+ <dt>총 예상 이자</dt><dd className="text-right">{formatNumber(totalInterest)}원</dd>
+ <dt className="mt-1.5 border-t border-white/30 pt-1.5 text-base">총 상환 금액</dt><dd className="mt-1.5 border-t border-white/30 pt-1.5 text-right text-base">{formatNumber(totalPayment)}원</dd>
+ </dl>
+ </AnswerHead>
+ <div className="flex flex-1 flex-col gap-4 p-5 pt-1 text-sm sm:px-6">
+ {monthlyPayment > 0 && interestRate > 0 && (
+ <div>
+ <p className="font-bold">{turn > 0 ? `${turn + 1}년째부터 이자보다 원금을 더 많이 갚습니다` : turn === 0 ? "처음부터 이자보다 원금을 더 많이 갚습니다" : "끝까지 원금보다 이자를 더 많이 냅니다"}</p>
+ <svg viewBox={`0 0 ${loanTerm} 10`} preserveAspectRatio="none" role="img" aria-label={`해마다 갚는 돈에서 원금의 몫: 첫해 ${Math.round(shares[0] * 100)}%, 마지막 해 ${Math.round(shares[loanTerm - 1] * 100)}%`} className="mt-2 h-14 w-full overflow-hidden rounded-lg bg-white/20">
+ <path d={`M0 10${shares.map((share, i) => `V${(10 - share * 10).toFixed(2)}H${i + 0.82}V10H${i + 1}`).join("")}Z`} fill="#fff" />
+ </svg>
+ <p aria-hidden="true" className="mt-1 flex justify-between text-xs text-white/90"><span>첫해</span><span>밝은 부분이 원금</span><span>{loanTerm}년째</span></p>
  </div>
- <div className="bg-primary-foreground/20 p-6 rounded-lg text-center flex-grow flex flex-col justify-center">
- <p className="font-semibold text-base sm:text-lg">
- {repaymentType === "equalPrincipal" ? "첫 달 " : ""}월 상환액
- </p>
- <p className="text-[clamp(1.75rem,5vw,3rem)] font-bold my-2 tabular-nums break-words">
- {formatNumber(Math.round(monthlyPayment))} 원
- </p>
- </div>
- <div className="text-sm space-y-2 mt-4">
- <p>계산에 사용한 대출금리: <strong>연 {interestRate}%</strong></p>
- {paymentIncomeRatio !== null && monthlyPayment > 0 && (
- <p>세전 월소득 대비 {repaymentType === "equalPrincipal" ? "첫 달 " : ""}상환액: <strong>{paymentIncomeRatio.toFixed(1)}%</strong></p>
  )}
- <p className="text-sm leading-6">다른 부채·스트레스 금리·규제상 만기를 제외한 참고 비율로, DSR 심사 결과가 아닙니다. 수수료·거치기간은 계산에 포함하지 않습니다.</p>
- <div className="flex flex-wrap justify-between gap-3">
- <span>총 예상 이자</span>
- <strong>{formatNumber(totalInterest)} 원</strong>
+ {paymentIncomeRatio !== null && monthlyPayment > 0 && (
+ <div>
+ <p className="mb-1.5 flex justify-between gap-3"><span>세전 월소득 대비 {repaymentType === "equalPrincipal" ? "첫 달 " : ""}상환액</span><strong className="shrink-0">{paymentIncomeRatio.toFixed(1)}%</strong></p>
+ <Meter value={paymentIncomeRatio / 100} color="#fff" className="!h-1.5 !bg-white/20" />
  </div>
- <hr className="border-primary-foreground/30 my-2" />
- <div className="flex flex-wrap justify-between gap-3 font-bold text-lg">
- <span>총 상환 금액</span>
- <span>{formatNumber(totalPayment)} 원</span>
- </div>
- </div>
- <div className="mt-auto pt-4">
- <Link href="/tools/real-estate/dsr" className="flex min-h-11 items-center justify-center text-center underline underline-offset-4 mb-4 text-sm font-semibold">연소득·연간 원리금으로 DSR 비율 따로 계산</Link>
+ )}
+ <p className="text-[13px] leading-5 text-white/90">{loanSuggestion} 다른 부채·스트레스 금리·규제상 만기를 제외한 참고 비율로, DSR 심사 결과가 아닙니다. 수수료·거치기간은 계산에 포함하지 않습니다.</p>
+ <div className="mt-auto">
+ <Link href="/tools/real-estate/dsr" className="flex min-h-11 items-center justify-center text-center underline underline-offset-4 mb-2 text-sm font-semibold">연소득·연간 원리금으로 DSR 비율 따로 계산</Link>
  <button
  type="button"
  onClick={handleSaveData}
@@ -206,6 +185,7 @@ export default function HomeLoanSimulator() {
  >
  대시보드에 저장
  </button>
+ </div>
  </div>
  </div>
  </div>

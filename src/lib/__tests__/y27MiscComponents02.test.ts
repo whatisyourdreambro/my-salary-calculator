@@ -3,30 +3,28 @@ import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ChartRowLabel } from "@/components/FreelancerCalculator";
+import FreelancerCalculator from "@/components/FreelancerCalculator";
 import NumberStepper from "@/components/NumberStepper";
 import { calculateNetSalary2026 } from "@/lib/calculator";
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8").replace(/\r\n/g, "\n");
 
-describe("홈 프리랜서 탭 차트 (misc-02, 2026-12-25)", () => {
-  const row = { name: "실수령액", value: 2_901_000, color: "blue", textColor: "white" };
-  const render = (width: number) =>
-    renderToStaticMarkup(createElement("svg", null, createElement(ChartRowLabel, { x: 0, y: 0, width, height: 25, row })));
+// 2026-12-27: 막대 차트(recharts)를 고리와 항목 목록으로 바꿨다 — 지키는 것은 같다: 금액이 잘리지 않고, 칸 높이가 그대로다.
+describe("홈 프리랜서 탭 그림 (misc-02, 2026-12-25)", () => {
+  const src = read("src/components/FreelancerCalculator.tsx");
+  const html = renderToStaticMarkup(createElement(FreelancerCalculator));
 
-  it("긴 막대는 막대 안에, 짧은 막대는 막대 오른쪽에 이름과 금액을 함께 쓴다", () => {
-    expect(render(240)).toContain('x="10"');
-    expect(render(240)).toContain('fill="white"');
-    expect(render(3)).toContain('x="11"');
-    for (const width of [3, 240]) expect(render(width)).toContain("실수령액 2,901,000원");
+  it("항목마다 이름과 금액이 함께 있고 한 줄을 넘기지 않으며, 0원인 항목은 적지 않는다", () => {
+    expect(html).toMatch(/소득세<\/span><b[^>]*><span data-ms-number="">90,000원/);
+    expect(html).toMatch(/지방소득세<\/span><b[^>]*><span data-ms-number="">9,000원/);
+    expect(html).not.toContain("국민연금");
+    expect(src).toContain('className="flex items-center justify-between gap-2 whitespace-nowrap');
+    expect(html).toContain('aria-label="실수령 97%, 세금 3%"');
   });
 
-  it("가장 긴 막대(실수령액)가 차트 폭을 채운다 — 자동 눈금이면 휴대폰에서 금액이 막대 밖으로 나가 잘린다", () => {
-    expect(read("src/components/FreelancerCalculator.tsx")).toContain('<XAxis type="number" domain={[0, "dataMax"]} hide />');
-  });
-
-  it("차트 칸 높이는 그대로다 — 아래 광고 자리가 움직이지 않는다", () => {
-    expect(read("src/components/FreelancerCalculator.tsx")).toContain('<div className="h-48 mt-4">');
+  it("그림 칸 높이는 그대로다 — 아래 광고 자리가 움직이지 않는다", () => {
+    expect(src).toContain('className="mt-4 flex h-48 items-center');
+    expect(src).not.toContain("recharts");
   });
 });
 
@@ -52,11 +50,13 @@ describe("시급·주급 표 시뮬레이터 (misc-02, 2026-12-25)", () => {
     expect(src).toContain("totalDeductions > 0 ?");
     expect(src.match(/\/ totalDeductions/g)).toHaveLength(1);
   });
-  it("차트 막대 색이 상세 공제 내역의 같은 항목 색과 같다", () => {
-    for (const [name, color] of [["국민연금", "#0145F2"], ["고용보험", "#A8BCCD"], ["소득세", "#3D5E78"]]) {
-      expect(src).toMatch(new RegExp(`name: "${name}".*color: "${color}"`));
-      expect(src).toMatch(new RegExp(`label: "${name}".*color: "${color}"`));
+  // 2026-12-27: 막대 차트(recharts) 대신 고리와 줄마다의 막대 — 색은 모두 payParts 한 곳에서 온다
+  it("고리·상세 공제 내역이 결과 카드·홈과 같은 색 이름을 쓰고, 차트 묶음을 더는 받지 않는다", () => {
+    for (const [name, key] of [["국민연금", "pension"], ["건강보험", "health"], ["장기요양", "health"], ["고용보험", "work"], ["소득세", "tax"], ["지방소득세", "tax"]]) {
+      expect(src).toMatch(new RegExp(`label: "${name}".*color: "${key}"`));
     }
+    expect(src).toContain("payGroups(result)");
+    expect(src).not.toMatch(/recharts|next\/dynamic|#0145F2/);
   });
 });
 
@@ -64,8 +64,11 @@ describe("놀이 페이지 뒷정리 (misc-02, 2026-12-25)", () => {
   it("월드컵은 페이지를 떠나면 타이머와 축하 효과를 멈추고, 움직임 줄이기 설정을 따른다", () => {
     const src = read("src/components/IdealTypeWorldCup.tsx");
     expect(src).toContain("clearTimeout(transitionTimer.current);");
-    expect(src).toContain("if (run !== confettiRun.current) return;");
-    expect(src.match(/disableForReducedMotion: true/g)).toHaveLength(2);
+    // 2026-12-27: 화면 전체에 3초 뿌리던 색종이(광고 위도 지나갔다)를 카드 둘레에서 한 번 터지는 Cheer 로 — 광고 가까이나 동작 줄이기에서는 터지지 않는다
+    expect(src).not.toContain("canvas-confetti");
+    expect(src).toContain("<Cheer after={900}");
+    expect(read("src/components/play/Cheer.tsx")).toContain("return () => clearTimeout(timer);");
+    expect(read("src/lib/motion/burst.ts")).toMatch(/if \(!from \|\| calm\(\)/);
     expect(src).not.toContain("Math.random() - 0.5");
   });
 
@@ -77,8 +80,11 @@ describe("놀이 페이지 뒷정리 (misc-02, 2026-12-25)", () => {
   });
 
   it("설치 안내를 닫거나 하단 광고를 보면 1초 주기 확인을 끝낸다", () => {
-    const src = read("src/components/InstallPwaBanner.tsx");
+    // 2026-12-27: 배너는 InstallPwaCard 로 나뉘었고, 닫으면 문지기(InstallPwaBanner)가 통째로 내려 확인도 끝난다
+    const src = read("src/components/InstallPwaCard.tsx");
     expect(src).toContain("if (adPresent) clearInterval(interval);");
-    expect(src).toMatch(/const handleDismiss = \(\) => \{\n\s+setVisible\(false\);\n\s+setDeferred\(null\);/);
+    expect(src).toContain("return () => clearInterval(interval);");
+    expect(src).toMatch(/const handleDismiss = \(\) => \{\n\s+onClose\(\);/);
+    expect(read("src/components/InstallPwaBanner.tsx")).toContain("onClose={() => setOffer(null)}");
   });
 });

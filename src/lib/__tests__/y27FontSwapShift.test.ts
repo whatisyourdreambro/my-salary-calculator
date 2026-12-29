@@ -37,7 +37,9 @@ describe("첫 화면 머리글", () => {
   it("회사 상세: 제목은 글 한 덩어리, 배지는 휴대폰에서 제목 줄 밖", () => {
     const source = read("src/app/salary-db/[id]/CompanyDetailClient.tsx");
     expect(source).toContain('<h1 className="ms-title">{`${company.name.ko} 연봉 2026`}</h1>');
-    expect(source).toMatch(/<div className="relative min-w-0">/);
+    // 이 상자가 배지의 기준 자리다 — 제목 줄(배지의 부모)을 통째로 움직이면 배지가 그동안 엉뚱한 곳에 놓인다
+    expect(source).toMatch(/<div data-ms-enter="each" className="relative min-w-0">/);
+    expect(source).toMatch(/<div data-ms-enter="each" className="mb-4 flex flex-wrap items-center gap-3">/);
     expect(source).toMatch(/<span className="absolute left-\[4\.25rem\] top-\[-3\.9375rem\] whitespace-nowrap md:static /);
   });
 

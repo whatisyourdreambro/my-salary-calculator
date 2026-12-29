@@ -3,7 +3,7 @@ import Link from "@/components/AppLink";
 import { jobsData, jobsByCategory, JobCategory } from "@/data/jobsData";
 import { occupations } from "@/data/occupations";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
-import { occupationRanking } from "@/lib/occupationRanking";
+import { occupationRanking, rankingByField } from "@/lib/occupationRanking";
 import { buildPageMetadata } from "@/lib/seo";
 import { Fragment } from "react";
 import { HomeTopAd, GuideMidAd, InArticleAd, MultiplexAd } from "@/components/AdPlacement";
@@ -13,7 +13,10 @@ import JsonLd from "@/components/JsonLd";
 import { autoBreadcrumbLd } from "@/lib/structuredData";
 import OccupationRanking from "@/components/OccupationRanking";
 import SiblingHubsNav from "@/components/SiblingHubsNav";
+import JobBoard from "@/components/stats/JobBoard";
+import { BaseBar, UNDER } from "@/components/stats/RowBar";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import "../../components/stats/looks.css";
 
 export const dynamic = "force-static";
 
@@ -25,6 +28,12 @@ const TOP_TEN = occupationRanking.slice(0, 10);
 const SHORT_NAMES: Readonly<Record<string, string>> = { K000000990: "대학 총장·학장" };
 const shortName = (row: (typeof TOP_TEN)[number]) => SHORT_NAMES[row.occupation.code] ?? row.label;
 const TOP_THREE = TOP_TEN.slice(0, 3);
+/** 분야 단추에 적는 짧은 이름 — OCCUPATION_FIELDS 의 차례 */
+const FIELD_SHORT = ["사무·금융", "연구·공학", "교육·법률·공공", "의료", "예술·방송", "음식·미용·경비", "영업·운전", "건설", "정비·생산", "농림어업"];
+/** 많이 찾는 분야부터 */
+const FIELD_ORDER = [3, 1, 0, 2, 6, 5, 8, 4, 7, 9];
+/** 카드 바닥 막대의 기준 — 카드의 평균 가운데 가장 큰 값 */
+const TOP_AVERAGE = Math.max(...jobsData.map((job) => job.salary.overall));
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${HEADING} — ${occupations.length}개 직업 하위·중위·상위`,
@@ -84,38 +93,22 @@ export default function JobIndexPage() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-header">
         <HomeTopAd />
         <div className="max-w-5xl mx-auto px-4 py-8">
-          {/* 머리 — 상위 10개 직업. ★ 아래에 광고가 있다: 줄 높이와 칸 수는 종전 머리의 높이(320px 폭 320 · 382px 248 · 414px 220 ·
-              550px 184 · 1013px 이상 148)를 넘지 않게 맞춘 값이다. 글이나 줄을 더할 때는 320~1442px 를 모두 재고 나서 한다. */}
+          {/* 머리 — 분야를 고르거나 이름을 치면 바뀌는 상위 10개 직업(JobBoard). ★ 아래에 광고가 있다: 단추와 찾기 칸의 자리는
+              셋째 묶음까지의 카드 26장을 8px 씩 낮춰 마련했다. 글이나 줄을 더할 때는 320~1442px 를 모두 재고 나서 한다. */}
           <header className="mb-8">
-            <div className="flex items-center justify-between gap-2">
-              <h1 className="whitespace-nowrap text-[22px] font-bold leading-8 text-gray-900 min-[360px]:text-2xl min-[360px]:leading-8 min-[1013px]:text-3xl min-[1013px]:leading-9 dark:text-white">{HEADING}</h1>
-              <a href="#ranking" className="shrink-0 text-[13px] font-semibold leading-8 text-blue-600 underline underline-offset-4 dark:text-blue-400"><span className="hidden min-[360px]:inline">{occupations.length}개 </span>전체 보기</a>
-            </div>
-            <p className="mt-1 text-[13px] leading-[19px] text-gray-600 min-[1013px]:text-sm min-[1013px]:leading-5 dark:text-gray-300">
-              {`중위 연봉은 ${TOP_THREE.map((row) => `${shortName(row)} ${formatManwonShort(row.occupation.pay[1])}`).join(", ")} 순으로 높습니다(${SURVEY}). 아래 카드의 평균은 참고값입니다.`}
-            </p>
-            {/* 두 칸(360px 미만은 금액을 이름 아래로) → 550px 부터 세 칸 → 1013px 부터 다섯 칸. 줄을 격자로 놓아도 표로 읽히게 role 을 적는다 */}
-            <table role="table" data-msy-module="job-hub" className="mt-2 block text-[13px] leading-[18px] [&_:is(td,th)]:border-0 [&_:is(td,th)]:bg-transparent [&_:is(td,th)]:p-0 [&_:is(td,th)]:text-[13px]">
-              <caption className="sr-only">{`중위 연봉이 높은 직업 10개(${SURVEY}, 중위가 같으면 상위 25%가 높은 순)`}</caption>
-              <thead className="sr-only">
-                <tr>
-                  <th scope="col">순위</th>
-                  <th scope="col">직업</th>
-                  <th scope="col">중위 연봉</th>
-                </tr>
-              </thead>
-              <tbody role="rowgroup" className="grid grid-flow-col grid-cols-2 grid-rows-5 gap-x-3 min-[550px]:grid-cols-3 min-[550px]:grid-rows-4 min-[550px]:gap-x-4 min-[1013px]:grid-flow-row min-[1013px]:grid-cols-5 min-[1013px]:grid-rows-2">
-                {TOP_TEN.map((row, index) => (
-                  <tr key={row.occupation.code} role="row" className="grid h-10 grid-cols-[1.125rem_minmax(0,1fr)] content-center items-center gap-x-1 border-b border-gray-200 min-[360px]:h-9 min-[360px]:grid-cols-[1.125rem_minmax(0,1fr)_auto] min-[382px]:h-7 min-[414px]:h-[23px] min-[550px]:h-[25px] min-[1013px]:h-9 dark:border-gray-700">
-                    <td role="cell" className="tabular-nums text-gray-500 dark:text-gray-400">{index + 1}</td>
-                    <th role="rowheader" scope="row" className="truncate font-semibold text-gray-900 dark:text-white">
-                      {row.href ? <Link href={row.href} className="underline decoration-gray-300 underline-offset-4 hover:text-blue-600 dark:decoration-gray-600">{shortName(row)}</Link> : shortName(row)}
-                    </th>
-                    <td role="cell" className="col-start-2 font-bold tabular-nums text-blue-600 min-[360px]:col-start-3 dark:text-blue-400">{formatManwonShort(row.occupation.pay[1])}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <JobBoard
+              title={<h1 className="whitespace-nowrap text-[22px] font-bold leading-8 text-gray-900 min-[360px]:text-2xl min-[360px]:leading-8 wage-min-1013px-text-3xl dark:text-white">{HEADING}</h1>}
+              note={
+                <p className="text-[13px] leading-[19px] text-gray-600 wage-min-1013px-text-sm dark:text-gray-300">
+                  {`중위 연봉은 ${TOP_THREE.map((row) => `${shortName(row)} ${formatManwonShort(row.occupation.pay[1])}`).join(", ")} 순으로 높습니다(${SURVEY}). 아래 카드의 평균은 참고값입니다.`}
+                </p>
+              }
+              top={TOP_TEN.map((row, index) => ({ id: row.occupation.name, rank: index + 1, name: shortName(row), pay: formatManwonShort(row.occupation.pay[1]), manwon: row.occupation.pay[1], href: row.href }))}
+              fields={FIELD_ORDER.map((id) => ({ id, name: FIELD_SHORT[id], count: rankingByField.find((group) => group.field === id)!.rows.length }))}
+              total={occupations.length}
+              caption={`중위 연봉이 높은 직업 10개(${SURVEY}, 중위가 같으면 상위 25%가 높은 순)`}
+              module="job-hub"
+            />
           </header>
 
           {/* 형제 허브 — 회사·산업·지역 차원으로 분기 */}
@@ -138,8 +131,9 @@ export default function JobIndexPage() {
                   <Link
                     key={job.id}
                     href={`/job/${job.id}`}
-                    className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all group"
+                    className={`${UNDER} bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-3 hover:shadow-md wage-blue-300 dark:hover:border-blue-600 transition-all group`}
                   >
+                    <BaseBar value={job.salary.overall / TOP_AVERAGE} />
                     <div className="flex items-start justify-between">
                       <div>
                         <h3 className="font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">

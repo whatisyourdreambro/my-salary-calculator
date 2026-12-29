@@ -1,6 +1,5 @@
-"use client";
-
-import dynamic from "next/dynamic";
+// 홈 본문 — 2026-12-27 부터 서버가 그린다(이름은 다른 파일·점검 도구가 찾으므로 그대로 둔다). 움직이는 것은 섬 몇 개뿐이라
+// 글과 마크업을 스크립트로 다시 보내지 않는다. 계산기 탭·쿠팡의 동적 로드는 src/components/home/HomeIslands.tsx.
 import type { ReactNode } from "react";
 import { ArrowRight, Calculator, BookOpen } from "lucide-react";
 import Link from "@/components/AppLink";
@@ -8,41 +7,12 @@ import HeroBadge from "@/components/HeroBadge";
 import HeroBrandMotion from "@/components/home/HeroBrandMotion";
 import DeferredHomeCalculator from "@/components/home/DeferredHomeCalculator";
 import HomeWorkClockSection from "@/components/home/HomeWorkClockSection";
-import IslandBoundary, { IslandFallback } from "@/components/IslandBoundary";
+import { CalculatorTabs, CoupangBanner } from "@/components/home/HomeIslands";
+import PayQuick from "@/components/pay/PayQuick";
 import { HomeTopAd, GuideMidAd, Display2Ad, MultiplexAd } from "@/components/AdPlacement";
-import { retryChunkImport } from "@/lib/chunkReload";
 import SeasonalBanner from "@/components/SeasonalBanner";
 import type { SeasonalSeed } from "@/lib/seasonalCalendar";
 
-// Primary inputs load immediately; only the two lower calculators use DeferredSection.
-// 청크 로드 실패는 1초 뒤 1회 재시도(A14) — 그래도 실패하면 아래 CalculatorTabs 경계가 이 자리에서만 대체.
-const DynamicCalculatorTabs = dynamic(() => retryChunkImport(() => import("@/components/CalculatorTabs")), {
-  ssr: false,
-  // 자리 높이 = 연봉 계산기 탭의 실제 높이(2026-12-25 실측: 344~430px 1,085 · 431px 부터 1,034~1,069 · lg 769). 종전 560px 는
-  // 계산기가 준비되기 전에 그 아래까지 스크롤한 방문자의 화면을 500px 밀었다. 준비된 뒤의 높이·광고 위치는 그대로.
-  loading: () => <div className="flex min-h-[1085px] w-full items-start justify-center pt-[17rem] min-[431px]:min-h-[1034px] lg:min-h-[769px]" role="status">
-    <span className="text-sm text-muted-foreground">계산기를 준비하고 있습니다.</span>
-  </div>,
-});
-
-/**
- * 승인 #10 A14(2026-09-25, 감사 CLIENT-01): 계산기 탭 섬(9개 동적 탭 + 결과 직하 ResultAd)의 청크 실패가
- * error.tsx 로 올라가 홈 본문·광고 전체를 지우지 않게 이 섬만 오류 경계로 감싼다.
- *  - 정상일 때는 children 그대로 — DOM·클래스·광고 위치 불변(자동광고 CSS 경로 불변).
- *  - 실패하면 로딩 자리와 같은 min-h 560 자리에 안내 + 사용자 새로고침 버튼(자동 새로고침 없음 — 광고 재요청 방지).
- *  - 본문 JSX 의 <CalculatorTabs /> 줄과 그 아래 Display2Ad 는 그대로 둔다(광고는 경계 밖).
- */
-function CalculatorTabs() {
-  return (
-    <IslandBoundary
-      name="home-calculator-tabs"
-      fallback={<IslandFallback className="flex min-h-[560px] w-full items-center justify-center text-center text-sm text-muted-foreground" message="계산기를 불러오지 못했습니다." reloadLabel="새로고침" />}
-    >
-      <DynamicCalculatorTabs />
-    </IslandBoundary>
-  );
-}
-const CoupangBanner = dynamic(() => import("@/components/CoupangBanner"), { ssr: false });
 // RL-20(10월 D4-③ 재착륙): 시즌 배너는 정적 import — 서버 HTML 에 서버 날짜(seasonalSeed)로 같은 크기의 보이지 않는 자리를 두고,
 // 마운트 뒤 지금 시각으로 종전과 같은 배너를 그린다(src/components/SeasonalBanner.tsx). 종전 dynamic(ssr:false)은
 // 하이드레이션·청크 로드 뒤 0 -> 배너 높이로 튀어나와 아래 계산기·Display2Ad 를 밀었다. 감싸는 div·위치는 그대로.
@@ -56,7 +26,7 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
     <section className="border-b border-border bg-background pb-10 pt-28 sm:pb-14 sm:pt-36" aria-labelledby="home-title">
       <div className="page-width">
         <div className="relative isolate grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
-          <div className="min-w-0 max-w-3xl">
+          <div data-ms-enter="each" className="min-w-0 max-w-3xl">
             <p className="ms-eyebrow mb-5"><HeroBadge /></p>
             <h1 id="home-title" className="text-[clamp(2.125rem,5.4vw,4rem)] font-bold leading-[1.15] tracking-[-0.045em]">
               2027 연봉 계산기<br /><span className="text-link">세후 월급을 한눈에.</span>
@@ -64,15 +34,12 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
             <p className="ms-description mt-5 max-w-xl">연봉과 가족 조건을 입력해 공제액과 예상 실수령액을 확인하세요. 이직과 저축 계획의 출발점을 만들어 보세요.</p>
             <nav aria-label="계산 시작" className="mt-7 flex flex-col flex-wrap gap-3 min-[420px]:flex-row">
               <a href="#calculator-section" className="ms-button ms-button-primary justify-center"><Calculator className="h-[18px] w-[18px]" aria-hidden="true" />내 연봉 실수령액 계산</a>
-              <Link href="/salary-db" className="ms-button ms-button-secondary justify-center">회사별 연봉 비교<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/salary-db" className="ms-button ms-button-secondary justify-center">회사별 연봉 찾기<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </nav>
-            <p className="mt-4 text-sm leading-6 text-muted-foreground">실제 급여와 차이가 날 수 있는 참고용 계산입니다. <Link href="/about" className="font-medium text-link underline underline-offset-4">계산·데이터 기준</Link></p>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">실제 급여와 차이가 날 수 있는 참고용 계산입니다. <Link href="/about" className="whitespace-nowrap font-medium text-link underline underline-offset-4">계산·데이터 기준</Link></p>
           </div>
-          <ol className="grid gap-4 border-t border-border pt-5 sm:grid-cols-3 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0" aria-label="계산 결과 확인 순서">
-            {[["01", "조건 입력", "비과세·가족 조건을 함께"], ["02", "공제 확인", "보험료와 세금의 구성"], ["03", "다음 계획", "오퍼·대출·저축 비교"]].map(([number, title, text]) => <li key={number} className="flex items-start gap-3">
-              <span className="mt-0.5 text-xs font-semibold tabular-nums text-muted-foreground" aria-hidden="true">{number}</span><div><p className="text-sm font-semibold">{title}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">{text}</p></div>
-            </li>)}
-          </ol>
+          {/* 막대를 밀면 바로 답한다. 종전의 글 세 줄(01~03)과 같은 높이 — 바로 아래가 첫 광고다 */}
+          <PayQuick />
           {/* 새 로고 장식 — 절대 위치라 이 칸·아래 첫 광고의 높이와 자리를 바꾸지 않는다 */}
           <HeroBrandMotion />
         </div>
@@ -87,7 +54,8 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
     {socialProof}
     <div className="bg-background py-8"><SeasonalBanner seed={seasonalSeed} /></div>
 
-    <section id="calculator-section" className="page-width ms-section scroll-mt-24">
+    {/* 바로가기로 오면 계산기 탭이 머리글 바로 아래에 — 이 구역의 위 여백이 머리글 자리를 대신한다. 종전(scroll-mt-24)에는 위의 시즌 배너가 먼저 보였다 */}
+    <section id="calculator-section" className="page-width ms-section -scroll-mt-9 lg:-scroll-mt-14">
       <noscript><p className="ms-panel mb-6">계산기를 사용하려면 자바스크립트를 켜 주세요. <a href="/table/2027/annual" className="font-semibold text-link underline">2027 연봉별 실수령액 표</a>는 바로 읽을 수 있습니다.</p></noscript>
       <CalculatorTabs />
       <div className="mx-auto mt-10 max-w-3xl"><Display2Ad /></div>

@@ -8,7 +8,7 @@ import { regionsData, getRegionById } from "@/data/regionsData";
 import { industriesData } from "@/data/industriesData";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { buildPageMetadata } from "@/lib/seo";
-import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonShort, formatManwonShortRange } from "@/lib/manwonFormat";
 import { getMonthlyNetEstimateManwon, SALARY_METADATA_ASSUMPTIONS } from "@/lib/salaryMetadataEstimate";
 import { faqLd, autoBreadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { CalcResultAd, InArticleAd, HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
@@ -22,7 +22,13 @@ import { REGION_HQ_DATE } from "@/data/dart/regionHeadquarters";
 import RegionDistrictPay from "@/components/wage/RegionDistrictPay";
 import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
 import { regionAverage, regionDistricts, sortByAverage } from "@/lib/regionAverage";
-import { nearestSitemapGridAmount } from "@/lib/salaryStaticParams";
+import { jobSalaryHref, nearestSitemapGridAmount } from "@/lib/salaryStaticParams";
+import Reels from "@/components/motion/Reels";
+import CareerSteps from "@/components/stats/CareerSteps";
+import PaySlide from "@/components/stats/PaySlide";
+import RankStrip from "@/components/stats/RankStrip";
+import RowBar, { BARS, BaseBar, LinkBar, UNDER } from "@/components/stats/RowBar";
+import "../../../components/stats/looks.css";
 
 // 지역의 topIndustries(한국어 표시명) → /industry/[id] 매칭.
 // 정확 일치 우선, 그 다음 부분 포함(예: "IT·소프트웨어" → "IT").
@@ -94,6 +100,7 @@ function resolveCompany(name: string) {
 function OtherRegions({ currentId }: { currentId: string }) {
   const sorted = [...regionsData].sort((a, b) => regionAverage(b).manwon - regionAverage(a).manwon || a.id.localeCompare(b.id));
   const picks = comparisonNeighbors(sorted, currentId, 5);
+  const most = Math.max(...picks.map((r) => regionAverage(r).manwon));
 
   return (
     <section className="mt-10">
@@ -105,13 +112,14 @@ function OtherRegions({ currentId }: { currentId: string }) {
           <Link
             key={r.id}
             href={`/region/${r.id}`}
-            className="group flex flex-col items-center p-4 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl hover:border-electric dark:hover:border-electric transition-colors"
+            className={`${UNDER} group flex min-h-14 items-center gap-3 rounded-2xl border border-canvas-200 bg-white px-4 py-2 transition-colors hover:border-electric lg:flex-col lg:gap-1 lg:p-4 dark:border-canvas-700 dark:bg-canvas-900 dark:hover:border-electric`}
           >
-            <span className="text-3xl mb-2">{r.emoji}</span>
-            <p className="font-bold text-navy dark:text-canvas-50 text-sm group-hover:text-electric transition-colors">
+            <BaseBar value={regionAverage(r).manwon / most} />
+            <span aria-hidden="true" className="text-2xl lg:text-3xl">{r.emoji}</span>
+            <p className="text-sm font-bold text-navy transition-colors group-hover:text-electric dark:text-canvas-50">
               {r.nameShort}{regionAverage(r).official ? "" : " (추정)"}
             </p>
-            <p className="text-electric font-black text-lg mt-1">
+            <p className="ml-auto text-lg font-black text-electric lg:ml-0">
               {formatManwonShort(regionAverage(r).manwon)}
             </p>
           </Link>
@@ -126,6 +134,7 @@ function RegionDisclosedPaySection({ regionId, nameShort }: { regionId: string; 
   const pay = getRegionDisclosedPay(regionId);
   if (!pay) return null;
   const [year, month, day] = REGION_HQ_DATE.split("-").map(Number);
+  const mostPaid = Math.max(...pay.largestEmployers.map((row) => row.avgManwon));
   return (
     <section
       aria-labelledby="region-disclosed-heading"
@@ -141,6 +150,7 @@ function RegionDisclosedPaySection({ regionId, nameShort }: { regionId: string; 
         <strong className="text-electric">{formatManwonKorean(pay.medianManwon)}</strong>입니다. 이 가운데 직원이 많은{" "}
         {pay.largestEmployers.length}곳은 아래와 같습니다.
       </p>
+      <div className={BARS}>
       <table className="ms-tight-table mt-4 w-full text-sm">
         <caption className="sr-only">{nameShort} 본사 회사의 공시 평균 급여와 직원 수</caption>
         <thead>
@@ -152,8 +162,9 @@ function RegionDisclosedPaySection({ regionId, nameShort }: { regionId: string; 
         </thead>
         <tbody>
           {pay.largestEmployers.map((row) => (
-            <tr key={row.key}>
+            <tr key={row.key} data-ms-quiet="">
               <th scope="row" className="bg-transparent font-bold text-navy dark:text-canvas-100">
+                <RowBar value={row.avgManwon / mostPaid} />
                 {row.href ? (
                   <Link href={row.href} className="text-electric underline underline-offset-4">
                     {row.name}
@@ -168,6 +179,7 @@ function RegionDisclosedPaySection({ regionId, nameShort }: { regionId: string; 
           ))}
         </tbody>
       </table>
+      </div>
       <p className="mt-3 text-xs leading-6 text-muted-blue dark:text-canvas-400">
         다른 지역 사업장까지 합친 회사 전체 평균이라 {nameShort} 근무자만의 급여가 아닙니다. 중앙값은 공시된 급여 총액을 직원 수로 나눈
         회사별 평균으로 구했고, 이 값이 회사가 공시한 1인 평균과 10% 넘게 다른 곳 등은 뺐습니다. 출처: 금융감독원 전자공시(DART)
@@ -204,17 +216,16 @@ export default async function RegionDetailPage({
   // 실수령액 계산기 링크용 원 단위 변환
   const average = regionAverage(region);
   const overallWon = nearestSitemapGridAmount(average.manwon * 10000); // 있는 /salary 쪽 가운데 가장 가까운 금액
-  const entryWon = region.salary.entry.avg * 10000;
-  const juniorWon = region.salary.junior.avg * 10000;
-  const seniorWon = region.salary.senior.avg * 10000;
+  const provinces = sortByAverage(regionsData).filter((r) => regionAverage(r).official);
+  const matchedPay = region.topIndustries.map((industry) => findIndustryByName(industry)?.salary.overall ?? 0);
 
   return (
     <main className="w-full min-h-screen bg-canvas pb-20">
       <JsonLd data={[breadcrumbSchema, faqSchema, rankSchema]} />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
         {/* 브레드크럼 */}
-        <nav aria-label="현재 위치" className="flex items-center gap-2 text-sm text-muted-blue dark:text-canvas-400 mb-8 flex-wrap">
+        <nav aria-label="현재 위치" className="flex items-center gap-2 text-sm text-muted-blue dark:text-canvas-400 mb-6 flex-wrap">
           <Link href="/" className="hover:text-electric transition-colors">
             홈
           </Link>
@@ -241,21 +252,32 @@ export default async function RegionDetailPage({
           </div>
 
           {/* 시·도는 국세청 평균(사는 곳 기준), 판교·여의도는 자체 추정 + 실수령액 링크 — 첫 광고 위라 종전보다 길어지면 안 된다 */}
-          <div className="bg-gradient-to-r from-electric/10 to-primary/10 dark:from-electric/20 dark:to-primary/20 border border-electric/20 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className={`rounded-2xl border border-electric/20 bg-gradient-to-r wage-electric-10 p-5 dark:from-electric/20 dark:to-primary/20 ${average.official ? "ms-big-one grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 gap-y-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-7" : "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"}`}>
             <div>
-              <p className="text-sm text-muted-blue dark:text-canvas-300 mb-1">{average.official ? `${OFFICIAL_WAGE_STATS.year}년 평균 연봉 (국세청)` : "2026년 추정 평균 연봉"}</p>
-              <p className="text-5xl font-black text-electric">
-                {average.manwon.toLocaleString("ko-KR")}
-                <span className="text-2xl font-bold text-muted-blue dark:text-canvas-300 ml-1">만원</span>
+              <p className="text-sm leading-5 text-muted-blue dark:text-canvas-300">{average.official ? `${OFFICIAL_WAGE_STATS.year}년 평균 연봉 (국세청)` : "2026년 추정 평균 연봉"}</p>
+              <p className="whitespace-nowrap text-[2.5rem] font-black leading-[3rem] text-electric wage-min-360px-text-5xl">
+                <Reels text={average.manwon.toLocaleString("ko-KR")} />
+                <span className="ml-1 text-xl font-bold text-muted-blue min-[360px]:text-2xl dark:text-canvas-300">만원</span>
               </p>
-              <p className="text-xs text-muted-blue dark:text-canvas-400 mt-2">{average.official ? `사는 곳 기준 총급여 평균, 1억 넘는 사람 ${average.over100mPercent}%` : region.trendNote}</p>
+              {!average.official && <p className="text-xs text-muted-blue dark:text-canvas-400 mt-2">{region.trendNote}</p>}
             </div>
+            {/* 단추가 답을 먼저 말한다 — 누르면 같은 금액의 공제 내역으로 간다 */}
             <Link
               href={`/salary/${overallWon}`}
-              className="inline-flex items-center gap-2 bg-electric text-white font-bold px-6 py-3 rounded-xl hover:bg-electric/90 transition-colors text-sm whitespace-nowrap"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-electric px-3 text-[13px] font-bold leading-[1.125rem] text-white transition-colors hover:bg-electric/90 min-[360px]:px-4 sm:col-start-3 sm:row-start-1 sm:min-h-12 sm:text-sm"
             >
-              실수령액 계산 →
+              <span className="text-center">세후 월 약<br className={average.official ? "" : "hidden"} /> {getMonthlyNetEstimateManwon(average.manwon).toLocaleString("ko-KR")}만원 →</span>
             </Link>
+            {average.official && (
+              <>
+                <div className="col-span-full sm:col-span-1 sm:col-start-2 sm:row-start-1">
+                  <RankStrip name={region.nameShort} value={average.manwon} others={provinces.map((r) => [r.nameShort, regionAverage(r).manwon] as const)} />
+                </div>
+                <p className="col-span-full text-xs leading-4 text-muted-blue dark:text-canvas-400">
+                  {`시·도 ${provinces.length}곳 중 ${provinces.findIndex((r) => r.id === region.id) + 1}위, 1억 넘는 사람 ${average.over100mPercent}% (사는 곳 기준 총급여 평균)`}
+                </p>
+              </>
+            )}
           </div>
         </header>
 
@@ -267,107 +289,25 @@ export default async function RegionDetailPage({
           <h2 className="text-xl font-black text-navy dark:text-canvas-50 mb-4">
             경력별 추정 연봉
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {/* 신입 */}
-            <div className="bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-2xl">🌱</span>
-                <p className="font-black text-navy dark:text-canvas-50">신입</p>
-              </div>
-              <p className="text-xs text-muted-blue dark:text-canvas-400 mb-1">경력 0~2년</p>
-              <p className="text-3xl font-black text-electric mb-3">
-                {region.salary.entry.avg.toLocaleString("ko-KR")}
-                <span className="text-sm font-bold text-muted-blue dark:text-canvas-400 ml-1">만원</span>
-              </p>
-              <div className="text-xs text-muted-blue dark:text-canvas-400 space-y-1">
-                <div className="flex justify-between">
-                  <span>최소</span>
-                  <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonShort(region.salary.entry.min)}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span>최대</span>
-                  <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonShort(region.salary.entry.max)}
-                  </span>
-                </div>
-              </div>
-              <Link
-                href={`/salary/${entryWon}`}
-                className="mt-4 block text-center text-xs font-bold text-electric hover:underline"
-              >
-                실수령액 계산 →
-              </Link>
+          {/* 640px 부터는 종전 카드 셋(228px)의 자리에 둘을 나란히 — 아래 광고 때문에 더 높이지 않는다 */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-canvas-200 bg-white px-5 pb-4 pt-3 dark:border-canvas-700 dark:bg-canvas-900">
+              <CareerSteps salary={region.salary} money={formatManwonShort} range={formatManwonShortRange} href={jobSalaryHref} plot="5rem" />
             </div>
-
-            {/* 주니어 */}
-            <div className="bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl p-6 ring-2 ring-electric/30">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-2xl">💼</span>
-                <p className="font-black text-navy dark:text-canvas-50">주니어</p>
-              </div>
-              <p className="text-xs text-muted-blue dark:text-canvas-400 mb-1">경력 3~5년</p>
-              <p className="text-3xl font-black text-electric mb-3">
-                {region.salary.junior.avg.toLocaleString("ko-KR")}
-                <span className="text-sm font-bold text-muted-blue dark:text-canvas-400 ml-1">만원</span>
-              </p>
-              <div className="text-xs text-muted-blue dark:text-canvas-400 space-y-1">
-                <div className="flex justify-between">
-                  <span>최소</span>
-                  <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonShort(region.salary.junior.min)}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span>최대</span>
-                  <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonShort(region.salary.junior.max)}
-                  </span>
-                </div>
-              </div>
-              <Link
-                href={`/salary/${juniorWon}`}
-                className="mt-4 block text-center text-xs font-bold text-electric hover:underline"
-              >
-                실수령액 계산 →
-              </Link>
-            </div>
-
-            {/* 시니어 */}
-            <div className="bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-2xl">🏆</span>
-                <p className="font-black text-navy dark:text-canvas-50">시니어</p>
-              </div>
-              <p className="text-xs text-muted-blue dark:text-canvas-400 mb-1">경력 10년+</p>
-              <p className="text-3xl font-black text-electric mb-3">
-                {/* 1억 이상(여의도)은 "1.2억원" */}
-                {(region.salary.senior.avg >= 10_000 ? region.salary.senior.avg / 10_000 : region.salary.senior.avg).toLocaleString("ko-KR")}
-                <span className="text-sm font-bold text-muted-blue dark:text-canvas-400 ml-1">{region.salary.senior.avg >= 10_000 ? "억원" : "만원"}</span>
-              </p>
-              <div className="text-xs text-muted-blue dark:text-canvas-400 space-y-1">
-                <div className="flex justify-between">
-                  <span>최소</span>
-                  <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonShort(region.salary.senior.min)}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span>최대</span>
-                  <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonShort(region.salary.senior.max)}
-                  </span>
-                </div>
-              </div>
-              <Link
-                href={`/salary/${seniorWon}`}
-                className="mt-4 block text-center text-xs font-bold text-electric hover:underline"
-              >
-                실수령액 계산 →
-              </Link>
-            </div>
+            <PaySlide
+              title="내 연봉은 한 달에 얼마로 들어올까"
+              heading={false}
+              name={region.nameShort}
+              from={region.salary.entry.min}
+              to={region.salary.senior.max}
+              start={region.salary.junior.avg}
+              marks={[["신입", region.salary.entry.avg], ["3~5년", region.salary.junior.avg], ["10년+", region.salary.senior.avg]]}
+              money={formatManwonShort}
+              href={jobSalaryHref}
+              stacked
+            />
           </div>
+          <p className="mt-2 text-xs leading-4 text-muted-blue dark:text-canvas-400">자체 추정값입니다. 세후 월급은 본인 1명, 비과세 월 20만원으로 셈했습니다.</p>
         </section>
 
         {/* 지역 설명 */}
@@ -405,8 +345,9 @@ export default async function RegionDetailPage({
                 <Link
                   key={industry}
                   href={`/industry/${matched.id}`}
-                  className="group flex items-center gap-3 p-4 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-xl hover:border-electric transition-colors"
+                  className={`${UNDER} group flex items-center gap-3 p-4 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-xl hover:border-electric transition-colors`}
                 >
+                  <LinkBar value={matched.salary.overall / Math.max(...matchedPay)} />
                   {body}
                 </Link>
               ) : (
@@ -433,14 +374,14 @@ export default async function RegionDetailPage({
                 <Link
                   key={company}
                   href={`/salary-db/${matched.id}`}
-                  className="px-4 py-2 bg-white dark:bg-canvas-900 border border-electric/30 hover:border-electric rounded-full text-sm font-bold text-navy dark:text-canvas-200 hover:text-electric transition-colors"
+                  className="inline-flex min-h-11 items-center gap-[3px] px-4 sm:min-h-[2.375rem] bg-white dark:bg-canvas-900 border border-electric/30 hover:border-electric rounded-full text-sm font-bold text-navy dark:text-canvas-200 hover:text-electric transition-colors"
                 >
                   {company} <span className="text-electric">연봉 →</span>
                 </Link>
               ) : (
                 <span
                   key={company}
-                  className="px-4 py-2 bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 rounded-full text-sm font-bold text-navy dark:text-canvas-200"
+                  className="inline-flex min-h-11 items-center px-4 sm:min-h-[2.375rem] bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 rounded-full text-sm font-bold text-navy dark:text-canvas-200"
                 >
                   {company}
                 </span>

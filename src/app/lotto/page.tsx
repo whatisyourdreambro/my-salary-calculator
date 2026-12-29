@@ -1,7 +1,7 @@
 // src/app/lotto/page.tsx
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useEffect, useRef, type CSSProperties } from "react";
 import {
  generateLottoSets,
  type GenerationStrategy,
@@ -9,7 +9,9 @@ import {
 import PageFooterAds from "@/components/PageFooterAds";
 import ToolExplainerSection from "@/components/ToolExplainerSection";
 import { CalcResultAd } from "@/components/AdPlacement";
-import { Settings, Sparkles, Loader, Clover, RefreshCw } from "lucide-react";
+import { ArrowDown, Settings, Sparkles, Loader, Clover, RefreshCw } from "lucide-react";
+import styles from "@/components/play/play.module.css";
+import "./lotto.css";
 
 // 배경 장식. 렌더할 때 난수를 쓰면 서버 HTML 과 어긋나고 글자를 칠 때마다 다시 흩어진다.
 const BACKGROUND_BLOBS = [
@@ -21,19 +23,13 @@ const BACKGROUND_BLOBS = [
  { width: 160, height: 190, top: "88%", left: "30%" },
 ];
 
-// 숫자 범위에 따라 색상 클래스를 반환하는 헬퍼 함수
+// 공의 색은 로또 추첨기의 공과 같은 차례다(노랑·파랑·빨강·회색·초록). 글자와의 대비는 lottoBallsAndLabels1115.test.ts 가 셈한다
 const getNumberColorClass = (number: number): string => {
- if (number >= 1 && number <= 10)
- return "bg-primary text-primary-foreground shadow-inner shadow-black/20";
- if (number >= 11 && number <= 20)
- return "bg-primary text-white shadow-inner shadow-black/20";
- if (number >= 21 && number <= 30)
- return "bg-slate-500 text-white shadow-inner shadow-black/20";
- if (number >= 31 && number <= 40)
- return "bg-gray-600 text-white shadow-inner shadow-black/20";
- if (number >= 41 && number <= 45)
- return "bg-slate-700 text-white shadow-inner shadow-black/20";
- return "bg-canvas-deeper text-navy shadow-inner shadow-black/20";
+ if (number <= 10) return "lotto-fbc02d";
+ if (number <= 20) return "lotto-1a66d6";
+ if (number <= 30) return "lotto-d32f2f";
+ if (number <= 40) return "lotto-5b6472";
+ return "lotto-2e7d32";
 };
 
 type LottoSetAnalysis = {
@@ -236,7 +232,7 @@ export default function LottoPage() {
  </button>
 
  {showAdvanced && (
- <div className="space-y-4 p-4 bg-secondary/30 rounded-xl animate-in slide-in-from-top-2">
+ <div className="space-y-4 p-4 bg-secondary/30 rounded-xl">
  <div>
  <label htmlFor="lotto-include" className="block text-xs font-bold mb-1 text-muted-foreground">포함할 숫자 (최대 5개)</label>
  <input
@@ -266,7 +262,8 @@ export default function LottoPage() {
  <button
  onClick={handleGenerate}
  disabled={isLoading}
- className="flex-1 py-4 bg-gradient-to-r from-green-500 to-primary/80 text-navy font-bold rounded-xl hover:brightness-110 transition-all shadow-lg shadow-green-500/20 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transform active:scale-95"
+ type="button"
+ className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary py-4 text-lg font-bold leading-6 text-white shadow-lg transition hover:bg-primary/90 active:scale-95 disabled:opacity-60"
  >
  {isLoading ? <Loader className="animate-spin" /> : <Sparkles className="w-5 h-5" />}
  번호 생성
@@ -282,21 +279,28 @@ export default function LottoPage() {
  </div>
  </div>
 
- {/* 추천 조합 예시 (고정 샘플 — 실제 당첨 번호 아님) */}
+ {/* 단추 바로 아래의 공 여섯 — 처음에는 고정 예시(실제 당첨 번호 아님), 뽑으면 첫 게임의 번호가 떨어진다. 줄 수가 같아 아래가 밀리지 않는다 */}
  <div className="bg-card/50 backdrop-blur-xl p-6 rounded-3xl border border-border shadow-lg">
- <h3 className="text-sm font-bold text-muted-foreground mb-4 uppercase tracking-wider">조합 예시</h3>
+ <div className="mb-4 flex justify-between text-sm font-bold">
+ {revealedSets.length || isLoading ? <p className="text-muted-foreground">{isLoading ? "섞는 중" : "A 게임 번호"}</p> : <h3 className="text-sm font-bold text-muted-foreground">조합 예시</h3>}
+ {revealedSets.length > 0 && <span className="inline-flex items-center gap-1 text-link">모두 {generatedSets.length}게임 <ArrowDown aria-hidden size={15} /></span>}
+ </div>
  <div className="flex flex-wrap gap-1.5 justify-center">
- {[3, 11, 16, 24, 32, 45].map((num) => (
- <div key={num} className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${getNumberColorClass(num)}`}>
+ {(revealedSets[0]?.numbers ?? [3, 11, 16, 24, 32, 45]).map((num, i) => (
+ <span key={`${revealedSets.length > 0}-${num}`} style={{ "--i": i } as CSSProperties} className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-inner lotto-shadow-black-20 ${getNumberColorClass(num)} ${revealedSets.length ? styles.ball : ""} ${isLoading ? "opacity-40" : ""}`}>
  {num}
- </div>
+ </span>
  ))}
- <div className="w-8 h-8 rounded-full bg-transparent border-2 border-dashed border-border flex items-center justify-center text-xs font-bold text-muted-foreground">
+ {revealedSets.length === 0 && (
+ <>
+ <span aria-hidden="true" className="w-8 h-8 rounded-full bg-transparent border-2 border-dashed border-border flex items-center justify-center text-xs font-bold text-muted-foreground">
  +
- </div>
- <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${getNumberColorClass(7)}`}>
+ </span>
+ <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-inner lotto-shadow-black-20 ${getNumberColorClass(7)}`}>
  7
- </div>
+ </span>
+ </>
+ )}
  </div>
  </div>
  </div>
@@ -306,14 +310,12 @@ export default function LottoPage() {
  <div className="bg-card/30 backdrop-blur-xl min-h-[600px] rounded-3xl border border-border p-6 sm:p-8 relative overflow-hidden">
  {/* Slot Machine Effect Container */}
  {isLoading ? (
- <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm z-20">
- <div className="relative w-32 h-32 mb-8">
- <div className="absolute inset-0 border-4 border-primary/30 border-t-green-500 rounded-full animate-spin" />
- <div className="absolute inset-0 flex items-center justify-center font-black text-2xl text-primary animate-pulse">
- LUCKY
+ <div className="absolute inset-0 flex flex-col items-center justify-center lotto-background-80 backdrop-blur-sm z-20">
+ {/* 섞는 동안(1.5초)만 도는 공 여덟 개 */}
+ <div aria-hidden="true" className={`mb-6 ${styles.globe}`}>
+ {[4, 9, 13, 18, 22, 29, 37, 44].map((num, i) => <i key={num} className={getNumberColorClass(num)} style={{ "--i": i, "--x": `${((i * 5) % 8 - 3.5) * 0.72}rem` } as CSSProperties}>{num}</i>)}
  </div>
- </div>
- <p className="text-xl font-bold animate-pulse text-primary">행운을 모으는 중...</p>
+ <p role="status" className="text-xl font-bold text-link">행운을 모으는 중...</p>
  </div>
  ) : revealedSets.length > 0 ? (
  <div className="space-y-6">
@@ -334,27 +336,27 @@ export default function LottoPage() {
  {revealedSets.map((set, index) => (
  <div
  key={index}
- className="bg-background border border-border p-5 rounded-2xl shadow-sm hover:shadow-md transition-all animate-in slide-in-from-bottom-4 fade-in duration-500"
- style={{ animationDelay: `${index * 100}ms` }}
+ className="bg-background border border-border p-5 rounded-2xl shadow-sm"
  >
  <div className="flex flex-col md:flex-row items-center gap-4 justify-between">
  <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
- <span className="font-black text-muted-foreground/50 text-2xl w-8 text-center">
+ <span className="font-black lotto-text-muted-foreground text-2xl w-8 text-center">
  {String.fromCharCode(65 + index)}
  </span>
- <div className="grid w-full grid-cols-6 gap-1 sm:flex sm:w-auto sm:gap-2">
- {set.numbers.map((num) => (
- <div
+ <div className="grid w-full lotto-grid-cols-6 gap-1 sm:flex sm:w-auto sm:gap-2">
+ {set.numbers.map((num, i) => (
+ <span
  key={num}
- className={`aspect-square w-full min-w-0 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-black text-lg sm:text-xl shadow-lg transform transition-transform hover:scale-110 hover:-translate-y-1 ${getNumberColorClass(num)}`}
+ style={{ "--i": i } as CSSProperties}
+ className={`aspect-square w-full min-w-0 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-black text-lg sm:text-xl shadow-lg ${getNumberColorClass(num)} ${styles.ball}`}
  >
  {num}
- </div>
+ </span>
  ))}
  </div>
  </div>
 
- <div className="flex gap-2 text-[10px] sm:text-xs font-bold uppercase text-muted-foreground bg-secondary/50 p-2 rounded-lg">
+ <div className="flex gap-2 text-xs font-bold text-muted-foreground bg-secondary/50 p-2 rounded-lg">
  <div className="flex flex-col items-center">
  <span>합계</span>
  <span className="text-foreground">{set.analysis.sum}</span>

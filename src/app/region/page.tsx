@@ -6,7 +6,6 @@ import Link from "@/components/AppLink";
 import type { Metadata } from "next";
 import { regionsData } from "@/data/regionsData";
 import { buildPageMetadata } from "@/lib/seo";
-import { REGION_COUNT } from "@/config/site";
 import { autoBreadcrumbLd } from "@/lib/structuredData";
 import { Fragment } from "react";
 import { HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
@@ -15,10 +14,13 @@ import ShareSection from "@/components/ShareSection";
 import JsonLd from "@/components/JsonLd";
 import SiblingHubsNav from "@/components/SiblingHubsNav";
 import RegionRankTables from "@/components/wage/RegionRankTables";
+import RegionMap from "@/components/stats/RegionMap";
+import { BaseBar, UNDER } from "@/components/stats/RowBar";
 import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
 import { regionAverage, sortByAverage } from "@/lib/regionAverage";
 import { nearestSitemapGridAmount } from "@/lib/salaryStaticParams";
+import "../../components/stats/looks.css";
 
 export const dynamic = "force-static";
 
@@ -71,38 +73,23 @@ export default function RegionIndexPage() {
       <JsonLd data={breadcrumbLd} />
 
       {/* Hero */}
-      <section className="relative pt-28 pb-14 overflow-hidden text-center">
-        <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white to-blue-50 dark:from-canvas dark:via-canvas-900 dark:to-blue-950 -z-10" />
+      <section className="relative pt-24 pb-12 overflow-hidden text-center sm:text-left">
+        <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white wage-blue-50 dark:from-canvas dark:via-canvas-900 dark:to-blue-950 -z-10" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/10 rounded-full blur-[120px] -z-10" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-6">
-            📍 지역별 연봉 리포트
+        {/* ★ 바로 아래가 광고다 — 지도는 종전의 이름표와 숫자 셋 자리에 들어갔다(높이 356~438px) */}
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] sm:items-center sm:gap-8">
+          <div>
+            <h1 className="ms-big-lines whitespace-nowrap text-[clamp(1.25rem,6.4vw,1.75rem)] font-black leading-9 tracking-tight text-navy sm:whitespace-normal sm:text-4xl sm:leading-[1.15] md:text-[2.75rem] dark:text-canvas-50">
+              전국 지역별{" "}
+              <span className="text-electric">평균 연봉 비교</span>
+            </h1>
+            <p className="mb-2.5 mt-1 break-keep text-[13px] font-medium leading-5 text-muted-blue wage-min-375px-text-sm sm:mb-0 sm:mt-3 dark:text-canvas-300">
+              <span className="sm:hidden">{`17개 시·도에 사는 근로자의 ${OFFICIAL_WAGE_STATS.year}년 평균(국세청)`}</span>
+              <span className="max-sm:hidden">{`17개 시·도에 사는 근로자의 국세청 ${OFFICIAL_WAGE_STATS.year}년 평균입니다. 가장 높은 곳은 ${highest.name} ${formatManwonKorean(highest.manwon)}, 가장 낮은 곳은 ${lowest.name} ${formatManwonKorean(lowest.manwon)}입니다. 지역을 누르면 경력별 연봉과 세후 월급까지 볼 수 있습니다.`}</span>
+            </p>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-5 leading-[1.15] text-navy dark:text-canvas-50">
-            전국 지역별{" "}
-            <span className="text-electric">평균 연봉 비교</span>
-          </h1>
-          <p className="text-lg sm:text-xl text-muted-blue dark:text-canvas-300 mb-6 max-w-2xl mx-auto font-medium">
-            서울부터 제주까지 17개 시·도의
-            <br className="sm:hidden" /> 국세청 {OFFICIAL_WAGE_STATS.year}년 평균 연봉을 비교하세요.
-          </p>
-
-          {/* 요약 통계 */}
-          <div className="flex flex-wrap justify-center gap-6 text-sm font-bold text-muted-blue dark:text-canvas-400">
-            <div>
-              <span className="text-electric text-2xl font-black">{REGION_COUNT}</span>
-              <span className="ml-1">개 지역</span>
-            </div>
-            <div>
-              <span className="text-electric text-2xl font-black">{highest.manwon.toLocaleString("ko-KR")}</span>
-              <span className="ml-1">만원 최고 ({highest.name})</span>
-            </div>
-            <div>
-              <span className="text-electric text-2xl font-black">{lowest.manwon.toLocaleString("ko-KR")}</span>
-              <span className="ml-1">만원 최저 ({lowest.name})</span>
-            </div>
-          </div>
+          <RegionMap year={OFFICIAL_WAGE_STATS.year} regions={provinces.map((region) => ({ id: region.id, name: region.nameShort, manwon: regionAverage(region).manwon }))} />
         </div>
       </section>
 
@@ -127,78 +114,54 @@ export default function RegionIndexPage() {
                 href={`/region/${region.id}`}
                 className="group block"
               >
-                <div className="h-full bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl p-6 hover:border-electric dark:hover:border-electric hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                <div className={`${UNDER} h-full bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl p-5 hover:border-electric dark:hover:border-electric hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5`}>
+                  <BaseBar value={regionAverage(region).manwon / highest.manwon} />
                   {/* 헤더 */}
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <span aria-hidden="true" className="text-3xl">{region.emoji}</span>
-                      <div>
-                        <p className="font-black text-navy dark:text-canvas-50 text-lg leading-tight group-hover:text-electric transition-colors">
-                          {region.nameShort}
-                        </p>
-                        <p className="text-xs text-muted-blue dark:text-canvas-400 mt-0.5">
-                          {region.name}
-                        </p>
-                      </div>
-                    </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="flex items-center gap-2 text-lg font-black leading-7 text-navy transition-colors group-hover:text-electric dark:text-canvas-50">
+                      <span aria-hidden="true" className="text-2xl">{region.emoji}</span>
+                      {region.nameShort}
+                      <span className="text-xs font-normal text-muted-blue dark:text-canvas-400">{region.name}</span>
+                    </p>
                     <span
-                      className={`text-xs font-bold px-2 py-1 rounded-full ${COST_COLOR[region.costOfLiving]}`}
+                      className={`shrink-0 text-xs font-bold px-2 py-1 rounded-full ${COST_COLOR[region.costOfLiving]}`}
                     >
                       {COST_LABEL[region.costOfLiving]}
                     </span>
                   </div>
 
                   {/* 평균 연봉 */}
-                  <div className="bg-canvas-50 dark:bg-canvas-800 rounded-xl p-4 mb-4">
-                    <p className="text-xs text-muted-blue dark:text-canvas-400 mb-1">
-                      {regionAverage(region).official ? `${OFFICIAL_WAGE_STATS.year}년 평균 연봉` : "추정 평균 연봉"}
-                    </p>
-                    <p className="text-3xl font-black text-electric">
-                      {regionAverage(region).manwon.toLocaleString("ko-KR")}
-                      <span className="text-base font-bold text-muted-blue dark:text-canvas-400 ml-1">
-                        만원
-                      </span>
-                    </p>
-                  </div>
+                  <p className="mt-3 text-xs text-muted-blue dark:text-canvas-400">
+                    {regionAverage(region).official ? `${OFFICIAL_WAGE_STATS.year}년 평균 연봉` : "추정 평균 연봉"}
+                  </p>
+                  <p className="text-3xl font-black leading-9 text-electric">
+                    {regionAverage(region).manwon.toLocaleString("ko-KR")}
+                    <span className="text-base font-bold text-muted-blue dark:text-canvas-400 ml-1">
+                      만원
+                    </span>
+                  </p>
 
                   {/* 경력별 연봉 */}
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between items-center">
-                      <span className="text-muted-blue dark:text-canvas-400">신입 추정</span>
-                      <span className="font-bold text-foreground dark:text-canvas-200">
-                        {formatManwonShort(region.salary.entry.avg)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-muted-blue dark:text-canvas-400">3~5년 추정</span>
-                      <span className="font-bold text-foreground dark:text-canvas-200">
-                        {formatManwonShort(region.salary.junior.avg)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-muted-blue dark:text-canvas-400">10년+ 추정</span>
-                      <span className="font-bold text-foreground dark:text-canvas-200">
-                        {formatManwonShort(region.salary.senior.avg)}
-                      </span>
-                    </div>
-                  </div>
+                  <dl className="ms-big-small mt-3 grid grid-cols-3 gap-2 rounded-xl bg-canvas-50 px-1 py-2 text-center dark:bg-canvas-800">
+                    {([["신입", region.salary.entry.avg], ["3~5년", region.salary.junior.avg], ["10년+", region.salary.senior.avg]] as const).map(([name, manwon]) => (
+                      <div key={name}>
+                        <dt className="text-xs leading-4 text-muted-blue dark:text-canvas-400">{name} 추정</dt>
+                        <dd className="whitespace-nowrap text-sm font-bold leading-5 text-foreground dark:text-canvas-200">{formatManwonShort(manwon)}</dd>
+                      </div>
+                    ))}
+                  </dl>
 
                   {/* 주요 산업 태그 */}
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  <div className="mb-1 mt-3 flex items-center gap-1.5">
                     {region.topIndustries.slice(0, 3).map((ind) => (
                       <span
                         key={ind}
-                        className="text-xs px-2 py-0.5 rounded-full bg-canvas-100 dark:bg-canvas-700 text-muted-blue dark:text-canvas-300"
+                        className="truncate text-xs px-2 py-0.5 rounded-full bg-canvas-100 dark:bg-canvas-700 text-muted-blue dark:text-canvas-300"
                       >
                         {ind}
                       </span>
                     ))}
-                  </div>
-
-                  {/* 더보기 화살표 */}
-                  <div className="mt-4 pt-4 border-t border-canvas-100 dark:border-canvas-700 flex justify-between items-center text-xs font-bold text-primary">
-                    <span>상세 분석 보기</span>
-                    <span aria-hidden="true">→</span>
+                    <span aria-hidden="true" className="ml-auto text-sm font-bold text-primary transition-transform group-hover:translate-x-1">→</span>
                   </div>
                 </div>
               </Link>

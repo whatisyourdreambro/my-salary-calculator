@@ -86,6 +86,8 @@ function clientRuntime(visitDay: string) {
       if (name === "react/jsx-runtime") return { jsx: element, jsxs: element };
       if (name === "@/components/AdPlacement") return { CalcResultAd: "CalcResultAd" };
       if (name === "@/lib/annualLeave") return { entryBasedSchedule, fiscalYearSchedule, totalDays };
+      // 답 판·막대·화살표 같은 그림은 이름만 있으면 된다(부르지 않는다)
+      if (name.startsWith("@/components/")) return { default: name };
       throw new Error(`Unexpected dependency: ${name}`);
     },
   };

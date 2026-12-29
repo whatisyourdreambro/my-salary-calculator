@@ -18,7 +18,8 @@ import { breadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { GUIDE_CATEGORY_HUBS } from "@/lib/guideCategories";
 import { koGuideCards as allKoGuideCards } from "@/lib/guidesData";
 import { withoutHeldBackGuides } from "@/lib/guideReleaseHoldback";
-import { BookOpen, ArrowRight, Calculator } from "lucide-react";
+import { BookOpen, ArrowRight, Calculator, ChevronDown } from "lucide-react";
+import type { GuideCardMeta } from "@/lib/guidesData";
 
 // 공개 보류 중인 새 가이드는 허브에 넣지 않는다 — 최신 5편은 GuideMidAd 위, 전체 목록은 레이아웃 푸터 광고 위라
 // 한 편만 늘어도 광고가 밀린다. 편수·JSON-LD·제목도 같은 목록으로 센다 (guideReleaseHoldback.ts)
@@ -32,6 +33,31 @@ export function generateStaticParams(): { slug: string }[] {
 }
 
 type Props = { params: Promise<{ slug: string }> };
+
+/**
+ * 전체 목록에서 펼쳐 두는 글 수 — 나머지는 접어 둔다(링크는 모두 HTML 에 있다). 2026-12-27.
+ * 종전에는 24~64편을 모두 한 줄(28px)로 늘어놓아 제목 끝이 잘리고 손가락으로 고르기 어려웠다. 이제 한 줄이 48px 이상이고 제목이 다 보인다.
+ * 열 편이면 제목이 모두 두 줄이어도(66px) 가장 짧은 허브(24편)의 종전 높이보다 낮다 → 아래 광고가 내려가지 않는다.
+ */
+const OPEN_TITLES = 10;
+
+function TitleList({ guides }: { guides: readonly GuideCardMeta[] }) {
+  return (
+    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+      {guides.map((g) => (
+        <li key={g.slug} className="min-w-0">
+          <Link
+            href={`/guides/${g.slug}`}
+            className="flex min-h-12 items-center gap-2 border-b border-border/70 py-2 text-[15px] font-medium leading-6 text-navy hover:text-electric"
+          >
+            <span className="min-w-0 flex-1 line-clamp-2 break-keep">{g.title}</span>
+            <ArrowRight size={16} className="shrink-0 text-electric opacity-60" aria-hidden="true" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function getHub(slug: string) {
   return GUIDE_CATEGORY_HUBS.find((h) => h.slug === slug) ?? null;
@@ -93,7 +119,7 @@ export default async function GuideCategoryHubPage({ params: pendingParams }: Pr
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 히어로 */}
-        <section className="mb-8">
+        <section data-ms-enter="each" className="mb-8">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1 text-xs font-bold text-electric mb-3">
             <BookOpen size={13} aria-hidden="true" />
             {hub.categoryId} 카테고리 · {list.length}편
@@ -111,7 +137,8 @@ export default async function GuideCategoryHubPage({ params: pendingParams }: Pr
               <Link
                 key={r.href}
                 href={r.href}
-                className="inline-flex items-center gap-1.5 rounded-full border border-canvas-200 bg-white px-4 py-2 text-sm font-bold text-navy hover:border-primary transition"
+                // 손가락이 닿는 높이는 44px, 줄 높이는 종전 그대로(아래 광고가 내려가지 않게)
+                className="relative inline-flex items-center gap-1.5 rounded-full border border-canvas-200 bg-white px-4 py-2 text-sm font-bold text-navy hover:border-primary transition after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']"
               >
                 <Calculator size={14} className="text-electric" aria-hidden="true" />
                 {r.label}
@@ -160,18 +187,17 @@ export default async function GuideCategoryHubPage({ params: pendingParams }: Pr
           <h2 id="all-heading" className="text-lg font-black text-navy mb-4">
             {hub.title} 전체 목록
           </h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-            {list.map((g) => (
-              <li key={g.slug} className="min-w-0">
-                <Link
-                  href={`/guides/${g.slug}`}
-                  className="block truncate text-sm font-medium text-muted-blue hover:text-electric hover:underline underline-offset-2 py-1"
-                >
-                  {g.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <TitleList guides={list.slice(0, OPEN_TITLES)} />
+          {list.length > OPEN_TITLES && (
+            <details className="group">
+              <summary className="mt-3 flex min-h-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl border border-border bg-card text-sm font-bold text-link [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">{`나머지 ${list.length - OPEN_TITLES}편 더 보기`}</span>
+                <span className="hidden group-open:inline">접기</span>
+                <ChevronDown size={16} className="transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <TitleList guides={list.slice(OPEN_TITLES)} />
+            </details>
+          )}
           <p className="mt-6 text-sm text-muted-blue">
             다른 주제는{" "}
             <Link href="/guides" className="font-bold text-electric hover:underline">

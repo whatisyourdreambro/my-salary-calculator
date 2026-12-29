@@ -536,8 +536,21 @@ describe("B24 화면 — 새 입력은 접힌 아코디언 2·3 안에만 있고
   const html = renderToStaticMarkup(createElement(YearEndTaxCalculator));
 
   it("기본 상태 서버 렌더가 포팅 전(origin/main 3b49d42e5) 고정본과 바이트 동일하다 — 광고 위 높이 불변", () => {
-    expect(Buffer.byteLength(html, "utf8")).toBe(defaultSsrSnapshot.bytes);
-    expect(createHash("sha256").update(html, "utf8").digest("base64")).toBe(defaultSsrSnapshot.sha256);
+    // 결과 금액만 다르다: 종전에는 첫 HTML 에서 빈칸이었고 지금은 처음부터 들어 있다(2026-12-27, 뒤에 " 원"이 있어 줄 높이는 같다)
+    const amount = /<span data-ms-number="">[\d,]+<\/span>/g;
+    expect(html.match(amount)).toHaveLength(1);
+    // 2026-12-27: 결과로 가는 표시(id) 하나만 더 있다 — 머리글 밑에 뜨는 답은 값을 바꾼 뒤에 받는다
+    // 2026-12-28: 두 막대는 손가락 막대(calc/Slider)로 바꿨다 — 위아래로 넘기다 금액이 바뀌던 것. 자리(한 줄 24px)는 같고 나머지는 바이트까지 같다
+    const slider = /<div><span class="ms-slide block -my-2\.5"[^>]*><input( id="[^"]+")? class="ms-focus-inset" type="range" autoComplete="off" min="0" max="(\d+)" step="100000"(?: aria-label="([^"]+) 막대")? aria-valuetext="([^"]+)" value="(\d+)"\/>.*?<span aria-hidden="true" class="ms-slide-run"><i><\/i><\/span><\/span><\/div>/g;
+    expect(html.match(slider)).toHaveLength(2);
+    // 이름표가 선택 상자인 첫 막대는 종전에도 aria-label 로 불렸다(id 는 자리에 따라 정해진 글자라 고정본의 것을 적는다)
+    const native = (_: string, id = ' id="_R_6m_"', max: string, label: string | undefined, text: string, value: string) =>
+      `<input${id}${label ? ` aria-label="${label}"` : ""} type="range" min="0" max="${max}" step="100000" aria-valuetext="${text}" class="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary" value="${value}"/>`;
+    const before = html.replace(amount, "<span></span>").replace(' id="year-end-refund"', "").replace(slider, native)
+      // 계좌를 고르는 칸은 누르는 자리만 20px → 32px 로 키웠다. 위아래 -6px 이라 줄의 높이는 그대로다
+      .replace('class="-my-1.5 min-h-8 min-w-0', 'class="min-w-0');
+    expect(Buffer.byteLength(before, "utf8")).toBe(defaultSsrSnapshot.bytes);
+    expect(createHash("sha256").update(before, "utf8").digest("base64")).toBe(defaultSsrSnapshot.sha256);
     // 아코디언 2·3 은 접힌 채로, 1 만 펼쳐져 있다
     expect(html.match(/aria-expanded="false"/g)?.length).toBe(2);
     expect(html.match(/aria-expanded="true"/g)?.length).toBe(1);

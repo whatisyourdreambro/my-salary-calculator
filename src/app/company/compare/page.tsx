@@ -9,6 +9,12 @@
 export const dynamic = "force-static";
 
 import type { Metadata } from "next";
+import { ladderSteps } from "@/app/salary-db/[id]/companyBody";
+import { getPublicPay, publicEntryWon } from "@/data/publicPay";
+import type { PickCompany } from "@/lib/companyPick";
+import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { getComparePairs } from "@/lib/salary-data/companyComparePairs";
+import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
 import { buildPageMetadata } from "@/lib/seo";
 import CompareSelectionClient from "./CompareSelectionClient";
 // 부활 팩 P2-B (운영자 승인 2026-08-31) — 2유닛 박약 해소: GuideMid 1개 추가
@@ -24,10 +30,27 @@ export const metadata: Metadata = buildPageMetadata({
   noIndex: true,
 });
 
+/** 한 번에 견주는 짝 — 사람들이 많이 묻는 여섯 */
+const PAIRS = [
+  ["samsung-electronics", "sk-hynix"], ["naver", "kakao"], ["hyundai", "kia"],
+  ["hanwha-ocean", "hd-hyundai-heavy"], ["lgensol", "samsung-sdi"], ["kb-bank", "shinhan-bank"],
+] as const;
+
+/** 회사 연봉 DB 전체 — 직급마다의 연봉과 세후 월급은 회사 쪽의 직급 계단과 같은 함수가 셈한다. 임원은 뺀다(공시와 추정이 섞여 있다) */
+function pickCompanies(): PickCompany[] {
+  return companyRepository.getAll().map((company) => {
+    const publicPay = getPublicPay(company.id);
+    const entryWon = publicEntryWon(company.id);
+    const steps = ladderSteps(company, publicPay && entryWon ? { base: entryWon - publicPay.entryBonus * 1000, total: entryWon } : undefined).slice(0, 4);
+    const also = [...new Set([company.name.en, ...(company.aliases ?? []), ...(company.searchAliases ?? [])])].filter((name) => name && name !== company.name.ko).join("|");
+    return [company.id, company.name.ko, industryLabelKo(company.industry), steps.map((step) => step.base + step.bonus), steps.map((step) => step.net), also];
+  });
+}
+
 export default function CompareSelectionPage() {
   return (
     <>
-      <CompareSelectionClient />
+      <CompareSelectionClient companies={pickCompanies()} pairs={PAIRS} slugs={getComparePairs().map((pair) => pair.slug)} />
       {/* 부활 팩 P2-B (운영자 승인 2026-08-31): 선택 UI와 layout 푸터 광고 사이 */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 my-8">
         <GuideMidAd />

@@ -4,6 +4,7 @@ import type { CompanyProfile } from "@/types/company";
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import SamsungCompanySummaryLinks from "./SamsungCompanySummaryLinks";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "../looks.css";
 
 export function SamsungSectionAnchor({
   companyId, id, children,
@@ -24,7 +25,7 @@ export default function SamsungCompanySummary({ company, dartSalaryManwon }: {
   if (company.id !== "samsung-electronics") return null;
   const { disclosed, entryTotalWon: entryTotal, hasDartGap } = getCompanySalaryBasis(company, { dartSalaryManwon });
   const hasCareerLevels = Boolean(company.careerLevels?.length);
-  const linkClass = "inline-flex min-h-11 items-center rounded-xl border border-electric/25 px-3 py-2 text-sm font-bold text-electric hover:bg-electric/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric";
+  const linkClass = "inline-flex min-h-11 items-center rounded-xl border firm-electric-25 px-3 py-2 text-sm font-bold text-electric focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric";
 
   return (
     <section aria-labelledby="samsung-company-summary-title" className="rounded-2xl border border-electric/20 bg-card p-5 sm:p-6 shadow-sm">
@@ -33,13 +34,13 @@ export default function SamsungCompanySummary({ company, dartSalaryManwon }: {
         {disclosed && (
           <div>
             <dt className="text-sm font-bold text-muted-foreground">공시 기준 직원 평균 · {disclosed.fiscalYear} 사업연도</dt>
-            <dd className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(disclosed.avgSalaryManwon)}</dd>
+            <dd data-ms-count="" className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(disclosed.avgSalaryManwon)}</dd>
             <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">여러 직급·연차의 직원 평균입니다. 신입 초봉이나 개인 지급액과 구분해서 보세요.</dd>
           </div>
         )}
         <div>
           <dt className="text-sm font-bold text-muted-foreground">본 DB 신입 총연봉 추정 · 세전</dt>
-          <dd className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(entryTotal / 10000)}</dd>
+          <dd data-ms-count="" className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(entryTotal / 10000)}</dd>
           <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">기본급 + 평균 인센티브. 아래 5단계 연봉표·회사 비교에 사용하는 추정값입니다.</dd>
         </div>
       </dl>

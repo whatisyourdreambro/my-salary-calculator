@@ -4,6 +4,7 @@
 import { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 import SimpleCalculatorView from "@/components/SimpleCalculatorView";
+import SimpleCalculatorArticle, { SimpleCalculatorHeader } from "@/components/SimpleCalculatorArticle";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import RelatedGuides from "@/components/RelatedGuides";
 import { getRelatedGuides } from "@/lib/relatedGuides";
@@ -29,6 +30,10 @@ import {
 } from "@/lib/simpleCalculators";
 import { getCalcRelatedGuideSlugs } from "@/lib/crossLink";
 import { calculatorSeoDescription, calculatorSeoTitle } from "@/lib/simpleCalculators/seoText";
+import { dayInKorea } from "@/lib/simpleCalculators/dated";
+import { fieldViews } from "@/lib/simpleCalculators/fieldView";
+import { pictureOf } from "@/lib/simpleCalculators/pictures";
+import { plot } from "@/lib/simpleCalculators/pictureMath";
 
 export const dynamic = "force-static";
 
@@ -70,22 +75,24 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
  // GSC 404 출혈 차단(7차): 옛 계산기 슬러그 → /calc 메인 308
  if (!calc) permanentRedirect("/calc");
 
+ // 카드에 쓰는 짧은 이름이 아니라 화면의 제목과 첫 문장으로 알린다
+ const name = calc.heading ?? calc.title, description = calc.lead ?? calc.description;
  const ldData: object[] = [
  autoBreadcrumbLd(`/calc/${calc.slug}`, { leafName: calc.title }),
  softwareApplicationLd({
- name: calc.title,
- description: calc.description,
+ name,
+ description,
  url: `/calc/${calc.slug}`,
  }),
  ];
 
- // FAQPage 스키마는 가시 FAQ 섹션과 같은 SimpleCalculatorView 에서 단일 출력(중복 제거).
+ // FAQPage 스키마는 가시 FAQ 섹션과 같은 SimpleCalculatorArticle 에서 단일 출력(중복 제거).
 
  // Describe the visible calculation flow; search appearance is determined by the engine.
  ldData.push(
  howToLd({
- name: `${calc.title} 사용법`,
- description: calc.description,
+ name: `${name} 사용법`,
+ description,
  totalTime: "PT1M",
  steps: [
  {
@@ -103,7 +110,7 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
  text:
  calc.explanation?.split("\n")[0] ||
  calc.formula ||
- `${calc.title}의 결과는 입력값에 따라 자동으로 계산됩니다.`,
+ `${name}의 결과는 입력값에 따라 자동으로 계산됩니다.`,
  },
  {
  name: "응용",
@@ -123,6 +130,16 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
 
  const nextActionCategory = mapToNextActionCategory(calc.category);
  const clientCalc = toClientCalculator(calc);
+ const today = dayInKorea(new Date());
+ const inputs = defaultInputsOf(calc, today);
+ const initialResult = calc.compute(inputs);
+ const fields = fieldViews(calc, today);
+ const picture = pictureOf(calc);
+ // 선으로 그리는 계산기의 첫 화면 — 브라우저는 compute 가 도착한 뒤 같은 식(pictureMath)으로 이어 그린다
+ const across = picture.kind === "curve" ? fields.find((field) => field.name === picture.x) : undefined;
+ const initialPlot = across?.scale
+ ? plot((x) => calc.compute({ ...inputs, [across.name]: x }), across.scale, across.defaultValue, initialResult)
+ : null;
 
  // S2-3 중복 다음 링크 제거(2026-09-12): 페이지 위→아래 순서로 [결과 핀 ∪ 관련 카드 그리드](SimpleCalculatorView)
  // → NextActions → RelatedCalculators 가 같은 대상을 반복했다. 맨 아래 RelatedCalculators 만 위 두 블록의 href 를
@@ -148,10 +165,17 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
      initialResult 는 기본값 입력의 서버 계산 결과 — 프리렌더 HTML 과 하이드레이션이 같은 값을 쓴다. */}
  <SimpleCalculatorView
  slug={calc.slug}
- calc={clientCalc}
+ calc={{ title: calc.title, description: calc.description, fields }}
  batch={getCalculatorBatch(calc.slug) ?? "batch1"}
- initialResult={calc.compute(defaultInputsOf(calc))}
- />
+ initialResult={initialResult}
+ picture={picture}
+ initialPlot={initialPlot}
+ exact={calc.exact}
+ intro={calc.fields.some((field) => field.hint?.startsWith("같은 기간의 원화 금액")) ? "예시 값입니다. 금액은 같은 기간, 같은 세금 기준으로 맞춰 주세요." : undefined}
+ header={<SimpleCalculatorHeader calc={clientCalc} />}
+ >
+ <SimpleCalculatorArticle calc={clientCalc} />
+ </SimpleCalculatorView>
 
  <div className="page-width lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10 xl:gap-14 pb-16">
  <div>

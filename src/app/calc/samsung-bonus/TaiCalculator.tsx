@@ -10,10 +10,10 @@ import {
   fmtManwon,
   formatNumberInput,
   parseNumberInput,
-  useCountUp,
   ResultNextLinks,
 } from "./shared";
 import { normalizeTaiRate, TAI_LATEST, TAI_LATEST_TOP, TAI_MAX_INPUT_RATE } from "./taiData";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import NumberInput from "@/components/NumberInput";
 
 export default function TaiCalculator() {
@@ -32,7 +32,6 @@ export default function TaiCalculator() {
     };
   }, [baseSalary, rate]);
 
-  const animOnce = useCountUp(result.onceManwon);
 
   return (
     <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6">
@@ -56,6 +55,7 @@ export default function TaiCalculator() {
           <div className="relative">
             <NumberInput
               id="tai-base-salary"
+              manwonTo={100_000_000}
               type="text"
               inputMode="numeric"
               value={baseSalaryFmt}
@@ -119,7 +119,7 @@ export default function TaiCalculator() {
                   className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors ${
                     active
                       ? "bg-electric text-white"
-                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
+                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-accent hover:text-link"
                   }`}
                 >
                   {t.division} {t.rate}%
@@ -148,7 +148,7 @@ export default function TaiCalculator() {
               className="text-3xl font-black tabular-nums text-electric"
               aria-hidden
             >
-              {fmtManwon(animOnce)}
+              <AnimatedNumber value={result.onceManwon} format={fmtManwon} />
             </p>
           </div>
           <div className="text-right">

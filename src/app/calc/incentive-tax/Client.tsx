@@ -2,18 +2,16 @@
 
 import { useState, useMemo } from "react";
 import { CalcResultAd } from "@/components/AdPlacement";
-import NumberInput from "@/components/NumberInput";
+import LiveAnswer from "@/components/calc/LiveAnswer";
+import WonField from "@/components/calc/WonField";
+import Meter from "@/components/motion/Meter";
+import Reels from "@/components/motion/Reels";
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
 
 function fmt(n: number) {
   return Math.round(n).toLocaleString("ko-KR");
 }
 
-function formatInput(raw: string): string {
-  const digits = raw.replace(/[^0-9]/g, "");
-  if (!digits) return "";
-  return Number(digits).toLocaleString("ko-KR");
-}
 function parseInput(s: string): number {
   return Number(s.replace(/[^0-9]/g, "")) || 0;
 }
@@ -71,67 +69,25 @@ export default function IncentiveClient() {
 
   const result = useMemo(() => compareIncentiveTax(salary, incentive), [salary, incentive]);
 
+  const most = Math.max(result.combinedNet, result.separateNet, 1);
+
   return (
     <div className="space-y-5 mb-10">
       {/* 입력 */}
-      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-5">
-        <div>
-          <label htmlFor="salary-input" className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">
-            연봉 (세전)
-          </label>
-          <div className="relative">
-            <NumberInput
-              id="salary-input"
-              type="text"
-              inputMode="numeric"
-              value={salaryFmt}
-              onChange={(e) => setSalaryFmt(formatInput(e.target.value))}
-              className="w-full rounded-xl px-4 py-4 text-xl font-black focus:outline-none focus:ring-2 focus:ring-electric/50 transition pr-12 bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50"
-              placeholder="예: 80,000,000"
-              aria-label="세전 연봉 입력"
-            />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-faint-blue">
-              원
-            </span>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="incentive-input" className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">
-            인센티브 / 스톡옵션 행사이익 (세전)
-          </label>
-          <div className="relative">
-            <NumberInput
-              id="incentive-input"
-              type="text"
-              inputMode="numeric"
-              value={incentiveFmt}
-              onChange={(e) => setIncentiveFmt(formatInput(e.target.value))}
-              className="w-full rounded-xl px-4 py-4 text-2xl font-black focus:outline-none transition pr-12 text-electric"
-              style={{ backgroundColor: "hsl(var(--accent))", border: "2px solid #0145F2" }}
-              placeholder="예: 30,000,000"
-              aria-label="인센티브 입력"
-            />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-electric">
-              원
-            </span>
-          </div>
-        </div>
+      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-6">
+        <WonField id="salary-input" label="연봉 (세전)" value={salaryFmt} onChange={setSalaryFmt} max={300_000_000} step={1_000_000} />
+        <WonField id="incentive-input" label="인센티브 / 스톡옵션 행사이익 (세전)" value={incentiveFmt} onChange={setIncentiveFmt} max={500_000_000} step={5_000_000} strong />
       </div>
 
-      {/* 결과 비교 */}
+      {/* 결과 비교 — 두 막대는 같은 자로 잰다 */}
+      <LiveAnswer to="incentive-first" label="합산과세 세후" text={`${fmt(result.combinedNet)}원`} />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* 합산과세 */}
-        <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6">
-          <p className="text-xs font-black uppercase tracking-widest text-faint-blue mb-2">
-            ① 합산과세 (일반 인센티브)
-          </p>
-          <p className="text-3xl font-black text-navy dark:text-canvas-50 mb-2">
-            {fmt(result.combinedNet)}원
-          </p>
-          <p className="text-xs text-rose-500 mb-4 font-bold">
-            공제 -{fmt(result.combinedTotal)}원 ({result.combinedRate.toFixed(1)}%)
-          </p>
+        <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5">
+          <p className="text-[13px] font-black leading-5 text-muted-blue">① 합산과세 (일반 인센티브)</p>
+          <p id="incentive-first" className="scroll-mt-40 whitespace-nowrap text-3xl font-black leading-9 text-navy dark:text-canvas-50"><Reels text={`${fmt(result.combinedNet)}원`} /></p>
+          <Meter value={result.combinedNet / most} color="var(--pay-pension)" className="my-1.5" />
+          <p className="mb-3 text-xs font-bold text-muted-blue">{`공제 −${fmt(result.combinedTotal)}원 (${result.combinedRate.toFixed(1)}%)`}</p>
           <ul className="space-y-1 text-xs text-muted-blue dark:text-canvas-400">
             <li>• 누진세율 6~45% 적용</li>
             <li>• 4대보험 부과 (국민연금·건강·고용)</li>
@@ -139,22 +95,14 @@ export default function IncentiveClient() {
           </ul>
         </div>
 
-        {/* 분리과세 */}
-        <div
-          className="rounded-2xl p-6 text-white relative overflow-hidden"
-          style={{
-            background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)",
-            boxShadow: "0 8px 32px #0145F230",
-          }}
-        >
-          <p className="text-xs font-black uppercase tracking-widest mb-2" style={{ color: "rgba(255,255,255,0.65)" }}>
-            ② 벤처 스톡옵션 비과세 특례
-          </p>
-          <p className="text-3xl font-black mb-2">{fmt(result.separateNet)}원</p>
-          <p className="text-xs mb-4 font-bold" style={{ color: "rgba(255,255,255,0.85)" }}>
-            공제 -{fmt(result.separateTotal)}원 ({result.separateRate.toFixed(1)}%)
-          </p>
-          <ul className="space-y-1 text-xs" style={{ color: "rgba(255,255,255,0.85)" }}>
+        {/* 비과세 특례 */}
+        <div className="rounded-2xl p-5 text-white" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)", boxShadow: "0 8px 32px #0145F230" }}>
+          <p className="text-[13px] font-black leading-5 text-white/90">② 벤처 스톡옵션 비과세 특례</p>
+          {/* data-on: 쪽을 열 때는 왼쪽 금액만 돈다(한꺼번에 움직이는 것은 열둘까지). 값이 바뀌면 둘 다 돈다 */}
+          <p data-on="" className="whitespace-nowrap text-3xl font-black leading-9"><Reels text={`${fmt(result.separateNet)}원`} /></p>
+          <Meter value={result.separateNet / most} color="#fff" className="my-1.5 !bg-white/25" />
+          <p className="mb-3 text-xs font-bold text-white/90">{`공제 −${fmt(result.separateTotal)}원 (${result.separateRate.toFixed(1)}%)`}</p>
+          <ul className="space-y-1 text-xs text-white/90">
             <li>• 연 2억원 비과세 (누적 5억원 한도)</li>
             <li>• 초과분 합산과세 (적격 시 과세이연 가능)</li>
             <li>• 벤처기업 임직원·요건 충족 시</li>
@@ -165,7 +113,7 @@ export default function IncentiveClient() {
       {/* 차이 박스 */}
       {result.benefit > 0 && (
         <div className="rounded-2xl p-5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-          <p className="text-xs font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-1">
+          <p className="text-[13px] font-black text-emerald-700 dark:text-emerald-400 mb-1">
             비과세 특례 절세 효과
           </p>
           <p className="text-2xl font-black text-emerald-900 dark:text-emerald-200">

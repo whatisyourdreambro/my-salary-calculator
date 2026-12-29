@@ -14,6 +14,7 @@ import {
   type LivingStatus,
 } from "@/lib/dependentEligibility";
 import NumberInput from "@/components/NumberInput";
+import AnswerHead from "@/components/calc/AnswerHead";
 
 function fmtMan(won: number): string {
   return `${Math.round(won / 10_000).toLocaleString("ko-KR")}만원`;
@@ -79,7 +80,7 @@ function OptionButton({
       }`}
     >
       <span className="block text-sm font-black tracking-tight">{label}</span>
-      {sub && <span className="block text-[11px] mt-0.5 text-faint-blue">{sub}</span>}
+      {sub && <span className="mt-0.5 block text-xs leading-4 text-muted-blue">{sub}</span>}
     </button>
   );
 }
@@ -100,26 +101,12 @@ function renderVerdictCard(
           aria-hidden={hidden ? "true" : undefined}
           style={{ boxShadow: verdict.eligible ? "0 8px 40px #0145F225" : "0 8px 40px #0F172A20" }}
         >
-          <div
-            className="px-8 py-8 text-center"
-            style={{
-              background: verdict.eligible
-                ? "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)"
-                : "linear-gradient(135deg, #334155 0%, #475569 100%)",
-            }}
-          >
-            <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: "rgba(255,255,255,0.65)" }}>
-              {RELATION_LABEL[relation]} — 2026년 귀속 판정
-            </p>
-            <div className="text-4xl sm:text-5xl font-black tracking-tight text-white" style={{ letterSpacing: "-0.04em" }}>
-              {verdict.eligible ? `기본공제 ${fmtMan(verdict.basicDeduction)} 가능` : "기본공제 불가"}
-            </div>
-            <p className="text-sm font-bold mt-2" style={{ color: "rgba(255,255,255,0.7)" }}>
-              {verdict.eligible
-                ? `추가공제 포함 소득공제 합계 ${fmtMan(verdict.totalDeduction)} — 과세표준에서 차감`
-                : "아래 미충족 요건을 확인하세요. 요건이 하나라도 어긋나면 공제 대상이 아닙니다."}
-            </p>
-          </div>
+          <AnswerHead id={hidden ? "dep-held" : "dep-verdict"} still={hidden} tone={verdict.eligible ? "blue" : "gray"} ask="공제될까요?" live="판정"
+            label={`${RELATION_LABEL[relation]} — 2026년 귀속 판정`}
+            text={verdict.eligible ? `기본공제 ${fmtMan(verdict.basicDeduction)} 가능` : "기본공제 불가"}
+            sub={verdict.eligible
+              ? `추가공제 포함 소득공제 합계 ${fmtMan(verdict.totalDeduction)} — 과세표준에서 차감`
+              : "아래 미충족 요건을 확인하세요. 요건이 하나라도 어긋나면 공제 대상이 아닙니다."} />
 
           <div className="bg-white dark:bg-canvas-900 px-6 py-5 space-y-3">
             {verdict.checks.map((c) => (
@@ -140,7 +127,7 @@ function renderVerdictCard(
 
             {verdict.eligible && extras.length > 0 && (
               <div className="pt-1">
-                <p className="text-xs font-black uppercase tracking-widest text-faint-blue mb-2">추가공제</p>
+                <p className="mb-1 text-[13px] font-black text-muted-blue">추가공제</p>
                 {extras.map((ex) => (
                   <div key={ex.label} className="flex items-baseline justify-between gap-3 text-sm py-1">
                     <span className="font-bold text-navy dark:text-canvas-50">{ex.label}</span>
@@ -151,7 +138,7 @@ function renderVerdictCard(
             )}
 
             {/* ★소득요건 기준연도 안내 — 2026 귀속(이번 정산)은 100만원이 정답 */}
-            <div className="rounded-xl px-4 py-3 bg-canvas-50 dark:bg-canvas-800 text-[11px] text-muted-blue dark:text-canvas-300 leading-relaxed">
+            <div className="rounded-xl px-4 py-2 bg-canvas-50 dark:bg-canvas-800 text-xs text-muted-blue dark:text-canvas-300 leading-[1.125rem]">
               이 판정은 <strong className="text-navy dark:text-canvas-50">2026년 귀속분(2027년 1~2월 정산)</strong> 기준으로,
               소득요건은 연간 소득금액 <strong className="text-navy dark:text-canvas-50">100만원 이하</strong>(근로소득만 있으면 총급여
               500만원 이하)입니다. 2026년 공포된 개정법의 <strong className="text-navy dark:text-canvas-50">300만원 완화</strong>는 <strong className="text-navy dark:text-canvas-50">2027년 귀속분(2028년 초 정산)부터</strong> 적용됩니다.
@@ -211,7 +198,7 @@ export default function DependentCheckClient() {
       {/* 문항 카드 */}
       <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-6">
         <div>
-          <p className="text-xs font-bold tracking-tight mb-2 text-faint-blue">
+          <p className="mb-2 text-[13px] font-bold leading-4 text-muted-blue">
             1. 공제받으려는 가족과의 관계
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -229,7 +216,7 @@ export default function DependentCheckClient() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="dc-birth" className="text-xs font-bold tracking-tight block mb-2 text-faint-blue">
+            <label htmlFor="dc-birth" className="mb-2 block text-[13px] font-bold leading-4 text-muted-blue">
               2. 출생연도 (주민등록 기준)
             </label>
             <input data-number-format="calendar"
@@ -244,18 +231,18 @@ export default function DependentCheckClient() {
               aria-label="출생연도"
             />
             {birthYearValid ? (
-              <p className="text-[11px] text-faint-blue mt-1.5">
+              <p className="text-xs leading-4 text-muted-blue mt-1.5">
                 2026년 귀속 기준 만 {ageInTaxYear(birthYear)}세로 판정합니다.
               </p>
             ) : held ? (
               // 입력 중에도 이 줄 자리를 남긴다(휴대폰 한 칸 배치에서 광고가 한 번 더 오르내리던 것) — 마지막 정상 나이로, 보이지 않게
-              <p aria-hidden="true" className="invisible text-[11px] text-faint-blue mt-1.5">
+              <p aria-hidden="true" className="invisible text-xs leading-4 text-muted-blue mt-1.5">
                 2026년 귀속 기준 만 {held.age}세로 판정합니다.
               </p>
             ) : null}
           </div>
           <div>
-            <p className="text-xs font-bold tracking-tight mb-2 text-faint-blue">
+            <p className="mb-2 text-[13px] font-bold leading-4 text-muted-blue">
               3. 장애인 여부 (장애인복지법 등록·중증환자 등)
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -271,7 +258,7 @@ export default function DependentCheckClient() {
         </div>
 
         <div>
-          <p className="text-xs font-bold tracking-tight mb-2 text-faint-blue">
+          <p className="mb-2 text-[13px] font-bold leading-4 text-muted-blue">
             4. 이 가족의 2026년 소득
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
@@ -287,7 +274,7 @@ export default function DependentCheckClient() {
           </div>
           {needIncomeAmount && (
             <div className="mt-3">
-              <label htmlFor="dc-income" className="text-xs font-bold tracking-tight block mb-2 text-faint-blue">
+              <label htmlFor="dc-income" className="mb-2 block text-[13px] font-bold leading-4 text-muted-blue">
                 {incomeType === "workOnly"
                   ? "연간 총급여 (세전, 비과세 제외)"
                   : "연간 소득금액 (총수입 − 필요경비, 각 소득 합산)"}
@@ -311,7 +298,7 @@ export default function DependentCheckClient() {
 
         {needLiving && (
           <div>
-            <p className="text-xs font-bold tracking-tight mb-2 text-faint-blue">
+            <p className="mb-2 text-[13px] font-bold leading-4 text-muted-blue">
               5. 같이 살고 있나요?
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2">

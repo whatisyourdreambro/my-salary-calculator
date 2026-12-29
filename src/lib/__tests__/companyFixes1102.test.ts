@@ -19,19 +19,10 @@ vi.mock("@/components/AppLink", () => ({
 import preGateSnapshot from "./fixtures/companyPreGate-bd68d860.json";
 import { allCompanies } from "@/data/companies";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { allGlyphs } from "./fontPieces";
 
 /** 사이트 글꼴 서브셋 6종의 unicode-range 합집합 — 새 문구에 서브셋 밖 글자가 없어야 한다 */
-function siteFontCodepoints(): Set<number> {
-  const source = readFileSync("src/app/fonts/siteFonts.generated.ts", "utf8");
-  const set = new Set<number>();
-  for (const range of source.matchAll(/prop: "unicode-range", value: "([^"]+)"/g)) {
-    for (const part of range[1].split(",")) {
-      const [first, last = first] = part.trim().slice(2).split("-").map((v) => parseInt(v, 16));
-      for (let code = first; code <= last; code++) set.add(code);
-    }
-  }
-  return set;
-}
+const siteFontCodepoints = () => allGlyphs;
 const FONT = siteFontCodepoints();
 const outsideFont = (text: string) =>
   [...new Set([...text].filter((ch) => ch.codePointAt(0)! > 127 && !FONT.has(ch.codePointAt(0)!)))];

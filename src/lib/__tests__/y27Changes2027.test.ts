@@ -18,7 +18,7 @@ import Page, { metadata } from "@/app/tax-reform-2026/page";
 import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { buildSeasonLinks, SEASON_REST } from "@/config/seasonLinks";
 import { UNEMPLOYMENT_BENEFIT_2026 } from "@/config/unemploymentBenefit";
-import { CALC_AFTER_ADS_FACTS } from "@/components/CalcAfterAdsLink";
+import { CALC_AFTER_ADS_FACTS } from "@/components/calc-after/all";
 import { YEAR_END_REFORM_2027 } from "@/data/yearEndTaxHub";
 import * as C from "@/lib/changes2027";
 import { koGuideCards } from "@/lib/guidesData";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { TrendingUp, User, Settings, Lock, Coins, Layers } from "lucide-react";
+import { TrendingUp, User, Coins, Layers } from "lucide-react";
 import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/lib/bonusTaxCalc";
 import {
   AGREEMENT_2026,
@@ -14,8 +14,14 @@ import {
   Q1_Q3_2026_PROFIT_TRIL,
   REFERENCE_SALARY,
 } from "./psData";
+import AmountField from "@/components/calc/AmountField";
+import BonusResult from "@/components/calc/BonusResult";
+import Slider from "@/components/calc/Slider";
+import TaxAssumptions from "@/components/calc/TaxAssumptions";
+import { SplitBar } from "@/components/motion/Meter";
 import NumberInput from "@/components/NumberInput";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
+import "./looks.css";
 
 // 지급 방식 — 신 체계(2026-09-16 가결)·구 체계(2025년분까지)·주식 100% 선택권.
 // 세 방식 모두 항상 계산하고 토글은 "어느 쪽을 크게 보여줄지"만 결정한다.
@@ -26,6 +32,9 @@ const PAYOUT_MODES: { id: PayoutMode; label: string; sub: string }[] = [
   { id: "old", label: "구 체계 80/20", sub: "현금 80% + 이연 현금 20% (2025년분까지)" },
   { id: "stock100", label: "주식 100%", sub: "본인 선택 시 (이연 20%p 동일 가정)" },
 ];
+
+/** 지급 시기 막대의 색 — 현금은 파랑, 그해 자사주는 보라, 뒤에 받는 것은 더 옅게 */
+const WHEN_COLORS = ["var(--pay-net)", "var(--pay-work)", "hsl(var(--chart-4) / 0.62)", "hsl(var(--chart-4) / 0.38)"];
 
 export default function SkHynixBonusClient() {
   const [opiTrillion, setOpiTrillion] = useState<number>(DEFAULT_PROFIT_TRILLION); // 영업이익 (조원)
@@ -142,14 +151,14 @@ export default function SkHynixBonusClient() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:grid lg:grid-cols-2 lg:grid-rows-[repeat(5,min-content)_1fr] lg:items-start lg:gap-6 lg:space-y-0">
       {/* 1. 영업이익 시나리오 */}
       <section {...measurement.inputProps} className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <h2 className="text-xl font-black mb-4 flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-primary" />
           1단계 · 영업이익 시나리오
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 mb-4">
           {PROFIT_SCENARIOS.map((s) => (
             <button
               key={s.id}
@@ -164,27 +173,30 @@ export default function SkHynixBonusClient() {
             >
               <div className="text-xs font-bold opacity-70">{s.label}</div>
               <div className="text-lg font-black">{s.trillion}조</div>
-              <div className="text-[10px] opacity-90 mt-0.5">{s.hint}</div>
+              <div className="mt-0.5 text-xs leading-4 opacity-90">{s.hint}</div>
             </button>
           ))}
         </div>
-        <label className="block">
-          <span className="text-xs font-bold text-faint">또는 직접 입력 (조원)</span>
-          <NumberInput
-            allowNegative={false}
-            type="number"
-            value={opiTrillion}
-            onChange={(e) => setOpiTrillion(Number(e.target.value) || 0)}
-            step="0.5"
-            min="0"
-            max="400"
-            enterKeyHint="done"
-            className="w-full mt-1 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
-          />
-        </label>
+        <div className="relative">
+          <label className="block">
+            <span className="text-xs font-bold text-faint">또는 직접 입력 (조원)</span>
+            <NumberInput
+              allowNegative={false}
+              type="number"
+              value={opiTrillion}
+              onChange={(e) => setOpiTrillion(Number(e.target.value) || 0)}
+              step="0.5"
+              min="0"
+              max="400"
+              enterKeyHint="done"
+              className="w-full mt-1 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
+            />
+          </label>
+          <Slider edge label="영업이익" value={opiTrillion} min={0} max={400} step={1} text={`${opiTrillion}조원`} onChange={setOpiTrillion} />
+        </div>
         {/* 2026-11-01 B27 DATA-03: CalcResultAd 위 문단 — 꼬리 문장은 옛 '2026 상반기 실적만 98.2조원(Q1 37.6 + Q2 60.5)입니다.'
             보다 짧은 문장으로만 바꾼다(1~3분기 누적, 10/28 SK하이닉스 뉴스룸 발표 — psData Q1_Q3_2026_PROFIT_TRIL). */}
-        <p className="mt-3 text-xs text-faint leading-relaxed">
+        <p className="mt-5 text-xs text-faint leading-relaxed">
           연간 영업이익 × <strong>10%</strong> 풀 ÷ 직원{" "}
           {EMPLOYEES.toLocaleString()}명 ={" "}
           <strong className="text-primary">{fmtEok(calc.psAvgWon)}</strong> 1인
@@ -199,31 +211,8 @@ export default function SkHynixBonusClient() {
           <User className="w-5 h-5 text-primary" />
           2단계 · 본인 연봉
         </h2>
-        <label className="block">
-          <span className="text-sm font-bold">연 기본 연봉 (만원)</span>
-          <NumberInput
-            allowNegative={false}
-            type="number"
-            value={salaryManwon}
-            onChange={(e) => setSalaryManwon(Number(e.target.value) || 0)}
-            step="100"
-            min="0"
-            enterKeyHint="done"
-            className="w-full mt-2 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
-          />
-        </label>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {[7000, 10000, 13000, 16000, 20000].map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setSalaryManwon(m)}
-              className="py-1.5 rounded-md border border-canvas-deep text-xs font-bold hover:border-primary/40 transition"
-            >
-              {(m / 10000).toFixed(1).replace(/\.0$/, "")}억
-            </button>
-          ))}
-        </div>
+        <AmountField label="연 기본 연봉 (만원)" value={salaryManwon} onChange={setSalaryManwon} unit="만원" min={2000} max={20000} step={100}
+          chips={[7000, 10000, 13000, 16000, 20000]} chipText={(m) => `${(m / 10000).toFixed(1).replace(/\.0$/, "")}억`} />
         <p className="mt-3 text-xs text-faint">
           기본급 (PI 계산 기준) = 연봉 ÷ 20 ={" "}
           <strong className="text-primary">{fmtManwon(calc.basicWon)}</strong>
@@ -243,7 +232,7 @@ export default function SkHynixBonusClient() {
           </strong>
           되었습니다. 하반기는 시나리오를 선택하세요.
         </p>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
           <div>
             <label className="block text-xs font-bold mb-2">
               상반기 PI{" "}
@@ -257,7 +246,7 @@ export default function SkHynixBonusClient() {
                   aria-label={`상반기 PI ${s.value}%`}
                   aria-pressed={piHalf1 === s.value}
                   onClick={() => setPiHalf1(s.value)}
-                  className={`p-2 rounded text-xs font-bold border transition ${
+                  className={`min-h-11 rounded-lg text-[13px] font-bold border transition ${
                     piHalf1 === s.value
                       ? "border-primary bg-primary/10 text-primary"
                       : "border-canvas-deep hover:border-primary/40"
@@ -267,7 +256,7 @@ export default function SkHynixBonusClient() {
                 </button>
               ))}
             </div>
-            <p className="text-[10px] text-faint mt-1">
+            <p className="mt-1 text-xs leading-4 text-faint">
               {fmtManwon(calc.piHalf1Won)} 지급
             </p>
           </div>
@@ -283,7 +272,7 @@ export default function SkHynixBonusClient() {
                   aria-label={`하반기 PI ${s.value}%`}
                   aria-pressed={piHalf2 === s.value}
                   onClick={() => setPiHalf2(s.value)}
-                  className={`p-2 rounded text-xs font-bold border transition ${
+                  className={`min-h-11 rounded-lg text-[13px] font-bold border transition ${
                     piHalf2 === s.value
                       ? "border-primary bg-primary/10 text-primary"
                       : "border-canvas-deep hover:border-primary/40"
@@ -293,7 +282,7 @@ export default function SkHynixBonusClient() {
                 </button>
               ))}
             </div>
-            <p className="text-[10px] text-faint mt-1">
+            <p className="mt-1 text-xs leading-4 text-faint">
               {fmtManwon(calc.piHalf2Won)} 지급
             </p>
           </div>
@@ -329,7 +318,7 @@ export default function SkHynixBonusClient() {
             </>
           )}
         </p>
-        <div className="grid sm:grid-cols-3 gap-2">
+        <div className="grid sm:grid-cols-3 lg:grid-cols-1 gap-2">
           {PAYOUT_MODES.map((m) => (
             <button
               key={m.id}
@@ -343,11 +332,11 @@ export default function SkHynixBonusClient() {
               }`}
             >
               <div className="text-sm font-black">{m.label}</div>
-              <div className="text-[10px] opacity-70 mt-0.5 leading-snug">{m.sub}</div>
+              <div className="mt-0.5 text-xs leading-4 opacity-80">{m.sub}</div>
             </button>
           ))}
         </div>
-        <p className="mt-3 text-[11px] text-faint leading-relaxed">
+        <p className="mt-3 text-xs text-faint leading-relaxed">
           자사주는 3개 시점(1월 실적 발표일·2월 현금 지급일·주식 지급일)
           종가 중 <strong>최저가</strong>로 주식 수를 산정하고, 지급 첫날 종가
           기준 가치가 산정액에 못 미치면 부족분을 현금으로 보전합니다(지급 후
@@ -358,89 +347,38 @@ export default function SkHynixBonusClient() {
       </section>
 
       {/* 5. 세금 가정 (고급) */}
-      <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
-        <button
-          type="button"
-          aria-expanded={showAdvanced}
-          onClick={() => setShowAdvanced(!showAdvanced)}
-          className="flex items-center gap-2 font-bold text-base"
-        >
-          <Settings className="w-4 h-4" />
-          세금 계산 가정 조정 {showAdvanced ? "▲" : "▼"}
-        </button>
-        {showAdvanced && (
-          <div {...measurement.inputProps} className="mt-4 space-y-4">
-            <div>
-              <label className="block text-sm font-bold mb-2">
-                추가 세액공제: <span className="text-primary">{creditRate}%</span>
-                <span className="text-xs text-faint ml-2 font-normal">
-                  (IRP·연금저축·기부 등 추가분)
-                </span>
-              </label>
-              <input
-                aria-label="추가 세액공제 가정 (%)"
-                type="range"
-                min={0}
-                max={50}
-                step={5}
-                value={creditRate}
-                onChange={(e) => setCreditRate(Number(e.target.value))}
-                className="w-full accent-primary"
-              />
-            </div>
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={applyInsurance}
-                onChange={(e) => setApplyInsurance(e.target.checked)}
-                className="w-4 h-4 accent-primary"
-              />
-              <span className="font-bold">4대보험 추가 부과 적용</span>
-              <span className="text-xs text-faint">
-                (성과급은 보수 합산이지만 국민연금은 상한 적용)
-              </span>
-            </label>
-          </div>
-        )}
-      </section>
+      <TaxAssumptions open={showAdvanced} onToggle={() => setShowAdvanced(!showAdvanced)}
+        creditRate={creditRate} onCreditRate={setCreditRate} applyInsurance={applyInsurance} onApplyInsurance={setApplyInsurance}
+        creditNote="(IRP·연금저축·기부 등 추가분)" insuranceNote="(성과급은 보수 합산이지만 국민연금은 상한 적용)" inputProps={measurement.inputProps} />
 
-      {/* 6. 결과 */}
-      <section ref={measurement.resultRef} className="rounded-2xl border-2 border-primary bg-gradient-to-br from-primary/5 to-primary/10 p-6 sm:p-8">
-        <h2 className="text-xl font-black mb-4 flex items-center gap-2">
-          <Lock className="w-5 h-5 text-primary" />
-          내 성과급 계산 결과
-        </h2>
-
-        {/* 산식 줄은 '= ' 머리 없이 — 2026-11-01 B27 보수 칩 181.5조(옛 150조보다 두 글자 김)를 누르면 PS 산식 줄이
-            320~323px 에서 두 줄이 돼 CalcResultAd 가 17px 내려갔다(11/1 통합 스윕 실측). 머리 두 글자를 빼면 종전보다 짧다. */}
-        <div className="grid grid-cols-2 gap-3 mb-5">
-          <ResultCard
-            label="PS 산정 총액"
-            value={fmtEok(calc.psPersonalWon)}
-            sub={`영업이익 ${opiTrillion}조 × 10% ÷ ${EMPLOYEES.toLocaleString()}명 × (연봉/1억)`}
-          />
-          <ResultCard
-            label="연간 PI 합계"
-            value={fmtEok(calc.piAnnualWon)}
-            sub={`기본급 × (${piHalf1}% + ${piHalf2}%) — 현금 지급`}
-          />
-        </div>
-
-        <div className="rounded-xl bg-white border border-primary/30 p-5">
-          <p className="text-xs font-bold text-faint mb-1">📊 PS + PI 산정 총액 (세전)</p>
-          <p className="text-3xl sm:text-4xl font-black text-primary tabular-nums">
-            {fmtEok(calc.totalGross)}
+      {/* 6. 결과 — 그해 받는 돈(PS 80% + PI)이 먼저, 언제 얼마씩 들어오는지는 그 아래 막대와 줄 */}
+      <BonusResult
+        resultRef={measurement.resultRef}
+        gross={calc.currentYearGross}
+        tax={calc.taxCurrent}
+        grossLabel={`당해 수령분 (PS 80%${payoutMode === "stock100" ? " · 전액 주식" : payoutMode === "new" ? " · 현금+주식" : " · 전액 현금"} + PI 100%)`}
+        grossNote={<>PS + PI 산정 총액 <strong>{fmtEok(calc.totalGross)}</strong> · 본인 연봉 대비 <strong>{calc.bonusToSalaryRatio.toFixed(0)}%</strong></>}
+        parts={[
+          { label: "PS 산정 총액", value: calc.psPersonalWon, text: fmtEok(calc.psPersonalWon), note: `영업이익 ${opiTrillion}조 × 10% ÷ ${EMPLOYEES.toLocaleString()}명 × (연봉/1억)` },
+          { label: "연간 PI 합계", value: calc.piAnnualWon, text: fmtEok(calc.piAnnualWon), note: `기본급 × (${piHalf1}% + ${piHalf2}%) — 현금 지급` },
+        ]}
+        taxTitle="세금 상세 — 산정 총액 기준 공제 내역"
+        detailTax={calc.tax}
+        taxNote={<>
+          <p>
+            * 산정 총액 {fmtEok(calc.totalGross)} 기준 세후 실수령 = <strong>{fmtEok(calc.tax.net)}</strong> (공제율 {calc.tax.effectiveRate}%)
           </p>
-          <p className="text-xs text-faint mt-1">
-            본인 연봉 대비 <strong>{calc.bonusToSalaryRatio.toFixed(0)}%</strong>
+          <p className="mt-1">
+            * PS 이연분 {fmtEok(calc.psDeferredWon)} 은{" "}
+            {payoutMode === "old" ? "2년에 걸쳐 현금 10%씩 분할 지급" : "1·2년 후 자사주 10%p씩 지급(수령 즉시 처분 가능)"}{" "}
+            — 수령 연도 소득에 합산 과세되어 여기 세후에는 미반영.
           </p>
-        </div>
-
-        {/* 지급 타임라인 — 선택한 방식 기준 */}
-        <div className="mt-4 rounded-xl bg-white border border-canvas-deep p-5">
-          <p className="text-xs font-bold text-faint mb-3">
-            🗓️ PS 지급 타임라인 —{" "}
-            {PAYOUT_MODES.find((m) => m.id === payoutMode)?.label}
+        </>}
+      >
+        {/* 지급 타임라인 — 선택한 방식 기준. 줄 수는 방식마다 정해져 있고(신 4·구 3·주식 3) 금액이 길어져도 줄이 늘지 않는다 */}
+        <div className="mt-3 rounded-xl border border-canvas-deep bg-white px-4 py-3 sm:px-6">
+          <p className="mb-2 text-xs font-bold leading-4 text-faint">
+            PS 지급 시기 — {PAYOUT_MODES.find((m) => m.id === payoutMode)?.label}
             {payoutMode !== "old" && (
               <span className="ml-1 font-normal">
                 {AGREEMENT_2026.status === "rejected"
@@ -449,100 +387,31 @@ export default function SkHynixBonusClient() {
               </span>
             )}
           </p>
-          <ul className="space-y-2">
-            {timeline.map((row) => (
-              <li
-                key={row.when + row.what}
-                className="flex items-center justify-between gap-3 text-sm"
-              >
-                <span className="text-faint whitespace-nowrap">{row.when}</span>
-                <span className="flex-1 border-b border-dashed border-canvas-deep" aria-hidden />
-                <span className="font-bold">{row.what}</span>
-                <span className="font-black tabular-nums text-primary">
-                  {fmtEok(row.amount)}
-                </span>
+          <SplitBar pour className="h-3.5" parts={timeline.map((row, i) => ({ label: `${row.when} ${row.what}`, value: row.amount, color: WHEN_COLORS[payoutMode === "stock100" ? i + 1 : payoutMode === "old" && i > 0 ? i + 1 : i] }))} />
+          <ul data-ms-still="" className="ms-when mt-1.5 min-[560px]:grid min-[560px]:grid-cols-2 min-[560px]:gap-x-8 lg:block">
+            {timeline.map((row, i) => (
+              <li key={row.when + row.what} className="flex items-center gap-2.5 py-1 text-sm leading-5">
+                <i aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: WHEN_COLORS[payoutMode === "stock100" ? i + 1 : payoutMode === "old" && i > 0 ? i + 1 : i] }} />
+                <span className="min-w-0 flex-1 font-bold">{row.when}<span className="block text-xs font-normal leading-4 text-faint">{row.what}</span></span>
+                <span className="whitespace-nowrap font-black tabular-nums">{fmtEok(row.amount)}</span>
               </li>
             ))}
           </ul>
           {payoutMode === "new" && (
-            <p className="mt-3 text-[11px] text-faint leading-relaxed">
-              💡 당해 수령 비율(80%)은 구 체계와 같습니다 — 달라지는 건 그중
+            <p className="mt-1.5 text-xs leading-relaxed text-faint">
+              당해 수령 비율(80%)은 구 체계와 같습니다 — 달라지는 건 그중
               30%p가 <strong>자사주</strong>(즉시 매도 가능)로 지급된다는 점.
               최저가 기준 산정 + 지급일 하방 보전으로{" "}
               <strong>지급 시점 기준 가치는 산정액 이상</strong>이며, 주가
               변동 리스크는 지급 후 보유 구간에만 있습니다.
             </p>
           )}
-        </div>
-
-        <div className="mt-4 rounded-xl bg-white border border-canvas-deep p-5">
-          <p className="text-xs font-bold text-faint mb-1">
-            💰 당해 수령분 (PS 80%
-            {payoutMode === "stock100" ? " · 전액 주식" : payoutMode === "new" ? " · 현금+주식" : " · 전액 현금"}{" "}
-            + PI 100%) — 세후 실수령
-          </p>
-          <p className="text-2xl sm:text-3xl font-black tabular-nums">
-            {fmtEok(calc.taxCurrent.net)}
-          </p>
-          {/* 빼기는 '-'(U+002D) — 보수 칩 181.5조의 세전·공제 금액(옛 150조와 같은 자릿수, 비례 숫자 폭 1~2px 넓음)이 '−'(U+2212)로는
-              363px 에서 두 줄이 돼 CalcResultAd 가 16px 내려갔다(11/1 통합 스윕 실측). '-' 가 약 3px 좁아 종전 이하. */}
-          <p className="text-xs text-faint mt-1">
-            세전 {fmtEok(calc.currentYearGross)} - 공제{" "}
-            {fmtEok(calc.taxCurrent.totalDeductions)} (공제율{" "}
-            <strong>{calc.taxCurrent.effectiveRate}%</strong>)
-          </p>
-          <p className="text-[10px] text-faint mt-2 leading-relaxed">
+          <p className="mt-1.5 text-xs leading-relaxed text-faint">
             * 주식 지급분도 지급 시점 시가 기준 근로소득 합산 과세로
             가정했습니다. 실제 세무 처리는 회사 안내를 확인하세요.
           </p>
         </div>
-
-        <details className="mt-4 text-xs">
-          <summary className="cursor-pointer font-bold text-faint">
-            🧾 세금 상세 — 산정 총액 기준 공제 내역
-          </summary>
-          <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <DeductItem label="소득세" value={fmtEok(calc.tax.incomeTaxDelta)} />
-            <DeductItem label="지방세" value={fmtEok(calc.tax.localTaxDelta)} />
-            <DeductItem label="국민연금" value={fmtEok(calc.tax.pensionDelta)} />
-            <DeductItem label="건강+요양" value={fmtEok(calc.tax.healthDelta)} />
-            <DeductItem label="고용보험" value={fmtEok(calc.tax.empInsDelta)} />
-          </div>
-          <p className="mt-3 text-faint">
-            * 산정 총액 {fmtEok(calc.totalGross)} 기준 세후 실수령 ={" "}
-            <strong>{fmtEok(calc.tax.net)}</strong> (공제율{" "}
-            {calc.tax.effectiveRate}%)
-          </p>
-          <p className="mt-1 text-faint">
-            * PS 이연분 {fmtEok(calc.psDeferredWon)} 은{" "}
-            {payoutMode === "old"
-              ? "2년에 걸쳐 현금 10%씩 분할 지급"
-              : "1·2년 후 자사주 10%p씩 지급(수령 즉시 처분 가능)"}{" "}
-            — 수령 연도 소득에 합산 과세되어 여기 세후에는 미반영.
-          </p>
-        </details>
-      </section>
-    </div>
-  );
-}
-
-function ResultCard({ label, value, sub }: { label: string; value: string; sub: string }) {
-  return (
-    <div className="rounded-xl bg-white border border-canvas-deep p-4">
-      <p className="text-[10px] font-bold text-faint uppercase tracking-wider mb-1">
-        {label}
-      </p>
-      <p className="text-xl sm:text-2xl font-black tabular-nums">{value}</p>
-      <p className="text-[10px] text-faint mt-1 leading-relaxed">{sub}</p>
-    </div>
-  );
-}
-
-function DeductItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="text-center p-2 rounded bg-canvas/40">
-      <p className="text-[10px] text-faint font-bold">{label}</p>
-      <p className="font-bold tabular-nums">{value}</p>
+      </BonusResult>
     </div>
   );
 }

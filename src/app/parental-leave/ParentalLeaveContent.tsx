@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
 import { PARENTAL_LEAVE_FAQ } from "./faq";
+import "./parental-leave.css";
 
 const formatNumber = (n: number) => Math.round(n).toLocaleString("ko-KR");
 const parseNumber = (s: string) => Number(s.replace(/,/g, "")) || 0;
@@ -82,7 +83,7 @@ export default function ParentalLeaveContent() {
   <div className="max-w-3xl mx-auto px-4 py-8">
    {/* 헤더 */}
    <div className="text-center mb-8">
-    <div className="inline-flex items-center gap-2 bg-pink-500/10 text-pink-600 dark:text-pink-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
+    <div className="inline-flex items-center gap-2 parental-pink-500-10 dark:text-pink-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
      <Baby className="w-4 h-4" />
      2026년 기준
     </div>
@@ -112,6 +113,7 @@ export default function ParentalLeaveContent() {
       <div className="relative">
        <NumberInput id="ms-parental-leave-field-0"
         type="text"
+        manwonTo={100_000_000}
         value={Number(monthlyWage).toLocaleString("ko-KR")}
         onChange={(e) =>
          setMonthlyWage(String(parseNumber(e.target.value)))
@@ -173,16 +175,16 @@ export default function ParentalLeaveContent() {
    {result && (
     <>
      {/* 요약 */}
-     <section aria-live="polite" className="bg-gradient-to-br from-pink-500/10 to-primary/5 rounded-2xl border border-pink-200 dark:border-pink-900/30 p-6 mb-6">
+     <section aria-live="polite" className="bg-gradient-to-br parental-pink-500-10-2 rounded-2xl border dark:border-pink-900/30 p-6 mb-6">
       <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
-       <CheckCircle2 className="w-5 h-5 text-pink-500" />
+       <CheckCircle2 className="w-5 h-5 parental-pink-500" />
        예상 육아휴직 급여 (12개월 합산)
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
        {useParents && (
-        <div className="bg-background rounded-xl p-4 text-center border border-pink-200 dark:border-pink-900/30">
+        <div className="bg-background rounded-xl p-4 text-center border parental-pink-200 dark:border-pink-900/30">
          <p className="text-xs text-muted-foreground mb-1">6+6 기간 합계 (6개월)</p>
-         <p className="text-2xl font-bold text-pink-600 dark:text-pink-400">
+         <p className="text-2xl font-bold parental-pink-600 dark:text-pink-400">
           {formatNumber(result.total6Plus6)}원
          </p>
         </div>
@@ -213,18 +215,18 @@ export default function ParentalLeaveContent() {
          key={m.month}
          className={`flex items-center justify-between p-3 rounded-xl text-sm ${
           m.is6Plus6
-           ? "bg-pink-50 dark:bg-pink-950/20 border border-pink-200 dark:border-pink-900/30"
+           ? "parental-pink-50 dark:bg-pink-950/20 border dark:border-pink-900/30"
            : "bg-secondary/30 border border-border"
          }`}
         >
          <div className="flex items-center gap-2">
           {m.is6Plus6 && (
-           <Star className="w-3.5 h-3.5 text-pink-500 shrink-0" />
+           <Star className="w-3.5 h-3.5 parental-pink-500 shrink-0" />
           )}
           <span className="font-medium">
            {m.label}
            {m.is6Plus6 && (
-            <span className="ml-1.5 text-xs text-pink-500 font-bold">6+6</span>
+            <span className="ml-1.5 text-xs parental-pink-500 font-bold">6+6</span>
            )}
           </span>
          </div>
@@ -273,12 +275,12 @@ export default function ParentalLeaveContent() {
         <td className="p-3 text-center">20일 (유급, 3회 분할 가능)</td>
         <td className="p-3 text-right">통상임금 100%</td>
        </tr>
-       <tr className="border-t border-border bg-pink-50 dark:bg-pink-950/10">
+       <tr className="border-t border-border parental-pink-50-2 dark:bg-pink-950/10">
         <td className="p-3 font-medium">
          육아휴직 (6+6)
         </td>
         <td className="p-3 text-center">첫 6개월</td>
-        <td className="p-3 text-right">통상임금 100%<br /><span className="text-xs text-pink-500">상한 최대 월 450만원</span></td>
+        <td className="p-3 text-right">통상임금 100%<br /><span className="text-xs parental-pink-500">상한 최대 월 450만원</span></td>
        </tr>
        <tr className="border-t border-border">
         <td className="p-3">육아휴직 (일반)</td>

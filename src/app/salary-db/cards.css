@@ -1,0 +1,26 @@
+/* The list of 430 companies (SalaryDbClient.tsx). */
+/* From starting pay to senior pay on the rule of a card in the company list; the right end is 200 million won. */
+.ms-range { position: absolute; top: -2px; left: calc(var(--a, 0) * 100%); width: calc((var(--b, 0) - var(--a, 0)) * 100%); min-width: 6px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.45), hsl(var(--link))); }
+/* A company in the list takes half the height on a phone: the name stands beside the emblem, the two smaller figures share a line.
+   In the stylesheet and not as classes, because the page has 430 of these cards. */
+@media (max-width: 639.98px) {
+  .ms-co-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; align-content: start; column-gap: 0.75rem; padding: 1rem; }
+  .ms-co-card > :first-child { display: contents; }
+  .ms-co-card > :first-child > :first-child { grid-area: 1 / 1 / span 2; width: 2.75rem; height: 2.75rem; font-size: 1.75rem; line-height: 1; }
+  .ms-co-card > :first-child > :last-child { grid-area: 1 / 3; }
+  .ms-co-card > h3 { grid-area: 1 / 2; margin: 0; font-size: 1.125rem; line-height: 1.5rem; }
+  .ms-co-card > p { grid-area: 2 / 2 / auto / span 2; margin: 0; font-size: 0.8125rem; line-height: 1.25rem; }
+  .ms-co-card > :nth-child(4) { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; margin-top: 0.75rem; }
+  .ms-co-card > :nth-child(4) > * { gap: 0.375rem; }
+  .ms-co-card > :nth-child(4) > :first-child { width: 100%; }
+  .ms-co-card > :last-child { grid-column: 1 / -1; margin-top: 0.75rem; padding-top: 0.625rem; }
+  /* The cards stand 12px apart here; the two ads between them keep their 32px (they are the only children with a margin). */
+  .ms-co-grid > .my-2 { margin-block: 1.25rem; }
+}
+/* The browser lays out and paints only the cards near the screen, so a tap on a filter answers at once (660 ms before, 80 ms now, 430 cards).
+   Not the first 18 (the grid also holds the icon sprite and two ads: child 22 is card 19). The assumed height is the lowest real one, measured
+   from 320 to 1440px, so the ads below the list never start lower. With a mouse a card rises and casts a shadow beyond its box: only where
+   the browser can widen the clip area. */
+@media (hover: none) { .ms-co-grid > :nth-child(n+22) { content-visibility: auto; contain-intrinsic-height: auto 319px; } }
+@supports (overflow-clip-margin: 48px) { .ms-co-grid > :nth-child(n+22) { content-visibility: auto; contain-intrinsic-height: auto 319px; overflow-clip-margin: 48px; } }
+@media (max-width: 639.98px) { .ms-co-grid > :nth-child(n+22) { contain-intrinsic-height: auto 173px; } }

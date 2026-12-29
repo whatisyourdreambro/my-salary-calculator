@@ -54,7 +54,7 @@ const FAQ_ITEMS = [
   {
     question: "2024년보다 성과급이 줄어든 이유는 무엇인가요?",
     answer:
-      "2024년 임단협은 기본급 500% + 정액 1,800만원(평균 3,508만원)이었는데, 2025년은 450% + 1,620만원(평균 3,380만원)으로 축소됐습니다. 현대차그룹 계열사는 관행상 그룹 맏형인 현대차 성과급(450%)을 넘기지 않는 경향이 있다는 보도(디지털타임스 2025-12-02)가 배경으로 꼽힙니다.",
+      "2024년 임단협은 기본급 500% + 정액 1,800만원(평균 3,508만원)이었는데, 2025년은 450% + 1,620만원(평균 3,380만원)으로 축소됐습니다. 현대차그룹 계열사는 관행상 그룹 대표인 현대차 성과급(450%)을 넘기지 않는 경향이 있다는 보도(디지털타임스 2025-12-02)가 배경으로 꼽힙니다.",
   },
   {
     question: "역대급 실적인데 왜 노사 갈등이 있나요?",
@@ -130,7 +130,7 @@ export default function HyundaiRotemBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header className="mb-8">
+          <header data-ms-enter="each" className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <TrainFront className="w-3.5 h-3.5" />
               2025 임단협 가결 반영 · 2026 임단협 타결 미반영
@@ -142,10 +142,10 @@ export default function HyundaiRotemBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               임단협 타결안 기준 본인 월 기본급만 입력하면 기본급 450% + 정액 1,620만원 + 온누리상품권 20만원 합산 세전·세후 실수령액이 즉시 계산됩니다. 2024년(500% + 1,800만원) 시나리오 비교 제공.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* 안내 상자 — 2026 임단협은 타결(DART 2026-11-25), 계산은 2025년 타결안. 종전 글보다 넓지 않게 고쳤다(2026-12-27) */}

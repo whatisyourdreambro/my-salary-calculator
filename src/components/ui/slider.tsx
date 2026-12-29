@@ -3,6 +3,7 @@
 import * as React from "react"
 import * as SliderPrimitive from "@radix-ui/react-slider"
 import { cn } from "@/lib/utils"
+import "../pay/looks.css";
 
 const Slider = React.forwardRef<
  React.ElementRef<typeof SliderPrimitive.Root>,
@@ -29,7 +30,7 @@ const Slider = React.forwardRef<
  aria-labelledby={ariaLabelledBy}
  aria-describedby={ariaDescribedBy}
  aria-valuetext={ariaValueText}
- className="relative block h-6 w-6 rounded-full border-2 border-primary bg-card shadow-sm ring-offset-background before:absolute before:-inset-2.5 before:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+ className="relative block h-6 w-6 rounded-full border-2 border-primary bg-card shadow-sm pay-ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50"
  />
  </SliderPrimitive.Root>
 ))

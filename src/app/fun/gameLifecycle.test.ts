@@ -38,11 +38,8 @@ const hooks = vi.hoisted(() => {
   };
 });
 vi.mock("react", async (importOriginal) => ({ ...await importOriginal<typeof import("react")>(), ...hooks }));
-vi.mock("framer-motion", () => ({ motion: { div: "div" }, AnimatePresence: "div" }));
 vi.mock("@/components/AdPlacement", () => ({ InArticleAd: () => null }));
 vi.mock("@/components/ResultSharePanel", () => ({ default: () => null }));
-const confetti = vi.hoisted(() => vi.fn());
-vi.mock("canvas-confetti", () => ({ default: confetti }));
 
 import TetrisPage from "./tetris/page";
 import AssetAllocatorGame from "./asset-allocator/page";
@@ -90,7 +87,7 @@ function activeRows() {
 
 beforeEach(() => {
   hooks.state.slots = []; hooks.state.cursor = 0; hooks.state.effects = []; hooks.state.strictUpdaters = false;
-  listeners.clear(); confetti.mockClear(); vi.useFakeTimers();
+  listeners.clear(); vi.useFakeTimers();
   vi.spyOn(Math, "random").mockReturnValue(0);
   vi.stubGlobal("HTMLElement", class {});
   vi.stubGlobal("localStorage", { getItem: () => null, setItem: vi.fn() });
@@ -116,7 +113,7 @@ describe("game lifecycle regressions", () => {
   });
 
   it("keeps gravity running while the player repeatedly moves sideways", () => {
-    currentPage = TetrisPage; flush(); click("START GAME");
+    currentPage = TetrisPage; flush(); click("게임 시작");
     expect(activeRows()).toEqual([0, 0, 0, 0]);
     vi.advanceTimersByTime(400); flush(); click("블록 왼쪽 이동");
     vi.advanceTimersByTime(400); flush();
@@ -132,25 +129,49 @@ describe("game lifecycle regressions", () => {
     listeners.get("keydown")!({ key: "ArrowDown", preventDefault });
     expect(preventDefault).not.toHaveBeenCalled();
     // control: the same key is taken over by the running game, so the handler above was the real one
-    click("START GAME");
+    click("게임 시작");
     listeners.get("keydown")!({ key: "ArrowDown", preventDefault });
     expect(preventDefault).toHaveBeenCalledTimes(1);
   });
 
-  it("finishes the asset game once when React replays state updaters", async () => {
+  it("finishes the asset game once when React replays state updaters", () => {
     currentPage = AssetAllocatorGame; hooks.state.strictUpdaters = true;
-    flush(); click("PLAY NOW");
+    flush(); click("게임 시작");
     for (let second = 0; second < 60; second++) { vi.advanceTimersByTime(1000); flush(); }
-    await vi.dynamicImportSettled();
     expect(text(tree)).toContain("SESSION CLOSED");
-    expect(confetti).toHaveBeenCalledTimes(1);
+    // gameOver 는 멈출 때마다 그리기를 한 번 취소한다 — 두 번 끝나면 두 번 불린다
+    expect(cancelAnimationFrame).toHaveBeenCalledTimes(1);
     expect(vi.getTimerCount()).toBe(0);
   });
 
   it("cancels the asset animation when leaving the page", () => {
-    currentPage = AssetAllocatorGame; flush(); click("PLAY NOW");
+    currentPage = AssetAllocatorGame; flush(); click("게임 시작");
     hooks.state.slots.forEach(slot => { slot.cleanup?.(); slot.cleanup = undefined; });
     expect(cancelAnimationFrame).toHaveBeenCalledWith(1);
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("stops the clock and the falling items while the asset game is paused", () => {
+    currentPage = AssetAllocatorGame; flush(); click("게임 시작");
+    vi.advanceTimersByTime(3000); flush();
+    expect(text(tree)).toMatch(/57\s*멈추기/);
+    click("멈추기. 57초 남음");
+    vi.advanceTimersByTime(5000); flush();
+    expect(text(tree)).toMatch(/57\s*남은 초/);
+    click("이어서 하기");
+    vi.advanceTimersByTime(1000); flush();
+    expect(text(tree)).toMatch(/56\s*멈추기/);
+  });
+
+  it("holds the blocks still while tetris is paused, and moves on after resuming", () => {
+    currentPage = TetrisPage; flush(); click("게임 시작");
+    vi.advanceTimersByTime(800); flush();
+    expect(activeRows()).toEqual([1, 1, 1, 1]);
+    click("멈추기");
+    vi.advanceTimersByTime(4000); flush(); click("블록 한 칸 내리기");
+    expect(activeRows()).toEqual([1, 1, 1, 1]);
+    click("이어서 하기");
+    vi.advanceTimersByTime(800); flush();
+    expect(activeRows()).toEqual([2, 2, 2, 2]);
   });
 });

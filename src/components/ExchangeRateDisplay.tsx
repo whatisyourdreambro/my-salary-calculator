@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import {
   Loader,
   AlertCircle,
@@ -31,7 +31,6 @@ import {
 import CustomBarLabel from "./CustomBarLabel";
 import FinancialKnowledgeArchive from "./FinancialKnowledgeArchive";
 import CurrencyInput from "./CurrencyInput";
-import { motion, AnimatePresence } from "framer-motion";
 import NumberInput from "@/components/NumberInput";
 import { assetInComparisonCurrency } from "@/lib/exchangeMath";
 import { formatRateString } from "@/lib/exchangeRatePrecision";
@@ -109,7 +108,8 @@ function CurrencyTicker({ liveRates, isLive }: { liveRates: LiveRates; isLive: b
   });
 
   return (
-    // 같은 값이 아래 환율 목록에 글자로 있고 세 번 반복되므로 화면 낭독에서는 뺀다
+    // 같은 값이 아래 환율 목록에 글자로 있어 화면 낭독에서는 뺀다.
+    // 2026-12-27: 35초마다 끝없이 흐르던 줄을 손으로 미는 줄로 바꿨다 — 멈출 수 없이 도는 것은 읽기 어렵고(WCAG 2.2.2) 아래 광고도 가깝다
     <div
       aria-hidden="true"
       className="w-full overflow-hidden py-3 mb-0 relative"
@@ -123,13 +123,9 @@ function CurrencyTicker({ liveRates, isLive }: { liveRates: LiveRates; isLive: b
             "linear-gradient(to right, #0145F2 0%, transparent 8%, transparent 92%, #0145F2 100%)",
         }}
       />
-      <motion.div
-        className="flex whitespace-nowrap gap-14"
-        animate={{ x: [0, -1200] }}
-        transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
-      >
-        {[...items, ...items, ...items].map((c, i) => (
-          <div key={i} className="flex items-center gap-3 text-sm font-semibold">
+      <div tabIndex={-1} className="no-scrollbar flex gap-8 overflow-x-auto overscroll-x-contain whitespace-nowrap px-6 sm:justify-center sm:gap-14">
+        {items.map((c) => (
+          <div key={c.id} className="flex items-center gap-3 text-sm font-semibold">
             <span className="text-xl">{c.flag}</span>
             <span style={{ color: "rgba(255,255,255,0.85)" }}>{c.id}</span>
             <span style={{ color: "#FFFFFF", fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>
@@ -147,7 +143,7 @@ function CurrencyTicker({ liveRates, isLive }: { liveRates: LiveRates; isLive: b
             )}
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -420,7 +416,7 @@ export default function ExchangeRateImpactCalculator() {
   const textInputStyle = `${inputStyle} text-center tabular-nums text-lg`;
 
   return (
-    <div className="animate-fade-in-up bg-canvas min-h-screen">
+    <div className="bg-canvas min-h-screen">
       {/* Live Ticker */}
       <CurrencyTicker liveRates={liveRates} isLive={isLive} />
 
@@ -455,11 +451,7 @@ export default function ExchangeRateImpactCalculator() {
 
           {/* Live rate summary pills */}
           {isLive && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex flex-wrap justify-center gap-2 mt-6"
-            >
+            <div data-ms-enter="new" className="flex flex-wrap justify-center gap-2 mt-6">
               {CURRENCY_META.filter((c) => c.id !== "KRW").map((c) => {
                 const krwPer = liveRates[c.id] > 0 ? 1 / liveRates[c.id] : 0;
                 return (
@@ -476,14 +468,14 @@ export default function ExchangeRateImpactCalculator() {
                   </div>
                 );
               })}
-            </motion.div>
+            </div>
           )}
         </div>
 
         {/* Main Card */}
         <div
           ref={reportRef}
-          className="bg-white rounded-[2rem] shadow-sm p-8 sm:p-10 relative overflow-hidden"
+          className="bg-white rounded-[2rem] shadow-sm p-4 sm:p-10 relative overflow-hidden"
           style={{ border: "1.5px solid hsl(var(--border))" }}
         >
           {/* Top accent line */}
@@ -496,7 +488,7 @@ export default function ExchangeRateImpactCalculator() {
             {/* ── Input Section ── */}
             <div className="space-y-6">
               {/* Asset input */}
-              <div className="bg-canvas rounded-2xl p-6 border border-canvas">
+              <div className="bg-canvas rounded-2xl p-4 sm:p-6 border border-canvas">
                 <CurrencyInput
                   label="분석할 자산 규모"
                   value={assetAmount}
@@ -508,8 +500,8 @@ export default function ExchangeRateImpactCalculator() {
                 />
               </div>
 
-              {/* Currency pair + date */}
-              <div className="grid grid-cols-2 gap-4">
+              {/* Currency pair + date — 휴대폰에서는 한 줄에 하나씩(나란히 두면 통화 이름과 날짜 끝이 잘렸다) */}
+              <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 min-[480px]:gap-4">
                 <div>
                   <label htmlFor="exchange-comparison-currency" className="text-xs font-bold text-primary uppercase tracking-wider mb-1 block">
                     비교 통화
@@ -622,41 +614,25 @@ export default function ExchangeRateImpactCalculator() {
 
             {/* ── Result Section ── */}
             <div className="flex flex-col justify-center">
-              <AnimatePresence mode="wait">
                 {isLoading ? (
-                  <motion.div
-                    key="loading"
-                    role="status"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="text-center py-20"
-                  >
+                  <div key="loading" role="status" data-ms-enter="new" className="text-center py-20">
                     <Loader className="animate-spin mx-auto text-primary mb-4" size={40} />
                     <p className="text-muted-blue font-semibold">환율 분석 중...</p>
-                  </motion.div>
+                  </div>
                 ) : error ? (
-                  <motion.div
+                  <div
                     key="error"
                     role="alert"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
+                    data-ms-enter="new"
                     className="p-8 rounded-2xl text-center"
                     style={{ backgroundColor: "hsl(var(--destructive) / 0.08)", border: "1.5px solid hsl(var(--destructive) / 0.3)" }}
                   >
                     <AlertCircle className="w-10 h-10 mx-auto mb-3" style={{ color: "hsl(var(--destructive))" }} />
                     <h3 className="font-bold mb-1" style={{ color: "hsl(var(--destructive))" }}>환율 조회 실패</h3>
                     <p className="text-sm text-faint-blue">{error}</p>
-                  </motion.div>
+                  </div>
                 ) : (
-                  <motion.div
-                    key="result"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="space-y-5 h-full flex flex-col"
-                  >
+                  <div key="result" data-ms-enter="new" className="space-y-5 h-full flex flex-col">
                     {/* Main result */}
                     <div
                       className="p-8 rounded-[1.5rem] text-center relative overflow-hidden"
@@ -681,13 +657,7 @@ export default function ExchangeRateImpactCalculator() {
                         </span>
                         <ArrowRight className="rotate-90" size={18} style={{ color: "rgba(255,255,255,0.4)" }} />
                         <span className="max-w-full break-all text-[clamp(1.625rem,6vw,3rem)] font-black tabular-nums sm:text-5xl" style={{ color: "#FFFFFF" }}>
-                          <CountUp
-                            end={analysis.currentValue}
-                            prefix={resultSymbol}
-                            separator=","
-                            decimals={0}
-                            duration={1.5}
-                          />
+                          <AnimatedNumber value={analysis.currentValue} prefix={resultSymbol} />
                         </span>
                       </div>
 
@@ -699,11 +669,7 @@ export default function ExchangeRateImpactCalculator() {
                         }}
                       >
                         {isGain ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
-                        <CountUp
-                          end={Math.abs(analysis.changeAmount)}
-                          prefix={isGain ? "+" : "-"}
-                          separator=","
-                        />
+                        <AnimatedNumber value={Math.abs(analysis.changeAmount)} prefix={isGain ? "+" : "-"} />
                         <span>({isGain ? "+" : ""}{analysis.changePercentage}%)</span>
                       </div>
                     </div>
@@ -724,7 +690,7 @@ export default function ExchangeRateImpactCalculator() {
                           빅맥 환산
                         </p>
                         <p className="text-2xl font-black text-navy">
-                          {purchasingPower.bigMacs.toLocaleString("ko-KR")}
+                          <AnimatedNumber value={purchasingPower.bigMacs} />
                           <span className="text-sm font-normal text-faint-blue ml-1">개</span>
                         </p>
                       </div>
@@ -742,7 +708,7 @@ export default function ExchangeRateImpactCalculator() {
                           커피 환산
                         </p>
                         <p className="text-2xl font-black text-navy">
-                          {purchasingPower.coffees.toLocaleString("ko-KR")}
+                          <AnimatedNumber value={purchasingPower.coffees} />
                           <span className="text-sm font-normal text-faint-blue ml-1">잔</span>
                         </p>
                       </div>
@@ -803,9 +769,8 @@ export default function ExchangeRateImpactCalculator() {
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
             </div>
           </div>
         </div>

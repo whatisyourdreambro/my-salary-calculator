@@ -51,12 +51,14 @@ export const BUDGETS = {
   "salary-db/samsung-electronics": { htmlBr: 45_428, rscBr: 22_883 }, // 41,298 / 20,802
   "salary-db/listed/000020": { htmlBr: 26_616, rscBr: 11_610 }, // 24,196 / 10,554 (2026-12-26 연차별 연봉·세후 월급 표와 신입 초봉을 더함, 종전 21,713 / 8,444)
   "salary-db/compare/11st-vs-musinsa": { htmlBr: 25_568, rscBr: 10_444 }, // 23,243 / 9,494
-  "guides/annual-leave-allowance": { htmlBr: 29_152, rscBr: 11_795 }, // 26,501 / 10,722
-  "guides/nurse-salary": { htmlBr: 32_089, rscBr: 14_337 }, // 29,171 / 13,033
-  "calc/bmi-quick": { htmlBr: 26_916, rscBr: 7_544 }, // 24,469 / 6,858
+  // 2026-12-28 화면 개편: 가이드 본문·간이 계산기의 글·홈의 글이 스크립트에서 서버로 옮겨 와 RSC 가 늘었다. 쪽 전체(HTML+스크립트+스타일, gzip)는
+  // 가이드 -10.0·-8.8KB, 간이 계산기 -17.4KB, 연봉 쪽 +0.4KB, 홈 +2.1KB(연봉 막대의 모든 칸)다. 그 앞의 상한은 가이드 29,152/11,795 · 32,089/14,337.
+  "guides/annual-leave-allowance": { htmlBr: 30_994, rscBr: 15_069 }, // 28,176 / 13,699
+  "guides/nurse-salary": { htmlBr: 34_201, rscBr: 17_549 }, // 31,091 / 15,953
+  "calc/bmi-quick": { htmlBr: 26_916, rscBr: 9_768 }, // 24,183 / 8,880
   "calc/samsung-bonus": { htmlBr: 44_985, rscBr: 18_403 }, // 40,895 / 16,730
-  "salary/50000000": { htmlBr: 31_706, rscBr: 11_788 }, // 28,823 / 10,716
-  index: { htmlBr: 32_830, rscBr: 13_218 }, // 29,845 / 12,016
+  "salary/50000000": { htmlBr: 32_471, rscBr: 14_121 }, // 29,519 / 12,837
+  index: { htmlBr: 35_394, rscBr: 17_683 }, // 32,176 / 16,075
 };
 
 /** 넘으면 실패시키는 것(위 '강제' 참조). 나머지 표본은 경고만 낸다. */

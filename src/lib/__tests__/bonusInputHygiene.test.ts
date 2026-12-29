@@ -6,10 +6,15 @@
 // 속성만 바꾸는 묶음이라 첫 화면 글자·배치는 그대로다.
 // 2026-12-25: 회사별 성과급 계산기 전체(BONUS_CALCS)로 넓혔다. 삼성전자만 뺀다 — 글자 입력칸(type="text")이라
 // 빼기 기호를 자체 함수(sanitizeDecimalInput·formatNumberInput)가 지우고 구조가 다르다.
+// 2026-12-27: 금액 칸(AmountField)·막대(Slider)·세금 가정(TaxAssumptions)이 공용 부품이 되어, 남은 칸은 소스로, 부품이 그린 것은 화면(HTML)으로 본다.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { createElement, type ComponentType } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/calc" }));
 
 const SLUGS = BONUS_CALCS.map((c) => c.slug).filter((slug) => slug !== "samsung-bonus");
 
@@ -45,7 +50,7 @@ describe("성과급 계산기 입력 위생 (N2-calc-04)", () => {
 
     it(`${slug}: 모든 NumberInput 에 allowNegative={false}`, () => {
       const inputs = selfClosingTags(src, "NumberInput");
-      expect(inputs.length).toBeGreaterThan(0);
+      expect(inputs.length + selfClosingTags(src, "AmountField").length).toBeGreaterThan(0);
       for (const { body } of inputs) expect(body, body).toContain("allowNegative={false}");
     });
 
@@ -56,23 +61,22 @@ describe("성과급 계산기 입력 위생 (N2-calc-04)", () => {
       }
     });
 
-    it(`${slug}: 슬라이더(type=range)는 id+htmlFor 짝 또는 aria-label`, () => {
-      const ranges = selfClosingTags(src, "input").filter((t) => t.body.includes('type="range"'));
-      expect(ranges.length).toBeGreaterThan(0);
-      for (const { body } of ranges) {
-        if (/aria-label="[^"]+"/.test(body)) continue;
-        const id = body.match(/\bid="([^"]+)"/)?.[1];
-        expect(id, body).toBeTruthy();
-        expect(src).toContain(`htmlFor="${id}"`);
-      }
-    });
+    it(`${slug}: 화면의 모든 입력 칸과 막대에 이름이 있다`, async () => {
+      const { default: Client } = (await import(`../../app/calc/${slug}/Client.tsx`)) as { default: ComponentType };
+      const html = renderToStaticMarkup(createElement(Client));
+      const inputs = [...html.matchAll(/<input\b[^>]*>/g)];
+      expect(inputs.length).toBeGreaterThan(0);
+      expect(html).toContain('type="range"');
+      for (const { 0: tag, index } of inputs) expect(/aria-label="[^"]+"/.test(tag) || insideLabel(html, index), tag).toBe(true);
+      expect(src).toContain("<TaxAssumptions open={showAdvanced}"); // 접힌 칸 안의 막대 이름은 calcParts.test.ts
+    }, 60_000);
   }
 
-  it("포스코: 시나리오 칩·직접 입력 버튼은 aria-pressed, 세금 가정 버튼은 aria-expanded (빠른 값 버튼에는 없음)", () => {
+  it("포스코: 시나리오 칩·직접 입력 버튼은 aria-pressed, 세금 가정은 공용 칸(aria-expanded)", () => {
     const src = read("posco-bonus");
     expect(src).toContain("aria-pressed={scenarioId === s.id && !customMode}");
     expect(src).toContain("aria-pressed={customMode}");
-    expect(src).toContain("aria-expanded={showAdvanced}");
+    expect(src).toContain("<TaxAssumptions open={showAdvanced}");
     expect(src.match(/aria-pressed=/g)?.length).toBe(2);
   });
 });
@@ -86,7 +90,7 @@ describe("주식 가치 카드의 주가 표시 (calc-02-F17)", () => {
       const src = read(slug);
       expect(src, slug).not.toContain("(stockPrice / 10000).toFixed(0)");
       expect(src, slug).toContain(String.raw`(stockPrice / 10000).toFixed(1).replace(/\.0$/, "")`);
-      expect(src, slug).toContain("{(p / 10000).toFixed(0)}만");
+      expect(src, slug).toContain("chipText={(p) => `${(p / 10000).toFixed(0)}만`}");
     }
     // RSU 문장·카드 두 곳 + n2 수리의 단위 고르기 한 곳(소수 주가는 '만원' 대신 '만')
     expect(read("kakao-bonus").match(/\(stockPrice \/ 10000\)\.toFixed\(1\)/g)?.length).toBe(3);

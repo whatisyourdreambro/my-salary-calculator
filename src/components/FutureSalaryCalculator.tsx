@@ -10,6 +10,8 @@ import {
  SalaryEvent,
 } from "@/lib/futureCalculator";
 import { salaryStatIn } from "@/lib/salaryData";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 import CurrencyInput from "./CurrencyInput";
 import {
  LineChart,
@@ -19,18 +21,24 @@ import {
  Tooltip,
  ResponsiveContainer,
  CartesianGrid,
- Legend,
 } from "recharts";
 import type { StoredFinancialData, StoredFutureSalaryData } from "@/app/types";
 import NumberStepper from "./NumberStepper";
 import { X } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
+import "./pay/looks.css";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
 // 직군·경력별 자료는 없어 국세청 전체 근로자 통계 하나만 비교선으로 쓴다. 통계의 해부터 입력한 상승률로 똑같이 올린 값이라 이름에 밝힌다.
 
 type CalculatorMode = "predict" | "goal";
+
+/** 선 색 — 가운데 연봉과 헷갈리지 않게 내 선만 굵은 파랑, 견줄 선은 점선 */
+const MINE = "var(--pay-net)";
+const AVERAGE = "hsl(var(--muted-foreground))";
+const TOP = "var(--pay-tax)";
+const inManwon = (value: number) => formatManwonKorean(Math.round(value));
 
 export default function FutureSalaryCalculator() {
  const [mode, setMode] = useState<CalculatorMode>("predict");
@@ -60,6 +68,8 @@ export default function FutureSalaryCalculator() {
  }
  return [];
  }, [mode, currentSalary, targetSalary, years]);
+
+ const last = futureSalaries[futureSalaries.length - 1];
 
  const handleYearsChange = (newYearValue: number) => {
  const newYears = Math.max(1, Math.min(30, newYearValue));
@@ -159,7 +169,7 @@ export default function FutureSalaryCalculator() {
  aria-pressed={mode === "predict"}
  onClick={() => setMode("predict")}
  className={`flex-1 px-4 py-2 rounded-md text-sm font-semibold transition-all ${
- mode === "predict" ? "bg-background shadow-sm text-primary" : "text-muted-foreground hover:bg-secondary/60"
+ mode === "predict" ? "bg-background shadow-sm text-primary" : "text-muted-foreground pay-secondary-60"
  }`}
  >
  미래 연봉 예측
@@ -169,7 +179,7 @@ export default function FutureSalaryCalculator() {
  aria-pressed={mode === "goal"}
  onClick={() => setMode("goal")}
  className={`flex-1 px-4 py-2 rounded-md text-sm font-semibold transition-all ${
- mode === "goal" ? "bg-background shadow-sm text-primary" : "text-muted-foreground hover:bg-secondary/60"
+ mode === "goal" ? "bg-background shadow-sm text-primary" : "text-muted-foreground pay-secondary-60"
  }`}
  >
  목표 달성 경로
@@ -240,16 +250,28 @@ export default function FutureSalaryCalculator() {
 
  {mode === "predict" && (
  <>
- <ResponsiveContainer width="100%" height={300}>
+ {/* 답을 먼저 — 종전에는 표의 맨 아랫줄까지 내려야 보였다. 차트 안에 세 줄로 쌓이던 이름표를 밖으로 빼 그 높이를 쓴다 */}
+ {last && (
+ <p className="flex h-10 items-baseline gap-2 whitespace-nowrap">
+ <span className="text-sm font-semibold text-muted-foreground"><AnimatedNumber value={years} />년 뒤</span>
+ <b className="text-2xl font-black tracking-tight text-link"><AnimatedNumber value={last.salary / 10_000} format={inManwon} /></b>
+ <span className="truncate text-sm font-semibold text-muted-foreground"><AnimatedNumber value={(last.salary - Number(currentSalary.replace(/,/g, ""))) / 10_000} format={(value) => `${value < 0 ? "−" : "+"}${inManwon(Math.abs(value))}`} /></span>
+ </p>
+ )}
+ <p aria-hidden="true" className="mb-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs leading-5 text-muted-foreground">
+ {[["나의 예상 연봉", MINE, "3px solid"], ["국세청 평균", AVERAGE, "2px dashed"], ["국세청 상위 10%", TOP, "2px dashed"]].map(([name, color, line]) => (
+ <span key={name} className="flex items-center gap-1.5 whitespace-nowrap"><i className="w-5" style={{ borderTop: `${line} ${color}` }} />{name}</span>
+ ))}
+ </p>
+ <ResponsiveContainer width="100%" height={212}>
  <LineChart data={futureSalaries} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
  <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
  <XAxis dataKey="year" />
  <YAxis tickFormatter={(value) => `${(value / 10000).toLocaleString('ko-KR')}만`} />
  <Tooltip formatter={(value: number, name: string) => [`${formatNumber(value)} 원`, name]} />
- <Legend />
- <Line type="monotone" dataKey="salary" name="나의 예상 연봉" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 8 }} />
- <Line type="monotone" dataKey="marketAverage" name="국세청 평균(같은 상승률)" stroke="hsl(var(--accent-foreground))" strokeWidth={2} strokeDasharray="5 5" dot={false} />
- <Line type="monotone" dataKey="marketTop10" name="국세청 상위 10%(같은 상승률)" stroke="hsl(var(--primary))" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="5 5" dot={false} />
+ <Line type="monotone" dataKey="salary" name="나의 예상 연봉" stroke={MINE} strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 8 }} />
+ <Line type="monotone" dataKey="marketAverage" name="국세청 평균(같은 상승률)" stroke={AVERAGE} strokeWidth={2} strokeDasharray="5 5" dot={false} />
+ <Line type="monotone" dataKey="marketTop10" name="국세청 상위 10%(같은 상승률)" stroke={TOP} strokeWidth={2} strokeDasharray="5 5" dot={false} />
  </LineChart>
  </ResponsiveContainer>
  <div className="max-h-[25vh] overflow-y-auto mt-6">

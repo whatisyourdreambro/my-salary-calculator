@@ -3,7 +3,8 @@
 import { useState, useMemo, useId, type HTMLAttributes } from "react";
 import CurrencyInput from "./CurrencyInput";
 import AppLink from "./AppLink";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import LiveAnswer from "@/components/calc/LiveAnswer";
 import {
  calculateYearEndTax,
  deriveAnnualSocialInsurance2026,
@@ -30,6 +31,8 @@ import { ChevronDown } from "lucide-react";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
+import Slider from "@/components/calc/Slider";
+import "./pay/looks.css";
 
 const AnalysisReport = ({ inputs, result }: { inputs: TaxInputs; result: TaxResult; }) => {
  // 단계별 값은 엔진이 계산한 값을 그대로 쓴다. 종전에는 최종 결과에서 역산해
@@ -130,7 +133,7 @@ const OptimizationSlider = ({
  max: number;
  onChange: (value: number) => void;
  labelControl?: React.ReactNode;
- inputProps?: HTMLAttributes<HTMLInputElement>;
+ inputProps?: HTMLAttributes<HTMLElement>;
 }) => {
  // label htmlFor ↔ input id 연결 (인스턴스 고유)
  const sliderId = useId();
@@ -140,19 +143,9 @@ const OptimizationSlider = ({
  {labelControl ?? <label htmlFor={sliderId} className="text-sm font-medium text-muted-foreground">{label}</label>}
  <span className="text-sm font-bold text-primary">{formatNumber(value)}원</span>
  </div>
- <input
- {...inputProps}
- id={sliderId}
- aria-label={labelControl ? label : undefined}
- type="range"
- min="0"
- max={max}
- step={100000}
- value={value}
- onChange={(e) => onChange(Number(e.target.value))}
- aria-valuetext={`${formatNumber(value)}원`}
- className="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary"
- />
+ <div {...inputProps}>
+ <Slider id={labelControl ? undefined : sliderId} className="-my-2.5" label={label} value={value} min={0} max={max} step={100000} text={`${formatNumber(value)}원`} onChange={onChange} />
+ </div>
  <p className="text-xs text-muted-foreground mt-2">{tip}</p>
  </div>
  );
@@ -452,10 +445,11 @@ export default function YearEndTaxCalculator() {
  <h2 className="text-xl sm:text-2xl font-bold text-center mb-4">💸 연말정산 예상 결과</h2>
  <p role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-calculation-announcement="year-end-tax">{Number.isFinite(result.finalRefund) ? `${result.finalRefund >= 0 ? "예상 환급액" : "예상 추가 납부액"}: ${formatNumber(Math.abs(result.finalRefund))}원. 소득세 기준이며 지방소득세는 별도입니다.` : "입력값과 허용 범위를 확인해 주세요."}</p>
  <div
+ id="year-end-refund"
  ref={measurement.resultRef}
  data-calculation-result="year-end-tax"
  className={`p-4 rounded-lg text-center transition-colors duration-300 ${
- result.finalRefund >= 0 ? "bg-primary/10" : "bg-destructive/10"
+ result.finalRefund >= 0 ? "bg-primary/10" : "pay-destructive-10"
  }`}
  >
  <p className="font-semibold text-muted-foreground">
@@ -466,13 +460,16 @@ export default function YearEndTaxCalculator() {
  result.finalRefund >= 0 ? "text-primary" : "text-destructive"
  }`}
  >
- <CountUp end={Math.abs(result.finalRefund)} separator="," duration={0.5} /> 원
+ <AnimatedNumber value={Math.abs(result.finalRefund)} /> 원
  </p>
  {/* 지방세 기준 고지 — 엔진(소득세 기준)과 안내 문구(16.5% 등 지방세 포함)
  의 표기 정합 (2026-08-23) */}
  <p className="text-xs text-muted-foreground mt-1">
  소득세 기준이며, 지방소득세(소득세의 10%)는 별도로 환급·납부됩니다.
  </p>
+ {/* 총급여를 고치는 동안 결과가 화면 아래에 있으면 머리글 밑에 답이 뜬다 — 뜨기 전에는 hidden 이라 높이가 없다.
+ 이 상자 안에 두어야 다른 칸의 자동 id(useId)가 그대로다 */}
+ {Number.isFinite(result.finalRefund) && <LiveAnswer to="year-end-refund" label={result.finalRefund >= 0 ? "예상 환급액" : "추가 납부액"} text={`${formatNumber(Math.abs(Math.round(result.finalRefund)))}원`} />}
  </div>
 
  <div className="mt-4">
@@ -497,7 +494,7 @@ export default function YearEndTaxCalculator() {
  aria-label="조정할 연금계좌"
  value={pensionAccount}
  onChange={(event) => setPensionAccount(event.target.value === "irp" ? "irp" : "pensionSavings")}
- className="min-w-0 max-w-[60%] bg-card text-sm font-medium text-foreground rounded border border-border"
+ className="-my-1.5 min-h-8 min-w-0 max-w-[60%] bg-card text-sm font-medium text-foreground rounded border border-border"
  >
  <option value="pensionSavings">연금저축</option>
  <option value="irp">IRP·퇴직연금</option>

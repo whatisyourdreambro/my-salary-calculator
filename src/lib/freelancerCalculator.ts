@@ -1,12 +1,13 @@
 // src/lib/freelancerCalculator.ts
 
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { calculateSalary2026 } from "./TaxLogic";
+import { withheld } from "./withholding";
 
-// 인적용역 사업소득 원천징수 세율(소득세법 제129조 제1항 제3호). 지방소득세는 소득세의 10%.
-// 2027-01-01 지급분부터 2%(합계 2.2%, 법률 제22151호 부칙 제16조). 2026년 지급분은 3%(합계 3.3%)였다.
-// 의료보건 용역·보험모집인·방문판매원·음료품 배달원은 3%(합계 3.3%) 그대로다.
-const FREELANCER_INCOME_TAX_RATE = 0.02;
-const LOCAL_TAX_RATIO = 0.1;
+/** 프리랜서 대금에서 떼는 세율 — 33(2026년 지급분) 또는 22(2027년 1월 1일 지급분부터). 셈과 근거는 withholding.ts */
+export type FreelancerRate = 33 | 22;
+/** 따로 고르지 않을 때 — 계산에 쓰는 요율의 해를 따른다 */
+export const CURRENT_FREELANCER_RATE: FreelancerRate = CURRENT_RATES_YEAR >= 2027 ? 22 : 33;
 
 const ZERO_RESULT = {
  netPay: 0,
@@ -23,25 +24,19 @@ const ZERO_RESULT = {
  * 원천징수만 하는 사업소득 또는 4대보험 적용 아르바이트 급여를 계산합니다.
  * @param income 월 소득 (세전)
  * @param taxType 세금 종류 ('freelancer' 또는 'part_time')
+ * @param rate 프리랜서일 때 떼는 세율(돈을 받는 날로 정한다)
  * @returns 월 실수령액, 공제액 합계, 각 공제 항목
  */
 export function calculatePartTimeSalary(
  income: number,
- taxType: "freelancer" | "part_time"
+ taxType: "freelancer" | "part_time",
+ rate: FreelancerRate = CURRENT_FREELANCER_RATE,
 ) {
  if (!Number.isFinite(income) || income <= 0) return { ...ZERO_RESULT };
 
  if (taxType === "freelancer") {
- const incomeTax = Math.round(income * FREELANCER_INCOME_TAX_RATE);
- const localTax = Math.round(income * FREELANCER_INCOME_TAX_RATE * LOCAL_TAX_RATIO);
- const totalDeduction = incomeTax + localTax;
- return {
- ...ZERO_RESULT,
- netPay: Math.round(income - totalDeduction),
- totalDeduction,
- incomeTax,
- localTax,
- };
+ const cut = withheld(income, rate);
+ return { ...ZERO_RESULT, netPay: cut.net, totalDeduction: cut.tax, incomeTax: cut.income, localTax: cut.local };
  }
 
  // 4대보험 적용 (월 60시간 이상 근로자 기준). 세법상 근로소득자이므로 직장인 탭과 같은 엔진을 그대로 쓴다

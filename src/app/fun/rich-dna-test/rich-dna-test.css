@@ -1,0 +1,2 @@
+/* fun/rich-dna-test/RichDNAClient.tsx: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.dna-primary-50 { @apply border-primary/50; }

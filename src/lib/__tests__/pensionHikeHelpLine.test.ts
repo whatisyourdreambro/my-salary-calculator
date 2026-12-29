@@ -22,7 +22,7 @@ vi.mock("@/components/AdPlacement", async () => {
 
 import PensionHikeClient from "@/app/calc/pension-hike-2027/Client";
 
-const VISIBLE = "mt-2 text-[11px] font-bold text-electric";
+const VISIBLE = "mt-5 text-xs font-bold text-electric"; // 막대 손잡이(아래로 14px)와 겹치지 않게 20px
 const render = (input?: string) => {
   engine.input = input ?? null;
   return renderToStaticMarkup(createElement(PensionHikeClient));

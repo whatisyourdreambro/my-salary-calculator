@@ -3,7 +3,7 @@
 // - 시즌 문장은 날짜를 박는다('2026년 11월 15일 기준'). 결과 예측·약속 문장 금지.
 // - 상자는 calc/layout 맨 끝(모든 광고 아래)에만 렌더된다 — 위치는 samsungDsNews1009.test.ts 가 이미 고정한다.
 import { describe, expect, it } from "vitest";
-import { CALC_NEWS_NOTES, calcNewsNoteFor } from "@/components/CalcNewsNote";
+import { CALC_NEWS_NOTES, calcNewsNoteFor } from "@/components/calc-after/all";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 
 const INTERNAL = /회의록|사내 ?공지|노조 ?공지|합의서 원문|블라인드/;

@@ -1,9 +1,9 @@
 "use client";
 
-// samsung-bonus 공유 모듈 — 고정 정책 상수·세금 로직·사업부 데이터·포맷 유틸·useCountUp.
+// samsung-bonus 공유 모듈 — 고정 정책 상수·세금 로직·사업부 데이터·포맷 유틸.
 // Client.tsx 본체와 next/dynamic 으로 분리 로드되는 시뮬레이터 2종이 함께 사용한다.
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { observeSamsungModuleView } from "./observeSamsungModuleView";
 import Link from "@/components/AppLink";
@@ -144,40 +144,4 @@ export function ResultNextLinks({
       <OfferSlot vertical="securities" calcResult={calcResult} />
     </div>
   );
-}
-
-export function useCountUp(target: number, duration = 450): number {
-  const [value, setValue] = useState(target);
-  const prevTarget = useRef(target);
-  const prevValue = useRef(target);
-
-  useEffect(() => {
-    // 움직임 줄이기 설정이면 숫자를 굴리지 않고 바로 보여 준다
-    if (Math.abs(prevTarget.current - target) < 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setValue(target);
-      prevTarget.current = target;
-      prevValue.current = target;
-      return;
-    }
-    const start = prevValue.current;
-    const startTime = performance.now();
-    let rafId = 0;
-    const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = start + (target - start) * eased;
-      prevValue.current = current;
-      setValue(current);
-      if (progress < 1) rafId = requestAnimationFrame(tick);
-      else {
-        prevTarget.current = target;
-        prevValue.current = target;
-      }
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [target, duration]);
-
-  return value;
 }

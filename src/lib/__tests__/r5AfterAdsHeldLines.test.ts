@@ -2,7 +2,7 @@
 // 두 줄은 이 단위의 마지막 커밋이고, 통합은 대상 가이드 2편의 증권거래세 0.20% 정정(GUIDESB)이 들어가는 묶음에서만 싣는다.
 import { describe, expect, it } from "vitest";
 
-import { CALC_AFTER_ADS_LINKS } from "@/components/CalcAfterAdsLink";
+import { CALC_AFTER_ADS_LINKS } from "@/components/calc-after/all";
 
 describe("보류했던 삼성②·SK③ 링크 줄 (RL-38)", () => {
   it("삼성 둘째 줄은 OPI·TAI 총정리 다음, 실지급률 리포트 앞에서 자사주 15조 가이드로 간다", () => {

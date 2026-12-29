@@ -35,12 +35,12 @@ function rendered(html: string) {
 // 모비스 시나리오 칩은 2026-11-18 N2-calc-19 로 2026 타결·2025 타결 두 개다(2024 합의 칩 → 2026 타결 칩).
 function renderMobis(year: 2025 | 2026, custom: boolean) {
   observed.index = 0;
-  observed.states = [`${year}-settled`, 500, 280_000, false, 450, 14_200_000, 17, custom, 0, true];
+  observed.states = [`${year}-settled`, 500, 280_000, false, 450, 14_200_000, 17, custom, 0, true, null]; // 끝의 null 은 머리글 밑에 뜨는 답(LiveAnswer) — 값을 바꾸기 전에는 비어 있다
   return rendered(renderToStaticMarkup(createElement(MobisClient)));
 }
 function renderRotem(year: 2024 | 2025, custom: boolean) {
   observed.index = 0;
-  observed.states = [`${year}-agreed`, 400, false, 450, 16_200_000, custom, 0, true, 0];
+  observed.states = [`${year}-agreed`, 400, false, 450, 16_200_000, custom, 0, true, 0, null];
   return rendered(renderToStaticMarkup(createElement(RotemClient)));
 }
 

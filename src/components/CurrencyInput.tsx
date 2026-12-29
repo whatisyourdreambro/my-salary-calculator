@@ -4,10 +4,14 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import NumberInput from "@/components/NumberInput";
+import { readWon } from "@/lib/parseMoney";
+import "./pay/looks.css";
 
 /** 숫자에 천 단위 콤마를 붙임 (ko-KR) */
 const formatNumber = (num: number) => num.toLocaleString("ko-KR");
 const parseNumber = (str: string) => Number(str.replace(/,/g, "").replace(/[^0-9]/g, "")) || 0;
+/** 100,000,000 → "1억", 5,000,000 → "500만" — "10,000만"은 읽기 어렵다 */
+const inShort = (won: number) => (won % 100_000_000 ? `${formatNumber(won / 10_000)}만` : `${formatNumber(won / 100_000_000)}억`);
 
 interface Currency {
  id: string;
@@ -26,6 +30,8 @@ interface CurrencyInputProps {
  currencies?: Currency[];
  className?: string;
  description?: ReactNode;
+ /** 이름 줄 오른쪽 끝의 짧은 말("위와 같게") */
+ note?: string;
 }
 
 export default function CurrencyInput({
@@ -38,12 +44,14 @@ export default function CurrencyInput({
  currencies,
  className,
  description,
+ note,
 }: CurrencyInputProps) {
  // 14차 — 접근성(a11y) 보강: label-input·select 명시 연결 (WCAG 2.1 레벨 A)
  const inputId = useId();
  const selectId = useId();
  const descriptionId = description ? `${inputId}-description` : undefined;
 
+ const inWon = !selectedCurrency || selectedCurrency === "KRW";
  const symbol =
  currencies?.find((c) => c.id === selectedCurrency)?.symbol || "원";
 
@@ -63,9 +71,10 @@ export default function CurrencyInput({
  <div>
  <label
  htmlFor={inputId}
- className="block text-sm font-semibold text-foreground mb-2"
+ className={cn("block text-sm font-semibold text-foreground mb-2", note && "relative pr-16")}
  >
  {label}
+ {note && <span aria-hidden="true" className="absolute right-0 top-0 text-xs font-medium leading-5 text-muted-foreground">{note}</span>}
  </label>
  <div className="relative group">
  {currencies && onCurrencyChange && selectedCurrency && (
@@ -95,12 +104,15 @@ export default function CurrencyInput({
  inputMode="numeric"
  value={value}
  onChange={handleChange}
+ readText={inWon ? readWon : undefined}
+ manwonTo={inWon ? Math.max(...quickAmounts) * 100 : undefined}
  aria-label={label}
  aria-describedby={descriptionId}
  className={cn(
  "ms-field w-full py-4 pr-14 text-2xl sm:text-3xl font-semibold tabular-nums",
  className,
- currencies ? "pl-24" : ""
+ // 통화를 고르는 칸은 앞이 좁다 — 휴대폰에서 "100,000,000"이 잘리지 않게 글자를 줄인다(줄 높이는 그대로)
+ currencies ? "pl-24 pr-8 pay-text-lg" : ""
  )}
  placeholder="0"
  />
@@ -121,10 +133,10 @@ export default function CurrencyInput({
  key={`add-${amount}`}
  type="button"
  onClick={() => handleAmountChange(amount)}
- aria-label={`${label} ${formatNumber(amount / 10000)}만${!selectedCurrency || selectedCurrency === "KRW" ? "원" : ` ${selectedCurrency}`} 추가`}
+ aria-label={`${label} ${inShort(amount)}${inWon ? "원" : ` ${selectedCurrency}`} 추가`}
  className="ms-button ms-button-secondary text-sm"
  >
- +{formatNumber(amount / 10000)}만
+ +{inShort(amount)}
  </button>
  ))}
  </div>

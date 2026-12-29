@@ -148,7 +148,7 @@ export default function BonusCalculatorsHubPage() {
           />
 
           {/* Hero */}
-          <header className="mb-10">
+          <header data-ms-enter="each" className="mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               대기업 성과급 계산기 {bonusCalcCountKo} · 최신 지급률 반영
@@ -163,10 +163,10 @@ export default function BonusCalculatorsHubPage() {
               {/* 값·굵은 글씨로 글 조각을 나누지 않는다 — 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰면 화면 밀림(CLS)이 몇 배로 계산된다(2026-12-25) */}
               {`삼성전자 OPI·TAI, SK하이닉스 PS·PI, 현대차·기아 임단협 성과급까지 — 회사별 최신 지급률과 ${CURRENT_RATES_YEAR}년 세법을 반영한 전용 계산기에서 본인 연봉만 입력하면 세전·세후 실수령액이 즉시 나옵니다. 성과급의 세금 구조와 지급 시즌도 이 페이지에서 한 번에 확인하세요.`}
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* 인트로 — 성과급 종류·세금 구조 */}
@@ -214,7 +214,7 @@ export default function BonusCalculatorsHubPage() {
                     <Link
                       key={c.slug}
                       href={`/calc/${c.slug}`}
-                      className={`group block rounded-xl border p-4 transition hover:shadow-md ${
+                      className={`group block rounded-xl border px-4 py-3.5 transition hover:shadow-md ${
                         c.badge === "HOT"
                           ? "border-2 border-primary/40 bg-primary/5 hover:bg-primary/10"
                           : "border-canvas-deep bg-white hover:border-primary/40"
@@ -231,14 +231,14 @@ export default function BonusCalculatorsHubPage() {
                           {c.company} 성과급 계산기
                         </span>
                         {c.badge && (
-                          <span className="text-[10px] font-black text-primary border border-primary/40 rounded px-1">
+                          <span className="rounded border border-primary/40 px-1 text-xs font-black leading-4 text-primary">
                             {c.badge}
                           </span>
                         )}
                         <ArrowRight className="w-4 h-4 ml-auto text-faint group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                       </div>
-                      <p className="text-xs text-faint leading-relaxed">{c.hook}</p>
-                      <p className="text-[10px] text-faint-blue mt-1 font-bold">
+                      <p className="text-xs leading-[1.125rem] text-muted-blue">{c.hook}</p>
+                      <p className="mt-1 text-xs font-bold leading-4 text-muted-blue">
                         ⏰ {c.seasonLabel}
                       </p>
                     </Link>

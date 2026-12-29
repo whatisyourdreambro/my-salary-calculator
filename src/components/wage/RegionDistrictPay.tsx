@@ -32,6 +32,7 @@ export default function RegionDistrictPay({ region }: { region: RegionProfile })
           head={["순위", "평균 연봉", "전국 평균과 차이"]}
           rows={rows.map(([name, value], i) => [`${i + 1}. ${name}`, formatManwonKorean(value), `${value >= meanManwon ? "+" : "−"}${formatManwonKorean(Math.abs(value - meanManwon))}`])}
           strongRow={home ? rows.findIndex(([name]) => name === home) : undefined}
+          bars={rows.map(([, value]) => value / rows[0][1])}
         />
       )}
       {/* 인천광역시 제물포구ㆍ영종구 및 검단구 설치 등에 관한 법률(2026-07-01 시행): 중구·동구를 없애고 서구에서 검단구를 떼어 냈다 */}

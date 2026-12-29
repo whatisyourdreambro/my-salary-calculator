@@ -17,7 +17,7 @@ vi.mock("@/components/AdPlacement", () => ({ CalcResultAd: () => null, GuideMidA
 vi.mock("@/components/PageFooterAds", () => ({ default: () => null }));
 vi.mock("react-countup", () => ({ default: () => null }));
 
-import FireCalculatorPage from "./fire-calculator/page";
+import FireCalculator from "./fire-calculator/Client";
 import InstallmentPage from "./tools/finance/installment/page";
 
 const defaultFire = {
@@ -28,7 +28,7 @@ type FireResult = { yearsToFire: number; finalTargetAmount: number; coastFireTar
 function reset(values: unknown[]) { state.values = values; state.cursor = 0; state.calculations = []; }
 function fire(changes: Partial<typeof defaultFire> = {}) {
   reset(["result", { ...defaultFire, ...changes }, []]);
-  const tree = FireCalculatorPage();
+  const tree = FireCalculator();
   return { result: state.calculations[0] as FireResult | null, tree };
 }
 function hasAlert(node: unknown): boolean {

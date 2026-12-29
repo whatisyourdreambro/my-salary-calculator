@@ -15,7 +15,9 @@ import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import { isOfficialDisclosureUrl } from "@/lib/companyMetaDisclosed";
 import { displayedDisclosedSource, isCompanyMetaDisclosedLive } from "@/lib/companyMetaGate";
 import Link from "@/components/AppLink";
+import { RowBar } from "@/components/motion/RowBar";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "../app/salary-db/looks.css";
 
 /** 근속연수 — 소수 1자리까지만 표시 (13.7 → "13.7", 15 → "15") */
 function formatTenure(years: number): string {
@@ -165,7 +167,7 @@ export default function CompanyDisclosedSalary({
         </h2>
 
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3">
-          <p className="text-2xl sm:text-3xl font-black text-navy dark:text-canvas-50">
+          <p data-ms-count="" className="text-2xl sm:text-3xl font-black text-navy dark:text-canvas-50">
             {formatManwonKorean(d.avgSalaryManwon)}
           </p>
           <p className="text-sm font-bold text-electric">
@@ -224,8 +226,8 @@ export default function CompanyDisclosedSalary({
         )}
 
         {historyRows.length > 0 && (
-          <div className="mb-3 overflow-x-auto">
-            <table className="w-full max-w-md text-xs">
+          <div className="ms-bars mb-3 max-w-md overflow-x-auto">
+            <table data-ms-still="" className="w-full max-w-md text-xs">
               <thead>
                 <tr className="border-b border-canvas-200 dark:border-canvas-800 text-left text-faint-blue">
                   <th className="py-1.5 pr-3 font-bold">사업연도</th>
@@ -235,9 +237,12 @@ export default function CompanyDisclosedSalary({
                 </tr>
               </thead>
               <tbody>
-                {historyRows.map((h) => (
-                  <tr key={h.fiscalYear} className="border-b border-canvas-100 dark:border-canvas-800/60">
-                    <td className="py-1.5 pr-3 font-bold text-navy dark:text-canvas-50">{h.fiscalYear}</td>
+                {historyRows.map((h, i) => (
+                  <tr key={h.fiscalYear} data-ms-scene="" className="border-b border-canvas-100 dark:border-canvas-800/60">
+                    <td className="relative py-1.5 pr-3 font-bold text-navy dark:text-canvas-50">
+                      <RowBar value={h.avgSalaryManwonRaw / Math.max(...historyRows.map((row) => row.avgSalaryManwonRaw))} quiet={i > 0} />
+                      {h.fiscalYear}
+                    </td>
                     <td className="py-1.5 pr-3 tabular-nums text-muted-blue dark:text-canvas-300">
                       {formatManwonKorean(h.avgSalaryManwonRaw)}
                     </td>
@@ -255,7 +260,7 @@ export default function CompanyDisclosedSalary({
           <p className="mb-3">
             <Link
               href="/insights/listed-avg-salary-top100-2026"
-              className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1.5 text-xs font-bold text-electric hover:bg-electric/20 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1.5 text-xs font-bold text-electric firm-electric-20 transition-colors"
             >
               <Trophy size={13} className="flex-shrink-0" aria-hidden="true" />
               {/* 한 span 으로 묶는다 — 따로 두면 flex 칸이 셋으로 갈려 좁은 화면에서 '37위'가 세로로 한 글자씩 쪼개졌다 */}

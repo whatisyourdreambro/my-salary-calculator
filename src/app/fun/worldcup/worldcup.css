@@ -1,0 +1,2 @@
+/* fun/worldcup: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.cup-page-slate-500-10 { @apply bg-slate-500/10; }

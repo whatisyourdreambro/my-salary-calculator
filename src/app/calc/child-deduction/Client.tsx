@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { CalcResultAd } from "@/components/AdPlacement";
+import LiveAnswer from "@/components/calc/LiveAnswer";
+import Reels from "@/components/motion/Reels";
 import { calculateChildDeduction2026, CHILD_DEDUCTION_COUNT_LIMIT, type ChildDeductionInput } from "@/lib/childDeduction";
 
 function fmt(n: number) { return n.toLocaleString("ko-KR"); }
@@ -53,6 +55,7 @@ export default function ChildDeductionClient() {
         </fieldset>
       </div>
 
+      <LiveAnswer to="child-credit" label="세액공제" text={result.valid ? `${fmt(result.taxCreditBeforeLimit)}원` : "입력 확인"} />
       {/* 입력 조합이 맞지 않아도(예: 출산·입양 인원이 기본공제 인원보다 많음) 두 카드 구성은 그대로 두고 금액만 '—'
           (2026-11-01 B08 IVT-05). 종전에는 결과가 오류 문장 한 줄로 줄어 버튼을 누를 때마다 아래 CalcResultAd 가 크게
           오르내렸다. 오류는 설명 문단 자리에 보이고, 설명 문단은 보이지 않게 남겨 같은 높이를 유지한다(오류 문장이 더 짧다). */}
@@ -61,12 +64,12 @@ export default function ChildDeductionClient() {
         <dl className="grid sm:grid-cols-2 gap-4">
           <div className="rounded-xl bg-canvas-50 dark:bg-canvas-800 p-4">
             <dt className="text-sm font-bold text-muted-blue dark:text-canvas-300">소득공제액</dt>
-            <dd className="mt-2 text-3xl font-black tabular-nums text-navy dark:text-canvas-50">{result.valid ? <>{fmt(result.incomeDeduction)}원</> : "—"}</dd>
+            <dd className="mt-2 text-3xl font-black tabular-nums text-navy dark:text-canvas-50">{result.valid ? <Reels text={`${fmt(result.incomeDeduction)}원`} /> : "—"}</dd>
             <dd className="mt-2 text-sm text-muted-blue dark:text-canvas-300">기본공제 대상 1명당 150만원. 세금 계산의 기초가 되는 소득을 줄이는 금액입니다.</dd>
           </div>
           <div className="rounded-xl bg-electric-5 dark:bg-canvas-800 p-4">
             <dt className="text-sm font-bold text-muted-blue dark:text-canvas-300">세액공제 계산액 · 소득세 기준</dt>
-            <dd className="mt-2 text-3xl font-black tabular-nums text-electric dark:text-canvas-50">{result.valid ? <>{fmt(result.taxCreditBeforeLimit)}원</> : "—"}</dd>
+            <dd id="child-credit" className="mt-2 scroll-mt-44 text-3xl font-black tabular-nums text-electric dark:text-canvas-50">{result.valid ? <Reels text={`${fmt(result.taxCreditBeforeLimit)}원`} /> : "—"}</dd>
             <dd className="mt-2 text-sm text-muted-blue dark:text-canvas-300">자녀세액공제 {result.valid ? <>{fmt(result.childTaxCredit)}원</> : "—"}<br />출산·입양 공제 {result.valid ? <>{fmt(result.birthAdoptionTaxCredit)}원</> : "—"}</dd>
           </div>
         </dl>
@@ -89,15 +92,15 @@ export default function ChildDeductionClient() {
 
 function Counter({ label, value, onChange, max = CHILD_DEDUCTION_COUNT_LIMIT }: { label: string; value: number; onChange: (v: number) => void; max?: number }) {
   return (
-    <div role="group" aria-label={label}>
-      <p className="text-sm font-bold mb-2 text-muted-blue dark:text-canvas-300">{label}</p>
-      <div className="flex items-center gap-2">
+    <div role="group" aria-label={label} className="flex items-center justify-between gap-3 sm:block">
+      <p className="text-sm font-bold text-muted-blue dark:text-canvas-300 sm:mb-1">{label}</p>
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         <button type="button" onClick={() => onChange(Math.max(0, value - 1))} disabled={value === 0}
-          className="shrink-0 w-10 h-10 rounded-xl bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-electric font-black text-xl disabled:opacity-40"
+          className="h-11 w-11 shrink-0 rounded-xl sm:h-10 sm:w-10 border border-canvas-200 bg-canvas-50 text-xl font-black text-electric transition-transform active:scale-90 disabled:opacity-40 dark:border-canvas-700 dark:bg-canvas-800"
           aria-label={`${label} 줄이기`}>−</button>
-        <span className="flex-1 text-center text-2xl font-black text-navy dark:text-canvas-50" aria-live="polite">{value}명</span>
+        <span className="min-w-14 flex-1 text-center text-2xl font-black tabular-nums text-navy dark:text-canvas-50" aria-live="polite"><Reels text={`${value}명`} /></span>
         <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value === max}
-          className="shrink-0 w-10 h-10 rounded-xl bg-electric text-white font-black text-xl disabled:opacity-40"
+          className="h-11 w-11 shrink-0 rounded-xl sm:h-10 sm:w-10 bg-electric text-xl font-black text-white transition-transform active:scale-90 disabled:opacity-40"
           aria-label={`${label} 늘리기`}>+</button>
       </div>
     </div>

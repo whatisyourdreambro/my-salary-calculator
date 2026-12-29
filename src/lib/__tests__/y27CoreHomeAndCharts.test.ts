@@ -40,7 +40,8 @@ it("티어 카드의 연봉은 소수점 없는 만원으로 적는다(시급·�
 
 describe("차트 글자", () => {
   it("툴팁 값 줄은 선·조각 색이 아니라 상자 글자색을 쓴다", () => {
-    for (const name of ["MbtiSalaryChart", "MemeCoinChart", "ReportCharts"]) {
+    // MemeCoinChart 는 2026-12-27 부터 툴팁이 없는 작은 SVG 다(금액은 옆에 글로 있다)
+    for (const name of ["MbtiSalaryChart", "ReportCharts"]) {
       const tooltips = read(`src/components/charts/${name}.tsx`).match(/<Tooltip\b[\s\S]*?\/>/g) ?? [];
       expect(tooltips.length, name).toBeGreaterThan(0);
       for (const block of tooltips) expect(block, name).toMatch(/itemStyle=\{\{ color: "inherit" \}\}/);

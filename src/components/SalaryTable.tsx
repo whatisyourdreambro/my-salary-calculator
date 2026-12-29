@@ -22,6 +22,8 @@ interface SalaryTableProps {
  linkValueMultiplier?: number;
  /** 표 중간 광고 — afterRow(1-based) 행 뒤에 노드 삽입. 모바일 카드/데스크톱 행 양쪽에 렌더 (2026-09-11) */
  interstitials?: { afterRow: number; node: ReactNode }[];
+ /** 줄마다 이름표(#row-5000 · #tr-5000, 연봉 만원)를 단다 — 표 첫머리의 줄 찾기(TableFinder)가 이리로 온다 (2026-12-27) */
+ rowAnchors?: boolean;
 }
 
 export default function SalaryTable({
@@ -33,6 +35,7 @@ export default function SalaryTable({
  linkValueKey,
  linkValueMultiplier = 1,
  interstitials = [],
+ rowAnchors,
 }: SalaryTableProps) {
  // 표 중간 광고 — 연봉표는 모바일에서 57,000px(60화면) 동안 광고 0개였다(2026-09-11 실측, 운영자 승인 배치).
  // 모바일 카드 목록과 데스크톱 표가 둘 다 DOM 에 있어(CSS 로 한쪽 숨김) 같은 슬롯을 두 번 그리면 AdPlacement dedup 이
@@ -77,6 +80,7 @@ export default function SalaryTable({
  return (
  <Fragment key={`mobile-${index}`}>
  <div
+ id={rowAnchors ? `row-${Number(row.preTax) / 10_000}` : undefined}
  className={`relative overflow-hidden rounded-2xl p-5 transition-colors duration-150 ${isHighlighted
  ? "bg-primary/5 border border-primary/20 shadow-sm"
  : "bg-card border border-border shadow-sm"
@@ -147,6 +151,7 @@ export default function SalaryTable({
  return (
  <Fragment key={index}>
  <tr
+ id={rowAnchors ? `tr-${Number(row.preTax) / 10_000}` : undefined}
  className={`group transition-colors duration-150 ${isHighlighted
  ? "bg-primary/5 hover:bg-primary/10"
  : "hover:bg-secondary"

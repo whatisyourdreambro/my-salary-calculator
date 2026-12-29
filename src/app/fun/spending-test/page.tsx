@@ -1,12 +1,18 @@
 // src/app/fun/spending-test/page.tsx
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
-import { motion, AnimatePresence } from "framer-motion";
-import { Download, TrendingUp } from "lucide-react";
+import { ArrowLeft, Download, RefreshCw, TrendingUp } from "lucide-react";
+import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
+import Mark from "@/components/play/Mark";
+import Toast from "@/components/play/Toast";
+import Trail from "@/components/play/Trail";
+import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import "./spending-test.css";
 
 const questions = [
   {
@@ -53,10 +59,10 @@ const resultTypes = {
     emoji: "🦁",
     description:
       "'인생은 한 번뿐!' 현재의 행복을 가장 중시하는 당신. 화끈한 소비로 스트레스를 풀지만, 가끔은 텅장이 될 수 있어요. 멋진 인생을 살지만, 작은 계획이라도 세워보면 어떨까요?",
-    gradient: "from-orange-500 to-pink-500",
-    bg: "bg-orange-500/10",
-    border: "border-orange-500/30",
-    textColor: "text-orange-400",
+    gradient: "spend-orange-500",
+    bg: "spend-orange-500-10",
+    border: "spend-orange-500-30",
+    textColor: "spend-orange-400",
     tip: "💡 TIP: 월급의 10%만 자동이체 저축해도 연간 큰 돈이 모여요!",
   },
   plan: {
@@ -64,10 +70,10 @@ const resultTypes = {
     emoji: "🐢",
     description:
       "한 걸음 한 걸음, 목표를 향해 나아가는 당신. 모든 소비는 계획 안에서 이루어져야 직성이 풀립니다. 안정적인 미래를 준비하는 데 도움이 될 수 있지만, 가끔은 즉흥적인 소비로 작은 행복을 느껴보는 것도 좋아요!",
-    gradient: "from-emerald-500 to-teal-500",
-    bg: "bg-emerald-500/10",
-    border: "border-emerald-500/30",
-    textColor: "text-emerald-400",
+    gradient: "spend-emerald-500",
+    bg: "spend-emerald-500-10",
+    border: "spend-emerald-500-30",
+    textColor: "spend-emerald-400",
     tip: "💡 TIP: 계획된 '용돈' 항목을 만들어 죄책감 없이 쓰는 돈을 확보하세요!",
   },
   save: {
@@ -75,10 +81,10 @@ const resultTypes = {
     emoji: "🐿️",
     description:
       "도토리를 모으듯 차곡차곡 쌓이는 통장 잔고를 보며 행복을 느끼는 당신. 절약과 저축의 신이지만, 가끔은 모은 돈으로 자신에게 큰 선물을 해주는 건 어떨까요?",
-    gradient: "from-sky-500 to-indigo-500",
-    bg: "bg-sky-500/10",
-    border: "border-sky-500/30",
-    textColor: "text-sky-400",
+    gradient: "spend-sky-500",
+    bg: "spend-sky-500-10",
+    border: "spend-sky-500-30",
+    textColor: "spend-sky-400",
     tip: "💡 TIP: ETF도 원금 손실 위험이 있으니, 저축과 투자 선택은 기간·목표·감당할 수 있는 위험을 함께 살펴보세요.",
   },
   social: {
@@ -86,18 +92,24 @@ const resultTypes = {
     emoji: "🐰",
     description:
       "혼자보다는 함께일 때 더 큰 행복을 느끼는 당신. 주변 사람들을 챙기느라 지출이 많지만, 그만큼 행복한 추억도 많아요. 하지만 나의 재무 상태도 잊지 말고 챙겨주세요!",
-    gradient: "from-violet-500 to-pink-500",
-    bg: "bg-violet-500/10",
-    border: "border-violet-500/30",
-    textColor: "text-violet-400",
+    gradient: "spend-violet-500",
+    bg: "spend-violet-500-10",
+    border: "spend-violet-500-30",
+    textColor: "spend-violet-400",
     tip: "💡 TIP: 더치페이 문화를 도입하면 관계는 유지하면서 지출을 줄일 수 있어요!",
   },
 };
 
+type Animal = keyof typeof resultTypes;
+
 export default function SpendingTestPage() {
   const [step, setStep] = useState(0);
   const activeStepRef = useRef(0);
-  const [scores, setScores] = useState({ yolo: 0, plan: 0, save: 0, social: 0 });
+  // 질문마다 고른 답 — 앞 질문으로 돌아가 바꿀 수 있어 점수는 여기서 센다
+  const [picked, setPicked] = useState<number[]>([]);
+  const [back, setBack] = useState(false);
+  const scores = { yolo: 0, plan: 0, save: 0, social: 0 };
+  picked.forEach((answer, i) => { scores[questions[i].answers[answer].type as Animal] += 1; });
   const [toast, setToast] = useState<string | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -106,22 +118,30 @@ export default function SpendingTestPage() {
     setTimeout(() => setToast(null), 2800);
   };
 
-  const handleAnswer = (type: keyof typeof scores) => {
+  const handleAnswer = (index: number) => {
    if (step !== activeStepRef.current || step >= questions.length) return;
    activeStepRef.current = step + 1;
-    setScores(prev => ({ ...prev, [type]: prev[type] + 1 }));
+    setPicked(Object.assign([...picked], { [step]: index }));
+    setBack(false);
     setStep(step + 1);
+  };
+
+  const goBack = () => {
+   activeStepRef.current = step - 1;
+    setBack(true);
+    setStep(step - 1);
   };
 
   const getResultType = () => {
     const maxScore = Math.max(...Object.values(scores));
-    return (Object.keys(scores) as (keyof typeof scores)[]).find(k => scores[k] === maxScore) || "plan";
+    return (Object.keys(scores) as Animal[]).find(k => scores[k] === maxScore) || "plan";
   };
 
   const resetTest = () => {
    activeStepRef.current = 0;
     setStep(0);
-    setScores({ yolo: 0, plan: 0, save: 0, social: 0 });
+    setPicked([]);
+    setBack(true);
   };
 
   const result = step === questions.length ? resultTypes[getResultType()] : null;
@@ -149,10 +169,8 @@ export default function SpendingTestPage() {
     }
   };
 
-  const progress = (step / questions.length) * 100;
-
   return (
-    <main className="w-full min-h-screen bg-[#0D1117] pb-20 relative">
+    <main className="w-full min-h-screen spend-0d1117 pb-20 relative">
       {/* Grid background */}
       <div className="fixed inset-0 pointer-events-none opacity-5"
         style={{ backgroundImage: "linear-gradient(#8b5cf6 1px, transparent 1px), linear-gradient(90deg, #8b5cf6 1px, transparent 1px)", backgroundSize: "50px 50px" }}
@@ -160,14 +178,10 @@ export default function SpendingTestPage() {
 
       {/* Hero */}
       <section className="relative pt-24 pb-10 px-4 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-violet-900/20 to-transparent pointer-events-none" />
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-400 text-xs font-bold mb-4"
-        >
+        <div className="absolute inset-0 spend-bg-gradient-to-b pointer-events-none" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full spend-violet-500-10-2 border text-xs font-bold mb-4">
           🐾 소비 성향 분석
-        </motion.div>
+        </div>
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white mb-3">
           소비 성향 테스트
         </h1>
@@ -176,95 +190,74 @@ export default function SpendingTestPage() {
         </p>
       </section>
 
-      {/* Progress bar — only during quiz */}
-      {step < questions.length && (
-        <div className="max-w-2xl mx-auto px-4 mb-6">
-          <div className="flex justify-between text-xs text-gray-500 mb-1">
-            <span>질문 {step + 1} / {questions.length}</span>
-            <span>{Math.round(progress)}%</span>
-          </div>
-          <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-            <motion.div
-              className="h-full bg-gradient-to-r from-violet-500 to-pink-500 rounded-full"
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.4 }}
-            />
-          </div>
-        </div>
-      )}
-
-      <div className="max-w-2xl mx-auto px-4 relative min-h-[400px]">
-        <AnimatePresence mode="wait" initial={false}>
+      {/* 이 쪽은 늘 어두운 바탕이라 카드의 색을 여기서 정한다 */}
+      <div className="max-w-2xl mx-auto px-4 relative min-h-[436px]" style={{ "--card": "222 16% 15%", "--foreground": "220 20% 94%", "--border": "220 12% 34%", "--muted-foreground": "220 12% 72%", "--link": "255 92% 76%" } as CSSProperties}>
           {step < questions.length ? (
-            <motion.div
-              key={step}
-              initial={{ opacity: 0, x: 50, rotate: 1 }}
-              animate={{ opacity: 1, x: 0, rotate: 0 }}
-              exit={{ opacity: 0, x: -50, rotate: -1 }}
-              transition={{ duration: 0.35, ease: "backOut" }}
-              className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl"
-            >
-              <div className="mb-2">
-                <span className="text-xs font-bold text-violet-400 bg-violet-500/10 px-3 py-1 rounded-full border border-violet-500/20">
-                  질문 {step + 1}
-                </span>
-              </div>
+            <div key={step} className={`rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl sm:p-8 ${back ? styles.prev : step ? styles.next : ""}`}>
+              <KeepPlace on={back || step > 0} />
+              <p className="mb-2 text-sm font-bold spend-violet-300">질문 {step + 1} / {questions.length}</p>
+              <Trail step={step} total={questions.length} />
 
-              <h2 className="text-2xl sm:text-3xl font-bold mb-8 leading-tight text-white mt-4">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-6 leading-tight text-white mt-6 min-h-[3.75rem] break-keep">
                 {questions[step].question}
               </h2>
 
               <div className="space-y-3">
                 {questions[step].answers.map((answer, idx) => (
-                  <motion.button
+                  <button
                     key={answer.text}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.07 }}
-                    onClick={() => handleAnswer(answer.type as keyof typeof scores)}
-                    className="w-full text-left p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-violet-500/10 hover:border-violet-500/40 transition-all duration-200 group"
+                    type="button"
+                    aria-pressed={picked[step] === idx}
+                    onClick={() => handleAnswer(idx)}
+                    className={styles.choice}
+                    style={{ "--i": idx } as CSSProperties}
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-base font-medium text-gray-300 group-hover:text-white transition-colors">
-                        {answer.text}
-                      </span>
-                      <div className="w-5 h-5 rounded-full border-2 border-white/20 group-hover:border-violet-400 group-hover:bg-violet-400/20 transition-colors flex-shrink-0" />
-                    </div>
-                  </motion.button>
+                    {answer.text}
+                    <Mark />
+                  </button>
                 ))}
               </div>
-            </motion.div>
+              {step > 0 && (
+                <button type="button" onClick={goBack} className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold spend-gray-300">
+                  <ArrowLeft aria-hidden size={16} /> 앞 질문으로
+                </button>
+              )}
+            </div>
           ) : (
             result && (
-              <motion.div
-                key="result"
-                initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
-                animate={{ opacity: 1, scale: 1 }}
-              >
+              // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 결과 카드만 움직인다
+              <div key="result">
+                <KeepPlace on />
                 {/* Capture target */}
-                <div ref={resultRef} data-share-color-scope className="text-white bg-[#0D1117] rounded-3xl border border-white/10 p-8 mb-4">
-                  <p className="text-center text-xs font-bold tracking-widest text-gray-500 mb-6 uppercase">나의 소비 성향</p>
+                <div ref={resultRef} data-share-color-scope className={`text-white spend-0d1117 rounded-3xl border border-white/10 p-5 sm:p-6 mb-4 ${styles.reveal}`}>
+                  <p className="text-center text-sm font-bold text-gray-400 mb-3">나의 소비 성향</p>
 
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ type: "spring", bounce: 0.5, delay: 0.2 }}
-                    className={`w-28 h-28 mx-auto mb-6 rounded-full flex items-center justify-center bg-gradient-to-br ${result.gradient} shadow-2xl`}
-                  >
+                  <div className={`relative w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center bg-gradient-to-br ${result.gradient} shadow-2xl ${styles.face}`}>
                     <span className="text-5xl">{result.emoji}</span>
-                  </motion.div>
+                    <Cheer after={700} />
+                  </div>
 
-                  <h2 className={`text-4xl sm:text-5xl font-black mb-6 text-center ${result.textColor}`}>
+                  <h2 className={`text-3xl sm:text-4xl font-black mb-4 text-center ${result.textColor}`}>
                     {result.title}
                   </h2>
 
-                  <div className={`${result.bg} border ${result.border} rounded-2xl p-5 mb-5`}>
-                    <p className="text-base leading-relaxed text-gray-300 text-center">
+                  <div className={`${result.bg} border ${result.border} rounded-2xl p-4 mb-4`}>
+                    <p className="text-base leading-relaxed spend-gray-300 text-center break-keep">
                       {result.description}
                     </p>
                   </div>
 
-                  <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-gray-400 text-center">
+                  {/* 네 동물 가운데 누구의 답을 몇 번 골랐는지 */}
+                  <ul className="mb-4 grid grid-cols-4 gap-2 text-center text-sm font-bold">
+                    {(Object.keys(scores) as Animal[]).map((key) => (
+                      <li key={key} className={`rounded-xl border py-1.5 ${scores[key] ? "border-white/30 bg-white/10 text-white" : "border-white/10 text-gray-500"}`}>
+                        <span aria-hidden="true" className="block text-2xl leading-7">{resultTypes[key].emoji}</span>
+                        <span className="sr-only">{resultTypes[key].title} </span>{scores[key]}개
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-400 text-center break-keep">
                     {result.tip}
                   </div>
                 </div>
@@ -276,13 +269,13 @@ export default function SpendingTestPage() {
 
                 {/* Share buttons — mt-8: 위 결과 인접 광고 아래 32px(2026-10-05 운영자 승인 #5, 광고 아래만) */}
                 <div className="mt-8 mb-4">
-                  <motion.button
-                    whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+                  <button
+                    type="button"
                     onClick={handleSaveImage}
-                    className={`w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-bold text-black bg-gradient-to-r ${result.gradient} shadow-lg`}
+                    className={`w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-bold text-black bg-gradient-to-r ${result.gradient} shadow-lg transition-transform active:scale-[0.98]`}
                   >
                     <Download size={18} /> 이미지 저장
-                  </motion.button>
+                  </button>
                   <ResultSharePanel resultKey={JSON.stringify([scores, result])}
                     title={`나의 소비 성향은 '${result.title}' ${result.emoji}`}
                     description="소비 성향 테스트 - 나의 소비 습관은 어떤 동물과 닮았을까?"
@@ -291,40 +284,27 @@ export default function SpendingTestPage() {
                   />
                 </div>
 
-                <motion.button
-                  whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+                <button
+                  type="button"
                   onClick={resetTest}
-                  className="w-full py-4 bg-white/5 border border-white/10 hover:bg-white/10 rounded-2xl font-bold text-gray-400 hover:text-white transition-colors"
+                  className="flex min-h-14 w-full items-center justify-center gap-2 bg-white/10 border border-white/20 spend-white-15 rounded-2xl font-bold transition-colors"
                 >
-                  다시하기
-                </motion.button>
+                  <RefreshCw aria-hidden size={18} /> 다시하기
+                </button>
 
                 {/* 다음 콘텐츠 유도: MBTI 연봉 분석 */}
                 <Link
                   href="/mbti-salary"
-                  className="mt-4 w-full py-4 bg-violet-500/10 border border-violet-500/30 hover:bg-violet-500/20 rounded-2xl font-bold text-violet-300 transition-colors flex items-center justify-center gap-2"
+                  className="mt-4 w-full py-4 spend-violet-500-10-3 border rounded-2xl font-bold transition-colors flex items-center justify-center gap-2"
                 >
                   <TrendingUp size={18} /> MBTI별 인생 연봉 그래프도 보러가기
                 </Link>
-              </motion.div>
+              </div>
             )
           )}
-        </AnimatePresence>
       </div>
 
-      {/* Toast */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: 30, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, x: "-50%" }}
-            exit={{ opacity: 0, y: 30, x: "-50%" }}
-            className="fixed bottom-8 left-1/2 bg-gray-900 border border-white/20 text-white px-6 py-3 rounded-full text-sm font-bold shadow-2xl z-[100] whitespace-nowrap"
-          >
-            {toast}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Toast text={toast} />
     </main>
   );
 }

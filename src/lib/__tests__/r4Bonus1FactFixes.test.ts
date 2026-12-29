@@ -192,13 +192,14 @@ describe("N2-calc-11 LG에너지솔루션·LG화학·카카오 접힌 FAQ (calc-
 
 describe("N2-calc-11 LG화학 계산기 입력 위생 (calc-02-F19)", () => {
   const src = read("src/app/calc/lg-chem-bonus/Client.tsx");
-  it("NumberInput 은 모두 allowNegative={false}, 직접 입력 칸은 aria-label, 세액공제 슬라이더는 id+htmlFor", () => {
+  // 월 기본급 칸과 세액공제 막대는 2026-12-27 부터 공용 부품이다(음수 막기·이름은 calcParts.test.ts 가 지킨다)
+  it("NumberInput 은 모두 allowNegative={false}, 직접 입력 칸은 aria-label, 나머지 칸은 공용 부품", () => {
     const inputs = [...src.matchAll(/<NumberInput\b[\s\S]*?\/>/g)].map((m) => m[0]);
-    expect(inputs).toHaveLength(2);
+    expect(inputs).toHaveLength(1);
     for (const body of inputs) expect(body, body).toContain("allowNegative={false}");
     expect(src).toContain('aria-label="PS (월 기본급 대비)"');
-    expect(src).toContain('htmlFor="ms-lg-chem-bonus-credit"');
-    expect(src).toContain('id="ms-lg-chem-bonus-credit" type="range"');
+    expect(src).toContain('<AmountField label="월 기본급(통상임금) (만원)"');
+    expect(src).toContain("<TaxAssumptions open={showAdvanced}");
   });
 });
 

@@ -80,7 +80,7 @@ describe("연봉 순위·백분위 쪽의 광고 아래 통계", () => {
   });
 });
 
-/** 광고 태그를 감싼 motion 요소의 initial 값(글자)을 모은다 */
+/** 광고 태그를 감싼 motion 요소의 initial 값과, 등장 움직임이 있는 상자(play.module.css·data-ms-enter·animate-)를 모은다 */
 function motionAroundAds(file: string) {
   const ast = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const found: string[] = [];
@@ -91,7 +91,7 @@ function motionAroundAds(file: string) {
     if (ts.isJsxElement(node) && node.openingElement.tagName.getText(ast).startsWith("motion.")) {
       const initial = node.openingElement.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText(ast) === "initial");
       next = [...wrappers, initial && ts.isJsxAttribute(initial) ? initial.initializer?.getText(ast) ?? "" : "없음"];
-    }
+    } else if (ts.isJsxElement(node) && /styles\.(?:next|prev|reveal|face|tile|unroll|stamp|print)\b|data-ms-enter|animate-/.test(node.openingElement.getText(ast))) next = [...wrappers, "등장 움직임"];
     ts.forEachChild(node, (child) => visit(child, next));
   };
   visit(ast, []);
@@ -100,13 +100,24 @@ function motionAroundAds(file: string) {
 
 describe("결과 광고를 감싼 상자는 투명·축소로 시작하지 않는다 (BRAND-15)", () => {
   it.each([
-    "src/app/fun/meme-coin/page.tsx",
-    "src/app/fun/reincarnation/page.tsx",
-    "src/app/fun/rich-dna-test/RichDNAClient.tsx",
-    "src/app/fun/salary-slip/page.tsx",
-    "src/app/fun/spending-test/page.tsx",
-  ])("%s", (file) => {
-    expect(motionAroundAds(file)).toEqual({ ads: 1, found: ["{false}"] });
+    // 2026-12-27 framer-motion 을 걷어낸 쪽 — 감싼 상자에 움직임이 아예 없다
+    ["src/app/fun/rich-dna-test/RichDNAClient.tsx", []],
+    ["src/app/fun/spending-test/page.tsx", []],
+    ["src/app/fun/financial-mbti/page.tsx", []],
+    ["src/app/fun/iq-test/IQTestClient.tsx", []],
+    ["src/app/fun/fortune/page.tsx", []],
+    ["src/app/fun/reincarnation/page.tsx", []],
+    ["src/app/fun/meme-coin/page.tsx", []],
+    ["src/app/fun/escape-plan/page.tsx", []],
+    ["src/components/WeekendDutyGame.tsx", []],
+    ["src/components/RandomDrawGame.tsx", []],
+    ["src/app/fun/salary-slip/page.tsx", []],
+    ["src/app/fun/what-to-buy/page.tsx", []],
+    ["src/app/fun/lunch-roulette/page.tsx", []],
+    ["src/app/fun/salary-battle/SalaryBattleClient.tsx", []],
+  ])("%s", (file, found) => {
+    expect(motionAroundAds(file)).toEqual({ ads: 1, found });
+    expect(read(file).includes("framer-motion")).toBe(found.length > 0);
   });
 
   it("소비 성향 첫 질문은 서버 HTML 에서 바로 보인다", () => {

@@ -1,0 +1,6 @@
+/* One bar per line with its amount at the end of the bar (insights/…/IndustryBars.tsx). */
+.ms-run-bar { flex: 1; min-width: 0; }
+.ms-run-bar > span { position: relative; display: flex; width: calc(var(--v, 0) * 100%); height: 1.625rem; align-items: center; justify-content: flex-end; overflow: hidden; border-radius: 0 0.5rem 0.5rem 0; background: hsl(var(--primary) / 0.08); }
+.ms-run-bar i { position: absolute; inset: 0; border-radius: 0 0.5rem 0.5rem 0; background: hsl(var(--primary)); }
+.ms-run-bar b { position: relative; padding: 0 0.5rem; color: #fff; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color 160ms 380ms; }
+[data-ms-scene="wait"] .ms-run-bar b { color: hsl(var(--link)); transition: none; }

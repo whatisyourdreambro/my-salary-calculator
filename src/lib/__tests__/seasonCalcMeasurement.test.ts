@@ -85,9 +85,8 @@ describe("연말정산 시즌 계산기 계측 배선", () => {
     expect(sliders).toHaveLength(2);
     for (const slider of sliders) expect(slider).toContain("inputProps={measurement.inputProps}");
     const definition = src.slice(src.indexOf("const OptimizationSlider"), src.indexOf("export default function YearEndTaxCalculator"));
-    const input = definition.match(/<input\b[\s\S]*?\/>/)?.[0];
-    expect(input).toContain('type="range"');
-    expect(input).toContain("{...inputProps}");
+    // 2026-12-28: 막대는 손가락 막대(calc/Slider)이고, 계측은 막대만 감싼 상자가 받는다
+    expect(definition).toMatch(/<div \{\.\.\.inputProps\}>\s*<Slider id=[^\n]*\/>\s*<\/div>/);
     expect(definition.match(/\{\.\.\.inputProps\}/g)).toHaveLength(1);
     const accountChoice = src.match(/<select\b[\s\S]*?<\/select>/)?.[0];
     expect(accountChoice).toContain('aria-label="조정할 연금계좌"');

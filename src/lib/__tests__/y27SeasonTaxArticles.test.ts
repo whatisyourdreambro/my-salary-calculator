@@ -305,7 +305,7 @@ describe("중소기업 소득세 감면 — 연봉별 표", () => {
     const layout = readFileSync("src/app/calc/layout.tsx", "utf8");
     expect(layout.indexOf("<CalcArticle />")).toBeGreaterThan(-1);
     expect(layout.indexOf("<CalcArticle />")).toBeLessThan(layout.indexOf("<CalcAfterAdsLink />"));
-    expect(readFileSync("src/components/CalcAfterAdsLink.tsx", "utf8")).toContain('title: "2027년 소득부터 적용되는 권역별 감면"');
+    expect(readFileSync("src/components/calc-after/data/smb-income-tax-break.ts", "utf8")).toContain('title: "2027년 소득부터 적용되는 권역별 감면"');
   });
 });
 

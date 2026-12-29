@@ -35,7 +35,9 @@ import { OPI_2026_ANNOUNCEMENT } from "@/data/opiAnnouncement";
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
 
-/** 종전(ce2463cda) SeasonalBanner 본문 그대로 — now 만 인자로 받게 했다(종전은 함수 안에서 new Date()). */
+/** 종전(ce2463cda) SeasonalBanner 본문 그대로 — now 만 인자로 받게 했다(종전은 함수 안에서 new Date()).
+ *  2026-12-28: 휴대폰에서 달력 그림을 빼고 제목을 두 줄까지 보인다(class 만). 글 칸 높이는 종전의 가장 높은 값(80px) 안이다.
+ *  2026-12-29: 글자를 키운 휴대폰에서만 그 높이를 풀어 주는 이름 ms-big-tall(late.css) — 보통 화면의 모습은 같다. */
 function legacyBanner(now: Date, className = "") {
   const seasonal = getCurrentSeasonal(now, { opiAnnounced: OPI_2026_ANNOUNCEMENT.announced });
   if (!seasonal) return null;
@@ -45,10 +47,10 @@ function legacyBanner(now: Date, className = "") {
   return h("section", { className: `px-4 sm:px-6 lg:px-8 ${className}` },
     h("a", { href: seasonal.href, className: "group flex items-center justify-between gap-4 max-w-5xl mx-auto p-5 sm:p-6 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors" },
       h("div", { className: "flex items-start gap-4 min-w-0" },
-        h("div", { className: "flex-shrink-0 w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center" }, h(Calendar, { className: "w-6 h-6" })),
-        h("div", { className: "min-w-0" },
+        h("div", { className: "flex-shrink-0 w-12 h-12 rounded-2xl bg-white/15 hidden sm:flex items-center justify-center" }, h(Calendar, { className: "w-6 h-6" })),
+        h("div", { className: "ms-big-tall min-w-0 max-sm:max-h-20 overflow-hidden" },
           h("p", { className: "text-xs font-bold opacity-80 mb-1" }, "시즌 핫 이슈"),
-          h("p", { className: "font-black text-base sm:text-lg mb-1 truncate" }, seasonal.title),
+          h("p", { className: "font-black text-base sm:text-lg mb-1 max-sm:leading-5 max-sm:break-keep sm:truncate" }, seasonal.title),
           h("p", { className: "text-xs sm:text-sm opacity-90 line-clamp-2" }, seasonal.subtitle),
         ),
       ),

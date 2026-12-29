@@ -2,78 +2,36 @@
 // 서버 컴포넌트 — 자바스크립트 없이도 모두 읽힌다. 칸마다 클래스를 되풀이하지 않고 표에 한 번 적는다.
 // ★ RankingTable 은 첫 광고 위에 있다 — 어느 폭에서도 종전(설정 상자 + 막대그래프)보다 높아지면 안 된다. 나머지는 모두 마지막 광고 아래다.
 // 이름과 작은 글씨 사이의 {" "} 는 화면에 보이지 않는다(줄은 CSS 가 나눈다). 글만 읽는 검색 로봇이 '독일2025년'처럼 붙여 읽지 않게 둔다.
-import { exchangeRates, minimumWages, oecdMinimumWages, oecdOlder, oecdRanking, yearRates, type MinimumWageRow, type PayRow, type PaySource, type RankedWage } from "@/data/countryPay";
+import { exchangeRates, minimumWages, oecdMinimumWages, oecdOlder, oecdRanking, yearRates, type MinimumWageRow, type PayRow, type PaySource } from "@/data/countryPay";
 import { asianCountries, manwon, perMonth, perYear, statedAmount, wageWon, westernCountries, type OtherCountry } from "@/lib/global/countryPayView";
 import { localAmount } from "@/lib/global/localAmount";
+import WageRace from "./WageRace";
+import "./global.css";
 
-export const LINK = "underline decoration-muted-foreground/40 underline-offset-2 hover:text-electric";
+export const LINK = "underline world-decoration-muted-foreg underline-offset-2 hover:text-electric";
 /** 표 안의 링크는 칸마다 클래스를 달지 않고 표에 한 번 적는다 */
-const LINKS = "[&_a]:text-inherit [&_a]:underline [&_a]:decoration-muted-foreground/40 [&_a]:underline-offset-2 [&_a:hover]:text-electric";
+const LINKS = "[&_a]:text-inherit [&_a]:underline world-a-decoration-muted-for [&_a:hover]:text-electric";
 
 /** 자세한 설명이 아래에 있는 나라 — 순위 표의 이름에서 바로 간다 */
 const DETAIL_IDS: Readonly<Record<string, string>> = { USA: "usa", JPN: "japan", DEU: "deu", GBR: "gbr", AUS: "aus", CAN: "can", CHE: "che", FRA: "fra" };
 
-const RANK_TABLE =
-  `${LINKS} w-full table-fixed text-left [&_td]:p-0 [&_td]:py-[3px] [&_td]:text-[13px] [&_td]:leading-5 [&_td]:text-right [&_td:first-child]:text-left ` +
-  "[&_thead_th]:border-0 [&_thead_th]:bg-transparent [&_thead_th]:p-0 [&_thead_th]:pb-0.5 [&_thead_th]:align-bottom [&_thead_th]:text-[11px] [&_thead_th]:leading-[14px] [&_thead_th]:text-muted-foreground " +
-  "[&_tbody_th]:truncate [&_tbody_th]:bg-transparent [&_tbody_th]:p-0 [&_tbody_th]:py-[3px] [&_tbody_th]:text-[13px] [&_tbody_th]:font-bold [&_tbody_th]:leading-5 [&_tbody_th]:text-foreground " +
-  // 396~599px 은 종전 쪽의 글이 짧아 광고가 더 높이 있던 폭이다 — 줄마다 1px 씩 좁혀 광고가 내려가지 않게 한다
-  "min-[396px]:max-[599px]:[&_td]:py-[2.5px] min-[396px]:max-[599px]:[&_tbody_th]:py-[2.5px] " +
-  "[&_tbody_tr:last-child>*]:border-b-0 lg:[&_td]:py-[5px] lg:[&_td]:text-sm lg:[&_tbody_th]:py-[5px] lg:[&_tbody_th]:text-sm";
-
-function RankRows({ rows, second }: { rows: readonly RankedWage[]; second?: boolean }) {
-  const right = "text-right";
-  return (
-    <table className={RANK_TABLE + (second ? " border-t border-border min-[600px]:border-t-0" : "")}>
-      <caption className="sr-only">{`나라별 평균 연봉 ${rows[0].rankWon}위부터 ${rows[rows.length - 1].rankWon}위까지`}</caption>
-      <colgroup>
-        <col className="w-6 lg:w-7" />
-        <col />
-        <col className="w-[4.75rem] lg:w-[5.75rem]" />
-        <col className="w-[3.5rem] lg:w-[4.25rem]" />
-        <col className="w-12 lg:w-[3.25rem]" />
-      </colgroup>
-      {/* 좁은 화면에서는 두 표가 한 줄로 이어져, 둘째 표의 머리글은 읽어 주는 프로그램에만 남긴다 */}
-      <thead className={second ? "max-[599px]:sr-only" : undefined}>
-        <tr>
-          <th scope="col">순위</th>
-          <th scope="col">나라</th>
-          <th scope="col" className={right}>1년</th>
-          <th scope="col" className={right}>한 달</th>
-          <th scope="col" className={right}>물가 반영</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr key={r.code} className={r.code === "KOR" ? "bg-electric/10" : undefined}>
-            <td className="font-black text-electric">{r.rankWon}</td>
-            <th scope="row">{DETAIL_IDS[r.code] ? <a href={`#${DETAIL_IDS[r.code]}`}>{r.name}</a> : r.name}</th>
-            <td className="font-bold">{manwon(r.won).replace(/원$/, "")}</td>
-            <td>{manwon(r.won / 12).replace(/원$/, "")}</td>
-            <td className="text-muted-foreground">{r.rankPpp}위</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/** OECD 33개국 — 휴대폰은 한 줄로 이어지고 600px 부터 두 칸 */
+/** OECD 33개국 — 휴대폰은 한 줄로 이어지고 600px 부터 두 칸. 순서 바꾸기는 WageRace 가 한다 */
 export function RankingTable() {
-  const half = Math.ceil(oecdRanking.length / 2);
+  const short = (won: number) => manwon(won).replace(/원$/, "");
   return (
-    <div className="grid items-start min-[600px]:grid-cols-2 min-[600px]:gap-x-6">
-      <RankRows rows={oecdRanking.slice(0, half)} />
-      <RankRows rows={oecdRanking.slice(half)} second />
-    </div>
+    <WageRace
+      rows={oecdRanking.map((r) => ({
+        code: r.code, name: r.name, href: DETAIL_IDS[r.code] && `#${DETAIL_IDS[r.code]}`, year: short(r.won), month: short(r.won / 12), rankWon: r.rankWon, rankPpp: r.rankPpp, won: Math.round(r.won / 10_000), ppp: Math.round(r.usdPpp),
+      }))}
+    />
   );
 }
 
 const PLAIN_TABLE =
   `${LINKS} w-full text-left [&_td]:break-keep [&_td]:px-0 [&_td]:py-2 [&_td]:pl-3 [&_td]:align-top [&_td]:text-sm [&_td]:leading-5 ` +
-  "[&_th]:break-keep [&_th]:bg-transparent [&_th]:px-0 [&_thead_th]:py-1.5 [&_thead_th]:text-xs [&_thead_th]:text-muted-foreground [&_thead_th+th]:pl-3 " +
-  "[&_tbody_th]:py-2 [&_tbody_th]:align-top [&_tbody_th]:text-sm [&_tbody_th]:font-bold [&_tbody_th]:leading-5 [&_tbody_th]:text-foreground " +
-  "[&_small]:block [&_small]:text-xs [&_small]:font-normal [&_small]:leading-[18px] [&_small]:text-muted-foreground [&_b]:whitespace-nowrap";
+  "[&_th]:break-keep [&_th]:bg-transparent [&_th]:px-0 [&_thead_th]:py-1.5 [&_thead_th]:text-xs world-thead-th-text-muted-fo-2 " +
+  "[&_tbody_th]:py-2 [&_tbody_th]:align-top [&_tbody_th]:text-sm [&_tbody_th]:font-bold [&_tbody_th]:leading-5 world-tbody-th-text-foregrou " +
+  "[&_small]:block [&_small]:text-xs [&_small]:font-normal world-small-leading-18px [&_small]:text-muted-foreground [&_b]:whitespace-nowrap";
 
 function SourceLink({ source, children }: { source: PaySource; children?: string }) {
   return (
@@ -83,7 +41,7 @@ function SourceLink({ source, children }: { source: PaySource; children?: string
   );
 }
 
-const TWO_ROWS = "[&_tbody_tr:first-child>*]:border-b-0 [&_tbody_tr:first-child>*]:pb-0 [&_tbody_tr:last-child>td]:pt-0.5";
+const TWO_ROWS = "world-tbody-tr-first-child-b";
 
 /** 한 나라의 평균과 중위 — 금액 줄 아래에 해, 누구를 셌는지, 출처 */
 export function CountryPayTable({ rows, caption }: { rows: readonly PayRow[]; caption: string }) {
@@ -257,7 +215,7 @@ const rateText = (value: number) => value.toLocaleString("ko-KR", { minimumFract
 /** 원화로 바꾸는 데 쓴 환율 */
 export function RatesTable() {
   return (
-    <table className={`${PLAIN_TABLE} [&_td]:py-1.5 [&_td]:pl-2 [&_tbody_th]:py-1.5 [&_tbody_th]:font-normal [&_thead_th+th]:pl-2`}>
+    <table className={`${PLAIN_TABLE} [&_td]:py-1.5 [&_td]:pl-2 [&_tbody_th]:py-1.5 world-tbody-th-font-normal`}>
       <caption className="sr-only">통화별 2025년과 2026년 평균 환율, 2026년 12월 24일 환율</caption>
       <thead>
         <tr>

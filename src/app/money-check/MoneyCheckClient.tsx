@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, BriefcaseBusiness, Calculator, Check, CheckCheck, House, PiggyBank, RotateCcw, ShieldCheck, Users, Wallet } from "lucide-react";
 import Link from "@/components/AppLink";
+import { fill } from "@/components/motion/Meter";
 import {
   getMoneyCheckItems, MONEY_CHECK_ITEMS, MONEY_CHECK_STORAGE_KEY, MONEY_CHECK_TOPICS,
   parseMoneyCheckProgress, serializeMoneyCheckProgress, updateMoneyCheckCompletion, type MoneyCheckFilter,
@@ -111,7 +112,7 @@ export default function MoneyCheckClient() {
           <p className="text-sm">전체 진행 <strong className="tabular-nums">{completed.length} / {MONEY_CHECK_ITEMS.length}</strong></p>
         </div>
         <div role="progressbar" aria-label="전체 체크리스트 진행" aria-valuemin={0} aria-valuemax={MONEY_CHECK_ITEMS.length} aria-valuenow={completed.length} className="mt-4 h-2 overflow-hidden rounded-full bg-background">
-          <div className="h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none" style={{ width: `${(completed.length / MONEY_CHECK_ITEMS.length) * 100}%` }} />
+          <div className="ms-fill h-full rounded-full bg-primary" style={fill(completed.length / MONEY_CHECK_ITEMS.length)} />
         </div>
       </div>
 

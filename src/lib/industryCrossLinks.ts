@@ -5,8 +5,7 @@
 // 공시 업종 id 가 정확히 같은 경우만 싣는다(각 공시 업종은 업계 한 곳에만 속한다). 공시 업종이 없는 업계(공기업·의료·외국계·
 // 스타트업·대기업)와 업계 짝이 없는 공시 업종(소비재)은 싣지 않는다. 테스트(industryCrossLinks1115)가 두 데이터와 대조한다.
 //
-// 이 모듈은 가볍게 둔다 — dartRanking(공시 원자료)·industriesData 를 import 하지 않아 /industry 쪽 번들과 salary-db layout 의
-// 클라이언트 청크에 데이터가 실리지 않는다. 링크 블록은 두 쪽 모두 마지막 광고 아래에서만 렌더한다.
+// 이 모듈은 가볍게 둔다 — dartRanking(공시 원자료)·industriesData 를 import 하지 않는다. 두 쪽 모두 서버에서, 마지막 광고 아래에만 그린다.
 
 export interface IndustryListedPair {
   /** /industry/{industry} */

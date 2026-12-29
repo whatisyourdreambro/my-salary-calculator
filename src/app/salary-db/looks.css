@@ -1,0 +1,44 @@
+/* Companies, comparisons and rankings: looks that no other page has, one class for the utilities of one element. They stay out of the sheet that every page waits
+   for (globals.css). A class of the site itself (text-navy, bg-card …) cannot be used with @apply here. */
+/* The note under the pay ladder and the way to another company on one line of 20px. On small phones the shorter words, on the smallest the note only. */
+.firm-ladder-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; white-space: nowrap; }
+@media (max-width: 429.98px) { .firm-ladder-foot { font-size: 0.75rem; } }
+@media (max-width: 379.98px) { .firm-ladder-foot { letter-spacing: -0.04em; } }
+@media (max-width: 351.98px) { .firm-ladder-foot { justify-content: center; } .firm-ladder-foot > a { display: none; } }
+.firm-indigo-50 { @apply to-indigo-50; }
+.firm-canvas-95 { @apply bg-canvas/95; }
+.firm-min-690px-scroll-mt-24 { @apply min-[690px]:scroll-mt-24; }
+.firm-min-690px-flex-wrap { @apply min-[690px]:!flex-wrap min-[690px]:!overflow-visible; }
+/* The seven chips just fit in one line here; the cross would push the last one to a second line, and the ads below with it. */
+@media (min-width: 690px) and (max-width: 719.98px) { .firm-clear { display: none; } }
+.firm-px-3-5 { @apply px-3.5 min-[690px]:px-3; }
+.firm-py-12 { @apply sm:py-12; }
+.firm-border-link { @apply hover:border-link; }
+.firm-py-1-5 { @apply !py-1.5 !pr-12; }
+.firm-max-359px-text-base { @apply max-[359px]:text-base; }
+.firm-primary-45 { @apply bg-primary/45; }
+.firm-rounded-t-10px { @apply rounded-t-[10px] bg-primary/45; }
+.firm-skew-y-12 { @apply -skew-y-12; }
+.firm-electric-25 { @apply border-electric/25 hover:bg-electric/10; }
+.firm-min-390px-text-sm { @apply min-[390px]:text-sm sm:text-[15px]; }
+.firm-px-3-5-2 { @apply px-3.5 py-1.5; }
+.firm-border-input { @apply border-input; }
+.firm-secondary-70 { @apply hover:bg-secondary/70; }
+.firm-text-muted-foreground { @apply disabled:text-muted-foreground; }
+.firm-mx-0 { @apply !mx-0 !px-0; }
+.firm-text-link { @apply aria-expanded:text-link; }
+.firm-shadow-0-14px-36px-14p { @apply shadow-[0_14px_36px_-14px_rgb(15_30_60/0.4)]; }
+.firm-primary-10 { @apply via-primary/10 to-primary/5 hover:from-primary/10 hover:via-primary/15 hover:to-primary/10; }
+.firm-canvas-40 { @apply bg-canvas/40; }
+.firm-mx-8 { @apply sm:-mx-8; }
+.firm-orange-500-15 { @apply bg-orange-500/15; }
+.firm-canvas-20 { @apply bg-canvas/20; }
+.firm-electric-20 { @apply hover:bg-electric/20; }
+.firm-my-0-5 { @apply -my-0.5; }
+.firm-violet-600 { @apply text-violet-600; }
+.firm-decoration-solid { @apply hover:decoration-solid; }
+
+
+.firm-inset-y-0 { @apply !inset-y-0; }
+.firm-ml-calc-50-1rem { @apply lg:ml-[calc(50%+1rem)] lg:py-0; }
+.firm-border-link-2 { @apply hover:border-link aria-pressed:border-primary; }

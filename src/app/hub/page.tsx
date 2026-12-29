@@ -6,6 +6,7 @@
 import TopicNextSteps from '@/components/TopicNextSteps';
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
+import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { hubs } from "@/lib/hubs";
 import { buildPageMetadata } from "@/lib/seo";
@@ -15,6 +16,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ShareSection from "@/components/ShareSection";
 // 부활 팩 P2-A (운영자 승인 2026-08-31) — 유일한 무광고 색인 페이지 0→2유닛
 import { GuideMidAd, HomeTopAd } from "@/components/AdPlacement";
+import "@/components/guides/cards.css";
 
 export const dynamic = "force-static";
 
@@ -26,6 +28,11 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ["금융 종합 가이드", "재테크 가이드", "FIRE", "부동산", "절세", "커리어"],
 });
 
+/** 주제마다 그림과 색(--chart-N) — 카드 오른쪽 아래 빈자리에 둔다(줄 수와 높이는 그대로) */
+const LOOKS: Readonly<Record<string, readonly [picture: string, chart: number]>> = {
+  fire: ["🔥", 5], invest: ["📈", 3], "real-estate": ["🏠", 2], "tax-saving": ["💸", 5], career: ["🚀", 4], insurance: ["☂️", 2], business: ["🏪", 1], "daily-life": ["🧺", 3],
+};
+
 export default function HubIndexPage() {
   return (
     <main className="min-h-screen bg-canvas dark:bg-canvas-950 pb-20">
@@ -34,7 +41,7 @@ export default function HubIndexPage() {
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
         <Breadcrumbs path="/hub" leafName="주제별 종합 가이드" className="mb-6" />
-        <header className="mb-10">
+        <header data-ms-enter="each" className="mb-10">
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy dark:text-canvas-50 mb-3">
             재테크·절세 주제별 가이드
           </h1>
@@ -47,7 +54,7 @@ export default function HubIndexPage() {
             <Link
               key={hub.id}
               href={`/hub/${hub.id}`}
-              className="group flex flex-col gap-2 p-6 bg-white dark:bg-canvas-900 rounded-2xl border border-canvas-200 dark:border-canvas-800 hover:border-electric transition-colors"
+              className="group relative flex flex-col gap-2 p-6 bg-white dark:bg-canvas-900 rounded-2xl border border-canvas-200 dark:border-canvas-800 hover:border-electric transition-colors"
             >
               <h2 className="text-lg font-black text-navy dark:text-canvas-50 group-hover:text-electric transition-colors">
                 {hub.title.split(" — ")[0]}
@@ -59,6 +66,9 @@ export default function HubIndexPage() {
                 바로가기
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </span>
+              {LOOKS[hub.id] && (
+                <span aria-hidden="true" className="ms-cat ms-cat-corner" style={{ "--c": `var(--chart-${LOOKS[hub.id][1]})` } as CSSProperties}>{LOOKS[hub.id][0]}</span>
+              )}
             </Link>
           ))}
         </div>

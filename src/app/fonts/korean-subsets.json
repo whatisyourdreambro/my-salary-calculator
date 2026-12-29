@@ -1,240 +1,480 @@
 {
   "schemaVersion": 1,
   "sourceSha256": "a113397cf70cb067a3246056195fee8cde99e998a392503e413e543da9cec761",
-  "selection": "Full rendered text of four priority pages plus calculation/shared UI; remaining characters by Korean-page occurrence count, guide-source frequency as tie-breaker, four bounded groups",
+  "selection": "Full rendered text of four priority pages, calculation/shared UI without comments and the 300 next most widely used characters; the rest by Korean-page occurrence count, guide-source frequency as tie-breaker: 330 characters, then three equal groups in code point order",
   "sources": [
     {
-      "path": ".next/server/app/index.html",
+      "path": ".next-qa/server/app/index.html",
       "kind": "rendered HTML without scripts/styles",
-      "sourceSha256": "94901b7f723f97da54072a61a6f3fa3c9dee04e515e6292429e265fedc6412cf",
-      "coveredCharacters": 407
+      "sourceSha256": "eb0973a166023517d0ad096dd0af597328d302f5665da26f4895147428a4a18f",
+      "coveredCharacters": 405
     },
     {
-      "path": ".next/server/app/calc/samsung-bonus.html",
+      "path": ".next-qa/server/app/calc/samsung-bonus.html",
       "kind": "rendered HTML without scripts/styles",
-      "sourceSha256": "b9578d2fd8cbcc99d9714483a7fd6408c59ad03472f6299a4602832f500d40e4",
-      "coveredCharacters": 456
+      "sourceSha256": "65ccfb21af1f8e016f2a3613a2b51019a5f5bb7058cfb047b42c1e47bd067797",
+      "coveredCharacters": 495
     },
     {
-      "path": ".next/server/app/guides/wage-delayed-claim-2026.html",
+      "path": ".next-qa/server/app/guides/wage-delayed-claim-2026.html",
       "kind": "rendered HTML without scripts/styles",
-      "sourceSha256": "c8afcfc966f62580eabf218ee72781d33b8850e09872143fa5068ebd694fe0e7",
-      "coveredCharacters": 419
+      "sourceSha256": "a0d76575263f936e9d034d3797181e27a9f9bc4d2779ef5e1387623d7114bd8d",
+      "coveredCharacters": 420
     },
     {
-      "path": ".next/server/app/home-loan.html",
+      "path": ".next-qa/server/app/home-loan.html",
       "kind": "rendered HTML without scripts/styles",
-      "sourceSha256": "803de6d3c61290aad6cb1508ad23287cbcf134d8d0c100def24a1b1def9ec50c",
+      "sourceSha256": "17079350782acf037a49d385cc3da3897f24c79985d99b1bf0f530625aa8d3ef",
       "coveredCharacters": 414
     },
     {
       "path": "src/app/HomeClient.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "a5b1fdad70c9d7e86f764b25a480d357d45445adecb23d6bd93a785d0f96ed51",
-      "coveredCharacters": 205
+      "kind": "UI source without comments",
+      "sourceSha256": "88be82f5f451277043ba89bcaa6c0165693f4b66c2a08a4416738c8f0898bcd4",
+      "coveredCharacters": 118
     },
     {
       "path": "src/components/Header.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "3ca2254ab244c469811f16312800ea87dd6959869c673e6fe9bbaee7ac068816",
-      "coveredCharacters": 141
+      "kind": "UI source without comments",
+      "sourceSha256": "753e9e2afc0a26d9ebe9b255367850a2d25b1cb51e515d87893409edb97b285f",
+      "coveredCharacters": 36
     },
     {
       "path": "src/components/Footer.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "c017de71dbc224ccc43fe16e40d473165a417a69c5e78659361c7c3dee945083",
-      "coveredCharacters": 180
+      "kind": "UI source without comments",
+      "sourceSha256": "33b788e82f8290e0ba4bc66ea092b2547089ca30b167d6abf467fc6f973de249",
+      "coveredCharacters": 126
     },
     {
       "path": "src/components/HeroBadge.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "bf33d455f92a5277aa46f5201aec5513ae9e4acc049334710630ff7685f8e8e7",
-      "coveredCharacters": 95
+      "kind": "UI source without comments",
+      "sourceSha256": "af022f02702f7785891fa366a9051f691913a601e2c5af43cda9b6393e2324f2",
+      "coveredCharacters": 10
     },
     {
       "path": "src/components/CalculatorTabs.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "fd6f06b85594db015fc9b96a08a765e85bf26bad6a2e09cb7cddfbb9229423f6",
-      "coveredCharacters": 95
+      "kind": "UI source without comments",
+      "sourceSha256": "35a1d6b15d5f3b2861cb66c6b9868642da1b86137f3437fd338da79dbc713d8f",
+      "coveredCharacters": 47
     },
     {
       "path": "src/components/SalaryCalculator.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "f5df8de0b8e47a7c0bd14fe39c0ea76febcc72842652eac3489c92434720d1f8",
-      "coveredCharacters": 229
+      "kind": "UI source without comments",
+      "sourceSha256": "0fdd812ded5b869795fe8ffefd5c7a7176a0130ab2cdb335d5ae6c6f59b67ce6",
+      "coveredCharacters": 206
     },
     {
       "path": "src/components/SalaryResultCard.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "1285bdea9e85eefcde57a752f6f953ed42e21f44b3d189466c27efb900576308",
-      "coveredCharacters": 112
-    },
-    {
-      "path": "src/components/SalaryTierCard.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "a47c0821591895972120c206618baac6d519179772dcc41992252aa806083c25",
-      "coveredCharacters": 62
-    },
-    {
-      "path": "src/components/NextActions.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "ff42cdb5751d836f97e8665aa6c3bd401f5a80bed768caeadf9c64f016ac49c7",
-      "coveredCharacters": 175
-    },
-    {
-      "path": "src/components/DetailedAnalysis.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "9e1ee2cd4e2716dcc5c43f503a4226944a18061a3d1f8386de2735d05aa1d86b",
-      "coveredCharacters": 127
-    },
-    {
-      "path": "src/components/WealthChart.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "f69b3c63223887c15f7db703ae352822c787f08a5ff43ca866e41886ae0a0135",
-      "coveredCharacters": 81
-    },
-    {
-      "path": "src/components/RelatedCalculators.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "83f30b7fea19d1ebe1b6b9699272eaef5836516c5a426b718445ca5e88702e2b",
-      "coveredCharacters": 61
-    },
-    {
-      "path": "src/components/ResultSharePanel.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "249e310c3f8a2a8c31e31db25105288e576e0f4cf68b2afaca3b830c35a3079e",
+      "kind": "UI source without comments",
+      "sourceSha256": "9c6ec9c87cbc68e6721b1218af9057edd8158ac0af82c65d41bb7c87875c0f4c",
       "coveredCharacters": 79
     },
     {
+      "path": "src/components/SalaryTierCard.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "c1c6a06d4752703d6057dc29f452894808e727523c16c1c37f986e025c33ac69",
+      "coveredCharacters": 63
+    },
+    {
+      "path": "src/components/NextActions.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "62ba6a579951a34863ad0392e97d2223b6a6e8d9ad42df10f0b2b2868d5a163f",
+      "coveredCharacters": 115
+    },
+    {
+      "path": "src/components/DetailedAnalysis.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "90b20a6427892b09a9c4b886b8798a7a251b375078f6be2eea7251a5dfdcab53",
+      "coveredCharacters": 128
+    },
+    {
+      "path": "src/components/WealthChart.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "1b4f0e3202f4dda8b09e632e347b7d1355917c3cd09a24858f0f6bfbaed22a69",
+      "coveredCharacters": 85
+    },
+    {
+      "path": "src/components/RelatedCalculators.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "74240fc671695bc1d27774cb00df9e1f7c0af6563e2dee098c87ca933f0a0e9e",
+      "coveredCharacters": 13
+    },
+    {
+      "path": "src/components/ResultSharePanel.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "3e671609f477bb34338048eba61f8a1c2b63dcc00eae15532423b4629f0f0982",
+      "coveredCharacters": 89
+    },
+    {
       "path": "src/components/ShareButtons.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "2a7dceaf119beb569f940bf701df41a9eccb974b038a0cb4e930b00fce8e5a51",
+      "kind": "UI source without comments",
+      "sourceSha256": "a48bc3340a60b55f150917a0c233e95fbaffa02a34af86b4daf277f4401f7a84",
       "coveredCharacters": 86
     },
     {
       "path": "src/components/PrivateFeedback.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "992b0ce58688c34b299b547de813805a0f98ce7eb20234dda9434e06e01ebcda",
-      "coveredCharacters": 136
+      "kind": "UI source without comments",
+      "sourceSha256": "32b373ebda796105c25705fe5188814d68332b94fccdcf9e3a82cb751295fedb",
+      "coveredCharacters": 146
     },
     {
       "path": "src/components/HomeLoanSimulator.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "640c21f4d293fae07c6036c3a5f7fbee0107bb4f34504e233b5aad54e14d42cf",
-      "coveredCharacters": 141
+      "kind": "UI source without comments",
+      "sourceSha256": "64c3031d0846f70fd2212f3e0edc9960892f610b8a8a7370bcda53ac94b1c5a7",
+      "coveredCharacters": 158
     },
     {
       "path": "src/components/LoanCalculator.tsx",
-      "kind": "UI source, conservatively including comments",
+      "kind": "UI source without comments",
       "sourceSha256": "1b8c6465cd521c87be63bf5a255ca64e13300383487f5353c8b57b1812b5a363",
-      "coveredCharacters": 41
+      "coveredCharacters": 0
     },
     {
       "path": "src/components/DepositCalculator.tsx",
-      "kind": "UI source, conservatively including comments",
+      "kind": "UI source without comments",
       "sourceSha256": "c146c0fdbcbf9430a843240035314ca40654c6e436641e6db04823660731b0da",
-      "coveredCharacters": 35
+      "coveredCharacters": 0
     },
     {
       "path": "src/components/GuideCategories.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "dbbf039399a87e0a82dfae91698262f4046465435608709ab43c61c168af1f16",
-      "coveredCharacters": 94
+      "kind": "UI source without comments",
+      "sourceSha256": "0b26000bfee6211372f09de864dc2da5cf503f656e0069146c73c1c4f247683f",
+      "coveredCharacters": 69
     },
     {
       "path": "src/components/SeasonalBanner.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "90e658f594a02c5cba59a99797763558bcfa8d0e0c65194b0d7e5669979bd8c7",
-      "coveredCharacters": 67
+      "kind": "UI source without comments",
+      "sourceSha256": "bdf3a933ce64c1f92d174f1ac064ee691c55961f0a29561f47a4074091ae38fc",
+      "coveredCharacters": 5
     },
     {
       "path": "src/components/SocialProof.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "9c77e71b3e1605d6b762f1e9d5bda80fa3972d77879d10fd6597b94401cc7cb0",
-      "coveredCharacters": 72
+      "kind": "UI source without comments",
+      "sourceSha256": "57c276324360b5cd42f5d20ce5eea0d68b08609be03d89fa896e3d413863ea26",
+      "coveredCharacters": 81
     },
     {
       "path": "src/components/CurrencyInput.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "d035ddecfb23a721fbea87053e9b00c7cbcd1c8ca7a9c72c3ffde1a4e0104fa6",
-      "coveredCharacters": 64
+      "kind": "UI source without comments",
+      "sourceSha256": "65a3aa4e5c1e01434a2da22c23b88e942b350204039e505bb42d32285dd184d1",
+      "coveredCharacters": 9
     },
     {
       "path": "src/components/ui/MoneyInput.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "866780babb0cb34cd173b7eea2c48bd5b84de665e9a12cdb7b01549e22e5eac6",
-      "coveredCharacters": 10
+      "kind": "UI source without comments",
+      "sourceSha256": "98477f753abcfe7ba67ad3a1df515d47323783f7e2249be1c01b4eaf40fb85a3",
+      "coveredCharacters": 17
     },
     {
       "path": "src/components/AdPlacement.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "87d1b56dd92fabbee383cd80cf4f7ba293a0ab05df14496493812236210fdc49",
-      "coveredCharacters": 237
+      "kind": "UI source without comments",
+      "sourceSha256": "3e72d6e8452da2fc284638c3b761b4d0874f5c7198952ff0be8d045c1e629fb1",
+      "coveredCharacters": 2
     },
     {
       "path": "src/components/affiliate/CoupangBannerCore.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "cc74756d4dbd419cbdf9854a41003163b968c2e88ff653f9beeb11cd54287e29",
-      "coveredCharacters": 255
+      "kind": "UI source without comments",
+      "sourceSha256": "6976c872f96653d977850a784387cd736aef68a42ac1fb19800d57e76f418d73",
+      "coveredCharacters": 34
     },
     {
       "path": "src/lib/fixedFeedbackContract.ts",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "b206588b8e3cb76c27f982bd27d872aba676bfee151346516c3cabd9b0ae6aa6",
+      "kind": "UI source without comments",
+      "sourceSha256": "f41638d14e1ade7d23c16ed7ef1ed34fda5dfc57ca7d5bdb2aa2fa8cb0a9aed4",
       "coveredCharacters": 47
     },
     {
-      "path": "src/app/calc/samsung-bonus/Client.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "9886cb21ffadb74bd6df4ec0330b3add2c37de543ec7f87eb2737cb5182dcd30",
-      "coveredCharacters": 293
-    },
-    {
-      "path": "src/app/calc/samsung-bonus/MultiYearBonusSimulator.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "38d97ec12df65a94d93e5b080a9369cedf25c35c3bf757be4c626c3544d4dcb0",
-      "coveredCharacters": 307
-    },
-    {
-      "path": "src/app/calc/samsung-bonus/MultiYearRSUSimulator.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "aa7df07124e306ffc222a40463240f359533b251bae4c4f74478a2d8a60e1cbe",
-      "coveredCharacters": 231
-    },
-    {
-      "path": "src/app/calc/samsung-bonus/page.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "d8313a85466c1d4a903c6b433a5b36f563e3959c5df7b99be7e8d4d74fa09410",
-      "coveredCharacters": 381
-    },
-    {
-      "path": "src/app/calc/samsung-bonus/shared.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "6dcc9f0aa4b5512e2168b9b40e8c6ad29dec4a78007ca37b1a99baafcb04d909",
-      "coveredCharacters": 203
-    },
-    {
-      "path": "src/app/calc/samsung-bonus/TaiCalculator.tsx",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "22a63419cf6e298f7a895079e9e8e9cb5ef84d6bf0ce70a2b1caad066d753345",
-      "coveredCharacters": 126
+      "path": "src/config/seasonLinks.ts",
+      "kind": "UI source without comments",
+      "sourceSha256": "6de0185bf7b35d63a733515831b8eeda2944137371ede7d43caaddbf2941b5ab",
+      "coveredCharacters": 168
     },
     {
       "path": "src/app/calc/samsung-bonus/taiData.ts",
-      "kind": "UI source, conservatively including comments",
-      "sourceSha256": "200614b9dc8e4fcf86abebc8076cc8c339d2f66593588a6d89bd48042650dc4d",
-      "coveredCharacters": 106
+      "kind": "UI source without comments",
+      "sourceSha256": "265e798d226f2705de6cb5afc6d25b57d77e636fc3b768f2d2f36139b1691152",
+      "coveredCharacters": 90
+    },
+    {
+      "path": "src/app/calc/samsung-bonus/Client.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "048665be73444f1a1d47ef829efd99709a37dc5e91fb57b875035c62fbecce03",
+      "coveredCharacters": 254
+    },
+    {
+      "path": "src/app/calc/samsung-bonus/MultiYearBonusSimulator.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "357ae94779234d57b8a88061bda7261ba7be532a2b251f3e4dad8b8c34e2fa1c",
+      "coveredCharacters": 215
+    },
+    {
+      "path": "src/app/calc/samsung-bonus/MultiYearRSUSimulator.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "3e28649d7826bf35b1e9b85ea1fd033beb36e5351629d8776157e11bb4319285",
+      "coveredCharacters": 116
+    },
+    {
+      "path": "src/app/calc/samsung-bonus/page.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "942f830492dc0684507062162d6c8adccfbe44d5c73241cd49dd256e6775ec6f",
+      "coveredCharacters": 373
+    },
+    {
+      "path": "src/app/calc/samsung-bonus/SavedScenarios.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "47482a9cf5ac6c24d49915442eb6146a855458a12b22c2cbde7fca3567e8bdd6",
+      "coveredCharacters": 139
+    },
+    {
+      "path": "src/app/calc/samsung-bonus/shared.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "350e6b9547c7f52fad1228f59efefeb88c626f5ab6201c53b0c6222d3bcb74a3",
+      "coveredCharacters": 13
+    },
+    {
+      "path": "src/app/calc/samsung-bonus/TaiCalculator.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "096fb908bacdb33489afb844a07fed8d78837f5f698f87e53350f0847b13d685",
+      "coveredCharacters": 87
+    },
+    {
+      "path": "src/components/header/BadgePill.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "bdd9de59ab045413998f22168925b163709d220ccb21f6081790e8244651ecd2",
+      "coveredCharacters": 4
+    },
+    {
+      "path": "src/components/header/DesktopDropdown.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "c586131ed7a0998c6dda58c521e734d091af0968a404981dbf50503a4affb24c",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/header/FavoritesBadge.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "7d1612f0e410092de4ba40a15c41384ba6bb379f55de67d87b9251f5fbf7c1f8",
+      "coveredCharacters": 6
+    },
+    {
+      "path": "src/components/header/HeaderSearch.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "740471eae094af3403bcda81abd376dff296edb7a88bfe6278d765a7ac867340",
+      "coveredCharacters": 51
+    },
+    {
+      "path": "src/components/header/LocaleSwitcher.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "57378f53e85b902c583a41ce19465a4c75bab5d9d804b151ad58c33a43590513",
+      "coveredCharacters": 4
+    },
+    {
+      "path": "src/components/header/MenuTile.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "deff0a533e34edbb1e2d474dc352959f9cd31af290fd98ee389a06f1c31469cf",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/header/MissingPageHelp.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "027d0eacc8f0bc512711b8168e9ef11cd89509d9f2e5f0cb339f102723c25db3",
+      "coveredCharacters": 23
+    },
+    {
+      "path": "src/components/header/MissingScene.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "fe68c1061eb2a2e107111ac9e09ecf100b7b29a6362aa32421c64e055c07e6b5",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/header/MobileDropdown.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "6e563714bdedaafdbe3e27b30b071d8ef4487b327f1ffcf7237591f998dbe27c",
+      "coveredCharacters": 5
+    },
+    {
+      "path": "src/components/header/SavedInMenu.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "ec5432ace53bba6a13fa1a6e3c3e8a94b3163a40d00a43790306dee0bba29971",
+      "coveredCharacters": 8
+    },
+    {
+      "path": "src/components/header/SearchBody.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "78709236a8b99c666556cc43ca0461ee831b838f3d2f947b4602c7f980ce38e3",
+      "coveredCharacters": 123
+    },
+    {
+      "path": "src/components/header/SearchTile.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "a610ca177511921fc8089745a6fc8c9417cf7e68149765776b97d488809ff48e",
+      "coveredCharacters": 13
+    },
+    {
+      "path": "src/components/header/ThemeToggle.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "795057c19365821e22ac855bc9df6a85000883c41671b792317758fc45dd4166",
+      "coveredCharacters": 10
+    },
+    {
+      "path": "src/components/pay/MoneySlider.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "f907c3d7f95abf0861afc98c8ea94e7d81c36c4ed003aa9362025f301e8bfd3c",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/pay/PayAdjust.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "2906a4fe15ccce6284f09c6afccd39919ea0c1a2ee36d6daaef084229243c181",
+      "coveredCharacters": 30
+    },
+    {
+      "path": "src/components/pay/PayLadder.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "092c8f1eaa2018a865f91f3771fe6e85f1ee724b54efbfef3c7cf614382487ac",
+      "coveredCharacters": 6
+    },
+    {
+      "path": "src/components/pay/PayPreview.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "69d7767d667bc0f7a1db8b749eb66405603b609e40c92153aa243b5985aeba4e",
+      "coveredCharacters": 26
+    },
+    {
+      "path": "src/components/pay/PayQuick.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "3356e9fd22cd964308f420b083f7bffd72e66ea32c66f30134f76cce70082127",
+      "coveredCharacters": 21
+    },
+    {
+      "path": "src/components/pay/PayQuickMemory.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "76f0460f00dfeede01807c725c4f62f8c11342c376698580966eef1c7c084e1e",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/pay/PayRing.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "f18ca80d820063ca4add0d71cd2f0c054af9b450c40d5ec014e2fe274ad77ce1",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/pay/SlideBox.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "4b38285f2b058328790881a6185d513a5628ce2d401e2dd566a932bd5452390f",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/pay/StepRow.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "299e0ac8adfeb393ac0d900f3dd47af951a7a8df93b92db3b9674ebf171818d4",
+      "coveredCharacters": 5
+    },
+    {
+      "path": "src/components/pay/TableFinder.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "9696d8498f2f2663ab06767904b763b0f8eb2bca0805efd37c7e23aae128c9bd",
+      "coveredCharacters": 20
+    },
+    {
+      "path": "src/components/calc/AmountField.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "5f27e731c3ca03caaac9a2a6fac2b8d89f6af8a717996293910b687146a575a2",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/calc/AnswerHead.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "e5295ac1c78ff331e272defef48bfa1e6287d541c4e32b006039643348b29343",
+      "coveredCharacters": 5
+    },
+    {
+      "path": "src/components/calc/BonusResult.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "14f6d7ad85c2e49ca2936481a4bd45ffbb8bb20a371fc7018ff2ad1072b821ab",
+      "coveredCharacters": 29
+    },
+    {
+      "path": "src/components/calc/BonusScene.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "3fa71b6a02be3607f524d1646074c4b4787697d53a4dc3c5070c9db2e96f27a2",
+      "coveredCharacters": 11
+    },
+    {
+      "path": "src/components/calc/Chevron.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "b5ce8b564a760e392208b3090036d07bb152976f97e394208a91616f0720338f",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/calc/LiveAnswer.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "573a0e6e882ed8d83a0f26d6465bbd5c31cc571da02f00d0566933f7ac1846e4",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/calc/LivePill.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "4f0449e41703fc43b13b6b8609f76aa809dc9d3bcf57d0979ee241e62b178fbd",
+      "coveredCharacters": 5
+    },
+    {
+      "path": "src/components/calc/MoneyStack.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "6e5e7d62e791b8daa0d388cd44652a399ed92faea99f50c73ee6f9995ec147b8",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/calc/ResultPicture.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "90542a3c9c0521b24cdfade78e53a5d24b8a9badcde383f82b2aa2609391bc2f",
+      "coveredCharacters": 4
+    },
+    {
+      "path": "src/components/calc/ScenarioRace.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "267eecdb4978c8b5ca7446880ca8ddd6ec591f4bf71c10f6e790937d257bb039",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/calc/SlideField.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "0ecd75f91d69bbed4572c0c76f33934b9e1eb9cc99e6fe6c21512e6beecd25fd",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/calc/SlideGrip.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "ac989a5eefb04bb26bd5d6a2c40315c507b14566d34f6ab66e465f843b5ac77e",
+      "coveredCharacters": 0
+    },
+    {
+      "path": "src/components/calc/Slider.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "01d1ab8a216c59aa88a537c5079b21d27b452c26cc891b955a8927b3b16e0b3b",
+      "coveredCharacters": 2
+    },
+    {
+      "path": "src/components/calc/TaxAssumptions.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "7dfd77a62325b8f744ba84e1c7ade2630d4cdce2f346f2488ec49d430455f5ac",
+      "coveredCharacters": 16
+    },
+    {
+      "path": "src/components/calc/WonField.tsx",
+      "kind": "UI source without comments",
+      "sourceSha256": "b66aa0a2caed8666f505c6eb1920f9e6c01d35b3be970fca655e23f99bd98f00",
+      "coveredCharacters": 1
     }
   ],
   "frequencySnapshot": {
-    "koreanHtmlFiles": 2353,
-    "sha256": "5c1469a1db571fac6120130567d5ea55e8d735bc8b988271b0add1a606868d9d"
+    "koreanHtmlFiles": 2570,
+    "sha256": "8d6080f4538d6ae37f19262c975613e1241573b556620f901918f957bd26f8ad"
   },
-  "commonCharacters": "가각간갈감값강같갚개객갭거건걸검것게겠겨격견결겹경계고곡골곳공과관괄광교구군굳권귀규균그극근글금급기긴김깊까께꼭꾸꿀꿔뀌끊끌끝나난날남납낭낮내낸너넌널넘넛넣네넷녀년노녹높누눈눌눠뉴느는늘능니닉닌닐님닙닛다단닫달담답당닿대댓더덕던덮데덱델도독돈돌돕동돼됐되된될됨됩두둘뒤듈드득든들듦듬듭등디딤딩따딸때떡떤떻또똑뛰뜸뜻띠라락란람랐랑래랜램랭략량러런럴럽렇레렉렌렛려력련렸령례로록론롤롭롯뢰료루룰룹뤄류률륭르른를름릅리릭린릴림립링마막만많망맞매맥맵맷맹머먹먼멀메며면멸명몇모목몰못무문묻물뭐뭔뮬므미민밀밋및바박밖반받발밝방배백밸버번벌범법베벤벨변별병보복본볼봉부분불붙뷰브블비빈빌빙빠빵뺀뽑뿐사삭살삶삼상새색샐생서석선설섭성세섹센셀셋션셜셨소속손솔송수순술숨숫쉽슈스슬습승시식신실심싶쌓썸쓰쓴쓸씨씩아안않알았앞애액앤앱앵야약양억언얻얼엄업없엇었에엔여역열였영옆예옛오온올옵와완왔왜외왼요욕용우운울움웃워원월웨위유육율융으은을음응의이익인일읽임입있자작잔잘잠잡장재쟁저적전절점접제젯져졌조족존졸종좋좌주죽준줄줍중쥐즈즉즌즐즘증지직진질짐집징짜짧째쪽찍차찬찮찰참창찾채책처천철첫청체쳐초촉총최추축춘출충춰취츠측치칙친침칩칭카칸캐캘캡커컨컬컴컵케켜코콘콤쿠크큰클큼큽키킹타탈탐탕태택탭터턱턴털테텍텐템토톡톤톱통퇴투툴툼트특튼틀티틸팀팁팅파판팝팟팡패팩팸퍼페펙펫펴편평폐포폭폰폴표푸풀품풍프플피픽필핌핑하학할함합핫항해핵핸했행향허험헤헬헷혀현협형혜호혼홈홑화확환활황회획횟효후훅훈훌휴흐흑흔희히힌힘",
+  "commonCharacters": "「」ㄱㅅㅈㅎ㎡가각간갈감갑값갔강갖같갚개객갤갭갱거걱건걷걸검것게겠겨격견결겸겹겼경계고곡곤곧골곱곳공과관괄광괴교구군굴궁권귀규균그극근글금급긋기긴길김깁깃깊까깎깐깝깡깨꺼께껴꼭꾸꾼꿀꿈꿉꿔꿨뀌뀐뀔뀝끄끊끌끝끼낄나낙난날남납낫났낮내낸낼냅냈냉냐냥너널넓넘넣네넥넷녀녁년념노녹논놀농높놓누눈눌눕눠눴뉘뉩뉴느는늘늠능늦니닉닌닐님닙닛닝다닥단닫달담답닷당닿대댓더덕던덜덤덮데덱덴델도독돈돌돕동돼됐되된될됨됩두둔둘둡둬뒀뒤듀듈드득든들듬듭듯등디딜딤딧딩따때떠떡떤떨떻떼뗀또똑뚜뛰뜨뜻라락란람랍랐랑래랙랜램랩랫략량러럭런럴럼럽럿렇레렉렌렛려력련렬렴렵렸령례로록론롭롯롱뢰료룡루룬룰룸룹뤄뤼류률륭르른를름릅리릭린릴림립릿링마막만많망맞맡매맥맨맵맹맺머먹먼멀멈메멘며면멸명몇모목몫몰몸못묘무묶문묻물뭐뭔뭘뮤뮬므미믹민믿밀밍및바박밖반받발밝밤밥방배백밴밸뱅버벅번벌범법벗베벡벤벨벽변별볍병보복본볼봄봅봇봉봐봤부북분불붐붙뷰브블비빅빈빌빗빙빚빠빨빵빼뺀뺍뺐뽑뿐쁜사삭살삶삼샀상새색샐샘생샵서석섞선설섬섭섯섰성세섹센셀셈셉셋셔션셜셨소속손솔송쇄쇼수숙순술숨숫쉬쉽슈스슨슬습슷승시식신실심십싱싶싸싼쌀쌍쌓써썸썼쎄쏘쓰쓴쓸씁씨씩씬씽아악안않알암압았앙앞애액앤앱야약양억언얹얻얼엄업없엇었에엑엔엘엠여역열였영예옛오옥온올옮옵와완왔왕왜외왼요욕용우운울움웃웅워웍원월웠웨웰웹위윈윙유육윤율융으은을음읍응의이익인일읽잃임입있잉자작잔잘잠잡잣장잦재쟁저적전절젊점접제젝젠젤져졌조족존졸좁종좋좌죄주준줄줍중줘줬쥐즈즉즌즐즘증지직진질짐집짓징짚짜짧째쪼쪽쯤찍차착찬찰참창찾채책챙처척천철첨첫청체쳐쳤초촉촌총최추축춘출춥충춰취츄츠측층치칙친칠침칩칭카칸칼캐캘캠캡캣커컨컬컴컵컸케켐켓켜코콘콜콤쾌쿠퀘큐크큰클큼큽키킨킬킹타탁탄탈탐탑탕태택탠탭터턱턴털텀테텍텐텔템토톡톤톨톱통퇴투툰툴툼튜트특튼틀티틱틸팀팁팅파팎판팔팜팟팡패팩팬퍼펀펄펌페펴편평폐포폭폰폴폼퐁표푸푼풀품풋풍퓨프픈플피픽핀필핌핑하학할함합핫항해핵핸햇했행향허헌험헤헬헷혀혁현혈협혔형혜호혼홀홈홍홑화확환활황회획횟효후훈훌훨휘휴흐흑흔흡흥희히힌힐힘힙",
   "extraCharacters": [
-    "「」㎡㎥갇갉갑갓갔갖갤갯갱걱걷겁겐겟겪겸겼곁곤곧곱곽괜괴굴굵굿궁궤귤긋긍길깁깃깎깐깔깜깝깡깥깨꺼꺾껴꼈꼬꼰꼼꼽꽂꽉꽤꾼꿈꿉꿨뀐뀔뀜뀝끄끈끔끗끼낀낄낌낙낡낫났낯낱낼냅냈냉냐냥넉넓넥넵녁념논놀놈농놓놨뇌뇨눔눕눗눴뉘뉩늄늠늦닝닥닷닻댐덜덤덧덩덴돋둑둔둠둡둥둬뒷듀듣듯딕딘딜딥딧딪딱딴땐떠떨떴떼뗀뗐뚜뚫뛴뜁뜨뜯뜰띄랍랙랩랫럭럼럿렀렁렐렘렬렴렵렷롬롱룡룩룬룸뤘뤼륙륜륨릇릿맛맡맨멈멕멘멜멤멥몫몬몸몽묘묵묶뭅뭘뮤뮨믹믿밈밍밑밤밥밴뱅벅벗벡벼벽볍봄봅봇봐봤북붉붐붕븐빅빗빚빛빡빨빼뺍뺐뼈쁘쁜쁨삐삽샌샘샤샵섀섞섬섯섰셈셉셔셰솟솥쇄쇠쇼숙쉐쉘쉬슨슷싫십싱싸싼쌀쌈쌉쌍써썼쎄쏘쏟쏠씀씁씬씽악앉암압앗앙얇얕얹얽엌엑엘엠엣염옥옮옴옷왕웁웅웍웠웰웹윅윈윌윙윤윳읍잃잇잉잊잣잦잭젊젝젠젤젼좁죄죠줌줘줬쥬짓짚짝짠쩍쩡쪼쫄쯤찜착챗챙척첨첼쳤촌촬춤춥췄췌츄층칠칼캔캠캣컷컸켈켐켓켰콕콜콩쾌쿨쿼퀀퀄퀘큐킨킬킵탁탄탑탠탱텀텔텝텨톨톰툰퉁튄튜튠튬틈틱틴팎팔팜팬팹펀펄펌펜펩폼퐁푼풋퓨픈핀핏햇헌헐헝헥혁혈혔혹홀홍횡훑훨훼휘흘흡흥흩힐힙",
-    "　、。〃〈〉《》『』【】〔〕〖〗〘〙〚〛〜〝〞〟ㄱㄲㄳㄴㄵㄶㄷㄸㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅃㅄㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣㅤㆍ갊갗갛갠갬갰갸갹갼걀걋걍걔걘걜걺겄겅겆겉겊겋겔겜겝겡겯겻곈곌곕곗곪곬곯곰곶괆괌괍괏괘괠괩괬괭괵괸괼굄굅굇굉굔굘굡굣굶굻굼굽궂궈궉궐궜궝궷귁귄귈귐귑귓귿긁긔긱긷긺깅깆깍깖깟깠깩깬깰깸깹깻깼깽꺄꺅꺌꺽껀껄껌껍껏껐껑껙껜껨껫껭껸껼꼇꼍꼐꼲꼴꼿꽁꽃꽈꽐꽜꽝꽥꽹꾀꾄꾈꾐꾑꾕꾜꾹꿇꿋꿍꿎꿜꿩꿰꿱꿴꿸뀀뀁뀄뀨끅끎끓끕끙끽낍낏낑낚낟낢낳낵냄냇냑냔냘냠넋넒넙넜넝넨넬넴넸넹녈녑녔녕녘녜녠놂놉놋놔놘놜뇐뇔뇜뇝뇟뇩뇬뇰뇹뇻뇽눅눋눙눼뉜뉠뉨뉵뉼늅늉늑늙늚늡늣늪늬늰늴닒닢닦닭닮닯닳닸닺댁댄댈댑댔댕댜덖덛덞덟덥덫뎀뎁뎃뎄뎅뎌뎐뎔뎠뎡뎨뎬돎돐돔돗돛돝돠돤돨됫됴둣뒀뒈뒝뒨뒬뒵뒹듄듐듕듸딛딨땀땁땃땄땅땋땍땔땜땝땟땠땡떪떫떰떱떳떵떽뗄뚝뛸뜬랄릉맏맺멍뭇밟밭뱀벳볶뵙뷔빔빕뽕뿌샀샷솜쇳숄쉴쉼슐슴싯썩쎈쎌쏜앓얀얘엎엽욜윗잖잰쟤젬좀짤짬쫓챠캉켄콴쿄퀴킷텃퉈팰팻펠펨펼혐홧훗흉",
-    "뗌뗍뗏뗑뗘뗬똔똘똥똬똴뙈뙤뙨뚠뚤뚬뚱뛔뜀뜅뜩뜹띈띌띔띕띤띨띰띱띳띵랏랒랖랗랠랬랴랸럇렙렝롄롑롓롸롼뢍뢨뢴뢸룀룁룃룅룐룔룝룟룻룽뤠뤽륀륄륌륏륑륩륫륵릊릍릎맑맒맘맙맣맬맴맸먀먁먈먕멂멉멋멎멓멧멨멩멱몃몄몌몲몹뫄뫈뫘뫙뫼묀묄묍묏묑묜묠묩묫묽묾뭄뭉뭍뭏뭡뭣뭬뮈뮌뮐뮴뮷믄믈믐믓밂밉밌밗밞밧뱁뱃뱄뱉뱌뱍뱐뱝벋벎벙벚벧벰벱벴벵볏볐볕볘볜봔봬뵀뵈뵉뵌뵐뵘뵤뵨붇붊붑붓붚붜붤붰붸뷕뷘뷜뷩뷴뷸븀븃븅븍븜븝븟빎빤빪빰빱빳빴빻빽뺄뺌뺏뺑뺘뺙뺨뻐뻑뻔뻗뻘뻠뻣뻤뻥뻬뼁뼉뼘뼙뼛뼜뼝뽀뽁뽄뽈뽐뾔뾰뿅뿍뿔뿜뿟뿡쀼쁑쁠쁩삑삔삘삠삡삣삥삯삳삵삿샅샙샛샜샥샨샬샴샹섄섈섐섕섟섣섦섧섶셌셍셕셤셥셧셩셴셸솅솎솖솝솨솩솬솰솽쇈쇌쇔쇗쇘쇤쇨쇰쇱쇽숀숌숍숏숑숟숩숭숯숱숲숴쉈쉑쉔쉠쉥쉭쉰쉿슁슉슘슛슝슥슭싣싹싻쌌쌔쌕쌘쌜쌤쌥쌨쌩썅썬썰썲썹썽쏀쏙쏢쏨쏩쏭쏴쏵쏸쐈쐐쐤쐬쐰쐴쐼쐽쑈쑤쑥쑨쑬쑴쑵쑹쒀쒔쒜쒸쒼쓩쓱쓺쓿씌씐씔씜씰씸씹씻앍앎앝앨앰앳앴얄얌얍얏얗얜얠얩얾엉엊엡엥엮엶엷엾엿옅옇옌옐옘옙옜옭옰옳옹옻왁왈왐왑왓왝왠왬왯왱왹욀욈욉욋욍욘욤욥욧욱",
-    "욹욺웜웝웡웩웬웸웽윔윕윰윱윷윽읊읏읒읓읔읕읖읗읜읠읨읫읾잎잗잚잤잴잼잽잿쟀쟈쟉쟌쟎쟐쟘쟝쟨쟬젓젖젭젱졀졈졉졍졔졺좃좆좇좍좔좝좟좡좨좼좽죈죌죔죕죗죙죡죤죵줅줆줏줴쥑쥔쥘쥠쥡쥣쥰쥴쥼즙즛짇짊짖짙짢짭짯짰짱짹짼쨀쨈쨉쨋쨌쨍쨔쨘쨩쩌쩐쩔쩜쩝쩟쩠쩨쩽쪄쪘쫀쫌쫍쫏쫑쫘쫙쫠쫬쫴쬈쬐쬔쬘쬠쬡쭁쭈쭉쭌쭐쭘쭙쭝쭤쭸쭹쮜쮸쯔쯧쯩찌찐찔찝찡찢찧찹찻찼챈챌챔챕챘챤챦챨챰챵첩첬첵첸쳄쳅쳇쳉쳔쳬쳰촁촐촘촙촛촤촨촹쵠쵤쵬쵭쵯쵱쵸춈춧췐췬췰췸췹췻췽츈츌츔츙츤츨츰츱츳칟칡칫칵캄캅캇캑캤캥캬캭컁컥컫컹켁켑켕켠켤켬켭켯켱켸콥콧콰콱콸쾀쾅쾡쾨쾰쿡쿤쿰쿱쿳쿵퀑퀭퀵퀸퀼큄큅큇큉큔큘큠큭킁킥킴탉탓탔탤탬탯탰탸턍턺텁텄텅텟텡텬텼톄톈톳톺톼퇀퇘퇸툇툉툐툭툽툿퉜퉤튀튁튈튐튑튕튤튱튿틂틉틋틔틘틜틤틥팃팍팖팠팥팼팽퍄퍅퍽펍펏펐펑펭폄폅폈폘폡폣폽폿퐈퐝푀푄푠푤푭푯푹푿풂풉풔풩퓌퓐퓔퓜퓟퓬퓰퓸퓻퓽픔픕픗핍핥핼햄햅햐헉헒헙헛헨헴헵헹혓혠혤혭홅홉홋홰홱홴횃횅횐횔횝횬횰횹횻훔훙훠훤훰훵훽휀휄휑휙휜휠휨휩휫휭휵휸휼흄흇흖흗흙흠흣흰흴흼흽힁힉힛힝힣﻿"
+    "　、。〃〈〉《》『』【】ㄷㄹㅂㅇㅊㅌㅍㆍ㎥갇갉갓갯걀겁겉겐겟겪곁곽괜굳굵굿궤귤긍깔깜깥깬꺾꼈꼬꼴꼼꼽꽂꽉꽤뀜끈끔끗낀낌낍낡낭낯낱낳낵냄넉넌넵녔녕놈놨뇌뇨눅눔눗뉜늄늙늬닭닮닻댈댐댕덟덧덩뎁둠둥뒷듣듦딕딘딥딪딱딴딸땄땅땐떴뗄뗍뗐뚝뚫뛴뛸뜁뜬뜯뜰뜸띄띠랄랭렀렁렐렘렷롤롬룩룻뤘륙륜륨릇릉맘맛맷멕멜멤멥몬몽묵묾뭅뮨밈밋밑밟밭뱀벳벼볶뵙붉붕뷔븐빔빕빛빡뺄뺌뼈뽕쁘쁨삐삽샌샤섀셌셰솟솥쇠쇳숄쉐쉘쉰쉴쉼슐슴싣싫싯쌈쌉썩썬쎈쎌쏟쏠씀앉앗앴앵얀얇얕얘얽엌엎엣엮염엽옆옴옷옹웁윅윌윕윗윳잇잊잖잰잽쟀쟤젬젯젼좀죠죽줌쥬짝짠짤짬쩌쩍쩔쩡쫄쫓쭙찌찜찮챗챠첼촬춤췄췌츌캔컷켄켈켰콕콩콴쿄쿨쿼퀀퀄퀴킵킷탤탬탱텃텝텨톰퉁퉈튀튄튠튬튿틈틴팝팰팹팻펙펜펠펨펩펫펼핏햄헐헛헝헥혐혹홉횡훑훗훼휠흉흘흩",
+    "〔〕〖〗〘〙〚〛〜〝〞〟ㄲㄳㄴㄵㄶㄸㄺㄻㄼㄽㄾㄿㅀㅁㅃㅄㅆㅉㅋㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣㅤ갊갗갛갠갬갰갸갹갼걋걍걔걘걜걺겄겅겆겊겋겔겜겝겡겯겻곈곌곕곗곪곬곯곰곶괆괌괍괏괘괠괩괬괭괵괸괼굄굅굇굉굔굘굡굣굶굻굼굽궂궈궉궐궜궝궷귁귄귈귐귑귓귿긁긔긱긷긺깅깆깍깖깟깠깩깰깸깹깻깼깽꺄꺅꺌꺽껀껄껌껍껏껐껑껙껜껨껫껭껸껼꼇꼍꼐꼰꼲꼿꽁꽃꽈꽐꽜꽝꽥꽹꾀꾄꾈꾐꾑꾕꾜꾹꿇꿋꿍꿎꿜꿩꿰꿱꿴꿸뀀뀁뀄뀨끅끎끓끕끙끽낏낑낚낟낢냇냑냔냘냠넋넒넙넛넜넝넨넬넴넸넹녈녑녘녜녠놂놉놋놔놘놜뇐뇔뇜뇝뇟뇩뇬뇰뇹뇻뇽눋눙눼뉠뉨뉵뉼늅늉늑늚늡늣늪늰늴닒닢닦닯닳닸닺댁댄댑댔댜덖덛덞덥덫뎀뎃뎄뎅뎌뎐뎔뎠뎡뎨뎬돋돎돐돔돗돛돝돠돤돨됫됴둑둣뒈뒝뒨뒬뒵뒹듄듐듕듸딛딨땀땁땃땋땍땔땜땝땟땠땡떪떫떰떱떳떵떽뗌뗏뗑뗘뗬똔똘똥똬똴뙈뙤뙨뚠뚤뚬뚱뛔뜀뜅뜩뜹띈띌띔띕띤띨띰띱띳띵랏랒랖랗랠랬랴랸럇렙렝롄롑롓롸롼뢍뢨뢴뢸룀룁룃룅룐룔룝룟룽뤠뤽륀륄륌륏륑﻿",
+    "륩륫륵릊릍릎맏맑맒맙맣맬맴맸먀먁먈먕멂멉멋멍멎멓멧멨멩멱몃몄몌몲몹뫄뫈뫘뫙뫼묀묄묍묏묑묜묠묩묫묽뭄뭇뭉뭍뭏뭡뭣뭬뮈뮌뮐뮴뮷믄믈믐믓밂밉밌밗밞밧뱁뱃뱄뱉뱌뱍뱐뱝벋벎벙벚벧벰벱벴벵볏볐볕볘볜봔봬뵀뵈뵉뵌뵐뵘뵤뵨붇붊붑붓붚붜붤붰붸뷕뷘뷜뷩뷴뷸븀븃븅븍븜븝븟빎빤빪빰빱빳빴빻빽뺏뺑뺘뺙뺨뻐뻑뻔뻗뻘뻠뻣뻤뻥뻬뼁뼉뼘뼙뼛뼜뼝뽀뽁뽄뽈뽐뾔뾰뿅뿌뿍뿔뿜뿟뿡쀼쁑쁠쁩삑삔삘삠삡삣삥삯삳삵삿샅샙샛샜샥샨샬샴샷샹섄섈섐섕섟섣섦섧섶셍셕셤셥셧셩셴셸솅솎솖솜솝솨솩솬솰솽쇈쇌쇔쇗쇘쇤쇨쇰쇱쇽숀숌숍숏숑숟숩숭숯숱숲숴쉈쉑쉔쉠쉥쉭쉿슁슉슘슛슝슥슭싹싻쌌쌔쌕쌘쌜쌤쌥쌨쌩썅썰썲썹썽쏀쏙쏜쏢쏨쏩쏭쏴쏵쏸쐈쐐쐤쐬쐰쐴쐼쐽쑈쑤쑥쑨쑬쑴쑵쑹쒀쒔쒜쒸쒼쓩쓱쓺쓿씌씐씔씜씰씸씹씻앍앎앓앝앨앰앳얄얌얍얏얗얜얠얩얾엉엊엡엥엶엷엾엿옅옇옌옐옘옙옜옭옰옳옻왁왈왐왑왓왝왠왬왯왱왹욀욈욉욋욍욘욜욤욥욧욱욹욺웜웝웡웩웬웸웽윔윰윱윷윽읊읏읒읓읔읕읖읗읜읠읨읫읾잎잗잚",
+    "잤잭잴잼잿쟈쟉쟌쟎쟐쟘쟝쟨쟬젓젖젭젱졀졈졉졍졔졺좃좆좇좍좔좝좟좡좨좼좽죈죌죔죕죗죙죡죤죵줅줆줏줴쥑쥔쥘쥠쥡쥣쥰쥴쥼즙즛짇짊짖짙짢짭짯짰짱짹짼쨀쨈쨉쨋쨌쨍쨔쨘쨩쩐쩜쩝쩟쩠쩨쩽쪄쪘쫀쫌쫍쫏쫑쫘쫙쫠쫬쫴쬈쬐쬔쬘쬠쬡쭁쭈쭉쭌쭐쭘쭝쭤쭸쭹쮜쮸쯔쯧쯩찐찔찝찡찢찧찹찻찼챈챌챔챕챘챤챦챨챰챵첩첬첵첸쳄쳅쳇쳉쳔쳬쳰촁촐촘촙촛촤촨촹쵠쵤쵬쵭쵯쵱쵸춈춧췐췬췰췸췹췻췽츈츔츙츤츨츰츱츳칟칡칫칵캄캅캇캉캑캤캥캬캭컁컥컫컹켁켑켕켠켤켬켭켯켱켸콥콧콰콱콸쾀쾅쾡쾨쾰쿡쿤쿰쿱쿳쿵퀑퀭퀵퀸퀼큄큅큇큉큔큘큠큭킁킥킴탉탓탔탯탰탸턍턺텁텄텅텟텡텬텼톄톈톳톺톼퇀퇘퇸툇툉툐툭툽툿퉜퉤튁튈튐튑튕튤튱틂틉틋틔틘틜틤틥팃팍팖팠팥팸팼팽퍄퍅퍽펍펏펐펑펭폄폅폈폘폡폣폽폿퐈퐝푀푄푠푤푭푯푹푿풂풉풔풩퓌퓐퓔퓜퓟퓬퓰퓸퓻퓽픔픕픗핍핥핼햅햐헉헒헙헨헴헵헹혓혠혤혭홅홋홧홰홱홴횃횅횐횔횝횬횰횹횻훅훔훙훠훤훰훵훽휀휄휑휙휜휨휩휫휭휵휸휼흄흇흖흗흙흠흣흰흴흼흽힁힉힛힝힣"
   ]
 }

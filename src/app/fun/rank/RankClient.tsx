@@ -6,17 +6,29 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import Link from "@/components/AppLink";
 import { InArticleAd } from "@/components/AdPlacement";
+import Reels from "@/components/motion/Reels";
 import NumberInput from "@/components/NumberInput";
+import HillSlider from "@/components/stats/HillSlider";
+import PeopleHill from "@/components/stats/PeopleHill";
+import Stand, { FLIP } from "@/components/stats/Stand";
 import StatTable from "@/components/wage/StatTable";
-import { NON_TAXABLE_MEAL_MANWON, OFFICIAL_WAGE_STATS, grossAtTop, salaryAtTop } from "@/data/officialWageStats";
+import { OFFICIAL_WAGE_STATS, grossAtTop, salaryAtTop, salaryTopPercent } from "@/data/officialWageStats";
 import { focusCalculationResult } from "@/lib/calculationResultFocus";
+import { rankOf100 } from "@/lib/crowd";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { peopleKorean, salaryPageAmount, unbroken } from "@/lib/salaryRankText";
+import "./rank.css";
 
 const { year, filers } = OFFICIAL_WAGE_STATS;
 const QUICK = [1, 5, 10, 20, 30, 50];
+const mineLink = "flex min-h-12 items-center justify-center rounded-2xl bg-electric px-2 text-center text-sm font-bold text-white hover:opacity-90 min-[360px]:px-4 min-[360px]:text-base";
 const row = (top: number) => [`상위 ${top}%`, `약 ${formatManwonKorean(salaryAtTop(top))}`, `약 ${formatManwonKorean(grossAtTop(top))}`];
 
+/** 막대로 고른 연봉의 자리 — 10% 부터는 1%, 그 안은 0.1% 단위로 */
+const shareAt = (manwon: number) => {
+ const share = salaryTopPercent(manwon);
+ return Math.min(99, Math.max(0.1, share < 10 ? Math.round(share * 10) / 10 : Math.round(share)));
+};
 /** 넣은 비율의 둘레 — 1% 안은 0.1% 씩, 그 밖은 1% 씩 */
 function around(top: number): number[] {
  const step = top < 1.5 ? 0.1 : 1;
@@ -26,9 +38,12 @@ function around(top: number): number[] {
 export default function RankClient() {
  const [text, setText] = useState("10");
  const [shown, setShown] = useState<number | null>(null);
+ const [hops, setHops] = useState(0);
  const summary = useRef<HTMLDivElement>(null);
  const typed = Number(text);
  const valid = text !== "" && typed >= 0.1 && typed <= 99;
+ /** 지금 적힌 비율에 드는 연봉 — 단추를 누르기 전에 언덕이 보여 준다 */
+ const live = valid ? salaryAtTop(typed) : 0;
  const annual = shown === null ? 0 : salaryAtTop(shown);
  const page = salaryPageAmount(annual);
 
@@ -43,12 +58,12 @@ export default function RankClient() {
  <main className="w-full min-h-screen bg-canvas pb-4 font-sans relative overflow-x-hidden">
 
  {/* Hero Section */}
- <section className="pt-24 pb-6 text-center">
- <div className="max-w-3xl mx-auto px-4">
- <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-3 text-navy">
+ <section className="pt-24 pb-4 text-center">
+ <div data-ms-enter="each" className="max-w-3xl mx-auto px-4">
+ <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-2 text-navy">
  연봉 백분위표 <span className="text-primary">상위 1%~100%</span>
  </h1>
- <p className="text-base text-faint-blue font-medium">
+ <p className="text-[15px] leading-6 text-faint-blue font-medium sm:text-base">
  {unbroken(`상위 10%는 연봉 약 ${formatManwonKorean(salaryAtTop(10))}, 1%는 약 ${formatManwonKorean(salaryAtTop(1))}부터입니다. 국세청 ${year}년 귀속 통계로 셈했습니다.`)}
  </p>
  </div>
@@ -68,15 +83,17 @@ export default function RankClient() {
  value={text}
  onValueChange={setText}
  maxLength={4}
+ enterKeyHint="done"
  className="w-full rounded-2xl border bg-white py-3 pl-4 pr-10 text-right text-2xl font-black text-navy"
  />
  <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-bold text-muted-blue">%</span>
  </div>
  <button type="submit" disabled={!valid} className="rounded-2xl bg-electric px-5 font-black text-white disabled:opacity-50">얼마?</button>
  </div>
- <div className="mt-3 grid grid-cols-6 gap-1.5">
+ <div role="group" aria-label="자주 찾는 비율" className="mt-3 grid rank-grid-cols-6 gap-1.5">
  {QUICK.map((top) => (
- <button key={top} type="button" onClick={() => setText(String(top))} className="min-h-11 rounded-xl border border-canvas-200 bg-canvas text-sm font-bold text-navy hover:border-electric">
+ <button key={top} type="button" aria-pressed={typed === top} onClick={() => { setText(String(top)); setHops(hops + 1); }}
+ className={`min-h-11 rounded-xl border text-sm font-bold ${typed === top ? "border-electric bg-electric text-white" : "border-canvas-200 bg-canvas text-navy hover:border-electric"}`}>
  {top}%
  </button>
  ))}
@@ -84,14 +101,31 @@ export default function RankClient() {
  </form>
 
  {shown === null ? (
- <StatTable caption={`상위 비율에 드는 연봉(국세청 ${year}년 귀속으로 셈한 값)`} head={["상위", "연봉(식대 포함)", "총급여"]} rows={[1, 10, 20, 30, 50].map(row)} />
+ // 고르거나 미는 동안 언덕에서 그 자리와 금액이 바로 움직인다. 한 사람이 1% 다.
+ // 답은 휴대폰에서 언덕의 빈 오른쪽 위에 겹쳐 적는다 — 종전 표(222px)와 아래 단추의 자리 안에 들어가야 광고가 내려가지 않는다
+ <div className="relative rounded-3xl border border-canvas-200 bg-white px-5 pb-4 pt-2 sm:grid sm:grid-cols-[minmax(0,1fr)_19rem] sm:grid-rows-[1fr_auto] sm:gap-x-6 sm:px-6 sm:py-3">
+ <div className="pointer-events-none absolute right-5 top-3 text-right sm:static sm:self-center sm:text-left">
+ {valid ? <>
+ <p role="status" className="whitespace-nowrap text-2xl font-black leading-8 tracking-tight text-electric min-[360px]:text-[1.75rem] sm:text-4xl sm:leading-[3rem]"><Reels text={`약 ${formatManwonKorean(live)}`} /></p>
+ <p className="text-[13px] leading-[1.125rem] text-muted-blue sm:text-base sm:leading-7">100명 중 <b className="text-navy">{rankOf100(typed) > 1 ? `앞의 ${rankOf100(typed)}명` : "맨 앞 1명"}</b>에 들려면</p>
+ </> : <p className="text-sm text-muted-blue">0.1부터 99까지<br className="sm:hidden" /> 넣을 수 있어요.</p>}
+ </div>
+ <div className="rank-hill sm:col-start-2 sm:row-span-2 sm:row-start-1">
+ <HillSlider label="연봉 막대" value={live} text={`상위 ${text}%, 연봉 약 ${formatManwonKorean(live)}`} onChange={(manwon) => setText(String(shareAt(manwon)))}>
+ <PeopleHill side="right" tag="여기" manwon={live} topPercent={valid ? typed : 100} hop={hops} />
+ </HillSlider>
+ </div>
+ <Link href="/fun/salary-rank" className={`mt-2 sm:col-start-1 sm:mb-3 sm:mt-0 ${mineLink}`}>내 연봉은 상위 몇 %인지 계산하기 →</Link>
+ </div>
  ) : (
  <div>
  <div ref={summary} tabIndex={-1} className="scroll-mt-24 rounded-3xl bg-electric p-5 text-white sm:p-7">
- <p className="text-xs font-bold text-white/80">국세청 {year}년 귀속으로 셈한 값</p>
- <p className="mt-2 text-base font-bold">{`상위 ${shown}%에 드는 연봉은`}</p>
- <p className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">{`약 ${formatManwonKorean(annual)}`}</p>
- <p className="mt-2 text-sm leading-6">{`총급여로는 약 ${formatManwonKorean(grossAtTop(shown))}입니다(비과세 식대 ${NON_TAXABLE_MEAL_MANWON}만원을 뺀 금액). 근로자 ${peopleKorean(filers)} 가운데 ${peopleKorean(Math.round((filers * shown) / 100_000) * 1_000)}쯤이 이보다 많이 받습니다.`}</p>
+ <p className="text-sm font-bold">{`상위 ${shown}%에 드는 연봉은`}</p>
+ <p key={shown} className={`text-4xl font-black leading-tight tracking-tight sm:text-5xl ${FLIP}`}>{`약 ${formatManwonKorean(annual)}`}</p>
+ <div className="rank-crowd mt-2">
+ <Stand key={`${shown} `} rank={rankOf100(shown)} top className="rank-stand" />
+ <p className="text-[13px] leading-5 sm:text-sm sm:leading-6">{`총급여로는 약 ${formatManwonKorean(grossAtTop(shown))}, 근로자 ${peopleKorean(Math.round((filers * shown) / 100_000) * 1_000)}쯤이 이보다 많이 받습니다.`}</p>
+ </div>
  </div>
 
  {/* 결과 인접 광고 */}
@@ -111,15 +145,9 @@ export default function RankClient() {
  title={`상위 ${shown}% 연봉은 약 ${formatManwonKorean(annual)} · 머니샐러리`}
  description={`국세청 ${year}년 귀속 근로소득 통계로 셈한 값입니다.`}
  />
+ <Link href="/fun/salary-rank" className={`mt-4 ${mineLink}`}>내 연봉은 상위 몇 %인지 계산하기 →</Link>
  </div>
  )}
-
- <Link
- href="/fun/salary-rank"
- className="flex min-h-12 items-center justify-center rounded-2xl bg-electric px-4 text-center font-bold text-white hover:opacity-90"
- >
- 내 연봉은 상위 몇 %인지 계산하기 →
- </Link>
  </div>
  </div>
  </main>

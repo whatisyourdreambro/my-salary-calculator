@@ -24,9 +24,9 @@ describe("환율 영향 계산기 (misc-01, 2026-12-25)", () => {
   it("원화가 아닌 통화의 더하기 단추를 '만원'이라고 읽지 않는다", () => {
     const base = { label: "자산", value: "0", onValueChange() {}, quickAmounts: [100_000_000] };
     const currencies = [{ id: "USD", name: "미국 달러", flag: "", symbol: "$" }];
-    expect(renderToStaticMarkup(createElement(CurrencyInput, base))).toContain('aria-label="자산 10,000만원 추가"');
+    expect(renderToStaticMarkup(createElement(CurrencyInput, base))).toContain('aria-label="자산 1억원 추가"');
     expect(renderToStaticMarkup(createElement(CurrencyInput, { ...base, currencies, selectedCurrency: "USD", onCurrencyChange() {} })))
-      .toContain('aria-label="자산 10,000만 USD 추가"');
+      .toContain('aria-label="자산 1억 USD 추가"');
   });
 
   it("입력 칸에 이름이 있고, 홈 h1 아래라 제목은 h2 이다", () => {

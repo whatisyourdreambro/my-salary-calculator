@@ -1,0 +1,10 @@
+/* lotto: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.lotto-fbc02d { @apply bg-[#fbc02d] text-[#241a00]; }
+.lotto-1a66d6 { @apply bg-[#1a66d6] text-[#ffffff]; }
+.lotto-d32f2f { @apply bg-[#d32f2f] text-[#ffffff]; }
+.lotto-5b6472 { @apply bg-[#5b6472] text-[#ffffff]; }
+.lotto-2e7d32 { @apply bg-[#2e7d32] text-[#ffffff]; }
+.lotto-shadow-black-20 { @apply shadow-black/20; }
+.lotto-background-80 { @apply bg-background/80; }
+.lotto-text-muted-foreground { @apply text-muted-foreground/50; }
+.lotto-grid-cols-6 { @apply grid-cols-6; }

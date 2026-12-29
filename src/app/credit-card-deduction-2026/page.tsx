@@ -21,10 +21,10 @@ import { HomeTopAd, InArticleAd, CalcResultAd, GuideMidAd, MultiplexAd } from "@
 import { OfferSlot } from "@/components/affiliate/AffiliateSlot";
 import CoupangBanner from "@/components/CoupangBanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import YearEndTaxCluster from "@/components/YearEndTaxCluster";
+import YearEndTaxClusterView from "@/components/YearEndTaxClusterView";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import ShareButtons from "@/components/ShareButtons";
-import CreditCardDeductionClient from "./Client";
+import CardCalculator from "./Client";
 
 export const metadata: Metadata = buildPageMetadata({
   // SEASON-06 (2026-09-26): 종전 '신용카드 소득공제 계산기 2026 — 공제한도·예상 절세액 즉시 계산'
@@ -100,6 +100,28 @@ const HOWTO_STEPS = [
   },
 ];
 
+/** 계산기 — 숫자가 들지 않는 글은 서버에 두고 넘겨, 첫 스크립트에 싣지 않는다 */
+function CreditCardDeductionClient() {
+  return (
+    <CardCalculator
+      notes={{
+        saving: "예상 절세액은 카드공제 전후 산출세액의 차이 × 1.1(지방소득세 포함)입니다. 산출세액은 총급여에서 근로소득공제와 본인 인적공제(150만원)만 뺀 간이 과세표준에 소득세율을 적용한 추정치입니다. 공제로 과세표준이 아래 구간까지 내려가면 그 부분은 낮은 세율로 계산합니다. 실제 개인별 공제 항목에 따라 달라질 수 있고, 근로소득세액공제로 이미 줄어든 세금은 반영하지 않아 총급여가 낮을수록 실제 절세액은 더 적습니다.",
+        threshold: "문턱까지는 포인트·할인 혜택이 좋은 카드를 쓰는 것이 유리합니다.",
+        culture: "총급여 7,000만원 초과 시 문화비는 별도 공제 대상이 아니니, 실제 결제한 수단(신용카드 또는 체크카드) 사용액에 합산해 입력하세요.",
+        cultureHint: "총급여 7,000만원 이하만. 헬스장·수영장 시설이용료 포함(PT 등 강습 결합 결제는 50%만 산입)",
+      }}
+      footnote={
+        <p className="mt-4 text-xs leading-relaxed text-faint-blue">
+          ※ 조세특례제한법 제126조의2에 따른 2026년 귀속(2027년 초 연말정산)
+          기준 간이 계산입니다. 세금·공과금, 통신요금, 신차 구입비, 해외
+          사용분 등 공제 제외 항목은 빼고 입력해야 정확합니다. 실제 공제액은
+          국세청 홈택스에서 확인하세요.
+        </p>
+      }
+    />
+  );
+}
+
 export default function CreditCardDeduction2026Page() {
   return (
     <main className="w-full min-h-screen bg-canvas dark:bg-canvas-950 pb-20">
@@ -134,7 +156,7 @@ export default function CreditCardDeduction2026Page() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <header className="mb-8">
+        <header data-ms-enter="each" className="mb-8">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-10 text-electric font-bold text-xs uppercase tracking-wider mb-3">
             연말정산
           </span>
@@ -163,7 +185,7 @@ export default function CreditCardDeduction2026Page() {
         </div>
 
         {/* 연말정산 클러스터 칩 — 메쉬 비대칭 해소 (2026-08-23). 광고 아래 배치 준수 */}
-        <YearEndTaxCluster />
+        <YearEndTaxClusterView current="/credit-card-deduction-2026" />
 
         {/* 가이드 콘텐츠 — thin page 방어 */}
         <section className="my-10 prose prose-slate dark:prose-invert max-w-none text-[15px] leading-7 text-muted-blue dark:text-canvas-300">

@@ -13,17 +13,22 @@ interface TableHeroProps {
   * 월급 표 2쪽은 2026-10-19 에 표 래퍼를 -mt-8 로 바꿔 겹침을 따로 풀었으므로 이 속성을 켜지 않는다.
   */
  tableOverlap?: boolean;
+ /**
+  * 설명 자리에 줄 찾기 막대(TableFinder)를 넣은 쪽(연봉·월급 표 4쪽, 2026-12-27). 배지는 640px 부터만 보이고 제목 둘레 여백을 줄여,
+  * 총높이는 모든 폭에서 종전(배지 + 제목 + 설명 글)을 넘지 않는다 — 표 중간·끝 광고가 내려가지 않는다.
+  */
+ finder?: boolean;
 }
 
 // 상단 여백은 table/2026 layout 의 탭 바가 헤더 높이를 확보하므로 작게 유지
-export default function TableHero({ badgeText, title, description, tableOverlap = false }: TableHeroProps) {
+export default function TableHero({ badgeText, title, description, tableOverlap = false, finder = false }: TableHeroProps) {
  const sectionPad = tableOverlap ? "pt-4 pb-20 sm:pt-8 sm:pb-20" : "py-10 sm:py-14";
- const blockGap = tableOverlap ? "mb-2 sm:mb-4" : "mb-4";
+ const blockGap = finder ? "mb-2 sm:mb-1" : tableOverlap ? "mb-2 sm:mb-4" : "mb-4";
  return (
  <section className={`border-b border-border bg-card ${sectionPad}`}>
  <div className="ms-page max-w-5xl">
  {/* 배지 */}
- <div className={`ms-eyebrow ${blockGap} inline-flex items-center gap-2`}>
+ <div className={`ms-eyebrow ${blockGap} ${finder ? "hidden sm:inline-flex" : "inline-flex"} items-center gap-2`}>
  <TrendingUp className="ms-icon-rise h-4 w-4" aria-hidden="true" />
  <span>{badgeText}</span>
  </div>

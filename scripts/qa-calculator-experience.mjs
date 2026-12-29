@@ -847,7 +847,8 @@ async function auditCivilRules(browser) {
       await expectContribution(0);
       assert.equal(await result.locator('[data-civ-result-row]').filter({ has: page.getByText('공제 합계', { exact: true }) }).locator('dd').innerText(), '−0원');
       const pay = await result.locator('[data-civ-result-row]').filter({ has: page.getByText('봉급', { exact: true }) }).locator('dd').innerText();
-      assert.equal(await result.locator('div.h-12').innerText(), pay, 'Enlisted net pay equals the tax-free base pay');
+      // 큰 금액은 자리마다 드럼이 도는 글(Reels)이라 읽는 글(.sr-only)로 본다
+      assert.equal(await result.locator('#civ-net .sr-only').textContent(), pay, 'Enlisted net pay equals the tax-free base pay');
       assert.equal(await family.count(), 0, 'Civil family allowance is not applied to enlisted pay');
       await assertGeometry('enlisted');
       await page.locator('#civ-kind-general').click();
@@ -1069,8 +1070,10 @@ async function auditContrastCases(browser) {
         if (route.startsWith('/job/')) {
           const panel = page.getByRole('heading', { level: 2, name: '세후 실수령액 바로 계산', exact: true }).locator('xpath=ancestor::section[1]');
           const links = panel.locator('a');
-          assert.equal(await links.count(), 3, 'Expected three calculator links');
-          for (let index = 0; index < 3; index++) {
+          // 2026-12-28: the three buttons became one slider (PaySlide) and one link to the deductions of the chosen amount.
+          const count = await links.count();
+          assert.equal(count, 1, 'Expected the one link beside the pay slider');
+          for (let index = 0; index < count; index++) {
             const link = links.nth(index);
             for (const state of ['hover', 'focus']) {
               await page.mouse.move(0, 0);

@@ -1,0 +1,24 @@
+/* fun/spending-test: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.spend-orange-500 { @apply from-orange-500 to-pink-500; }
+.spend-orange-500-10 { @apply bg-orange-500/10; }
+.spend-orange-500-30 { @apply border-orange-500/30; }
+.spend-orange-400 { @apply text-orange-400; }
+.spend-emerald-500 { @apply from-emerald-500 to-teal-500; }
+.spend-emerald-500-10 { @apply bg-emerald-500/10; }
+.spend-emerald-500-30 { @apply border-emerald-500/30; }
+.spend-emerald-400 { @apply text-emerald-400; }
+.spend-sky-500 { @apply from-sky-500 to-indigo-500; }
+.spend-sky-500-10 { @apply bg-sky-500/10; }
+.spend-sky-500-30 { @apply border-sky-500/30; }
+.spend-sky-400 { @apply text-sky-400; }
+.spend-violet-500 { @apply from-violet-500 to-pink-500; }
+.spend-violet-500-10 { @apply bg-violet-500/10; }
+.spend-violet-500-30 { @apply border-violet-500/30; }
+.spend-violet-400 { @apply text-violet-400; }
+.spend-0d1117 { @apply bg-[#0D1117]; }
+.spend-bg-gradient-to-b { @apply bg-gradient-to-b from-violet-900/20 to-transparent; }
+.spend-violet-500-10-2 { @apply bg-violet-500/10 border-violet-500/30 text-violet-400; }
+.spend-violet-300 { @apply text-violet-300; }
+.spend-gray-300 { @apply text-gray-300; }
+.spend-white-15 { @apply hover:bg-white/15 text-gray-200; }
+.spend-violet-500-10-3 { @apply bg-violet-500/10 border-violet-500/30 hover:bg-violet-500/20 text-violet-300; }

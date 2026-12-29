@@ -11,13 +11,13 @@ import { normalizeNumberDraft } from "@/lib/numberInput";
 const read = (rel: string) => readFileSync(resolve(process.cwd(), "src/app/tools", rel), "utf8");
 
 /** 소스의 <NumberInput ... /> 블록 */
-function numberInputs(src: string): string[] {
+function numberInputs(src: string, tag = "<NumberInput"): string[] {
   const blocks: string[] = [];
-  let at = src.indexOf("<NumberInput");
+  let at = src.indexOf(tag);
   while (at !== -1) {
     const end = src.indexOf("/>", at);
     blocks.push(src.slice(at, end + 2));
-    at = src.indexOf("<NumberInput", end);
+    at = src.indexOf(tag, end);
   }
   return blocks;
 }
@@ -33,10 +33,14 @@ const F01: Record<string, number> = {
 };
 
 describe("도구 계산기 금액 칸 — 음수 입력 차단 (F01)", () => {
-  it.each(Object.entries(F01))("%s: 모든 NumberInput 이 allowNegative={false}", (rel, count) => {
-    const blocks = numberInputs(read(rel));
-    expect(blocks).toHaveLength(count);
-    for (const block of blocks) expect(block, block.slice(0, 80)).toContain("allowNegative={false}");
+  // 2026-12-27: 금액 칸은 모두 공용 WonField 를 거친다 — 음수 차단은 그 안에서 한 번만 정한다
+  it.each(Object.entries(F01))("%s: 금액 칸 %i개가 모두 공용 칸이고, 따로 만든 NumberInput 이 없다", (rel, count) => {
+    expect(numberInputs(read(rel), "<WonField")).toHaveLength(count);
+    expect(numberInputs(read(rel))).toHaveLength(0);
+  });
+  it("공용 칸은 음수를 받지 않는다", () => {
+    const [field] = numberInputs(readFileSync(resolve(process.cwd(), "src/components/calc/WonField.tsx"), "utf8"));
+    expect(field).toContain("allowNegative={false}");
   });
 
   it("allowNegative=false 면 앞의 '-' 는 받지 않는다(라이브러리 계약)", () => {

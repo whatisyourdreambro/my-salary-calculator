@@ -14,6 +14,8 @@ import {
   formatSalaryKorean,
 } from "@/lib/companyContentBuilder";
 import { josa } from "@/lib/josa";
+import { Medal, vars } from "@/components/motion/RowBar";
+import "../app/salary-db/looks.css";
 
 const TOP_VISIBLE = 15;
 
@@ -49,12 +51,13 @@ export default function CompanyIndustryRank({
         초봉을 한눈에 비교해 보세요. (글로벌 기업은 국내 순위 비교에서 제외)
       </p>
 
-      <ol className="space-y-2">
+      {/* 줄 뒤의 막대는 업종 1위가 가득이다. 줄마다 보일 때 한 번 뻗고, 1~3위는 메달이 튀어나온다 */}
+      <ol data-ms-still="" className="space-y-2">
         {visible.map((row, index) => {
           const isCurrent = row.company.id === company.id;
           const showGap = currentOutside && index === visible.length - 1;
           return (
-            <li key={row.company.id}>
+            <li key={row.company.id} data-ms-scene="">
               {showGap && (
                 <p className="text-center text-faint-blue text-sm py-1" aria-hidden>
                   ⋯
@@ -62,18 +65,15 @@ export default function CompanyIndustryRank({
               )}
               <Link
                 href={`/salary-db/${row.company.id}`}
-                className={`flex items-center gap-3 rounded-xl border p-3.5 transition-colors ${
+                className={`relative isolate flex items-center gap-3 overflow-hidden rounded-xl border p-3.5 transition-colors ${
                   isCurrent
                     ? "border-electric bg-electric-5 dark:bg-electric-10"
                     : "border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900 hover:border-electric"
                 }`}
               >
-                <span
-                  className={`flex-shrink-0 w-7 text-center font-black tabular-nums ${
-                    row.rank <= 3 ? "text-electric" : "text-faint-blue"
-                  }`}
-                >
-                  {row.rank}
+                <span className={`ms-row-bar${isCurrent ? "" : " ms-quiet"}`} style={{ ...vars(row.entryTotal / rows[0].entryTotal), width: "calc(var(--v) * 100%)" }}><i data-ms-run="" /></span>
+                <span className="firm-my-0-5 flex-shrink-0 w-7 text-center font-black tabular-nums text-faint-blue">
+                  <Medal rank={row.rank} />
                 </span>
                 <span
                   className={`flex-1 font-bold ${

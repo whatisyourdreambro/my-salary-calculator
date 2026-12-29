@@ -29,7 +29,8 @@ describe("두산에너빌리티", () => {
 
   it("숫자 칸은 음수를 받지 않고, label 밖의 직접 입력 칸은 이름이 있다", () => {
     const inputs = tags(doosan.client, "NumberInput");
-    expect(inputs).toHaveLength(3);
+    expect(inputs).toHaveLength(1); // 연봉·기본급 칸은 공용 AmountField(음수 막기는 calcParts.test.ts)
+    expect(tags(doosan.client, "AmountField")).toHaveLength(2);
     for (const t of inputs) expect(t).toContain("allowNegative={false}");
     expect(inputs.filter((t) => t.includes("aria-label="))).toHaveLength(1);
   });
@@ -46,7 +47,7 @@ describe.each([["셀트리온", celltrion.client], ["두산에너빌리티", doo
   it("고른 버튼·펼친 상태를 화면 읽기 프로그램에 알린다", () => {
     expect(src).toContain("aria-pressed={scenarioId === s.id && !customMode}");
     expect(src).toContain("aria-pressed={customMode}");
-    expect(src).toContain("aria-expanded={showAdvanced}");
+    expect(src).toContain("<TaxAssumptions open={showAdvanced}");
   });
   it("4대보험이 들어간 비율을 실효세율이라 부르지 않는다", () => {
     expect(src).not.toContain("(실효세율 <strong>");

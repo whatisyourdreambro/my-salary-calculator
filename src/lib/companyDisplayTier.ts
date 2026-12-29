@@ -14,7 +14,7 @@
 // ⚠️ 이 라벨들은 광고 위에 놓인다. 보정 라벨은 원래 라벨과 같은 음절 수이거나 더 짧아야 하고(한글 음절 폭은 모두 같다),
 //    원래 tier 가 맞지 않는 보정은 적용하지 않는다(DISPLAY_TIER_BASE).
 // ⚠️ /salary-db 허브의 필터는 tier 로 거르므로 그 화면의 배지에는 쓰지 않는다(라벨과 필터가 어긋난다).
-// 클라이언트(CompanyDetailClient)도 import 한다 — 데이터 import 없는 작은 순수 모듈로 유지할 것.
+// 회사 쪽은 서버(src/app/salary-db/[id]/companyBody.ts)에서 부르고 결과 글자만 넘긴다(2026-12-27). 데이터 import 없는 작은 순수 모듈로 유지할 것.
 import type { CompanyProfile } from "@/types/company";
 
 export type CompanyDisplayTier =

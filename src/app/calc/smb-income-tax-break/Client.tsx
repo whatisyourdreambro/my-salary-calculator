@@ -11,6 +11,9 @@ import {
   type SmbBreakType,
 } from "@/lib/smbTaxBreak";
 import NumberInput from "@/components/NumberInput";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
+import { SplitBar } from "@/components/motion/Meter";
 
 function fmt(n: number) { return Math.round(n).toLocaleString("ko-KR"); }
 function formatInput(raw: string): string {
@@ -81,52 +84,18 @@ export default function SmbTaxBreakClient() {
   return (
     <div className="space-y-5 mb-10">
       <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-6">
+          <WonField id="smb-salary" label="연봉 (총급여 — 비과세 제외)" value={salary} onChange={setSalary} max={100_000_000} step={1_000_000} />
+          <WonField id="smb-dependents" label="기본공제 인원 (본인 포함)" value={dependents} onChange={setDependents} unit="명" min={1} max={7} step={1} />
           <div>
-            <label htmlFor="smb-salary" className="text-xs font-bold tracking-tight block mb-2 text-faint-blue">
-              연봉 (총급여 — 비과세 제외)
-            </label>
-            <div className="relative">
-              <NumberInput
-                id="smb-salary"
-                type="text"
-                inputMode="numeric"
-                value={salary}
-                placeholder="30,000,000"
-                onChange={(e) => setSalary(formatInput(e.target.value))}
-                className="w-full rounded-xl px-4 py-4 text-lg font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50 pr-9"
-                aria-label="연봉 (총급여, 비과세 제외)"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">원</span>
-            </div>
-          </div>
-          <div>
-            <label htmlFor="smb-dependents" className="text-xs font-bold tracking-tight block mb-2 text-faint-blue">
-              기본공제 인원 (본인 포함)
-            </label>
-            <div className="relative">
-              <NumberInput
-                id="smb-dependents"
-                type="text"
-                inputMode="numeric"
-                value={dependents}
-                placeholder="1"
-                onChange={(e) => setDependents(formatInput(e.target.value))}
-                className="w-full rounded-xl px-4 py-4 text-lg font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50 pr-9"
-                aria-label="기본공제 인원 (본인 포함)"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">명</span>
-            </div>
-          </div>
-          <div>
-            <label htmlFor="smb-type" className="text-xs font-bold tracking-tight block mb-2 text-faint-blue">
+            <label htmlFor="smb-type" className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue">
               감면 대상 유형
             </label>
             <select
               id="smb-type"
               value={breakType}
               onChange={(e) => setBreakType(e.target.value as SmbBreakType)}
-              className="w-full rounded-xl px-4 py-4 text-base font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50"
+              className="w-full rounded-xl px-4 py-3.5 text-base font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50"
               aria-label="감면 대상 유형"
             >
               <option value="youth">청년 (만 15~34세) — 90% · 5년</option>
@@ -196,24 +165,15 @@ export default function SmbTaxBreakClient() {
       </div>
 
       <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 40px #0145F225" }}>
-        <div className="px-8 py-8 text-center" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
-          <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: "rgba(255,255,255,0.65)" }}>
-            연간 세금 절감액 (소득세 + 지방소득세)
-          </p>
-          <div className="text-5xl sm:text-6xl font-black tracking-tight text-white" style={{ letterSpacing: "-0.04em" }}>
-            {fmt(r.savedAnnualTotal)}원
-          </div>
-          <p className="text-sm font-bold mt-1" style={{ color: "rgba(255,255,255,0.7)" }}>
-            감면율 {Math.round(r.rate * 100)}% · 감면기간 {r.years}년
-            {r.reductionCapped ? " · 한도 200만원 적용" : ""}
-          </p>
-        </div>
-        <div className="bg-white dark:bg-canvas-900 px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <AnswerHead dense id="smb-saved" label="연간 세금 절감액 (소득세 + 지방소득세)" live="한 해 절감" text={`${fmt(r.savedAnnualTotal)}원`} sub={`감면율 ${Math.round(r.rate * 100)}% · 감면기간 ${r.years}년${r.reductionCapped ? " · 한도 200만원 적용" : ""}`} />
+        {/* 감면이 없었다면 냈을 세금 가운데 줄어드는 몫 */}
+        <div className="bg-white px-6 pt-4 dark:bg-canvas-900"><SplitBar pour className="h-3" parts={[{ label: "감면되는 세금", value: Math.max(0, r.finalTaxWithout - r.finalTaxWith), color: "var(--pay-net)" }, { label: "그래도 내는 세금", value: r.finalTaxWith, color: "var(--pay-tax)" }]} /></div>
+        <div className="bg-white dark:bg-canvas-900 px-6 py-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
           {rows.map((row) => (
             <div key={row.label} className="flex items-baseline justify-between gap-3 border-b border-canvas-100 dark:border-canvas-800 pb-2">
               <div>
                 <div className="font-bold text-navy dark:text-canvas-50">{row.label}</div>
-                <div className="text-[11px] text-faint-blue">{row.sub}</div>
+                <div className="text-xs leading-4 text-muted-blue">{row.sub}</div>
               </div>
               <div className="font-black tabular-nums text-electric shrink-0">{row.value}</div>
             </div>

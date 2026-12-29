@@ -25,7 +25,7 @@ export default function UpdatedBadge({ date, prefix, className }: UpdatedBadgePr
     <span
       className={
         className ??
-        "inline-flex items-center gap-1 rounded-full bg-gray-100 dark:bg-gray-800 px-2.5 py-1 text-[11px] font-semibold text-gray-500 dark:text-gray-400"
+        "inline-flex items-center gap-1 rounded-full bg-gray-100 dark:bg-gray-800 px-2.5 py-1 text-[11px] font-semibold text-gray-600 dark:text-gray-400"
       }
     >
       <span aria-hidden="true">↻</span>

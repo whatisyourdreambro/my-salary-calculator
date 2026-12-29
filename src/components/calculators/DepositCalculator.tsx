@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { PiggyBank, TrendingUp } from "lucide-react";
+import { useMemo, useState, type CSSProperties } from "react";
+import { PiggyBank } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
 
 type SavingsType = "deposit" | "savings"; // 예금(Lump sum) vs 적금(Monthly)
 type TaxType = "normal" | "preferential" | "none"; // 일반(15.4), 우대(9.5), 비과세(0)
@@ -56,13 +57,8 @@ export default function DepositCalculator() {
  } };
  }, [type, amount, rate, term, taxType, validInputs]);
 
- const formatMoney = (val: number) => {
- return new Intl.NumberFormat("ko-KR", {
- style: "currency",
- currency: "KRW",
- maximumFractionDigits: 0,
- }).format(val);
- };
+ const formatMoney = (val: number) => `₩${Math.round(val).toLocaleString("ko-KR")}`;
+ const rolling = (value?: number, prefix?: string) => value === undefined ? "-" : <AnimatedNumber value={value} format={formatMoney} prefix={prefix} />;
 
  return (
  <div className="w-full max-w-4xl mx-auto space-y-8">
@@ -90,6 +86,7 @@ export default function DepositCalculator() {
  <div className="relative">
  <NumberInput
  id="deposit-amount"
+ manwonTo={type === "savings" ? 10_000_000 : 5_000_000_000}
  aria-invalid={!Number.isFinite(amount) || amount < 0}
  aria-describedby={!validInputs || calculationFailed ? "deposit-input-error" : undefined}
  type="number"
@@ -157,29 +154,30 @@ export default function DepositCalculator() {
  className="ms-panel flex flex-col justify-center"
  data-calculation-result="deposit"
  >
- <div className="text-center mb-8">
- <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary text-link mb-4">
- <TrendingUp className="w-8 h-8" />
- </div>
+ <div className="text-center">
  <h3 className="text-muted-foreground font-medium">만기 수령액 (세후)</h3>
  <div className="text-3xl sm:text-4xl font-black text-foreground mt-2 tracking-tight tabular-nums break-words">
- {results ? formatMoney(results.total) : "-"}
+ {rolling(results?.total)}
  </div>
  </div>
+ {/* 세전 만기 금액 가운데 원금 · 받는 이자 · 세금(맨 아래 겹). 겹쳐 그린다(SplitBar 를 쓰면 이 쪽 스크립트가 한도를 넘는다) */}
+ <span aria-hidden="true" className="ms-meter mb-2.5 mt-3 h-2.5" style={{ background: "var(--pay-tax)" }}>
+ {results && (["total", "principal"] as const).map((key) => (
+ <span key={key} className="ms-fill absolute inset-0" style={{ background: `var(--pay-${key === "total" ? "pension" : "net"})`, "--v": results[key] / (results.principal + results.interest || 1) } as CSSProperties} />
+ ))}
+ </span>
 
  <div className="space-y-4">
- <div className="flex justify-between items-center gap-2 p-3 bg-secondary/50 rounded-xl border border-border min-w-0">
- <span className="text-muted-foreground">원금 합계</span>
- <span className="font-bold text-foreground tabular-nums break-words">{results ? formatMoney(results.principal) : "-"}</span>
+ {([
+ ["원금 합계", "net", results?.principal, "", "text-foreground"],
+ ["세전 이자", "pension", results?.interest, "+", "text-foreground"],
+ [`이자 과세 (${TAX_PERCENT[taxType]}%)`, "tax", results?.taxAmount, "-", "text-link"],
+ ] as const).map(([label, color, value, sign, ink]) => (
+ <div key={color} className="flex justify-between items-center gap-2 p-3 bg-secondary/50 rounded-xl border border-border min-w-0">
+ <span className="flex items-center gap-2 text-muted-foreground"><i aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full max-[359px]:hidden" style={{ background: `var(--pay-${color})` }} />{label}</span>
+ <span className={`font-bold tabular-nums break-words ${ink}`}>{rolling(value, sign)}</span>
  </div>
- <div className="flex justify-between items-center gap-2 p-3 bg-secondary/50 rounded-xl border border-border min-w-0">
- <span className="text-muted-foreground">세전 이자</span>
- <span className="font-bold text-foreground tabular-nums break-words">{results ? `+${formatMoney(results.interest)}` : "-"}</span>
- </div>
- <div className="flex justify-between items-center gap-2 p-3 bg-secondary/50 rounded-xl border border-border min-w-0">
- <span className="text-muted-foreground">이자 과세 ({TAX_PERCENT[taxType]}%)</span>
- <span className="font-bold text-link tabular-nums break-words">{results ? `-${formatMoney(results.taxAmount)}` : "-"}</span>
- </div>
+ ))}
  </div>
  </section>
  </div>

@@ -10,7 +10,7 @@ import type { StoredFinancialData } from "@/app/types";
 import { calculateRank } from "@/lib/salaryData";
 import { isStoredReportData } from "@/lib/reportStoredData";
 import Link from "@/components/AppLink";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import { Info, BarChart2, TrendingUp } from "lucide-react";
 
 // 리포트 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
@@ -161,7 +161,7 @@ const Report = () => {
  월 실수령액
  </p>
  <p className="text-2xl font-bold text-primary">
- <CountUp end={salary.monthlyNet} separator="," />원
+ <AnimatedNumber value={salary.monthlyNet} />원
  </p>
  </div>
  )}
@@ -179,10 +179,7 @@ const Report = () => {
  예상 퇴직금
  </p>
  <p className="text-2xl font-bold">
- <CountUp
- end={severance.estimatedSeverancePay}
- separator=","
- />
+ <AnimatedNumber value={severance.estimatedSeverancePay} />
  원
  </p>
  </div>
@@ -193,7 +190,7 @@ const Report = () => {
  월 상환액
  </p>
  <p className="text-2xl font-bold text-destructive">
- <CountUp end={homeLoan.monthlyPayment} separator="," />원
+ <AnimatedNumber value={homeLoan.monthlyPayment} />원
  </p>
  </div>
  )}

@@ -2,25 +2,45 @@
 
 import { useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
-import dynamic from "next/dynamic";
 import type { SalaryData } from "@/lib/generateData";
 import type { CalculationResult } from "@/lib/calculator";
-
-// 공제 비율 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
-// 시급/주급 테이블이 연봉/월급(130kB)보다 2배 무겁던 비대칭의 원인이었다.
-const DeductionBarChart = dynamic(() => import("@/components/charts/DeductionBarChart"), {
- ssr: false,
- loading: () => <div className="h-full w-full animate-pulse rounded-xl bg-secondary" />,
-});
 import { AdvancedSettings } from "@/app/types";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import Meter, { SplitBar } from "@/components/motion/Meter";
+import Reels from "@/components/motion/Reels";
+import MoneySlider from "@/components/pay/MoneySlider";
+import PayRing from "@/components/pay/PayRing";
 import SalaryTable from "@/components/SalaryTable";
 import TableInteraction from "@/components/TableInteraction";
+import { payColor, payGroups, type PayKey } from "@/lib/payParts";
 import { clampTablePage, normalizeTableSearch, safeTablePageCount } from "@/lib/tableQueryState";
-import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 
 import { Calculator, CheckCircle2, TrendingDown } from "lucide-react";
+import "./pay/looks.css";
+
+const range = (min: number, max: number, step: number) => Array.from({ length: Math.round((max - min) / step) + 1 }, (_, i) => min + i * step);
+const FAMILY = range(1, 10, 1);
+const NON_TAXABLE = range(0, 1_000_000, 100_000);
+
+/** 이름과 값 한 줄 + 막대. 값은 손가락 밑이 아니라 막대 위에 있어 미는 동안에도 보인다 */
+function SlideRow({ label, amounts, value, unit, spoken, onChange }: {
+ label: React.ReactNode; amounts: number[]; value: number; unit: string; spoken: string; onChange: (value: number) => void;
+}) {
+ return (
+ <div>
+ <div className="flex h-8 items-baseline justify-between">
+ {label}
+ <span className="text-2xl font-black text-foreground tabular-nums">
+ {value.toLocaleString("ko-KR")}
+ <span className="text-base text-muted-foreground font-semibold ml-1">{unit}</span>
+ </span>
+ </div>
+ <MoneySlider scale={{ amounts, ticks: [] }} index={Math.max(0, amounts.indexOf(value))} label={`${spoken} 막대`} valueText={`${spoken} ${value.toLocaleString("ko-KR")}${unit}`} onIndex={(index) => onChange(amounts[index])} />
+ </div>
+ );
+}
 
 interface InteractiveTableProps {
  allData: SalaryData[];
@@ -101,19 +121,19 @@ export default function InteractiveTable({
  [salary, nonTaxableAmount, dependents, isSmeYouth]); // eslint-disable-line
 
  const totalDeductions = result.totalDeduction;
+ const payAmounts = useMemo(() => range(pageConfig.salaryMin, pageConfig.salaryMax, pageConfig.salaryStep), [pageConfig.salaryMin, pageConfig.salaryMax, pageConfig.salaryStep]);
 
- // 색은 아래 "상세 공제 내역"의 같은 항목 점 색과 맞춘다.
- const chartData = useMemo(() => {
- // 월급이 모두 비과세면 공제가 0원이다(주급 10만원·비과세 월 50만원 등) — 0 으로 나눠 'NaN%' 가 보이지 않게 한다
- const share = (amount: number) => totalDeductions > 0 ? parseFloat(((amount / totalDeductions) * 100).toFixed(1)) : 0;
- return [
- { name: "국민연금", value: share(result.pension), color: "#0145F2" },
- // health 는 건강보험만이라 장기요양분이 빠져 막대 합이 96.5% 였다.
- { name: "건강보험+장기요양", value: share(result.health + result.longTermCare), color: "#3D7FF5" },
- { name: "고용보험", value: share(result.employment), color: "#A8BCCD" },
- { name: "소득세", value: share(result.incomeTax + result.localTax), color: "#3D5E78" },
+ // 항목이 공제 합계에서 차지하는 몫. 월급이 모두 비과세면 공제가 0원이다(주급 10만원·비과세 월 50만원 등) — 0 으로 나눠 'NaN%' 가 보이지 않게 한다
+ const share = (amount: number) => totalDeductions > 0 ? amount / totalDeductions : 0;
+ const deductions: { label: string; val: number; color: PayKey }[] = [
+ { label: "국민연금", val: result.pension, color: "pension" },
+ { label: "건강보험", val: result.health, color: "health" },
+ { label: "장기요양", val: result.longTermCare, color: "health" },
+ { label: "고용보험", val: result.employment, color: "work" },
+ { label: "소득세", val: result.incomeTax, color: "tax" },
+ { label: "지방소득세", val: result.localTax, color: "tax" },
  ];
- }, [result, totalDeductions]);
+ const groups = payGroups(result);
 
  // 공제율 = 공제액 ÷ 세전. 종전에는 분모가 실수령액(monthlyNet)이라 같은 카드가
  // 나란히 보여 주는 '세전 (월환산)'·'총 공제액'으로 검산하면 맞지 않았다
@@ -125,7 +145,7 @@ export default function InteractiveTable({
  <div className="w-full mx-auto py-12 sm:py-16 -mt-4">
 
  {/* 시뮬레이션 섹션 */}
- <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 px-0 sm:px-4 lg:px-0">
+ <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 px-0 sm:px-4 pay-px-0">
 
  {/* === 입력 패널 === */}
  <div
@@ -138,82 +158,25 @@ export default function InteractiveTable({
  {pageConfig.title}
  </h2>
 
- <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
- <div className="space-y-8">
+ {/* 휴대폰에서는 답(고리)이 막대 위에 온다 — 종전에는 결과가 막대에서 600px 넘게 아래에 있어 미는 동안 보이지 않았다 */}
+ <div data-ms-live="" className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-start">
+ <div className="space-y-4 pay-space-y-6">
  {/* 연봉 슬라이더 */}
- <div className="space-y-3">
- <div className="flex justify-between items-baseline">
- <Label id="salary-label" htmlFor="salary" onClick={() => document.getElementById("salary")?.focus()} className="text-sm font-bold text-muted-foreground uppercase tracking-wider">
- {pageConfig.salaryLabel}
- </Label>
- <span className="text-2xl font-black text-foreground tabular-nums">
- {salary.toLocaleString('ko-KR')}
- <span className="text-base text-muted-foreground font-semibold ml-1">원</span>
- </span>
- </div>
- <Slider
- id="salary"
- aria-labelledby="salary-label"
- aria-valuetext={`${salary.toLocaleString("ko-KR")}원`}
- min={pageConfig.salaryMin}
- max={pageConfig.salaryMax}
- step={pageConfig.salaryStep}
- value={[salary]}
- onValueChange={(v) => setSalary(v[0])}
- className="py-2 cursor-pointer"
- />
- </div>
+ <SlideRow amounts={payAmounts} value={salary} unit="원" spoken={pageConfig.salaryLabel} onChange={setSalary}
+ label={<span className="text-sm font-bold text-muted-foreground uppercase tracking-wider">{pageConfig.salaryLabel}</span>} />
 
  {/* 부양가족 슬라이더 */}
- <div className="space-y-3">
- <div className="flex justify-between items-baseline">
- <Label id="dependents-label" htmlFor="dependents" onClick={() => document.getElementById("dependents")?.focus()} className="whitespace-nowrap text-sm font-bold text-muted-foreground uppercase tracking-wider">
+ <SlideRow amounts={FAMILY} value={dependents} unit="명" spoken="본인 포함 부양가족" onChange={setDependents}
+ label={<span className="whitespace-nowrap text-sm font-bold text-muted-foreground uppercase tracking-wider">
  부양가족 (본인 포함)
- </Label>
- <span className="text-2xl font-black text-foreground tabular-nums">
- {dependents}
- <span className="text-base text-muted-foreground font-semibold ml-1">명</span>
- </span>
- </div>
- <Slider
- id="dependents"
- aria-labelledby="dependents-label"
- aria-valuetext={`본인 포함 ${dependents}명`}
- min={1}
- max={10}
- step={1}
- value={[dependents]}
- onValueChange={(v) => setDependents(v[0])}
- className="py-2 cursor-pointer"
- />
- </div>
+ </span>} />
 
  {/* 비과세 슬라이더 */}
- <div className="space-y-3">
- <div className="flex justify-between items-baseline">
- <Label id="non-taxable-label" htmlFor="non-taxable" onClick={() => document.getElementById("non-taxable")?.focus()} className="text-sm font-bold text-muted-foreground uppercase tracking-wider">
- 비과세 (월)
- </Label>
- <span className="text-2xl font-black text-foreground tabular-nums">
- {nonTaxableAmount.toLocaleString('ko-KR')}
- <span className="text-base text-muted-foreground font-semibold ml-1">원</span>
- </span>
- </div>
- <Slider
- id="non-taxable"
- aria-labelledby="non-taxable-label"
- aria-valuetext={`월 ${nonTaxableAmount.toLocaleString("ko-KR")}원`}
- min={0}
- max={1000000}
- step={100000}
- value={[nonTaxableAmount]}
- onValueChange={(v) => setNonTaxableAmount(v[0])}
- className="py-2 cursor-pointer"
- />
- </div>
+ <SlideRow amounts={NON_TAXABLE} value={nonTaxableAmount} unit="원" spoken="월 비과세" onChange={setNonTaxableAmount}
+ label={<span className="text-sm font-bold text-muted-foreground uppercase tracking-wider">비과세 (월)</span>} />
 
  {/* 중소기업 토글 */}
- <div className="flex items-center justify-between p-5 bg-secondary/50 rounded-[16px] border border-border ">
+ <div className="flex items-center justify-between px-5 py-3 bg-secondary/50 rounded-[16px] border border-border ">
  <Label htmlFor="sme-youth" className="text-sm font-bold text-muted-blue cursor-pointer">
  중소기업 청년 감면 적용
  </Label>
@@ -221,13 +184,27 @@ export default function InteractiveTable({
  </div>
  </div>
 
- {/* 차트 */}
- <div className="bg-secondary/40 rounded-[20px] p-6 border border-border flex flex-col justify-center">
- <h4 className="text-xs font-black text-muted-foreground mb-5 text-center uppercase tracking-widest">
+ {/* 세전 월급이 어디로 가는지 — 막대를 미는 동안 고리와 숫자가 따라온다 */}
+ <div className="order-first md:order-none bg-secondary/40 rounded-[20px] p-4 sm:p-6 border border-border flex flex-col justify-center gap-3">
+ <h4 className="text-xs font-black text-muted-foreground text-center uppercase tracking-widest">
  공제 비율 분석
  </h4>
- <div className="h-56 w-full">
- <DeductionBarChart data={chartData} />
+ <div className="flex items-center justify-center gap-4 md:flex-col lg:gap-5">
+ <PayRing parts={groups} className="w-[7.5rem] min-[360px]:w-36 md:w-44">
+ <span className="text-xs font-medium text-muted-foreground">한 달에 약</span>
+ <span className="flex items-baseline text-foreground">
+ <Reels text={Math.round(result.monthlyNet / 10_000).toLocaleString("ko-KR")} className="text-[1.375rem] font-black tracking-tight pay-min-360px-text-1-625re" />
+ <span className="text-xs font-bold min-[360px]:text-sm">만원</span>
+ </span>
+ </PayRing>
+ <ul className="min-w-0 flex-1 space-y-2 md:flex md:flex-wrap md:justify-center md:gap-x-4 pay-space-y-0">
+ {groups.map((part) => (
+ <li key={part.key} className="flex items-center justify-between gap-2 whitespace-nowrap text-[13px]">
+ <span className="flex items-center gap-1.5 text-muted-foreground"><i aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: part.color }} />{part.label}</span>
+ <b className="tabular-nums text-foreground">{`${Math.round((part.value / Math.max(1, toMonthly(salary))) * 100)}%`}</b>
+ </li>
+ ))}
+ </ul>
  </div>
  </div>
  </div>
@@ -243,20 +220,22 @@ export default function InteractiveTable({
  예상 월 실수령액
  </p>
  <p className="break-words text-3xl font-bold tracking-tight tabular-nums relative z-10 text-white sm:text-4xl">
- {result.monthlyNet.toLocaleString('ko-KR')}
+ <AnimatedNumber value={result.monthlyNet} />
  <span className="text-2xl ml-1 font-semibold text-white">원</span>
  </p>
 
- <div className="mt-6 pt-5 space-y-2.5 text-sm font-medium relative z-10 border-t border-white/20">
+ {/* 종전 구분선 자리의 나눈 막대 — 파란 바탕이라 흰색의 짙기로 나눈다 */}
+ <SplitBar pour className="mt-4 h-2" parts={groups.map((part, i) => ({ ...part, color: `rgb(255 255 255 / ${[1, 0.6, 0.35][i]})` }))} />
+ <div className="mt-5 space-y-2.5 text-sm font-medium relative z-10">
  <div className="flex justify-between items-center">
  <span className="text-white">세전 (월환산)</span>
- <span className="font-bold tabular-nums text-white">{Math.round(toMonthly(salary)).toLocaleString('ko-KR')}원</span>
+ <span className="font-bold tabular-nums text-white"><AnimatedNumber value={toMonthly(salary)} suffix="원" /></span>
  </div>
  <div className="flex justify-between items-center">
  <span className="text-white">총 공제액</span>
  <span className="font-bold tabular-nums text-white">
  <TrendingDown className="inline w-3.5 h-3.5 mr-1" />
- {result.totalDeduction.toLocaleString('ko-KR')}원
+ <AnimatedNumber value={result.totalDeduction} suffix="원" />
  </span>
  </div>
  <div className="flex justify-between items-center">
@@ -275,22 +254,16 @@ export default function InteractiveTable({
  상세 공제 내역
  </h3>
  <div className="space-y-2">
- {[
- { label: "국민연금", val: result.pension, color: "#0145F2" },
- { label: "건강보험", val: result.health, color: "#3D7FF5" },
- { label: "장기요양", val: result.longTermCare, color: "#7AADF5" },
- { label: "고용보험", val: result.employment, color: "#A8BCCD" },
- { label: "소득세", val: result.incomeTax, color: "#3D5E78" },
- { label: "지방소득세", val: result.localTax, color: "#7A9AB5" },
- ].map((item) => (
- <div key={item.label} className="flex justify-between items-center py-2 border-b border-border last:border-0">
+ {deductions.map((item) => (
+ <div key={item.label} className="relative flex h-9 items-center justify-between pb-1">
  <div className="flex items-center gap-2">
- <div className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
  <span className="text-[13px] font-semibold text-muted-foreground">{item.label}</span>
+ <span className="text-xs tabular-nums text-muted-foreground">{`${Math.round(share(item.val) * 100)}%`}</span>
  </div>
  <span className="text-[13px] font-bold text-foreground tabular-nums">
- -{item.val.toLocaleString('ko-KR')}원
+ -<AnimatedNumber value={item.val} />원
  </span>
+ <span className="absolute inset-x-0 bottom-0"><Meter value={share(item.val)} color={payColor(item.color)} className="h-1" /></span>
  </div>
  ))}
  </div>

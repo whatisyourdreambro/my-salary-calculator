@@ -9,7 +9,7 @@ export const CALCULATOR_JOURNEYS: ReadonlyArray<{ topic: string; slugs: readonly
   { topic: "예금의 세후 이자와 만기", slugs: ["savings-tax-rate-compare", "savings-ladder-cashflow", "deposit-break-switch"] },
   { topic: "투자 손실과 인출 비용", slugs: ["systematic-withdrawal-runway", "investment-drawdown-recovery", "portfolio-rebalance-amount", "investment-fee-break-even"] },
   { topic: "월급 인상과 저축 여력", slugs: ["salary-purchasing-power", "savings-rate-after-raise", "salary-raise-timing", "bonus-versus-raise"] },
-  { topic: "월중 수입과 생활비", slugs: ["irregular-income-baseline", "split-payday-budget", "emergency-fund-runway", "unpaid-leave-budget", "emergency-fund-target"] },
+  { topic: "월중 수입과 생활비", slugs: ["irregular-income-baseline", "split-payday-budget", "emergency-fund-runway", "emergency-fund-target"] },
   { topic: "자녀 용돈과 교육비 준비", slugs: ["allowance-growth-plan", "education-savings-gap", "education-cost-cumulative"] },
   { topic: "육아와 가구 소득 전환", slugs: ["childcare-work-return", "single-income-transition-budget", "parental-leave-household-gap"] },
   { topic: "가족 돌봄과 의료 예산", slugs: ["eldercare-family-budget", "family-insurance-premium-share", "family-medical-budget"] },

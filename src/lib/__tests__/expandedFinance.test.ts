@@ -21,7 +21,7 @@ const cases: [string, Record<string, number>, number][] = [
   ["work-from-home-savings", {}, 664000],
   ["bonus-versus-raise", {}, 1800000],
   ["salary-raise-timing", {}, 900000],
-  ["unpaid-leave-budget", {}, 300000],
+  ["unpaid-leave-budget", { day: 20270111 }, 2032258], // 300만원 × 21일 ÷ 31일
   ["career-training-payback", {}, 12],
   ["flex-time-tradeoff", {}, 12500],
   ["bonus-repayment-reserve", {}, 3000000],
@@ -86,7 +86,8 @@ describe("확장 금융 계산기 51종", () => {
     const slugs = new Set(all.map((calc) => calc.slug));
     expect(slugs.size).toBe(all.length);
     for (const calc of expandedFinanceCalculators) {
-      expect(calc.description.length, calc.slug).toBeGreaterThanOrEqual(100);
+      // 이름을 새로 지은 계산기(lead)는 카드 설명이 짧고, 긴 설명은 검색 설명과 마지막 광고 아래 글에 있다
+      expect((calc.seo?.description ?? calc.description).length, calc.slug).toBeGreaterThanOrEqual(100);
       expect(calc.explanation?.split("\n\n").length, calc.slug).toBeGreaterThanOrEqual(2);
       expect(calc.faqs?.length, calc.slug).toBeGreaterThanOrEqual(3);
       expect(calc.formula?.length, calc.slug).toBeGreaterThan(15);

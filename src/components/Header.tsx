@@ -8,20 +8,46 @@
 
 import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, type MouseEvent } from "react";
+import { createPortal, flushSync } from "react-dom";
 import { useModalDialog } from "@/hooks/useModalDialog";
 import { subscribeMediaQuery } from "@/lib/mediaQueryListener";
 import Logo from "./Logo";
-import { CircleCheck, Clock3, LayoutDashboard, Menu, X } from "lucide-react";
-import { navConfig } from "./header/navConfig";
+import { CircleCheck, Clock3, LayoutDashboard, Search } from "lucide-react";
+import { companyCountKo } from "@/config/site";
+import { navConfig, type NavItem } from "./header/navConfig";
 import { navConfigEn } from "./header/navConfigEn";
 import DesktopDropdown from "./header/DesktopDropdown";
 import MobileDropdown from "./header/MobileDropdown";
 import ThemeToggle from "./header/ThemeToggle";
 import LocaleSwitcher from "./header/LocaleSwitcher";
 import HeaderSearch from "./header/HeaderSearch";
-import FavoritesBadge from "./header/FavoritesBadge";
+import FavoritesBadge, { FavoritesCount } from "./header/FavoritesBadge";
+import MenuTile from "./header/MenuTile";
+import { openFrom, openSearch } from "./header/openFrom";
+import { useFavorites } from "./header/useFavorites";
 import { isEdgeRenderedPath } from "@/lib/edgeRenderedPaths";
+
+/** 세 줄 ↔ ✕ — 메뉴가 열리면 줄이 돌아 ✕ 가 된다(늦게 받는 late.css 의 .ms-burger) */
+const Burger = ({ crossed = false }: { crossed?: boolean }) => (
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={crossed ? "ms-burger ms-crossed" : "ms-burger"}>
+ <path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" />
+ </svg>
+);
+
+/** 휴대폰 메뉴 맨 위의 두 단추 — 가장 많이 쓰는 두 가지(그림은 header/categoryLook.ts 의 TOOL_LOOKS) */
+const topTools = (en: boolean) => en
+ ? [
+ { name: "Take-home salary", note: "After tax and insurance", href: "/en" },
+ { name: "Compare job offers", note: "Side by side", href: "/en/tools/offer-compare" },
+ ]
+ : [
+ { name: "연봉 계산기", note: "세후 월급 바로 보기", href: "/" },
+ { name: "회사 연봉 찾기", note: `${companyCountKo} 직급별 연봉`, href: "/salary-db" },
+ ];
+
+const categoryOf = (items: readonly NavItem[], pathname: string) =>
+ items.find((item) => item.type === "dropdown" && item.items.some((link) => link.href === pathname))?.name ?? null;
 
 export default function Header() {
  const pathname = usePathname();
@@ -44,6 +70,7 @@ export default function Header() {
  // /en 트리는 영어 메뉴 — 영어판이 있는 페이지만 링크 (navConfigEn 주석 참고)
  const isEn = pathname === "/en" || pathname.startsWith("/en/");
  const activeNavConfig = isEn ? navConfigEn : navConfig;
+ const categories = activeNavConfig.filter((item) => item.type === "dropdown");
  const dashboardLabel = isEn ? "Dashboard" : "대시보드";
  const mobileMenuAriaLabel = isEn ? "Open menu" : "메뉴 열기";
  const dashboardHref = isEn ? "/en/dashboard" : "/dashboard";
@@ -51,7 +78,37 @@ export default function Header() {
  const [hasOpenedMobileMenu, setHasOpenedMobileMenu] = useState(false);
  const [isScrolled, setIsScrolled] = useState(false);
  const mobileDialog = useRef<HTMLDialogElement>(null);
- useModalDialog(isMobileMenuOpen, mobileDialog);
+ const menuButton = useRef<HTMLButtonElement>(null);
+ /** 휴대폰 메뉴에서 열린 묶음 하나와, 한 번이라도 연 묶음들(그 묶음의 링크만 그린다 — 처음 열 때 링크 110개를 한꺼번에 그리지 않게) */
+ const [openCategory, setOpenCategory] = useState(() => categoryOf(activeNavConfig, pathname));
+ const [drawn, setDrawn] = useState<ReadonlySet<string>>(() => new Set());
+ const { items: saved, ticks } = useFavorites(isEn);
+ const closeMenu = () => setIsMobileMenuOpen(false);
+ useLayoutEffect(() => { if (isMobileMenuOpen) openFrom(mobileDialog.current, menuButton.current); }, [isMobileMenuOpen]);
+ useModalDialog(isMobileMenuOpen, mobileDialog, menuButton);
+
+ // 메뉴를 열 때만 쓰는 것(묶음이 미끄러지기, 옆으로 밀어 닫기, 저장한 쪽, 그림)은 단추에 손이 닿을 때 받는다
+ const [extras, setExtras] = useState<typeof import("./header/menuExtras") | null>(null);
+ const loadExtras = () => { if (typeof window !== "undefined") import("./header/menuExtras").then((module) => setExtras(module), () => {}); };
+ useEffect(() => {
+ if (isMobileMenuOpen && extras && mobileDialog.current) return extras.swipeAway(mobileDialog.current, () => setIsMobileMenuOpen(false));
+ }, [isMobileMenuOpen, extras]);
+
+ /** 묶음은 한 번에 하나만 — 위의 묶음이 닫혀도 누른 제목은 손가락 밑에 그대로 있고, 나머지가 제자리로 미끄러진다.
+ * open 이면 열어 둔 채 줄인 목록만 마저 편다("모두 보기") */
+ const toggleCategory = (name: string, button: HTMLElement, open = false) => {
+ const dialog = mobileDialog.current;
+ const top = button.getBoundingClientRect().top;
+ const change = () => {
+ flushSync(() => {
+ setOpenCategory((now) => (now === name && !open ? null : name));
+ setDrawn((now) => new Set(now).add(name));
+ });
+ if (dialog && button.isConnected) dialog.scrollTop += button.getBoundingClientRect().top - top;
+ };
+ if (extras) extras.flip(button.closest("nav"), change, ":scope > *", "hsl(var(--background))");
+ else change();
+ };
 
  useEffect(() => {
  const wide = window.matchMedia("(min-width: 1280px)");
@@ -72,12 +129,37 @@ export default function Header() {
 
  useEffect(() => {
  setIsMobileMenuOpen(false);
+ setOpenCategory(categoryOf(activeNavConfig, pathname));
+ }, [activeNavConfig, pathname]);
+
+ // 없는 쪽(404)이면 비슷한 쪽을 찾아 주는 조각을 받아 그 자리에 그린다(MissingPageHelp.tsx 머리말)
+ const [missing, setMissing] = useState<{ box: HTMLElement; Help: typeof import("./header/MissingPageHelp").default } | null>(null);
+ useEffect(() => {
+ const box = document.querySelector<HTMLElement>("[data-missing-page]");
+ if (!box) { setMissing(null); return; }
+ // 받지 못하면(끊긴 연결) 기다리는 회색 줄만 치운다 — 아래 추천 카드는 그대로 있다
+ if (typeof window !== "undefined") import("./header/MissingPageHelp").then((module) => setMissing({ box, Help: module.default }), () => { box.dataset.ready = ""; });
  }, [pathname]);
+
+ // 넓은 화면의 메뉴: 마우스가 지나는 항목 뒤로 바탕이 미끄러진다. 자리는 CSS 변수로만 바꾼다(다시 그리지 않는다, late.css 의 .ms-nav-strip)
+ const strip = useRef<HTMLSpanElement>(null);
+ const followPointer = (event: MouseEvent<HTMLElement>) => {
+ const bar = strip.current;
+ if (!bar || !(event.target instanceof Element)) return;
+ let item: Element | null = event.target;
+ while (item && item.parentElement !== event.currentTarget) item = item.parentElement;
+ if (!(item instanceof HTMLElement) || item === bar) return;
+ bar.toggleAttribute("data-first", !bar.hasAttribute("data-on"));
+ bar.style.setProperty("--l", `${item.offsetLeft}px`);
+ bar.style.setProperty("--r", `${item.offsetLeft + item.offsetWidth}px`);
+ bar.setAttribute("data-on", "");
+ };
 
  // 2026-08-24 점검: 배경·보더를 인라인 hex → Tailwind 클래스로 이전.
  // 인라인 스타일은 .dark 오버라이드가 닿지 않아 다크모드에서 헤더만 밝게 남던
  // 전 페이지 결함의 원인이었다 (클래스 방식은 FOUC 없이 테마 전환에 반응).
- const headerSurface = isScrolled || isMobileMenuOpen
+ // 메뉴가 열려 있을 때는 메뉴가 머리글을 다 덮으므로 색을 바꾸지 않는다(여닫을 때 도는 움직임이 둘 준다).
+ const headerSurface = isScrolled
  ? "bg-card border-border"
  : "bg-background border-border";
 
@@ -108,7 +190,8 @@ export default function Header() {
 
  {/* Desktop navigation and the money checklist shortcut.
  모듈 id header-nav: InternalLinkTracker 위임 클릭 계측(속성만). 안쪽 header-work-clock·header-money-check 는 closest() 로 우선한다. */}
- <div data-msy-module="header-nav" className="hidden xl:flex items-center gap-0 2xl:gap-0.5 flex-1 justify-center min-w-0">
+ <div data-msy-module="header-nav" onMouseOver={followPointer} onMouseLeave={() => strip.current?.removeAttribute("data-on")} className="ms-nav relative isolate hidden xl:flex items-center gap-0 2xl:gap-0.5 flex-1 justify-center min-w-0">
+ <span ref={strip} aria-hidden="true" className="ms-nav-strip absolute opacity-0" />
  {activeNavConfig.map((item) =>
  item.type === "dropdown" ? (
  <DesktopDropdown
@@ -124,7 +207,7 @@ export default function Header() {
  href={item.href}
  data-msy-module={item.href === "/work-clock" ? "header-work-clock" : item.featured ? "header-money-check" : undefined}
  aria-current={pathname === item.href ? "page" : undefined}
- className={`ms-interactive hover:!translate-y-0 hover:!shadow-none inline-flex min-h-11 items-center gap-1.5 px-2 2xl:px-3 py-2 text-sm font-medium rounded-lg whitespace-nowrap no-underline hover:bg-secondary hover:text-link ${
+ className={`ms-interactive hover:!translate-y-0 hover:!shadow-none inline-flex min-h-11 items-center gap-1.5 px-2 2xl:px-3 py-2 text-sm font-medium rounded-lg whitespace-nowrap no-underline hover:text-link ${
  item.featured || pathname === item.href
  ? "text-link bg-accent font-semibold"
  : "text-muted-foreground"
@@ -159,25 +242,29 @@ export default function Header() {
  <Link
  href={dashboardHref}
  aria-label={dashboardLabel}
- className="ms-interactive hover:!translate-y-0 hover:!shadow-none hidden md:inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-foreground bg-secondary border border-border rounded-xl no-underline whitespace-nowrap hover:bg-accent"
+ data-favorites-home=""
+ className="ms-interactive hover:!translate-y-0 hover:!shadow-none relative hidden md:inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-foreground bg-secondary border border-border rounded-xl no-underline whitespace-nowrap hover:bg-accent"
  >
  <LayoutDashboard size={14} aria-hidden="true" />
  <span className="hidden 2xl:inline">{dashboardLabel}</span>
+ <FavoritesCount count={saved.length} ticks={ticks} className="2xl:hidden" />
  </Link>
 
  {/* Mobile Menu Toggle — xl(1280px) 미만에서 노출 */}
  <div className="xl:hidden">
  <button
+ ref={menuButton}
  type="button"
- onClick={() => { setHasOpenedMobileMenu(true); setIsMobileMenuOpen(!isMobileMenuOpen); }}
- className={`ms-interactive hover:!translate-y-0 hover:!shadow-none flex min-w-11 min-h-11 items-center justify-center cursor-pointer p-2 rounded-xl border-none text-foreground transition-colors hover:bg-secondary ${
- isMobileMenuOpen ? "bg-secondary" : "bg-transparent"
- }`}
+ data-favorites-home=""
+ onPointerDown={loadExtras}
+ onClick={() => { loadExtras(); setHasOpenedMobileMenu(true); setIsMobileMenuOpen(!isMobileMenuOpen); }}
+ className="ms-interactive hover:!translate-y-0 hover:!shadow-none relative flex min-w-11 min-h-11 items-center justify-center cursor-pointer p-2 rounded-xl border-none bg-transparent text-foreground transition-colors hover:bg-secondary"
  aria-label={mobileMenuAriaLabel}
  aria-expanded={isMobileMenuOpen}
  aria-controls="mobile-nav-menu"
  >
- {isMobileMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+ <Burger />
+ <FavoritesCount count={saved.length} ticks={ticks} className="md:hidden" />
  </button>
  </div>
  </div>
@@ -190,6 +277,8 @@ export default function Header() {
  <dialog
  ref={mobileDialog}
  id="mobile-nav-menu"
+ data-ms-dialog="full"
+ data-ms-unfold=""
  lang={isEn ? "en" : "ko"}
  onClick={(event) => {
  // A current-language link keeps the pathname, so the route-change effect cannot close it.
@@ -206,35 +295,42 @@ export default function Header() {
  }}
  onCancel={(event) => { event.preventDefault(); setIsMobileMenuOpen(false); }}
  aria-label={isEn ? "Mobile menu" : "모바일 메뉴"}
- className="fixed inset-0 m-0 h-dvh w-screen max-h-none max-w-none overflow-y-auto overscroll-contain border-0 bg-card text-foreground backdrop:bg-black/40"
+ className="fixed inset-0 m-0 h-dvh w-screen max-h-none max-w-none overflow-y-auto overscroll-contain border-0 bg-card text-foreground touch-pan-y backdrop:bg-black/40"
  style={{
  paddingTop: "env(safe-area-inset-top, 0)",
  paddingBottom: "env(safe-area-inset-bottom, 0)",
  }}
  >
- <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3">
+ <div className="flex items-center justify-between gap-4 border-b border-border py-2.5 pl-5 pr-3 sm:pr-5">
  <p className="font-bold">{isEn ? "Explore Moneysalary" : "머니샐러리 메뉴"}</p>
- <button type="button" autoFocus onClick={() => setIsMobileMenuOpen(false)} aria-label={isEn ? "Close menu" : "메뉴 닫기"} className="ms-button ms-button-ghost min-h-11 min-w-11 !p-2">
- <X size={22} aria-hidden="true" />
+ <button type="button" autoFocus onClick={closeMenu} aria-label={isEn ? "Close menu" : "메뉴 닫기"} className="ms-button ms-button-ghost min-h-11 min-w-11 !p-2 !text-foreground">
+ <Burger crossed />
  </button>
  </div>
- <div className="px-5 pt-4 pb-20">
- {/* Locale Switcher (mobile) */}
- <LocaleSwitcher variant="mobile" />
- {/* Mobile Dashboard CTA */}
- <Link
- href={dashboardHref}
- onClick={() => setIsMobileMenuOpen(false)}
- className="ms-button ms-button-secondary mb-5 w-full justify-center no-underline"
- >
- <LayoutDashboard size={18} aria-hidden="true" />
- {isEn ? "Open my dashboard" : "내 대시보드 열기"}
+ <div className="mx-auto grid w-full max-w-2xl grid-cols-1 gap-3 px-4 pt-4 pb-20 sm:px-5">
+ {/* 찾기 칸처럼 생긴 단추 — 누르면 메뉴가 닫히며 검색 창이 이 자리에서 펼쳐진다 */}
+ <button type="button" onClick={(event) => { openSearch({ from: event.currentTarget }); closeMenu(); }} className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-[hsl(var(--input))] bg-card px-4 text-left text-[15px] font-medium text-muted-foreground hover:border-primary">
+ <Search size={18} aria-hidden="true" className="text-link" />
+ {isEn ? "Search calculators & guides" : "회사·계산기·가이드 검색"}
+ </button>
+ <div className="grid grid-cols-2 gap-3">
+ {topTools(isEn).map(({ name, note, href }, i) => (
+ <Link key={href} href={href} onClick={closeMenu} aria-current={pathname === href ? "page" : undefined} className="flex flex-col gap-2 rounded-2xl border border-border bg-background p-3.5 no-underline hover:border-primary/50">
+ <MenuTile look={extras?.TOOL_LOOKS[i]} />
+ <span>
+ <span className="block text-base font-bold leading-6 text-foreground">{name}</span>
+ <span className="block text-xs leading-5 text-muted-foreground">{note}</span>
+ </span>
  </Link>
+ ))}
+ </div>
+ {extras && <extras.SavedInMenu items={saved} english={isEn} dashboard={dashboardHref} onClose={closeMenu} />}
 
  {/* Nav items — 모듈 id header-nav: 데스크톱 메뉴와 같은 위임 클릭 계측(속성만) */}
  <nav
  aria-label={isEn ? "Main menu" : "주 메뉴"}
  data-msy-module="header-nav"
+ data-ms-cascade="4"
  className="overflow-hidden rounded-2xl border border-border bg-background"
  >
  {activeNavConfig.map((item) =>
@@ -244,34 +340,43 @@ export default function Header() {
  href={item.href}
  data-msy-module={item.href === "/work-clock" ? "header-work-clock" : item.featured ? "header-money-check" : undefined}
  aria-current={pathname === item.href ? "page" : undefined}
- onClick={() => setIsMobileMenuOpen(false)}
- className={`ms-interactive hover:!translate-y-0 hover:!shadow-none block no-underline border-b border-border last:border-b-0 px-5 py-4 text-base font-semibold transition-colors ${
- item.featured || pathname === item.href
- ? "text-link bg-accent"
- : "text-foreground hover:bg-secondary"
+ onClick={closeMenu}
+ className={`ms-interactive hover:!translate-y-0 hover:!shadow-none flex min-h-14 items-center gap-3 border-b border-border px-4 text-base font-semibold no-underline last:border-b-0 ${
+ pathname === item.href ? "bg-accent text-link" : "text-foreground hover:bg-secondary"
  }`}
  >
- <span className="flex items-center gap-2">
- {item.featured && <CircleCheck size={19} aria-hidden="true" />}
- {item.href === "/work-clock" && <Clock3 size={19} aria-hidden="true" />}
+ <span aria-hidden="true" className="flex w-10 justify-center text-link">{item.featured ? <CircleCheck size={21} /> : <Clock3 size={21} />}</span>
  {item.name}
  {item.badge === "NEW" && <span className="rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">NEW</span>}
- </span>
  </Link>
  ) : (
  <MobileDropdown
  key={item.name}
  item={item}
  pathname={pathname}
- onClose={() => setIsMobileMenuOpen(false)}
+ onClose={closeMenu}
  locale={isEn ? "en" : "ko"}
- deferPanel={deferPanels || !hasOpenedMobileMenu}
+ deferPanel={deferPanels || !hasOpenedMobileMenu || (openCategory !== item.name && !drawn.has(item.name))}
+ look={extras?.CATEGORY_LOOKS[categories.indexOf(item)]}
+ open={openCategory === item.name}
+ onToggle={toggleCategory}
+ cascade={drawn.size > 0}
+ brief={!drawn.has(item.name)}
  />
  )
  )}
  </nav>
+ {/* Locale Switcher (mobile)와 대시보드 — 자주 쓰지 않는 둘은 맨 아래 */}
+ <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+ <LocaleSwitcher variant="mobile" />
+ <Link href={dashboardHref} onClick={closeMenu} className="ms-button ms-button-secondary no-underline">
+ <LayoutDashboard size={18} aria-hidden="true" />
+ {isEn ? "Open my dashboard" : "내 대시보드 열기"}
+ </Link>
+ </div>
  </div>
  </dialog>
+ {missing && createPortal(<missing.Help box={missing.box} path={pathname} />, missing.box)}
  </>
  );
 }

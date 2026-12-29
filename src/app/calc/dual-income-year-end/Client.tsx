@@ -11,15 +11,12 @@ import { useMemo, useState } from "react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { calculateDualIncomeYearEnd2026, type AssignmentSide as Side } from "@/lib/dualIncomeYearEnd2026";
 import { calcCardDeduction2026 } from "@/lib/cardDeduction2026";
-import NumberInput from "@/components/NumberInput";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
 import AppLink from "@/components/AppLink";
 
 function fmt(n: number) {
   return Math.round(n).toLocaleString("ko-KR");
-}
-function formatInput(raw: string): string {
-  const d = raw.replace(/[^0-9]/g, "");
-  return d ? Number(d).toLocaleString("ko-KR") : "";
 }
 function parseInput(s: string): number {
   return Number(s.replace(/[^0-9]/g, "")) || 0;
@@ -108,49 +105,26 @@ export default function DualIncomeYearEndClient() {
   ];
 
   const moneyFields = [
-    { key: "salaryMe", label: "본인 총급여 (연봉, 비과세 제외)", show: true },
-    { key: "salarySp", label: "배우자 총급여 (연봉, 비과세 제외)", show: true },
-    { key: "childMedical", label: "자녀 의료비 (연간)", show: children > 0 },
-    { key: "childEducation", label: "자녀 교육비 (연간)", show: children > 0 },
-    { key: "childDonation", label: "자녀 명의 기부금 (연간)", show: children > 0 },
-    { key: "coupleMedical", label: "서로를 위한 의료비 (부부 상호 지출분)", show: true },
+    { key: "salaryMe", label: "본인 총급여 (연봉, 비과세 제외)", max: 200_000_000, show: true },
+    { key: "salarySp", label: "배우자 총급여 (연봉, 비과세 제외)", max: 200_000_000, show: true },
+    { key: "childMedical", label: "자녀 의료비 (연간)", max: 10_000_000, show: children > 0 },
+    { key: "childEducation", label: "자녀 교육비 (연간)", max: 10_000_000, show: children > 0 },
+    { key: "childDonation", label: "자녀 명의 기부금 (연간)", max: 5_000_000, show: children > 0 },
+    { key: "coupleMedical", label: "서로를 위한 의료비 (부부 상호 지출분)", max: 10_000_000, show: true },
   ] as const;
 
   return (
     <div className="space-y-5 mb-10">
       {/* 입력 */}
-      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
         {moneyFields.slice(0, 2).map((f) => (
-          <div key={f.key}>
-            <label
-              htmlFor={`di-${f.key}`}
-              className="text-xs font-bold tracking-tight block mb-2 text-faint-blue"
-            >
-              {f.label}
-            </label>
-            <div className="relative">
-              <NumberInput
-                id={`di-${f.key}`}
-                type="text"
-                inputMode="numeric"
-                value={vals[f.key]}
-                onChange={(e) =>
-                  setVals((v) => ({ ...v, [f.key]: formatInput(e.target.value) }))
-                }
-                className="w-full rounded-xl px-4 py-4 text-lg font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50 pr-9"
-                aria-label={f.label}
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">
-                원
-              </span>
-            </div>
-          </div>
+          <WonField key={f.key} id={`di-${f.key}`} label={f.label} value={vals[f.key]} onChange={(value) => setVals((v) => ({ ...v, [f.key]: value }))} max={f.max} step={f.max / 100} />
         ))}
 
         <div>
           <label
             htmlFor="di-children"
-            className="text-xs font-bold tracking-tight block mb-2 text-faint-blue"
+            className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue"
           >
             자녀 수 (기본공제 대상)
           </label>
@@ -162,7 +136,7 @@ export default function DualIncomeYearEndClient() {
               setChildren(count);
               setChildTaxCreditEligibleChildren((previous) => Math.min(previous, count));
             }}
-            className="w-full rounded-xl px-4 py-4 text-lg font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50"
+            className="w-full rounded-xl px-4 py-3 text-lg font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50"
           >
             {[0, 1, 2, 3, 4, 5].map((n) => (
               <option key={n} value={n}>
@@ -173,19 +147,19 @@ export default function DualIncomeYearEndClient() {
         </div>
 
         <div>
-          <label htmlFor="di-credit-children" className="text-xs font-bold tracking-tight block mb-2 text-faint-blue">
+          <label htmlFor="di-credit-children" className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue">
             그중 연간 자녀세액공제 대상 (2026년 귀속)
           </label>
           <select id="di-credit-children" value={childTaxCreditEligibleChildren}
             onChange={(e) => setChildTaxCreditEligibleChildren(Number(e.target.value))}
             aria-describedby="di-child-credit-help"
-            className="w-full rounded-xl px-4 py-4 text-lg font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50">
+            className="w-full rounded-xl px-4 py-3 text-lg font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50">
             {Array.from({ length: children + 1 }, (_, count) => <option key={count} value={count}>{count}명</option>)}
           </select>
           {/* 입력 기준은 접힌 상자로 (2026-11-01 B09 P4-05) — 결과 직하 CalcResultAd 위 높이. 닫히면 요약 한 줄이고,
               요약 칸은 min-h-11(44px) 안에 위아래 여백(py-3.5)을 넣어 종전 문단 자리(mt-2 + 2줄 이상 = 47px 이상)보다
               언제나 낮다. 선택 상자의 aria-describedby 는 접혀 있어도 이 문단 전체를 읽는다. */}
-          <details className="text-xs text-faint-blue">
+          <details className="-mb-3 text-xs text-muted-blue">
             <summary className="min-h-11 cursor-pointer py-3.5">입력 기준 보기</summary>
             <p id="di-child-credit-help" className="leading-relaxed">
               기본공제 대상 중 9세 이상이며, 2017년생은 제외합니다. 해당 과세기간 중 요건 나이에 해당되는 날이 있는지 확인하세요. 소득·부양 요건과 사망 등 판정 시점 예외는 별도로 확인합니다.
@@ -197,35 +171,11 @@ export default function DualIncomeYearEndClient() {
           (f) =>
             f.show && (
               <div key={f.key}>
-                <label
-                  htmlFor={`di-${f.key}`}
-                  className="text-xs font-bold tracking-tight block mb-2 text-faint-blue"
-                >
-                  {f.label}
-                </label>
-                <div className="relative">
-                  <NumberInput
-                    id={`di-${f.key}`}
-                    type="text"
-                    inputMode="numeric"
-                    value={vals[f.key]}
-                    onChange={(e) =>
-                      setVals((v) => ({
-                        ...v,
-                        [f.key]: formatInput(e.target.value),
-                      }))
-                    }
-                    className="w-full rounded-xl px-4 py-4 text-lg font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50 pr-9"
-                    aria-label={f.label}
-                    aria-describedby={f.key === "childDonation" ? "di-child-donation-help" : undefined}
-                  />
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">
-                    원
-                  </span>
-                </div>
+                <WonField id={`di-${f.key}`} label={f.label} value={vals[f.key]} onChange={(value) => setVals((v) => ({ ...v, [f.key]: value }))} max={f.max} step={f.max / 100}
+                  describedBy={f.key === "childDonation" ? "di-child-donation-help" : undefined} />
                 {/* 기부금 입력 기준도 같은 접힌 상자 (2026-11-01 B09 P4-05) — 자녀 1명 이상일 때만 보이는 칸 */}
                 {f.key === "childDonation" && (
-                  <details className="text-xs text-faint-blue">
+                  <details className="-mb-3 text-xs text-muted-blue">
                     <summary className="min-h-11 cursor-pointer py-3.5">입력 기준 보기</summary>
                     <p id="di-child-donation-help" className="leading-relaxed">
                       자녀 명의 일반·특례 기부금만 입력하며, 정치자금·고향사랑 기부금은 제외하세요. 이 화면은 유형별 소득 한도·이월액을 자동 반영하지 않아 배우자별 공제대상 금액이 달라질 수 있습니다. <AppLink href="/donation-tax-credit-2026" className="underline underline-offset-2">유형별 계산기</AppLink>에 본인과 배우자의 총급여를 각각 넣어 한도를 확인하고, 세액공제액을 이 칸에 입력하지 마세요.
@@ -239,31 +189,12 @@ export default function DualIncomeYearEndClient() {
 
       {/* 결과 */}
       <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 40px #0145F225" }}>
-        <div
-          className="px-8 py-8 text-center"
-          style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}
-        >
-          <p
-            className="text-xs font-black uppercase tracking-widest mb-3"
-            style={{ color: "rgba(255,255,255,0.65)" }}
-          >
-            최적 배분 시 부부 합산 절감액
-          </p>
-          <div
-            className="text-5xl sm:text-6xl font-black tracking-tight text-white"
-            style={{ letterSpacing: "-0.04em" }}
-          >
-            {fmt(r.saving)}원
-          </div>
-          <p className="text-sm font-bold mt-1" style={{ color: "rgba(255,255,255,0.7)" }}>
-            잘못 몰아줬을 때 대비 · 최적 합산 결정세액 {fmt(r.optimal.total)}원 (소득세 기준)
-          </p>
-        </div>
+        <AnswerHead id="di-saving" label="최적 배분 시 부부 합산 절감액" live="몰아주면 절감" text={`${fmt(r.saving)}원`} sub={`잘못 몰아줬을 때 대비 · 최적 합산 결정세액 ${fmt(r.optimal.total)}원 (소득세 기준)`} />
 
         <div className="bg-white dark:bg-canvas-900 px-6 py-5 space-y-4">
           {/* 최적 배분 제시 */}
           <div className="rounded-xl bg-canvas-50 dark:bg-canvas-800 p-4">
-            <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
+            <p className="mb-1 text-[13px] font-black text-electric">
               최적 배분
             </p>
             <ul className="space-y-1">
@@ -287,7 +218,7 @@ export default function DualIncomeYearEndClient() {
           <div className="overflow-x-auto">
             <table className="ms-tight-table w-full text-sm min-w-[480px]">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-wider text-faint-blue border-b border-canvas-200 dark:border-canvas-700">
+                <tr className="text-left text-xs text-muted-blue border-b border-canvas-200 dark:border-canvas-700">
                   <th className="py-2 pr-3 font-bold">시나리오</th>
                   <th className="py-2 pr-3 font-bold text-right">본인 결정세액</th>
                   <th className="py-2 pr-3 font-bold text-right">배우자 결정세액</th>
@@ -306,7 +237,7 @@ export default function DualIncomeYearEndClient() {
                     <td className="py-2.5 pr-3 font-bold text-navy dark:text-canvas-50">
                       {row.label}
                       {row.highlight && (
-                        <span className="ml-1.5 text-[10px] font-black text-electric">BEST</span>
+                        <span className="ml-1.5 text-xs font-black text-electric">추천</span>
                       )}
                     </td>
                     <td className="py-2.5 pr-3 text-right tabular-nums font-bold text-muted-blue dark:text-canvas-300">
@@ -334,7 +265,7 @@ export default function DualIncomeYearEndClient() {
           </div>
 
           {/* 과대 표시 가능성 고지 — 엔진 단순화 항목 */}
-          <p className="text-[11px] leading-relaxed text-faint-blue">
+          <p className="text-xs leading-[1.125rem] text-muted-blue">
             ※ 본 계산은 소득세 기준(지방소득세 10% 별도)이며, 계산 엔진이 일부 한도를
             단순화합니다 — 7세 이상 자녀 의료비 한도(연 700만원)·교육비 한도(취학
             단계별 300만~900만원) 미적용이며 자녀별 지출도 구분하지 않습니다. 연간 자녀세액공제는
@@ -349,7 +280,7 @@ export default function DualIncomeYearEndClient() {
       <CalcResultAd />
 
       {/* 신용카드 사전 전략 — 광고 아래 배치 (사후 배분 불가 항목) */}
-      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6">
+      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 sm:p-6">
         <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-2">
           신용카드 공제는 몰아주기 불가
         </h2>
@@ -361,20 +292,20 @@ export default function DualIncomeYearEndClient() {
           시작되므로, 문턱을 넘길 수 있는 쪽에 지출을 집중하는 것이 기본입니다.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="rounded-xl bg-canvas-50 dark:bg-canvas-800 p-4">
-            <p className="text-[11px] font-bold text-faint-blue mb-1">본인 공제 문턱 (총급여 25%)</p>
+          <div className="rounded-xl bg-canvas-50 px-4 py-3 dark:bg-canvas-800">
+            <p className="mb-1 text-xs font-bold text-muted-blue">본인 공제 문턱 (총급여 25%)</p>
             <p className="text-xl font-black tabular-nums text-navy dark:text-canvas-50">
               {fmt(r.cardMinMe)}원
             </p>
           </div>
-          <div className="rounded-xl bg-canvas-50 dark:bg-canvas-800 p-4">
-            <p className="text-[11px] font-bold text-faint-blue mb-1">배우자 공제 문턱 (총급여 25%)</p>
+          <div className="rounded-xl bg-canvas-50 px-4 py-3 dark:bg-canvas-800">
+            <p className="mb-1 text-xs font-bold text-muted-blue">배우자 공제 문턱 (총급여 25%)</p>
             <p className="text-xl font-black tabular-nums text-navy dark:text-canvas-50">
               {fmt(r.cardMinSp)}원
             </p>
           </div>
         </div>
-        <p className="text-[11px] text-faint-blue leading-relaxed mt-3">
+        <p className="mt-3 text-xs leading-4 text-muted-blue">
           통상 총급여가 낮은 배우자 쪽이 문턱이 낮아 넘기기 쉽습니다. 이미 한쪽이
           문턱을 크게 넘겨 공제 한도에 근접했다면 나머지 지출은 반대쪽 카드로
           돌리는 것이 유리할 수 있습니다.

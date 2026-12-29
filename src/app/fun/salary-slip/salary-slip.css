@@ -1,0 +1,2 @@
+/* fun/salary-slip: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.slip-electric-50 { @apply border-electric/50; }

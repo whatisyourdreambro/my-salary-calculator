@@ -1,0 +1,51 @@
+/* Scenes and the bars of companies, comparisons and rankings (2026-12-27). */
+/* A scene is a block whose pieces move one after another, once. In the server HTML
+   data-ms-scene="" is the finished picture; src/lib/motion/scene.ts writes "wait" while the block comes up from below the screen and "go"
+   when more than half of it is seen. "load" runs from the first paint: for a block that already reaches into the first screen.
+   --ms-i is the turn, --v a share from 0 to 1, --ms-late an extra wait. */
+@keyframes ms-run { from { translate: -101% 0; } to { translate: none; } }
+@keyframes ms-run-left { from { translate: 101% 0; } to { translate: none; } }
+@keyframes ms-climb { from { translate: 0 calc(100% + 2.5rem); } to { translate: none; } }
+@keyframes ms-late { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: none; } }
+[data-ms-scene="wait"] [data-ms-run] { translate: -101% 0; }
+[data-ms-scene="wait"] [data-ms-run="left"] { translate: 101% 0; }
+[data-ms-scene="wait"] [data-ms-climb] { translate: 0 calc(100% + 2.5rem); }
+[data-ms-scene="wait"] [data-ms-late] { opacity: 0; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) [data-ms-run] { animation: ms-run calc(380ms + 520ms * var(--v, 1)) var(--motion-ease) calc(var(--ms-i, 0) * 90ms) backwards; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) [data-ms-run="left"] { animation-name: ms-run-left; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) [data-ms-climb] { animation: ms-climb 860ms var(--motion-spring) calc(var(--ms-i, 0) * 130ms) backwards; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) [data-ms-late] { animation: ms-late 440ms var(--motion-spring) calc(var(--ms-i, 0) * 90ms + var(--ms-late, 0ms)) backwards; }
+/* A medal (rows.css) is small while it waits, never invisible: a rank is main text. These two follow the general rules above. */
+@keyframes ms-medal { from { scale: 0.4; } to { scale: none; } }
+[data-ms-scene="wait"] .ms-medal { opacity: 1; scale: 0.4; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) .ms-medal[data-ms-late] { animation-name: ms-medal; }
+/* A thin bar in the lower padding of a row: the whole length is the total, the strong part (--part) the contract pay. */
+.ms-line-bar { position: absolute; left: 0; bottom: 0; width: calc(var(--v, 0) * 100cqi); height: 3px; overflow: hidden; pointer-events: none; }
+.ms-line-bar > i { position: absolute; inset: 0; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, hsl(var(--link) / 0.75) var(--part, 100%), hsl(var(--link) / 0.3) 0); }
+/* A thin bar on the lower edge of a small card. */
+.ms-edge-bar { position: absolute; left: 0; bottom: 0; width: calc(var(--v, 0) * 100%); height: 3px; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, hsl(var(--link) / 0.25), hsl(var(--link) / 0.8)); }
+/* Two bars that run from the middle outwards. .ms-race lies behind an amount in a cell, .ms-duel in the lower padding of a card. */
+.ms-race { position: absolute; z-index: -1; inset-block: 3px; width: calc(var(--v, 0) * (100% - 3px)); overflow: hidden; pointer-events: none; }
+.ms-race > i { position: absolute; inset: 0; border-radius: 0 0.5rem 0.5rem 0; background: linear-gradient(90deg, hsl(var(--link) / 0.1), hsl(var(--link) / 0.22)); }
+.ms-race > i[data-ms-run="left"] { border-radius: 0.5rem 0 0 0.5rem; background: linear-gradient(270deg, hsl(var(--link) / 0.1), hsl(var(--link) / 0.22)); }
+.ms-race.ms-quiet > i { background: hsl(var(--muted-foreground) / 0.12); }
+.ms-duel { position: absolute; inset-inline: 1rem; bottom: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 5px; pointer-events: none; }
+.ms-duel > span { position: relative; width: calc(var(--v, 0) * 100%); overflow: hidden; border-radius: 999px; }
+.ms-duel > span:first-child { justify-self: end; }
+.ms-duel > span > i { position: absolute; inset: 0; border-radius: 999px; background: hsl(var(--link)); }
+.ms-duel > .ms-quiet > i { background: hsl(var(--muted-foreground) / 0.45); }
+/* Where a company stands among all: a dot runs from the left end to its place; the right end is first place. */
+.ms-track { position: relative; display: block; height: 6px; border-radius: 999px; background: hsl(var(--link) / 0.12); }
+.ms-track > * { position: absolute; inset-block: 0; left: 0; width: calc(var(--v, 0) * 100%); }
+.ms-track > span { overflow: hidden; border-radius: 999px; }
+.ms-track > span > i { position: absolute; inset: 0; border-radius: 999px; background: hsl(var(--link)); }
+.ms-track > b::after { content: ""; position: absolute; right: -5px; top: -3px; width: 12px; height: 12px; border: 3px solid hsl(var(--link)); border-radius: 999px; background: hsl(var(--card)); }
+/* Two thin lines, this company over the average, in the lower padding of a card. */
+.ms-pair { position: absolute; display: grid; gap: 2px; pointer-events: none; }
+.ms-pair > span { position: relative; width: calc(var(--v, 0) * 100%); height: 4px; overflow: hidden; border-radius: 999px; }
+.ms-pair > span > i { position: absolute; inset: 0; border-radius: 999px; background: hsl(var(--link)); }
+.ms-pair > .ms-quiet > i { background: hsl(var(--muted-foreground) / 0.45); }
+/* A bar under an amount in a cell; .ms-cut has its end torn off (the value is far longer than the scale). */
+.ms-under-bar { position: absolute; left: 0.5rem; right: 0.5rem; bottom: calc(50% - 1.35rem); height: 4px; overflow: hidden; pointer-events: none; }
+.ms-under-bar > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 100%); border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.35), hsl(var(--link))); }
+.ms-under-bar.ms-cut > i { background: linear-gradient(110deg, hsl(var(--link) / 0.35), hsl(var(--link) / 0.85) 72%, transparent 72% 80%, hsl(var(--link)) 80%); }

@@ -6,6 +6,7 @@ import Link from "@/components/AppLink";
 import { generateAnnualSalaryTableData2026 } from "@/lib/generateData2026";
 import SalaryTable from "@/components/SalaryTable";
 import TableHero from "@/components/TableHero";
+import TableFinder, { ANNUAL_TICKS } from "@/components/pay/TableFinder";
 import { CalcResultAd, Display2Ad, HomeTopAd, InArticleAd } from "@/components/AdPlacement";
 import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -105,16 +106,14 @@ function AnnualTable() {
             </span>
           </>
         }
-        description={
-          <>
-            2026년 계산 모델로 연봉 구간별 예상 월 실수령액과 공제 내역을 비교합니다.
-          </>
-        }
+        finder
+        description={<TableFinder word="연봉" ticks={ANNUAL_TICKS} rows={allData.map((row) => ({ shown: row.preTax, annual: row.preTax, net: row.monthlyNet }))} />}
       />
 
       <div className="page-width -mt-20 relative z-10">
         {/* 표 1/3·2/3 지점 광고 — layout 하단 PageFooterAds 의 InArticle·HomeTop 사본은 dedup 으로 죽고 이곳이 산다(유닛 수 불변, 2026-09-11) */}
         <SalaryTable
+          rowAnchors
           headers={tableHeaders}
           data={allData}
           highlightRows={highlightRows}
@@ -159,11 +158,10 @@ function AnnualTable() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="text-center p-4 rounded-xl"
-                  style={{ backgroundColor: "#EDF1F5" }}
+                  className="text-center p-4 rounded-xl bg-secondary"
                 >
                   <div className="text-xs font-bold text-faint-blue mb-1">{item.label}</div>
-                  <div className="text-lg font-black text-electric">월 {item.monthly}</div>
+                  <div className="break-keep text-lg font-black text-electric">월 {item.monthly}</div>
                 </div>
               ))}
             </div>

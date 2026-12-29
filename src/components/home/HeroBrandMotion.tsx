@@ -6,6 +6,7 @@
 //  - 한 번 돌고 멈춘다(WCAG 2.2.2 — 5초 넘게 저절로 움직이는 것 금지). 넓은 화면에서 마우스를 올리면 다시 돈다.
 //  - 움직임 줄이기·데이터 절약 설정이면 정지 그림만 보인다. 내용이 없는 장식이라 화면 읽기 도구에는 숨긴다.
 import { useCallback, useEffect, useRef, useState } from "react";
+import "./hero-mark.css";
 
 const STILL_SRC = new URL("../../assets/brand/mark-still.webp", import.meta.url).toString();
 const MOTION_SRC = new URL("../../assets/brand/mark-motion.avif", import.meta.url).toString();

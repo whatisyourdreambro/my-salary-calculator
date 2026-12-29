@@ -12,6 +12,7 @@ import { pickPropertyTaxPeriodKey, type PropertyTaxPeriodKey } from "@/lib/prope
 import { SEASON_TOP_BY_KEY } from "@/config/seasonLinks";
 import { SEASON_KEY } from "@/config/seasonKey.generated";
 import type { SeasonKey } from "@/lib/seasonKey";
+import "../pay/looks.css";
 
 // 목적별 계산기 칩의 보유세 라벨 — 납부기간 게이트(propertyTaxPeriod.ts, 지방세법 제115조·종부세 12/1~15)로
 // 빌드 시점(KST)에 고른다 (MI-05, 2026-09-29). 종전 '9월 재산세 2기분 납부 (9/16~30)' 고정 칩은 10/1 부터
@@ -74,7 +75,7 @@ export default function HomeSeoSection() {
               <Link
                 key={amount}
                 href={`/salary/${amount}`}
-                className="ms-button ms-button-secondary !text-sm !font-medium"
+                className="ms-button ms-button-secondary pay-text-sm !font-medium"
               >
                 {label}
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -168,7 +169,7 @@ export default function HomeSeoSection() {
               <Link
                 key={href}
                 href={href}
-                className="ms-button ms-button-secondary !text-sm !font-medium"
+                className="ms-button ms-button-secondary pay-text-sm !font-medium"
               >
                 {label}
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -197,7 +198,7 @@ export default function HomeSeoSection() {
               <Link
                 key={href}
                 href={href}
-                className="ms-button ms-button-secondary !text-sm !font-medium"
+                className="ms-button ms-button-secondary pay-text-sm !font-medium"
               >
                 {label}
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -217,7 +218,7 @@ export default function HomeSeoSection() {
               <Link
                 key={href}
                 href={href}
-                className="ms-button ms-button-secondary !text-sm !font-medium"
+                className="ms-button ms-button-secondary pay-text-sm !font-medium"
               >
                 {label}
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -238,7 +239,7 @@ export default function HomeSeoSection() {
               <Link
                 key={href}
                 href={href}
-                className="ms-button ms-button-secondary !text-sm !font-medium"
+                className="ms-button ms-button-secondary pay-text-sm !font-medium"
               >
                 {label}
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -256,7 +257,7 @@ export default function HomeSeoSection() {
             {HOME_FAQ_ITEMS.map((item) => (
               <details
                 key={item.question}
-                className="group rounded-xl border border-border bg-card p-5 [&_summary::-webkit-details-marker]:hidden"
+                className="group rounded-xl border border-border bg-card p-5 pay-summary-webkit-details"
               >
                 <summary className="flex min-h-11 items-center justify-between gap-4 rounded-md cursor-pointer font-semibold text-foreground text-base">
                   {item.question}

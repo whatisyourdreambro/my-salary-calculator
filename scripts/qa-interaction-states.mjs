@@ -359,8 +359,9 @@ export async function main() {
       const input = page.locator('#deposit-term');
       for (const value of ['0', '601']) { await input.fill(value); await linkedError(input); await page.locator('#deposit-input-error').waitFor(); }
       await text('#deposit-input-error', 'invalid deposit term');
-      await input.fill('600'); await page.locator('#deposit-rate').fill('0'); await page.locator('#deposit-amount').fill('1000');
-      await announcement('deposit', '600,000');
+      // Up to five digits are read as 만원 (2026-12-28: "1000" is 1,000만원), so a small amount in won has six.
+      await input.fill('600'); await page.locator('#deposit-rate').fill('0'); await page.locator('#deposit-amount').fill('100000');
+      await announcement('deposit', '60,000,000');
       await text('[data-calculation-result="deposit"]', 'deposit zero-interest result');
     },
     async health() {
@@ -419,7 +420,7 @@ export async function main() {
     },
     async boxing() {
       await open('/fun/salary-battle');
-      const opener = page.getByRole('button', { name: 'FIGHT!', exact: true });
+      const opener = page.getByRole('button', { name: '대결 시작', exact: true });
       await tabTo(opener); await pressModalOpener(opener);
       const dialog = page.getByRole('dialog', { name: '연봉 비교 게임', exact: true });
       await dialog.waitFor();
@@ -491,44 +492,57 @@ export async function main() {
       report.syntheticContactResponses.push(...captures); item.noSubmission = true;
     },
     async 'company-hint'() {
+      // The conditions of the tax relief open with a button since 2026-12-27; a phone could not reach the hover tooltip before.
       await open('/company/simulator');
-      const trigger = page.locator('label[for="ms-simulator-field-2"] > .group > svg');
-      const tooltipSelector = 'label[for="ms-simulator-field-2"] > .group > div';
-      const tooltip = page.locator(tooltipSelector);
-      assert.equal(await trigger.count(), 1); assert.equal(await tooltip.count(), 1);
-      const checkbox = page.locator('#ms-simulator-field-2');
-      const before = {
-        youthRelief: await checkbox.isChecked(),
+      const button = page.getByRole('button', { name: '감면 조건 보기', exact: true });
+      const noteSelector = 'main [role="note"]';
+      const note = page.locator(noteSelector);
+      assert.equal(await button.count(), 1); assert.equal(await note.count(), 0);
+      const inputs = async () => ({
+        youthRelief: await page.locator('#ms-simulator-field-2').isChecked(),
         smeSalary: await page.locator('#ms-simulator-field-0').inputValue(),
         largeSalary: await page.locator('#ms-simulator-field-1').inputValue(),
+      });
+      const before = await inputs();
+      const target = await button.boundingBox();
+      assert(target.width >= 44 && target.height >= 44, 'The button must be large enough for a finger');
+      const opened = async () => {
+        await note.waitFor({ state: 'visible' });
+        assert.equal(await button.getAttribute('aria-expanded'), 'true');
+        await page.waitForFunction(selector => document.querySelector(selector).getAnimations()
+          .every(animation => animation.playState !== 'running' && !animation.pending), noteSelector);
       };
+      const closed = async () => {
+        await note.waitFor({ state: 'detached' });
+        assert.equal(await button.getAttribute('aria-expanded'), 'false');
+      };
+      // Keyboard: Enter opens, Escape closes, and the focus stays on the button.
+      await button.focus();
+      await page.keyboard.press('Enter'); await opened();
+      await page.keyboard.press('Escape'); await closed();
+      assert.equal(await button.evaluate(el => document.activeElement === el), true, 'Escape must leave the focus on the button');
+      // The close button inside the note.
+      await button.click(); await opened();
+      await page.getByRole('button', { name: '감면 조건 닫기', exact: true }).click(); await closed();
+      // Pressed once more for the picture and the contrast check.
+      await button.click(); await opened();
       await page.mouse.move(0, 0);
-      await page.waitForFunction(selector => getComputedStyle(document.querySelector(selector)).opacity === '0', tooltipSelector);
-      await trigger.hover();
-      await page.waitForFunction(selector => {
-        const el = document.querySelector(selector);
-        return getComputedStyle(el).opacity === '1'
-          && el.getAnimations().every(animation => animation.playState !== 'running' && !animation.pending);
-      }, tooltipSelector);
-      const visible = await tooltip.evaluate(el => {
+      const visible = await note.evaluate(el => {
         const box = el.getBoundingClientRect();
         return { text: el.textContent.replace(/\s+/g, ' ').trim(), opacity: getComputedStyle(el).opacity,
           inViewport: box.top >= 0 && box.left >= 0 && box.bottom <= innerHeight && box.right <= innerWidth };
       });
       assert(visible.text.includes('소득세 90% 감면·연 200만원 한도'));
-      assert.equal(visible.inViewport, true, 'The opened tooltip must fit in the captured viewport');
-      const after = {
-        youthRelief: await checkbox.isChecked(),
-        smeSalary: await page.locator('#ms-simulator-field-0').inputValue(),
-        largeSalary: await page.locator('#ms-simulator-field-1').inputValue(),
-      };
-      assert.deepEqual(after, before, 'Hover must not change the calculation inputs');
-      const screenshot = `company-hint-${item.width}-${item.theme}-tooltip.png`;
-      item.tooltip = { interaction: 'pointer-hover', hiddenBefore: true, visibleAfterHover: true,
+      assert.equal(visible.opacity, '1');
+      assert.equal(visible.inViewport, true, 'The opened note must fit in the captured viewport');
+      const after = await inputs();
+      assert.deepEqual(after, before, 'Reading the conditions must not change the calculation inputs');
+      const screenshot = `company-hint-${item.width}-${item.theme}-note.png`;
+      item.note = { interaction: 'keyboard-and-pointer', hiddenBefore: true, visibleAfterPress: true,
         inputsUnchanged: true, before, after, ...visible, screenshot };
       // Preserve the actual opened state even when the subsequent contrast gate fails.
       await page.screenshot({ path: path.join(OUTPUT, screenshot), fullPage: false });
-      await text(tooltipSelector, 'company youth tax relief hover explanation');
+      await text(noteSelector, 'company youth tax relief conditions');
     },
     async 'worldcup-round'() {
       await open('/fun/worldcup');
@@ -667,10 +681,12 @@ export async function main() {
       item.childEligibility = [];
       async function snapshot(state, basicCount, eligibleCount, incomeDeduction, annualCredit) {
         await page.waitForFunction(({ basicCount, eligibleCount, incomeDeduction, annualCredit }) => {
-          const count = label => document.querySelector(`[role="group"][aria-label="${label}"] [aria-live]`)?.textContent.trim();
+          // 구르는 숫자(Reels)는 읽는 글을 .sr-only 에 둔다 — 화면 읽기 도구가 읽는 그 글을 본다
+          const read = node => (node?.querySelector('.sr-only') || node)?.textContent.trim();
+          const count = label => read(document.querySelector(`[role="group"][aria-label="${label}"] [aria-live]`));
           const region = document.querySelector('section[aria-label="자녀 공제액 결과"]');
           const cards = region?.querySelectorAll('dl > div');
-          const income = cards?.[0]?.querySelector('dd')?.textContent.trim();
+          const income = read(cards?.[0]?.querySelector('dd'));
           const detail = cards?.[1]?.querySelectorAll('dd')[1]?.textContent || '';
           return count('기본공제 대상 전체') === `${basicCount}명`
             && count('그중 연간 자녀세액공제 대상') === `${eligibleCount}명`
@@ -679,11 +695,11 @@ export async function main() {
             && detail.includes('출산·입양 공제 0원');
         }, { basicCount, eligibleCount, incomeDeduction, annualCredit });
         assert.equal(await result.getAttribute('aria-live'), 'polite');
-        const total = await result.locator('dl > div').nth(1).locator('dd').first().textContent();
-        assert.equal(total.trim(), `${annualCredit.toLocaleString('ko-KR')}원`);
+        const read = locator => locator.evaluate(node => (node.querySelector('.sr-only') || node).textContent.trim());
+        assert.equal(await read(result.locator('dl > div').nth(1).locator('dd').first()), `${annualCredit.toLocaleString('ko-KR')}원`);
         item.childEligibility.push({ state, basicCount, eligibleCount, incomeDeduction, annualCredit,
-          observedBasic: (await basic.locator('[aria-live]').textContent()).trim(),
-          observedEligible: (await credit.locator('[aria-live]').textContent()).trim(),
+          observedBasic: await read(basic.locator('[aria-live]')),
+          observedEligible: await read(credit.locator('[aria-live]')),
           observedResult: (await result.innerText()).replace(/\s+/g, ' ').trim() });
       }
       await snapshot('initial', 0, 0, 0, 0);
@@ -738,7 +754,7 @@ export async function main() {
         const rows = await table.locator('tbody tr').evaluateAll(nodes => nodes.map(row => {
           const cells = [...row.querySelectorAll('td')].map(cell => cell.textContent.trim());
           const amount = value => /^\+?[\d,]+원$/.test(value) ? Number(value.replace(/[^\d]/g, '')) : null;
-          return { label: cells[0].replace(/\s*BEST$/, ''), taxMe: amount(cells[1]), taxSp: amount(cells[2]),
+          return { label: cells[0].replace(/\s*추천$/, ''), taxMe: amount(cells[1]), taxSp: amount(cells[2]),
             total: amount(cells[3]), difference: cells[4] === '—' ? 0 : amount(cells[4]) };
         }));
         assert.deepEqual(rows.map(row => row.label), ['전부 본인 귀속', '전부 배우자 귀속', '최적 배분']);
@@ -830,13 +846,13 @@ export async function main() {
       assert.equal(await readRefund() - baseRefund, 1350000);
       const account = page.getByRole('combobox', { name: '조정할 연금계좌', exact: true });
       await account.selectOption('irp');
-      const irpSlider = page.getByRole('slider', { name: 'IRP·퇴직연금 본인 납입액 조정', exact: true });
+      const irpSlider = page.getByRole('slider', { name: 'IRP·퇴직연금 본인 납입액 조정 막대', exact: true });
       assert.equal(await irpSlider.inputValue(), '3000000');
       await irpSlider.focus(); await page.keyboard.press('ArrowLeft');
       assert.equal(await irp.inputValue(), '2,900,000');
       assert.equal(await savings.inputValue(), '6,000,000');
       await account.selectOption('pensionSavings');
-      assert.equal(await page.getByRole('slider', { name: '연금저축 납입액 조정', exact: true }).inputValue(), '6000000');
+      assert.equal(await page.getByRole('slider', { name: '연금저축 납입액 조정 막대', exact: true }).inputValue(), '6000000');
       await account.selectOption('irp');
       assert.equal(await irpSlider.inputValue(), '2900000');
       await text('[data-calculation-result="year-end-tax"]', 'year-end separate pension accounts');

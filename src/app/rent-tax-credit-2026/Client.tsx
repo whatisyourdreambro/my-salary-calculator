@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { RENT_CREDIT_2026 } from "@/lib/taxConstants2026";
 import NumberInput from "@/components/NumberInput";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
+import Slider from "@/components/calc/Slider";
 
 // ── 2026년 귀속 현행법 파라미터 — 정본은 taxConstants2026 (엔진과 공유) ──
 const RENT_CREDIT_CAP = RENT_CREDIT_2026.CAP;
@@ -93,6 +94,7 @@ export default function RentTaxCreditClient() {
           <NumberInput
             type="number"
             value={totalSalary}
+            manwonTo={1_000_000_000}
             onChange={(e) => setTotalSalary(Math.max(0, Number(e.target.value) || 0))}
             min={0}
             step={1_000_000}
@@ -117,6 +119,7 @@ export default function RentTaxCreditClient() {
           <NumberInput
             type="number"
             value={monthlyRent}
+            manwonTo={10_000_000}
             onChange={(e) => setMonthlyRent(Math.max(0, Number(e.target.value) || 0))}
             min={0}
             step={50_000}
@@ -133,16 +136,7 @@ export default function RentTaxCreditClient() {
           <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             ③ 월세 지급 개월 수: {months}개월
           </label>
-          <input
-            type="range"
-            value={months}
-            onChange={(e) => setMonths(Number(e.target.value))}
-            min={1}
-            max={12}
-            step={1}
-            className="w-full"
-            aria-label="월세 지급 개월 수"
-          />
+          <Slider className="-my-2.5" label="월세 지급 개월 수" value={months} min={1} max={12} step={1} text={`${months}개월`} onChange={setMonths} />
           <p className="mt-2 text-xs text-faint-blue">
             연간 월세 지급액: {fmt(result.annualRent)}원 (월 {fmt(monthlyRent)}원 × {months}개월)
           </p>

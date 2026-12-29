@@ -1,0 +1,6 @@
+/* RandomDrawGame.tsx: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.draw-primary-50 { @apply focus:border-primary/50; }
+.draw-0a0a0a { @apply bg-[#0a0a0a]; }
+.draw-primary-50-2 { @apply border-primary/50; }
+.draw-gray-300 { @apply from-gray-300 to-gray-500; }
+.draw-slate-300 { @apply text-slate-300 sm:py-8; }

@@ -4,19 +4,21 @@
 // 분야별 전체 표(접어 둠)와 짧은 순위 셋(문과 · 자격증이 있는 전문직 · 학력을 덜 보는 직업). 새 직업 쪽 112개로 가는 링크가 여기서 나간다.
 // 순서와 고른 규칙은 src/lib/occupationRanking.ts. 표가 길어 칸마다 클래스를 달지 않고 표에서 한 번에 꾸민다. 서버 컴포넌트.
 import Link from "@/components/AppLink";
+import RowBar, { BARS } from "@/components/stats/RowBar";
 import { OCCUPATIONS_CHECKED_ON, occupations } from "@/data/occupations";
 import { formatManwonShort } from "@/lib/manwonFormat";
 import { rankingByField, shortRankings, type RankedOccupation } from "@/lib/occupationRanking";
+import "./stats/looks.css";
 
 /** 만원 단위 표의 칸 — 1억부터는 '1.9억' */
 const cell = (manwon: number | null) => (manwon === null ? "–" : manwon >= 10_000 ? formatManwonShort(manwon).replace(/원$/, "") : manwon.toLocaleString("ko-KR"));
 
 // 칸이 좁은 표가 많아 넓은 화면에서도 여백을 줄이고(px-1.5), 금액과 '순위'가 갈라지지 않게 한다
 const table =
-  "ms-tight-table w-full [&_:is(td,th)]:px-1.5 [&_:is(td,th)]:text-sm [&_:is(td,th)]:[word-break:keep-all] [&_td]:whitespace-nowrap [&_a]:font-semibold [&_a]:text-blue-600 [&_a]:underline [&_a]:underline-offset-4 dark:[&_a]:text-blue-400 " +
+  "ms-tight-table w-full [&_:is(td,th)]:px-1.5 [&_:is(td,th)]:text-sm [&_:is(td,th)]:[word-break:keep-all] [&_td]:whitespace-nowrap [&_a]:font-semibold [&_a]:text-blue-600 [&_a]:underline wage-a-underline-offset-4 dark:[&_a]:text-blue-400 " +
   "[&_small]:block [&_small]:text-xs [&_small]:font-normal [&_small]:text-gray-500 dark:[&_small]:text-gray-400 " +
-  "[&_tbody_th]:bg-transparent [&_tbody_th]:text-left [&_tbody_th]:font-medium [&_td]:text-right [&_td]:tabular-nums [&_:is(td,th)]:py-2.5 [&_thead_th:nth-child(n+3)]:text-right " +
-  "[&_tr>:first-child]:w-10 [&_tr>:first-child]:text-left [&_tr>:first-child]:text-gray-500 dark:[&_tr>:first-child]:text-gray-400";
+  "[&_tbody_th]:bg-transparent [&_tbody_th]:text-left wage-tbody-th-font-medium [&_td]:text-right [&_:is(td,th)]:py-2.5 " +
+  "wage-tr-first-child-w-10 [&_tr>:first-child]:text-gray-500 dark:[&_tr>:first-child]:text-gray-400";
 const box = "rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800";
 
 /** 찾는 이름을 크게, 조사에서 쓰는 이름이 다르면 작게 */
@@ -84,6 +86,7 @@ export default function OccupationRanking() {
           <div key={ranking.id} id={`ranking-${ranking.id}`} className={`${box} scroll-mt-24 p-4`}>
             <h3 className="text-base font-bold text-gray-900 dark:text-white">{ranking.title}</h3>
             <p className="mt-1 text-xs leading-5 text-gray-500 dark:text-gray-400">{ranking.rule}</p>
+            <div className={BARS}>
             <table className={`mt-2 ${table}`}>
               <caption className="sr-only">{ranking.title} 1~{ranking.rows.length}위</caption>
               <thead>
@@ -95,14 +98,15 @@ export default function OccupationRanking() {
               </thead>
               <tbody>
                 {ranking.rows.map((row, index) => (
-                  <tr key={row.occupation.code}>
-                    <td>{index + 1}</td>
+                  <tr key={row.occupation.code} data-ms-quiet="">
+                    <td><RowBar value={row.occupation.pay[1] / ranking.rows[0].occupation.pay[1]} />{index + 1}</td>
                     <th scope="row"><Name row={row} /></th>
                     <td className="font-bold">{formatManwonShort(row.occupation.pay[1])}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         ))}
       </div>

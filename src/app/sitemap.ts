@@ -723,12 +723,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
  // GSC "발견됨-색인 안 됨" 358개 차단(7차): thin page는 sitemap에서 제외 + page.tsx에서 noindex.
  // eslint-disable-next-line @typescript-eslint/no-require-imports -- 대용량 데이터 지연 로드
  const { allCalculators } = require('@/lib/simpleCalculators');
- (allCalculators as Array<{ slug: string; explanation?: string; faqs?: Array<unknown>; publishedAt?: string }>)
+ (allCalculators as Array<{ slug: string; explanation?: string; faqs?: Array<unknown>; publishedAt?: string; modifiedAt?: string }>)
  .filter((c) => c.explanation && c.faqs && c.faqs.length >= 3)
  .forEach((c) => {
  companyUrls.push({
  url: `${baseUrl}/calc/${c.slug}`,
- lastModified: c.publishedAt ? new Date(`${c.publishedAt}T00:00:00+09:00`) : STATIC_LAST_MODIFIED,
+ lastModified: c.modifiedAt ?? c.publishedAt ? new Date(`${c.modifiedAt ?? c.publishedAt}T00:00:00+09:00`) : STATIC_LAST_MODIFIED,
  changeFrequency: 'monthly',
  priority: 0.7,
  });

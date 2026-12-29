@@ -10,8 +10,10 @@
 
 import Link from "@/components/AppLink";
 import { ArrowRight, BookOpen } from "lucide-react";
+import { guideLook } from "@/lib/guideLooks";
 import type { RelatedGuideItem } from "@/lib/relatedGuides";
 import { destTemplate, trackGuideCTAClick } from "@/lib/analytics";
+import "@/components/guides/cards.css";
 
 interface RelatedGuidesProps {
   items: RelatedGuideItem[];
@@ -31,18 +33,22 @@ export default function RelatedGuides({
         <h2 className="text-lg font-black text-navy dark:text-canvas-50">{title}</h2>
       </div>
       <div className="ms-rise-list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {items.map((g) => (
+        {items.map((g) => {
+          const look = guideLook(g.category);
+          return (
           <Link
             key={g.slug}
             href={`/guides/${g.slug}`}
             onClick={() => trackGuideCTAClick(g.slug, "related-guide", undefined, destTemplate(`/guides/${g.slug}`))}
-            className="group flex flex-col gap-2 p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 hover:border-electric hover:bg-electric-5 transition-all"
+            className="group relative flex flex-col gap-2 p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 hover:border-electric hover:bg-electric-5 transition-all"
           >
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-electric-10 text-electric uppercase tracking-wider">
+            {/* 분류 그림은 오른쪽 위 빈자리에 떠 있다. 글자를 12px 로 키우고 줄 높이는 종전(15px) 그대로 둔다 → 카드 높이가 같다 */}
+            {look && <span aria-hidden="true" className="ms-cat absolute right-3 top-3.5" style={look.style}>{look.picture}</span>}
+            <div className="flex items-center gap-2 pr-8">
+              <span className="text-xs !leading-[15px] font-bold px-2 py-0.5 rounded-full bg-electric-10 text-electric">
                 {g.category}
               </span>
-              <span className="text-[10px] text-faint-blue">{g.level}</span>
+              <span className="text-xs !leading-[15px] text-faint-blue">{g.level}{g.minutes ? ` · ${g.minutes}분 분량` : ""}</span>
             </div>
             <p className="text-sm font-bold text-navy dark:text-canvas-50 leading-tight line-clamp-2">
               {g.title}
@@ -55,7 +61,8 @@ export default function RelatedGuides({
               <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </Link>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

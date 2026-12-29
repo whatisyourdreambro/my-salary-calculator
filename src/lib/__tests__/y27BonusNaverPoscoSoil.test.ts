@@ -55,11 +55,11 @@ describe("네이버·포스코·S-OIL·삼성바이오로직스 성과급 — 20
     for (const slug of ["naver-bonus", "s-oil-bonus"]) {
       const src = read(`${slug}/Client.tsx`);
       const inputs = src.match(/<NumberInput[\s\S]*?\/>/g) ?? [];
-      expect(inputs.length, slug).toBeGreaterThan(1);
+      expect(inputs.length + (src.match(/<AmountField/g) ?? []).length, slug).toBeGreaterThan(1);
       for (const input of inputs) expect(input, slug).toContain("allowNegative={false}");
       expect(src, slug).toContain("aria-pressed=");
-      expect(src, slug).toContain("aria-expanded={showAdvanced}");
-      expect(src, slug).toMatch(/type="range"\s+aria-label="/);
+      // 펼침 상태와 막대의 이름은 공용 칸이 맡는다(calcParts.test.ts)
+      expect(src, slug).toContain("<TaxAssumptions open={showAdvanced}");
     }
   });
 });

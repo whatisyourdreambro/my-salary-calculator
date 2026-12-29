@@ -58,10 +58,15 @@ describe("광고", () => {
     expect(src).toMatch(/lg:grid-cols-12[\s\S]*lg:col-span-4[\s\S]*lg:col-span-8 space-y-6[\s\S]*<GuideMidAd \/>[\s\S]*grid grid-cols-2 sm:grid-cols-4 gap-4/);
   });
 
-  it("첫 광고 위에는 제목, 답, 순위 표만 있고, 두 광고 사이는 네 나라 칸뿐이다", () => {
+  it("첫 광고 위에는 제목, 답, 순위 표와 표의 순서를 바꾸는 단추 둘만 있고, 두 광고 사이는 네 나라 칸뿐이다", () => {
     expect([...aboveFirst.matchAll(/<h[1-6]\b/g)]).toHaveLength(1);
     expect(tables(aboveFirst)).toHaveLength(2);
-    expect(aboveFirst).not.toMatch(/<(input|button|select|details)\b/);
+    expect(aboveFirst).not.toMatch(/<(input|select|details)\b/);
+    // 2026-12-27: 순서 단추 둘은 표보다 앞에만 있다 — 광고 가까이에는 누를 것이 없다(표 33줄이 사이에 있다)
+    const buttons = [...aboveFirst.matchAll(/<button\b[^>]*aria-pressed="(\w+)"[^>]*>([^<]*)<\/button>/g)];
+    expect(buttons.map((m) => [m[2], m[1]])).toEqual([["원화 금액 순", "true"], ["물가 반영 순", "false"]]);
+    expect([...aboveFirst.matchAll(/<button\b/g)]).toHaveLength(2);
+    expect(buttons[1].index).toBeLessThan(aboveFirst.indexOf("<table"));
     expect(tables(between)).toHaveLength(0);
     expect([...between.matchAll(/<a\b[^>]*href="(#\w+)"/g)].map((m) => m[1])).toEqual(["#usa", "#japan", "#china", "#vietnam"]);
     // 나란히 놓인 네 금액은 세는 사람이 다르다 — 칸마다 누구의 평균인지 적는다

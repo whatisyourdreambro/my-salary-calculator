@@ -9,10 +9,12 @@
 
 import dynamic from "next/dynamic";
 import { CalcResultAd } from "@/components/AdPlacement";
+import "@/components/offer.css";
 
 const SalaryComparator = dynamic(() => import("@/components/SalaryComparator"), {
+  // 다른 쪽에서 넘어올 때 잠깐 보인다 — 실제 높이만큼 자리를 잡아 아래 광고가 튀지 않게 한다(폭마다 잰 값, 2026-12-28)
   loading: () => (
-    <div className="rounded-2xl border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900 p-10 text-center text-sm font-bold text-faint-blue">
+    <div className="ms-offer-wait flex items-start justify-center rounded-2xl border border-canvas-200 bg-white pt-24 text-sm font-bold text-faint-blue dark:border-canvas-800 dark:bg-canvas-900">
       오퍼 비교 계산기를 불러오는 중…
     </div>
   ),

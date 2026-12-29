@@ -1,9 +1,10 @@
-// /career-stages-2026 의 마지막 광고 아래 — 회사 크기·근속별 월급, 가구 순자산, 나이대별로 이어 볼 쪽, 출처.
+// /career-stages-2026 의 마지막 광고 아래 — 남녀, 회사 크기·근속별 월급, 가구 순자산, 나이대별로 이어 볼 쪽, 출처.
 import Link from "@/components/AppLink";
 import StatTable from "@/components/wage/StatTable";
 import WageSource, { MODS_SOURCE, SourceLink } from "@/components/wage/WageSource";
 import { NET_WORTH_BY_AGE, NET_WORTH_SURVEY_LABEL } from "@/data/netWorthData";
-import { MONTHLY_SERVICE_2024, MONTHLY_SIZE_AGES_2024 } from "@/data/officialWageGroups.generated";
+import { AGES_2025, MONTHLY_SERVICE_2024, MONTHLY_SIZE_AGES_2024, SEX_MEANS_2025 } from "@/data/officialWageGroups.generated";
+import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
 import { formatManwonKorean as won } from "@/lib/manwonFormat";
 
 const h2 = "text-xl font-black text-navy";
@@ -21,6 +22,19 @@ const NEXT: [age: string, items: [label: string, href: string][]][] = [
 export default function AgePayDetails() {
   return (
     <div data-msy-module="age-pay-details" className="space-y-12">
+      <section aria-labelledby="age-sex">
+        <h2 id="age-sex" className={h2}>{`남자·여자 나이별 평균 연봉 (${OFFICIAL_WAGE_STATS.year}년 귀속)`}</h2>
+        <StatTable
+          className="mt-4"
+          caption={`남녀 나이별 평균 총급여(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속)`}
+          head={["나이", "남자", "여자"]}
+          rows={[...AGES_2025.map(([label, , , men, women]) => [label, won(men), won(women)]), ["전체", won(SEX_MEANS_2025.men), won(SEX_MEANS_2025.women)]]}
+          strongRow={AGES_2025.length}
+          bars={[...AGES_2025.map((row) => row[3]), SEX_MEANS_2025.men].map((men) => men / Math.max(...AGES_2025.map((row) => row[3])))}
+          ages={AGES_2025.map(([label]) => `${label[0]}0`)}
+        />
+      </section>
+
       <section aria-labelledby="size-age">
         <h2 id="size-age" className={h2}>대기업·중소기업 나이별 월급 (2024년 12월)</h2>
         <p className={lead}>세전 한 달 보수입니다. 중견기업은 따로 나누지 않고 중소기업 기준을 넘으면 대기업에 들어갑니다. 공공기관·학교 같은 비영리기업은 이 표에 없습니다. 단위는 만원입니다.</p>
@@ -29,6 +43,8 @@ export default function AgePayDetails() {
           caption="기업 크기와 나이별 평균·중위 월 보수, 만원(국가데이터처 2024년 12월)"
           head={["나이", "대기업 평균", "대기업 중위", "중소 평균", "중소 중위"]}
           rows={MONTHLY_SIZE_AGES_2024}
+          bars={MONTHLY_SIZE_AGES_2024.map(([, large]) => large / Math.max(...MONTHLY_SIZE_AGES_2024.map((row) => row[1])))}
+          ages={MONTHLY_SIZE_AGES_2024.map(([label]) => (/^\d/.test(label) ? `${label[0]}0` : undefined))}
         />
       </section>
 
@@ -40,6 +56,7 @@ export default function AgePayDetails() {
           caption="근속 기간별 평균 월 보수(국가데이터처 2024년 12월)"
           head={["근속", "전체", "대기업", "중소기업"]}
           rows={MONTHLY_SERVICE_2024.map(([years, mean, , large, , small]) => [years, won(mean), won(large), won(small)])}
+          bars={MONTHLY_SERVICE_2024.map(([, mean]) => mean / Math.max(...MONTHLY_SERVICE_2024.map((row) => row[1])))}
         />
       </section>
 
@@ -51,6 +68,8 @@ export default function AgePayDetails() {
           caption={`가구주 나이별 평균 순자산(${NET_WORTH_SURVEY_LABEL})`}
           head={["가구주 나이", "평균 순자산"]}
           rows={NET_WORTH_BY_AGE.map(({ label, avgManwon }) => [label, won(avgManwon)])}
+          bars={NET_WORTH_BY_AGE.map(({ avgManwon }) => avgManwon / Math.max(...NET_WORTH_BY_AGE.map((row) => row.avgManwon)))}
+          ages={["20 30", "40", "50", "60 70"]}
         />
       </section>
 

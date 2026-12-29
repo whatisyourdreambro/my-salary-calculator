@@ -1,11 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Castle, Rocket, Factory, Gem, ArrowRight, RefreshCw, TrendingUp } from "lucide-react";
+import { useRef, useState, type CSSProperties } from "react";
+import { ArrowLeft, Castle, Rocket, Factory, Gem, RefreshCw, TrendingUp } from "lucide-react";
 import Link from "@/components/AppLink";
+import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
+import Mark from "@/components/play/Mark";
+import Trail from "@/components/play/Trail";
+import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import "./rich-dna-test.css";
 
 const questions = [
  {
@@ -53,8 +58,6 @@ const resultTypes = {
  icon: Castle,
  description: "당신은 기업의 내재 가치를 보고, 시장의 소음에도 흔들리지 않는 강철 멘탈의 소유자입니다. '복리'라는 눈덩이를 굴려 거대한 부를 쌓을 '시간의 마법사' 타입입니다.",
  color: "text-electric",
- gradient: "from-blue-500 to-primary/80",
- bg: "bg-blue-900/20",
  borderColor: "border-electric/30",
  },
  musk: {
@@ -63,8 +66,6 @@ const resultTypes = {
  icon: Rocket,
  description: "당신은 리스크를 두려워하지 않으며, 미래에 대한 확신과 대담한 상상력으로 세상을 놀라게 합니다. 불가능에 도전하여 인류의 역사를 바꿀 '혁신가' 타입입니다.",
  color: "text-primary",
- gradient: "from-red-500 to-primary/80",
- bg: "bg-primary/20",
  borderColor: "border-primary/30",
  },
  rockefeller: {
@@ -73,8 +74,6 @@ const resultTypes = {
  icon: Factory,
  description: "당신은 압도적인 시장 지배력과 독점적 지위를 통해 부를 축적하는 능력이 탁월합니다. 경쟁자를 압도하고, 거대한 부의 제국을 건설할 '제국 건설자' 타입입니다.",
  color: "text-primary",
- gradient: "from-primary to-primary/80",
- bg: "bg-primary/20",
  borderColor: "border-primary/30",
  },
  templeton: {
@@ -83,23 +82,28 @@ const resultTypes = {
  icon: Gem,
  description: "당신은 비관론이 극에 달했을 때가 최고의 기회임을 알고 있습니다. 남들이 공포에 떨 때 과감히 투자하고, 위기 속에서 숨겨진 보석을 찾아내는 '영적 투자자' 타입입니다.",
  color: "text-primary",
- gradient: "from-primary to-primary/80",
- bg: "bg-primary/20",
  borderColor: "border-primary/30",
  },
 };
 
+type Rich = keyof typeof resultTypes;
+
 export default function RichDNAClient() {
  const [step, setStep] = useState(0);
  const activeStepRef = useRef(0);
- const [scores, setScores] = useState({ buffett: 0, musk: 0, rockefeller: 0, templeton: 0 });
+ // 질문마다 고른 답 — 앞 질문으로 돌아가 바꿀 수 있어 점수는 여기서 센다
+ const [picked, setPicked] = useState<number[]>([]);
+ const [back, setBack] = useState(false);
  const [showResult, setShowResult] = useState(false);
 
- const handleAnswer = (type: keyof typeof scores) => {
+ const scores = { buffett: 0, musk: 0, rockefeller: 0, templeton: 0 };
+ picked.forEach((answer, i) => { scores[questions[i].answers[answer].type as Rich] += 1; });
+
+ const handleAnswer = (index: number) => {
   if (step !== activeStepRef.current || step >= questions.length) return;
   activeStepRef.current = step + 1;
- const newScores = { ...scores, [type]: scores[type] + 1 };
- setScores(newScores);
+ setPicked(Object.assign([...picked], { [step]: index }));
+ setBack(false);
 
  if (step < questions.length - 1) {
  setStep(step + 1);
@@ -108,15 +112,22 @@ export default function RichDNAClient() {
  }
  };
 
+ const goBack = () => {
+  activeStepRef.current = step - 1;
+ setBack(true);
+ setStep(step - 1);
+ };
+
  const getResultType = () => {
  const maxScore = Math.max(...Object.values(scores));
- return (Object.keys(scores) as (keyof typeof scores)[]).find(key => scores[key] === maxScore) || 'buffett';
+ return (Object.keys(scores) as Rich[]).find(key => scores[key] === maxScore) || 'buffett';
  };
 
  const resetTest = () => {
   activeStepRef.current = 0;
  setStep(0);
- setScores({ buffett: 0, musk: 0, rockefeller: 0, templeton: 0 });
+ setPicked([]);
+ setBack(true);
  setShowResult(false);
  };
 
@@ -133,7 +144,7 @@ export default function RichDNAClient() {
  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/15 rounded-full blur-[120px] -z-10" />
 
  <div className="max-w-4xl mx-auto px-4">
- <div className="inline-flex items-center justify-center w-20 h-20 rounded-[24px] bg-primary/30 border border-primary/50 mb-6 shadow-md">
+ <div className="inline-flex items-center justify-center w-20 h-20 rounded-[24px] bg-primary/30 border dna-primary-50 mb-6 shadow-md">
  <Gem className="w-10 h-10 text-primary" />
  </div>
  <h1 className="text-4xl font-black tracking-tight text-navy sm:text-6xl mb-4">
@@ -148,112 +159,63 @@ export default function RichDNAClient() {
 
  <div className="max-w-4xl mx-auto px-4 pb-20 relative z-10">
  <div className="max-w-3xl mx-auto relative min-h-[500px]">
- <AnimatePresence mode="wait" initial={false}>
  {!showResult ? (
- <motion.div
- key="question"
- initial={{ opacity: 0, y: 20 }}
- animate={{ opacity: 1, y: 0 }}
- exit={{ opacity: 0, y: -20 }}
- className="duotone-card p-8 sm:p-12 relative overflow-hidden"
- >
- <div className="relative z-10">
- <div className="flex justify-between items-center mb-10">
- <span className="text-sm font-bold text-primary bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20">
- QUESTION {step + 1}
- </span>
- <div className="flex items-center gap-2">
- <div className="w-24 h-2 bg-canvas-dark rounded-full overflow-hidden">
- <motion.div
- className="h-full bg-primary"
- initial={{ width: 0 }}
- animate={{ width: `${((step + 1) / questions.length) * 100}%` }}
- />
- </div>
- <span className="text-sm font-medium text-faint-blue">
- {step + 1} / {questions.length}
- </span>
- </div>
- </div>
+ <div key={"question-" + step} className={`duotone-card p-6 sm:p-10 ${back ? styles.prev : step ? styles.next : ""}`}>
+ <KeepPlace on={back || step > 0} />
+ <p className="mb-2 text-sm font-bold text-primary">질문 {step + 1} / {questions.length}</p>
+ <Trail step={step} total={questions.length} />
 
- <h2 className="text-3xl sm:text-4xl font-bold mb-10 leading-tight text-navy">
+ <h2 className="mb-7 mt-8 min-h-[4.5rem] break-keep text-2xl font-bold leading-9 text-navy sm:text-4xl sm:leading-tight">
  {questions[step].question}
  </h2>
 
- <div className="grid gap-4">
+ <div className="grid gap-3">
  {questions[step].answers.map((answer, idx) => (
- <motion.button
+ <button
  key={idx}
- initial={{ opacity: 0, x: -20 }}
- animate={{ opacity: 1, x: 0 }}
- transition={{ delay: idx * 0.1 }}
- onClick={() => handleAnswer(answer.type as keyof typeof scores)}
- className="w-full text-left p-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-primary/10 hover:border-primary/50 transition-all duration-300 group relative overflow-hidden active:scale-[0.99]"
+ type="button"
+ aria-pressed={picked[step] === idx}
+ onClick={() => handleAnswer(idx)}
+ className={styles.choice}
+ style={{ "--i": idx } as CSSProperties}
  >
- <div className="flex items-center justify-between relative z-10">
- <span className="text-lg font-medium text-muted-blue group-hover:text-primary transition-colors">
  {answer.text}
- </span>
- <ArrowRight className="w-5 h-5 text-muted-blue group-hover:text-primary opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1" />
- </div>
- </motion.button>
+ <Mark />
+ </button>
  ))}
  </div>
+ {step > 0 && (
+ <button type="button" onClick={goBack} className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-muted-blue">
+ <ArrowLeft aria-hidden size={16} /> 앞 질문으로
+ </button>
+ )}
  </div>
- </motion.div>
  ) : (
- <motion.div
- key="result"
- initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
- animate={{ opacity: 1, scale: 1 }}
- className="space-y-8"
- >
- {/* Certificate Card */}
- <div className={`duotone-card overflow-hidden relative border-2 ${result.borderColor}`}>
-
- {/* Decorative Background */}
- <div className={`absolute top-0 left-0 w-full h-48 bg-gradient-to-b ${result.gradient} opacity-20`} />
- <div className="absolute -top-24 -right-24 opacity-5 rotate-12">
- <ResultIcon className="w-96 h-96 text-navy" />
+ // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 결과 카드만 움직인다
+ <div key="result" className="space-y-8">
+ <KeepPlace on />
+ <div className={`duotone-card relative border-2 p-6 text-center sm:p-12 ${result.borderColor} ${styles.reveal}`}>
+ <p className="mb-4 text-sm font-bold text-muted-blue">나와 닮은 부자는</p>
+ <div className={`relative mx-auto mb-5 grid h-24 w-24 place-items-center rounded-full bg-primary/10 ${styles.face}`}>
+ <ResultIcon aria-hidden className={`h-12 w-12 ${result.color}`} />
+ <Cheer after={640} />
  </div>
-
- <div className="p-8 sm:p-16 text-center relative z-10">
- <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-white shadow-xl mb-8 border-4 border-white/5 ring-4 ring-black/20">
- <ResultIcon className={`w-12 h-12 ${result.color}`} />
- </div>
-
- <div className="mb-8">
- <p className="text-xs font-bold tracking-[0.3em] uppercase text-faint-blue mb-3">
- CERTIFICATE OF WEALTH DNA
- </p>
- <h2 className={`text-5xl sm:text-6xl font-black mb-4 tracking-tight ${result.color} drop-shadow-lg`}>
+ <h2 className={`mb-1 text-4xl font-black tracking-tight sm:text-6xl ${result.color}`}>
  {result.title}
  </h2>
- <div className="flex items-center justify-center gap-4">
- <div className="h-px w-12 bg-white/10" />
- <p className="text-xl font-sans italic text-muted-blue">
- {result.subtitle}
- </p>
- <div className="h-px w-12 bg-white/10" />
- </div>
- </div>
-
- <div className="bg-white/5 rounded-2xl p-8 mb-10 border border-white/5">
- <p className="text-lg leading-relaxed text-muted-blue font-medium">
+ <p className="mb-6 text-lg font-bold text-muted-blue">{result.subtitle}</p>
+ <p className="mb-7 break-keep rounded-2xl bg-canvas p-5 text-left text-base font-medium leading-7 text-muted-blue sm:text-lg">
  {result.description}
  </p>
- </div>
-
- <div className="flex items-center justify-between text-xs text-faint-blue font-mono border-t border-white/10 pt-6">
- <div className="flex gap-4">
- <span>ISSUED: {new Date().toLocaleDateString()}</span>
- <span>NO: {Math.random().toString(36).substr(2, 9).toUpperCase()}</span>
- </div>
- </div>
- </div>
-
- {/* Gold Foil Effect Bottom */}
- <div className="h-2 bg-gradient-to-r from-primary via-primary/50 to-primary/80" />
+ {/* 네 사람 가운데 누구의 답을 몇 번 골랐는지 */}
+ <ul className="space-y-3 text-left text-primary">
+ {(Object.keys(scores) as Rich[]).map((key, i) => (
+ <li key={key} style={{ "--i": i, "--v": scores[key] / questions.length } as CSSProperties}>
+ <span className="mb-1 flex justify-between text-sm font-bold text-navy"><span>{resultTypes[key].title}</span><span>{scores[key]}개</span></span>
+ <span aria-hidden="true" className={styles.score}><i /></span>
+ </li>
+ ))}
+ </ul>
  </div>
 
  {/* 결과 인접 광고 */}
@@ -262,10 +224,11 @@ export default function RichDNAClient() {
  {/* Action Buttons */}
  <div className="flex flex-col gap-4 max-w-sm mx-auto">
  <button
+ type="button"
  onClick={resetTest}
- className="w-full py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 font-bold text-muted-blue transition-all flex items-center justify-center gap-2"
+ className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-canvas-200 bg-white font-bold text-navy transition-colors hover:border-primary"
  >
- <RefreshCw size={18} /> 다시 테스트하기
+ <RefreshCw aria-hidden size={18} /> 다시 테스트하기
  </button>
  <div className="flex flex-col items-center gap-2 py-1">
  <p className="text-sm font-bold text-faint-blue">결과 공유하기</p>
@@ -274,17 +237,13 @@ export default function RichDNAClient() {
  {/* Fun Hub Link */}
  <Link
  href="/fun"
- className="w-full py-4 rounded-xl bg-white border border-white/10 hover:border-primary/30 text-faint-blue hover:text-primary font-bold transition-all flex items-center justify-center gap-2"
+ className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-canvas-200 bg-white font-bold text-muted-blue transition-colors hover:border-primary/30 hover:text-primary"
  >
- <TrendingUp size={18} /> 다른 테스트 보러가기
+ <TrendingUp aria-hidden size={18} /> 다른 테스트 보러가기
  </Link>
  </div>
-
- 
-
- </motion.div>
+ </div>
  )}
- </AnimatePresence>
  </div>
  </div>
  </main>

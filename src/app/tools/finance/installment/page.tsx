@@ -1,9 +1,12 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { CreditCard } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
-import NumberInput from "@/components/NumberInput";
+import AnswerHead from "@/components/calc/AnswerHead";
+import SlideField from "@/components/calc/SlideField";
+import WonField from "@/components/calc/WonField";
+import { SplitBar } from "@/components/motion/Meter";
+import { digits, grouped } from "@/lib/moneyWords";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
 export default function InstallmentPage() {
@@ -48,47 +51,33 @@ export default function InstallmentPage() {
  <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8" role="group" aria-label="자주 쓰는 조건">
  {presets.map(p => (
  <button key={p.label} type="button" aria-pressed={months === p.months && annualRate === p.rate} onClick={() => { setMonths(p.months); setAnnualRate(p.rate); }}
- className={`p-3 rounded-xl border text-xs font-bold transition-all ${months === p.months && annualRate === p.rate ? "bg-primary text-white border-primary" : "bg-white border-canvas text-muted-blue hover:border-primary"}`}>
+ className={`min-h-14 p-2 rounded-xl border text-[13px] font-bold transition-all ${months === p.months && annualRate === p.rate ? "bg-primary text-white border-primary" : "bg-white border-canvas text-muted-blue hover:border-primary"}`}>
  <p>{p.label}</p>
- <p className="font-normal mt-0.5 opacity-70">{p.months}개월 / {p.rate}%</p>
+ <p className="mt-0.5 text-xs font-normal opacity-90">{p.months}개월 / {p.rate}%</p>
  </button>
  ))}
  </div>
 
- <div className="bg-white border border-canvas rounded-2xl p-8 mb-6 shadow-sm space-y-5">
+ <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-5">
  <div>
- <label htmlFor="installment-principal" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">할부 원금 (원)</label>
- <NumberInput id="installment-principal" type="number" inputMode="numeric" min={0} value={principal} onChange={e => setPrincipal(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 text-xl font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="installment-principal" label="할부 원금 (원)" value={grouped(principal)} onChange={(v) => setPrincipal(digits(v))} max={50_000_000} step={100_000} shortTo={100_000_000} />
  </div>
- <div className="grid grid-cols-2 gap-4">
+ <div className="grid grid-cols-2 items-end gap-x-4">
  <div>
- <label htmlFor="installment-months" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">할부 개월 ({months}개월)</label>
- <input id="installment-months" type="range" min={1} max={84} value={months} onChange={e => setMonths(Number(e.target.value))} className="w-full accent-primary" />
- <div className="flex justify-between text-xs text-faint-blue mt-1"><span>1개월</span><span className="text-primary font-bold">{months}개월</span><span>84개월</span></div>
+ <SlideField id="installment-months" label="할부 개월" value={months} min={1} max={84} step={1} text={`${months}개월`} onChange={setMonths} />
  </div>
  <div>
- <label htmlFor="installment-rate" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">연 이자율 ({annualRate}%)</label>
- <NumberInput id="installment-rate" type="number" inputMode="numeric" min={0} step={0.1} value={annualRate} onChange={e => setAnnualRate(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="installment-rate" label="연 이자율" value={grouped(annualRate)} onChange={(v) => setAnnualRate(digits(v))} max={20} step={0.1} unit="%" plain />
  </div>
  </div>
  </div>
 
- {r ? <motion.div key={r.monthly} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-8">
- <div className="bg-primary p-8 text-center">
- <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">월 납부액</p>
- <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.monthly)}<span className="text-2xl ml-1">원</span></p>
- <div className="flex justify-center gap-8 mt-5 pt-5 border-t border-white/20">
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">총 납부액</p><p className="text-navy font-black">{fmt(r.totalPayment)}원</p></div>
- <div className="w-px bg-white/20" />
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">총 이자</p><p className="text-navy font-black">{fmt(r.totalInterest)}원</p></div>
- <div className="w-px bg-white/20" />
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">이자 비율</p><p className="text-navy font-black">{r.totalPayment > 0 ? (r.totalInterest / r.totalPayment * 100).toFixed(1) : 0}%</p></div>
- </div>
- </div>
- </motion.div> : <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">원금과 이자율을 0 이상인 유효한 숫자로 입력해 주세요.</p>}
+ {r ? <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-8">
+ <AnswerHead dense id="inst-monthly" label="월 납부액" text={`${fmt(r.monthly)}원`} sub={`${months}개월 동안 모두 ${fmt(r.totalPayment)}원`}>
+ <SplitBar pour className="mt-4 h-4" parts={[{ label: "원금", value: principal, color: "#fff" }, { label: "이자", value: r.totalInterest, color: "rgb(255 255 255 / 0.42)" }]} />
+ <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>원금 {fmt(principal)}원</span><span className="text-white/90">이자 {fmt(r.totalInterest)}원 · {r.totalPayment > 0 ? (r.totalInterest / r.totalPayment * 100).toFixed(1) : 0}%</span></p>
+ </AnswerHead>
+ </div> : <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">원금과 이자율을 0 이상인 유효한 숫자로 입력해 주세요.</p>}
 
  </div>
  </main>

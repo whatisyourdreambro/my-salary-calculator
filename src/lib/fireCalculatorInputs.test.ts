@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 // /fire-calculator 회귀 가드 (2026-10-05 감사 code10-05, 08c4dd7ec 중 1년차 저축 부분) — fireLifeEvents.test.ts 와 같은
 // 방식으로 실제 라우트의 계산 함수(calculateFireDate)를 추출해 실행한다(별도 구현을 두지 않는다).
 // 빈칸·잘못된 입력(code10-06)은 main 의 입력 검증(null + 안내문)이 대신하므로 옮기지 않았다 — calculationBoundaries.test.ts.
-const source = readFileSync(new URL('../app/fire-calculator/page.tsx', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../app/fire-calculator/Client.tsx', import.meta.url), 'utf8');
 const ast = ts.createSourceFile('page.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const required = new Set(['parseNumber', 'strategyReturns', 'calculateFireDate']);
 const statements = ast.statements.filter((statement) => ts.isVariableStatement(statement) &&
@@ -18,7 +18,7 @@ const code = ts.transpileModule(statements.map((statement) => statement.getText(
 const calculate = new Function(code + '\nreturn calculateFireDate;')() as
   (inputs: Record<string, string>, events: unknown[]) => Record<string, number> | null;
 
-// 페이지 기본값 (page.tsx useState<FireInputs>)
+// 페이지 기본값 (Client.tsx useState<FireInputs>)
 const DEFAULTS = {
   currentAge: '30', monthlySpending: '3,000,000', currentSavings: '50,000,000', monthlySavings: '1,500,000',
   salaryGrowthRate: '5', investmentStrategy: 'balanced', customReturn: '', retirementIncome: '0', withdrawalRate: '4',

@@ -8,6 +8,7 @@ import { Download, Zap } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { isImageDownloadRestricted } from "@/lib/inAppBrowser";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "./pay/looks.css";
 
 interface SalaryTierCardProps {
  annualSalary: number;
@@ -80,7 +81,7 @@ export default function SalaryTierCard({ annualSalary }: SalaryTierCardProps) {
  >
  {/* Background Patterns */}
  <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
- <div className="absolute bottom-0 left-0 w-48 h-48 bg-electric/10 rounded-full -ml-24 -mb-24 blur-2xl"></div>
+ <div className="absolute bottom-0 left-0 w-48 h-48 bg-electric/10 rounded-full -ml-24 -mb-24 pay-blur-2xl"></div>
 
  {/* Header */}
  <div className="relative z-10 flex flex-wrap gap-3 justify-between items-start">
@@ -100,10 +101,10 @@ export default function SalaryTierCard({ annualSalary }: SalaryTierCardProps) {
  </div>
  <div className="mt-4 text-center">
  <div className="text-sm font-medium text-white/80 mb-1">전체 근로자 가운데 내 위치</div>
- <div className="whitespace-nowrap text-3xl min-[360px]:text-4xl font-black tracking-tight drop-shadow-lg mb-2">
+ <div data-ms-count="" className="whitespace-nowrap text-3xl pay-min-360px-text-4xl font-black tracking-tight mb-2">
  {rank.headline}
  </div>
- <div className="inline-block bg-electric/20 backdrop-blur-sm px-4 py-1 rounded-full text-xs font-bold border border-white/20">
+ <div className="inline-block pay-electric-20 backdrop-blur-sm px-4 py-1 rounded-full text-xs font-bold border border-white/20">
  {rank.name}
  </div>
  </div>

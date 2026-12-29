@@ -119,7 +119,7 @@ export default function HdHyundaiBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header className="mb-8">
+          <header data-ms-enter="each" className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Ship className="w-3.5 h-3.5" />
               조선 슈퍼사이클 · 2025 638% + HD삼호 837% 실 지급
@@ -131,10 +131,10 @@ export default function HdHyundaiBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               보도된 지급률을 고르고 월 기본급만 입력하면 세전·세후 금액이 바로 나옵니다. 2024년 377%, 2025년 638%, HD현대삼호 1,000%를 견줘 보세요.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <HdHyundaiBonusClient />

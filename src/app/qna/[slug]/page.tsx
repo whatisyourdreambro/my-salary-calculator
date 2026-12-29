@@ -23,6 +23,7 @@ import {
 } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PenText from "@/components/PenText";
 
 // The static Pages exporter owns encoded-path aliases; only known questions are built.
 export const dynamicParams = false;
@@ -83,7 +84,7 @@ export default async function QnaDetailPage({
  className="mb-6"
  />
 
- <header className="mb-8">
+ <header data-ms-enter="each" className="mb-8">
  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-10 text-electric font-bold text-xs uppercase tracking-wider mb-4">
  <HelpCircle className="w-3 h-3" />
  {item.category}
@@ -103,8 +104,8 @@ export default async function QnaDetailPage({
  <p className="font-bold text-electric mb-2 text-sm uppercase tracking-wider">
  Key Point
  </p>
- <p className="text-foreground font-bold text-lg leading-relaxed text-navy dark:text-canvas-50">
- {item.answer.conclusion}
+ <p className="ms-pens text-foreground font-bold text-lg leading-relaxed text-navy dark:text-canvas-50">
+ <PenText>{item.answer.conclusion}</PenText>
  </p>
  </div>
  </div>

@@ -12,7 +12,7 @@ import { softwareApplicationLd, autoBreadcrumbLd, faqLd } from "@/lib/structured
 import JsonLd from "@/components/JsonLd";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import CalcTextTable from "@/components/CalcTextTable";
-import YearEndTaxCluster from "@/components/YearEndTaxCluster";
+import YearEndTaxClusterView from "@/components/YearEndTaxClusterView";
 import { GuideMidAd, InArticleAd } from "@/components/AdPlacement";
 import { Users, Info } from "lucide-react";
 import DependentCheckClient from "./Client";
@@ -91,7 +91,7 @@ export default function DependentCheckPage() {
       />
       <main className="min-h-screen pb-32 pt-24 px-4 font-sans bg-canvas dark:bg-canvas-950">
         <div className="max-w-3xl mx-auto">
-          <header className="text-center mb-10">
+          <header data-ms-enter="each" className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
               <Users size={12} /> 2026년 귀속 연말정산
             </div>
@@ -179,7 +179,7 @@ export default function DependentCheckPage() {
           </div>
 
           {/* 연말정산 시리즈 클러스터 — 마지막 광고 아래·RelatedCalculators 직전 고정 (L14', 2026-09-05) */}
-          <YearEndTaxCluster />
+          <YearEndTaxClusterView current="/calc/dependent-check" />
 
           <RelatedCalculators currentPath="/calc/dependent-check" />
         </div>

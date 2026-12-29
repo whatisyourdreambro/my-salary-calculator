@@ -206,7 +206,7 @@ export default function SalaryRaisePage() {
 
       <main className="min-h-screen pb-32 pt-24 px-4 font-sans bg-canvas dark:bg-canvas-950">
         <div className="max-w-2xl mx-auto">
-          <header className="text-center mb-2">
+          <header data-ms-enter="each" className="text-center mb-2">
             <h1
               className="text-4xl sm:text-5xl font-black tracking-tight mb-2 md:mb-3 text-navy dark:text-canvas-50"
               style={{ letterSpacing: "-0.04em" }}

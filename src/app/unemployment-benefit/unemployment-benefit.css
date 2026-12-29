@@ -1,0 +1,4 @@
+/* unemployment-benefit/UnemploymentBenefitContent.tsx: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.unemployment-orange-500 { @apply text-orange-500; }
+.unemployment-blue-500 { @apply text-blue-500; }
+.unemployment-background-70 { @apply bg-background/70; }

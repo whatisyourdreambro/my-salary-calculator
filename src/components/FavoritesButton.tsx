@@ -116,20 +116,22 @@ export default function FavoritesButton({
   locale,
 }: FavoritesButtonProps) {
   const { pathname, context, pending } = useSharePageContext();
-  const isEnglish = locale ? locale === "en" : /^\/en(?:\/|$)/.test(pathname ?? "");
+  const isEnglish = locale ? locale === "en" : /^\/en(?:\/|$)/.test(pathname);
   const target = resolveFavoriteTarget(pathname, context, { path, title });
-  const resolvedPath = target?.path ?? "";
-  const resolvedTitle = target?.title ?? "";
+  const resolvedPath = target ? target.path : "";
+  const resolvedTitle = target ? target.title : "";
   const [active, setActive] = useState(false);
   const [toast, setToast] = useState(false);
   const [storageError, setStorageError] = useState(false);
+  /** 방금 이 단추로 저장했다 — 별이 한 번 톡 튀어나온다(저장된 쪽을 다시 열 때는 가만히) */
+  const [justSaved, setJustSaved] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
     const refresh = () => setActive(loadFavorites().some((f) => f.path === resolvedPath));
     refresh();
     setToast(false);
     setStorageError(false);
+    setJustSaved(false);
     window.addEventListener(FAVORITES_EVENT, refresh);
     window.addEventListener("storage", refresh);
     return () => { window.removeEventListener(FAVORITES_EVENT, refresh); window.removeEventListener("storage", refresh); };
@@ -156,8 +158,9 @@ export default function FavoritesButton({
     );
   }
 
-  const toggle = () => {
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!target) return;
+    const button = event.currentTarget;
     // Recheck the live head at the action boundary, including a route/head change before the observer runs.
     const current = path === undefined ? resolveFavoriteTarget(window.location.pathname, {
       pathname: window.location.pathname,
@@ -181,11 +184,18 @@ export default function FavoritesButton({
     if (next.length > 100 || !saveFavorites(next)) { setStorageError(true); return; }
     setStorageError(false);
     setActive(!exists);
+    setJustSaved(!exists);
     trackBookmarkClick(resolvedPath, exists ? "remove" : "add");
     if (!exists) {
       // 추가 시에만 토스트 — 링크 없는 글자 알림(대시보드는 헤더의 대시보드 버튼·모바일 메뉴에서)
       setToast(true);
       setTimeout(() => setToast(false), 3000);
+      // 불꽃이 터지고, 별이 다시 볼 수 있는 곳(머리글의 메뉴·대시보드 단추)으로 날아간다. 코드는 누른 뒤에 받는다
+      if (typeof window !== "undefined") import("@/lib/motion/burst").then(({ burst, fly }) => {
+        const star = button.querySelector("svg");
+        burst(star, 46, 5);
+        fly(star, Array.from(document.querySelectorAll("[data-favorites-home]")).find((el) => el.getClientRects().length > 0));
+      }, () => {});
     }
   };
 
@@ -195,9 +205,10 @@ export default function FavoritesButton({
     <div
       role="status"
       aria-live="polite"
+      data-ms-stay=""
       className="share-toast fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] bg-navy text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-xl whitespace-nowrap"
     >
-      {isEnglish ? "⭐ Saved to favorites" : "⭐ 즐겨찾기에 추가됨"}
+      {isEnglish ? "⭐ Saved. Find it at the top right" : "⭐ 저장됨. 오른쪽 위에서 다시 보세요"}
     </div>
   );
 
@@ -212,9 +223,11 @@ export default function FavoritesButton({
           onClick={toggle}
           aria-label={isEnglish ? (active ? "Remove favorite" : "Save page to favorites") : (active ? "즐겨찾기 해제" : "즐겨찾기 추가")}
           aria-pressed={active}
-          className={favoritesButtonClassName("icon", active, className)}
+          className={favoritesButtonClassName("icon", active, justSaved ? `${className} !transition-none` : className)}
         >
           <Star
+            key={justSaved ? "saved" : "star"}
+            data-ms-enter={justSaved ? "pop" : undefined}
             className={favoritesStarClassName("icon", active)}
           />
         </button>
@@ -230,9 +243,11 @@ export default function FavoritesButton({
         type="button"
         onClick={toggle}
         aria-pressed={active}
-        className={favoritesButtonClassName("labeled", active, className)}
+        className={favoritesButtonClassName("labeled", active, justSaved ? `${className} !transition-none` : className)}
       >
         <Star
+          key={justSaved ? "saved" : "star"}
+          data-ms-enter={justSaved ? "pop" : undefined}
           className={favoritesStarClassName("labeled", active)}
         />
         {favoritesButtonLabel(isEnglish, active)}

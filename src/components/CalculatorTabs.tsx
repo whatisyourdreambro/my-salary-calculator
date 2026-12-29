@@ -11,6 +11,7 @@ import {
  BarChart3, Calculator, Briefcase, Globe,
  ChevronLeft, ChevronRight,
 } from "lucide-react";
+import "./pay/looks.css";
 
 // 탭 청크 로드 실패는 1초 뒤 1회 재시도(승인 #10 A14) — 그래도 실패하면 홈 HomeClient 의 섬 경계가 이 탭 묶음 자리만 대체.
 const SalaryCalculator = dynamic(() => retryChunkImport(() => import("@/components/SalaryCalculator")));
@@ -205,8 +206,8 @@ function CalculatorTabsComponent() {
  >
  {/* Keep the selected tab mounted while its calculator chunk loads. */}
  <Suspense fallback={
- // 첫 탭(정규직 계산기)은 실제 높이만큼 — HomeClient 로딩 자리와 이어진다(2026-12-25). 다른 탭은 높이가 제각각이라 560px 그대로.
- <div className={activeTab === TABS.SALARY ? "flex min-h-[992px] items-start justify-center pt-[11rem] min-[431px]:min-h-[941px] lg:min-h-[676px]" : "flex min-h-[560px] items-center justify-center"} role="status">
+ // 첫 탭(정규직 계산기)은 실제 높이만큼 — HomeIslands 로딩 자리와 이어진다(2026-12-27 다시 잼). 다른 탭은 높이가 제각각이라 560px 그대로.
+ <div className={activeTab === TABS.SALARY ? "flex min-h-[937px] items-start justify-center pt-[11rem] lg:min-h-[673px]" : "flex min-h-[560px] items-center justify-center"} role="status">
  <span className="text-sm text-muted-foreground">계산기를 준비하고 있습니다.</span>
  </div>
  }>
@@ -221,13 +222,13 @@ export default function CalculatorTabs() {
  return (
  <Suspense fallback={
  <div className="flex items-center gap-2 mb-6">
- <div className="w-11 h-11 rounded-xl bg-secondary motion-safe:animate-pulse" />
+ <div className="w-11 h-11 rounded-xl bg-secondary pay-animate-pulse" />
  <div className="flex-1 flex gap-2 overflow-hidden">
  {[...Array(7)].map((_, i) => (
- <div key={i} className="flex-none h-11 w-28 rounded-xl bg-secondary motion-safe:animate-pulse" />
+ <div key={i} className="flex-none h-11 w-28 rounded-xl bg-secondary pay-animate-pulse" />
  ))}
  </div>
- <div className="w-11 h-11 rounded-xl bg-secondary motion-safe:animate-pulse" />
+ <div className="w-11 h-11 rounded-xl bg-secondary pay-animate-pulse" />
  </div>
  }>
  <CalculatorTabsComponent />

@@ -1,15 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
-import { PieChart, Calculator } from "lucide-react";
+import { Calculator } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import "../pay/looks.css";
 
 // 잔액 추이 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
 const LoanChart = dynamic(() => import("@/components/charts/LoanChart"), {
  ssr: false,
- loading: () => <div className="h-full w-full rounded-xl bg-secondary motion-safe:animate-pulse" />,
+ loading: () => <div className="h-full w-full rounded-xl bg-secondary pay-animate-pulse" />,
 });
 
 type RepaymentMethod = "level-payment" | "level-principal" | "bullet";
@@ -116,13 +118,8 @@ export default function LoanCalculator() {
  } };
  }, [amount, rate, term, method, validInputs]);
 
- const formatMoney = (val: number) => {
- return new Intl.NumberFormat("ko-KR", {
- style: "currency",
- currency: "KRW",
- maximumFractionDigits: 0,
- }).format(val);
- };
+ const formatMoney = (val: number) => `₩${Math.round(val).toLocaleString("ko-KR")}`;
+ const rolling = (value?: number) => value === undefined ? "-" : <AnimatedNumber value={value} format={formatMoney} />;
 
  return (
  <div className="w-full max-w-4xl mx-auto space-y-8">
@@ -145,6 +142,7 @@ export default function LoanCalculator() {
  <div className="relative">
  <NumberInput
  id="loan-amount"
+ manwonTo={5_000_000_000}
  aria-invalid={!Number.isFinite(amount) || amount < 0}
  aria-describedby={!validInputs || calculationFailed ? "loan-input-error" : undefined}
  type="number"
@@ -219,7 +217,7 @@ export default function LoanCalculator() {
  { value: "level-principal", label: "원금균등" },
  { value: "bullet", label: "만기일시" },
  ]} />
- {(!validInputs || calculationFailed) && <p id="loan-input-error" role="status" className="ms-status-error rounded-lg p-3 text-sm">{calculationFailed ? "입력한 금액·금리·기간의 조합이 계산 가능한 수치 범위를 넘었습니다. 값을 줄여 주세요." : "금액과 금리는 0 이상, 대출 기간은 1~50년의 정수로 입력해 주세요."}</p>}
+ {(!validInputs || calculationFailed) && <p id="loan-input-error" role="status" data-ms-enter="shake" className="ms-status-error rounded-lg p-3 text-sm">{calculationFailed ? "입력한 금액·금리·기간의 조합이 계산 가능한 수치 범위를 넘었습니다. 값을 줄여 주세요." : "금액과 금리는 0 이상, 대출 기간은 1~50년의 정수로 입력해 주세요."}</p>}
  </div>
  </section>
 
@@ -230,30 +228,31 @@ export default function LoanCalculator() {
  data-calculation-result="loan"
  >
  <div>
- <h2 className="text-xl font-bold text-foreground mb-6 flex items-center gap-2">
- <PieChart className="w-5 h-5 text-link" />
- 상환 요약
- </h2>
+ <h2 className="text-xl font-bold text-foreground mb-6 flex items-center gap-2">상환 요약</h2>
 
  <div className="space-y-6">
  <div className="p-4 bg-secondary/50 rounded-xl border border-border">
  <div className="text-sm text-muted-foreground mb-1">총 상환 금액</div>
  <div className="text-2xl sm:text-3xl font-black text-foreground tracking-tight tabular-nums break-words">
- {results ? formatMoney(results.totalPayment) : "-"}
+ {rolling(results?.totalPayment)}
  </div>
+ {/* 갚는 돈 가운데 원금(파랑)과 이자(주황). 늘어난 높이만큼 아래 그래프 위 여백을 줄였다. 두 겹으로 그린다(SplitBar 를 쓰면 이 쪽 스크립트가 한도를 넘는다) */}
+ <span aria-hidden="true" className="ms-meter mt-3 h-2.5" style={{ background: "var(--pay-tax)" }}>
+ <span className="ms-fill" data-ms-bar="" style={{ background: "var(--pay-net)", "--v": results ? amount / (results.totalPayment || 1) : 1 } as CSSProperties} />
+ </span>
  </div>
 
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  <div className="p-4 bg-secondary/50 rounded-xl border border-border">
- <div className="text-sm text-muted-foreground mb-1">총 이자</div>
+ <div className="mb-1 flex items-center gap-2 text-sm text-muted-foreground"><i aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ background: "var(--pay-tax)" }} />총 이자</div>
  <div className="text-lg sm:text-xl font-bold text-link tracking-tight tabular-nums break-words">
- {results ? formatMoney(results.totalInterest) : "-"}
+ {rolling(results?.totalInterest)}
  </div>
  </div>
  <div className="p-4 bg-secondary/50 rounded-xl border border-border">
  <div className="text-sm text-muted-foreground mb-1">{method === "level-principal" ? "첫 달 납입금" : method === "bullet" ? "매월 이자 · 만기 전" : "매월 납입금"}</div>
  <div className="text-lg sm:text-xl font-bold text-foreground tracking-tight tabular-nums break-words">
- {results ? formatMoney(results.monthlyPayment) : "-"}
+ {rolling(results?.monthlyPayment)}
  </div>
  </div>
  {method === "bullet" && <p className="mt-4 text-sm leading-6 text-muted-foreground">만기에는 표시한 이자와 함께 대출 원금 {formatMoney(amount)}을 상환합니다.</p>}
@@ -262,7 +261,7 @@ export default function LoanCalculator() {
  </div>
 
  {/* Chart */}
- <div className="h-56 sm:h-64 md:h-72 mt-8">
+ <div className="h-56 sm:h-64 md:h-72 mt-2.5">
  {results && (
  <LoanChart schedule={results.schedule} formatMoney={formatMoney} />
  )}

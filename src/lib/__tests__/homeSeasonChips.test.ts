@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { HOME_PROPERTY_TAX_CHIP_LABELS, homePropertyTaxChip } from "@/components/home/HomeSeoSection";
+import { baseGlyphs } from "./fontPieces";
 
 const kst = (iso: string) => new Date(`${iso}T00:00:00+09:00`);
 
@@ -19,14 +20,7 @@ describe("홈 보유세 칩 (MI-05)", () => {
   });
 
   it("라벨 글자는 기본 한국어·라틴 서브셋 안", () => {
-    const source = readFileSync("src/app/fonts/siteFonts.generated.ts", "utf8");
-    const base = new Set<number>();
-    for (const m of source.matchAll(/const (latin|korean) = localFont\(\{[\s\S]*?prop: "unicode-range", value: "([^"]+)"/g)) {
-      for (const part of m[2].split(",")) {
-        const [first, last = first] = part.trim().slice(2).split("-").map((v) => parseInt(v, 16));
-        for (let c = first; c <= last; c++) base.add(c);
-      }
-    }
+    const base = baseGlyphs;
     const missing = [...Object.values(HOME_PROPERTY_TAX_CHIP_LABELS).join("")].filter((ch) => ch.codePointAt(0)! > 127 && !base.has(ch.codePointAt(0)!));
     expect(missing).toEqual([]);
   });

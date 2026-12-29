@@ -1,12 +1,13 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { CompanyProfile } from "@/types/company";
-import dynamic from "next/dynamic";
+// 회사 상세의 첫 화면부터 복지까지. 세후 금액·분류 배지·직급 계단은 서버(companyBody.ts)가 셈해 numbers 로 넘긴다 —
+// 세액표와 분류 보정표를 방문자에게 보내지 않는다(2026-12-27). 누르는 것은 공유 단추, 즐겨찾기, 직급 계단(SalaryLadder)이다.
+import type { ReactNode } from "react";
+import type { CompanyProfile } from "@/types/company";
 import Link from "@/components/AppLink";
-import IslandBoundary, { IslandFallback } from "@/components/IslandBoundary";
-import { watchNearViewport } from "@/lib/deferredSectionActivation";
-import type { SalaryRoadmapDatum } from "./SalaryRoadmapChart";
+import { vars } from "@/components/motion/RowBar";
+import type { BodyCompany, BodyNumbers } from "./companyBody";
+import SalaryLadder from "./SalaryLadder";
 import {
  Briefcase,
  Clock,
@@ -16,26 +17,14 @@ import {
  Zap,
  Car,
  TrendingUp,
- ArrowRight
+ ArrowRight,
+ ShieldCheck
 } from "lucide-react";
 import ShareButtons from "@/components/ShareButtons";
 import FavoritesButton from "@/components/FavoritesButton";
 import { CalcResultAd } from "@/components/AdPlacement";
-import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { formatManwonShort } from "@/lib/manwonFormat";
-
-// 원 → "7,200만원"·"1억 6,000만원" (다섯 자리 만원은 읽기 어렵다)
-
-// 히어로 배지 — 영문 enum(CONGLOMERATE 등) raw 노출 방지 한글 매핑
-// (SalaryDbClient 의 TIER_LABEL 과 동일 규칙)
-const TIER_LABEL_KO: Record<string, string> = {
- conglomerate: "대기업",
- unicorn: "유니콘",
- startup: "스타트업",
- foreign: "외국계",
- public: "공기업",
-};
+import "../looks.css";
 
 // 근무 형태 — 영문 enum(OFFICE 등) raw 노출 방지. 세 라벨 모두 종전 영문 대문자보다 좁다(광고 위).
 const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"], string> = {
@@ -44,67 +33,19 @@ const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"]
  remote: "재택",
 };
 
-// 무거운 recharts 차트는 클라이언트에서만 + 지연 로드 → 432개 회사 페이지의
-// 초기 번들(First Load JS)에서 recharts(~60kB) 분리. (WealthChart 와 동일 패턴)
-const ChartPulse = () => (
- <div className="h-full w-full animate-pulse rounded-xl bg-canvas-200/40" />
-);
-
-const SalaryRoadmapChart = dynamic(() => import("./SalaryRoadmapChart"), {
- ssr: false,
- loading: ChartPulse,
-});
-
-// 2026-09-25 PERF-03: 차트는 첫 광고(CalcResultAd) 아래라 하이드레이션 직후 recharts(~104KB br)와
-// 강제 레이아웃이 첫 화면 비용이었다 → 고정 h-[300px] 박스가 뷰포트 300px 안에 들어올 때만 마운트.
-// 박스 크기·위치는 그대로(ref 만 기존 div 에), 그 전에는 같은 pulse 자리표시라 광고 오프셋 불변.
-// 상태를 이 작은 컴포넌트에 가둬 활성화 때 회사 페이지 나머지(광고 포함)는 다시 그리지 않는다.
-function DeferredRoadmapChart({ data }: { data: SalaryRoadmapDatum[] }) {
- const box = useRef<HTMLDivElement>(null);
- const [near, setNear] = useState(false);
- useEffect(() => {
- if (near || !box.current) return;
- return watchNearViewport(box.current, () => setNear(true));
- }, [near]);
- return (
- <div ref={box} className="h-[300px] w-full">
- {near ? (
- <IslandBoundary
- name="salary-roadmap-chart"
- fallback={<IslandFallback className="flex h-full w-full items-center justify-center rounded-xl bg-canvas-200/40 px-4 text-center text-sm text-muted-foreground" message="차트를 불러오지 못했습니다. 새로고침하면 다시 표시됩니다." />}
- >
- <SalaryRoadmapChart data={data} />
- </IslandBoundary>
- ) : <ChartPulse />}
- </div>
- );
-}
-
-export default function CompanyDetailClient({ company, summary, publicCards, publicEntry, entryHref, bonusHref }: {
- company: CompanyProfile;
+export default function CompanyDetailClient({ company, numbers, summary, publicCards, entryHref, bonusHref }: {
+ company: BodyCompany;
+ numbers: BodyNumbers;
  summary?: ReactNode;
  /** 급여 공시를 옮긴 공공기관(src/data/publicPay.ts)만 — 맨 위 네 칸을 신입 초임·평균보수·평균 근속·성과급 공시값으로 바꾼다. 칸 수와 구조는 같다 */
  publicCards?: readonly { label: string; value: string; sub: string }[];
- /** 같은 기관의 알리오 공시 초임(원) — 그래프의 신입 점. base 는 성과급을 뺀 금액(수당 포함) */
- publicEntry?: { base: number; total: number };
  /** 첫 칸(신입 총보상)과 인센티브 칸이 이어 주는 쪽 — 같은 금액의 세후 쪽, 그 회사 성과급 계산기. 없으면 링크 없이 그린다.
      칸의 크기는 그대로다(2026-12-26): 회사 쪽 방문자 가운데 다음 쪽으로 가는 사람이 4~5%뿐이었고, 첫 화면에는 누를 것이 없었다. */
  entryHref?: string;
  bonusHref?: string;
 }) {
- // Prepare Chart Data
- const salaryData = [
- publicEntry
- ? { level: "신입", ...publicEntry }
- : { level: "신입", base: company.salary.entry.base, total: company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0) },
- { level: "주니어", base: company.salary.junior.base, total: company.salary.junior.base + (company.salary.junior.incentive.avgAmount || 0) },
- { level: "시니어", base: company.salary.senior.base, total: company.salary.senior.base + (company.salary.senior.incentive.avgAmount || 0) },
- { level: "리드", base: company.salary.lead.base, total: company.salary.lead.base + (company.salary.lead.incentive.avgAmount || 0) },
- { level: "임원", base: company.salary.executive.base, total: company.salary.executive.base + (company.salary.executive.incentive.avgAmount || 0) },
- ];
-
  // The same withholding-table take-home engine as the salary comparison; this is a fixed savings scenario.
- const monthlyNetIncome = calculateSalary2026(company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0), 200_000, 1, 0).netPay;
+ const monthlyNetIncome = numbers.monthlyNet;
  const monthsToGoal = monthlyNetIncome > 0 ? Math.ceil(60_000_000 / (monthlyNetIncome * 0.5)) : null;
  // 인센티브가 없는 것으로 추정한 회사 가운데 주식(RSU)을 주는 곳(쿠팡·테슬라·아마존 — companyPay/below04.ts)은 '현금 중심'이 아니다(2026-12-27). 두 글 모두 종전보다 넓지 않다
  const paysStock = company.salary.entry.stock?.type === "RSU";
@@ -112,34 +53,34 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  return (
  <main className="w-full min-h-screen bg-background pb-20">
  {/* Hero Header */}
- <header className="border-b border-border bg-card py-8 sm:py-12">
- <div className="ms-page flex flex-col items-start gap-5 md:flex-row md:gap-6">
- <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-secondary text-2xl font-bold text-link" aria-hidden="true">
+ <header className="border-b border-border bg-card py-8 firm-py-12">
+ <div className="ms-page relative flex flex-col items-start gap-5 md:flex-row md:gap-6">
+ <div data-ms-enter="pop" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-secondary text-2xl font-bold text-link" aria-hidden="true">
  {company.name.ko.slice(0, 1)}
  </div>
  {/* 휴대폰에서는 분류 배지를 위 줄(회사 첫 글자 상자 오른쪽 빈자리)에 둔다(2026-12-25). 제목 옆에 두면 웹 글꼴이 도착하는 순간
      배지가 다음 줄 → 제목 옆으로 튀면서 화면 전체 밀림(CLS)이 0.2 까지 커졌다. 제목·아래 광고의 높이는 같거나 줄어든다. */}
- <div className="relative min-w-0">
- <div className="mb-4 flex flex-wrap items-center gap-3">
+ <div data-ms-enter="each" className="relative min-w-0">
+ {/* 이 줄은 상자째로 움직이지 않는다 — 배지의 기준 자리가 위 상자라, 제목과 배지가 따로 자리 잡는다 */}
+ <div data-ms-enter="each" className="mb-4 flex flex-wrap items-center gap-3">
  <h1 className="ms-title">{`${company.name.ko} 연봉 2026`}</h1>
  <span className="absolute left-[4.25rem] top-[-3.9375rem] whitespace-nowrap md:static rounded-lg border border-border bg-secondary px-2.5 py-1 text-sm font-medium text-foreground">
- {/* 분류 보정(금융기관·상장사 등)은 원래 라벨과 같은 음절 수 — src/lib/companyDisplayTier.ts */}
- {displayTierBadge(company) ?? TIER_LABEL_KO[company.tier] ?? company.tier}
+ {numbers.tier}
  </span>
  </div>
  <p className="ms-description max-w-3xl">{company.description}</p>
  <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">공시 자료와 머니샐러리 DB의 추정값을 구분해 확인하세요. 회사 평균과 개인의 계약 연봉은 다를 수 있습니다.</p>
- <div className="mt-6">
+ </div>
+ {/* 공유와 즐겨찾기는 첫 줄의 오른쪽 빈자리에 — 이 쪽에 온 사람이 묻는 금액 네 칸이 68px 위로 올라와 작은 휴대폰에서도 첫 화면에 든다(2026-12-28).
+     카카오톡·주소 복사까지 있는 줄은 마지막 광고 아래(AutoShareSection)에 있다 */}
+ <div className="absolute right-[var(--page-gutter)] top-1.5 flex items-center gap-2 md:top-0">
  <ShareButtons
+ variant="compact"
  title={`${company.name.ko} 연봉 및 기업 정보 | Moneysalary`}
  description={`${company.name.ko}의 신입 초봉, 평균 연봉, 복지 정보를 확인하세요.`}
- className="justify-start"
  />
- </div>
  {/* 재방문 루프 — 회사 페이지가 즐겨찾기 효과 최대 지점 ("{회사명} 연봉" 재검색 대체) */}
- <div className="mt-4 flex justify-start">
- <FavoritesButton title={`${company.name.ko} 연봉`} />
- </div>
+ <FavoritesButton variant="icon" title={`${company.name.ko} 연봉`} className="flex items-center justify-center border border-canvas bg-canvas-dark" />
  </div>
  </div>
  </header>
@@ -155,23 +96,24 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  icon={DollarSign}
  label="신입 총보상 추정"
  value={formatManwonShort((company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0)) / 10000)}
- sub={entryHref ? `세후 월 약 ${Math.round(monthlyNetIncome / 10_000).toLocaleString("ko-KR")}만원 보기` : "기본급 + 평균 인센티브 추정"}
+ sub={entryHref ? `세후 월 약 ${Math.round(monthlyNetIncome / 10_000).toLocaleString("ko-KR")}만원` : "기본급 + 평균 인센티브 추정"}
  color="text-primary"
  href={entryHref}
+ go={Boolean(entryHref)}
  />
+ {/* 공시된 평균이 있으면 추정 옆에 바로 — 종전에는 이 숫자가 광고 둘을 지나 다섯 화면 아래에만 있었다(2026-12-28).
+     문화 참고 점수는 아래 '조직 문화' 카드로 갔다. 공시가 없는 회사는 종전 칸 그대로다 */}
+ {numbers.average ? (
+ <StatCard icon={ShieldCheck} label="직원 평균 연봉" value={formatManwonShort(numbers.average.manwon)} sub={numbers.average.basis} color="text-primary" />
+ ) : (
+ <StatCard icon={Trophy} label="문화 참고 지표" value={`${company.culture.score}/10`} sub="참고용 추정값" color="text-primary" />
+ )}
  <StatCard
  icon={Clock}
  label="참고 근무 시간"
  value={`${company.workLife.weeklyHours.real}시간`}
- sub={`참고값 · 계약 ${company.workLife.weeklyHours.contract}시간 대비`}
+ sub={`계약 ${company.workLife.weeklyHours.contract}시간 대비`}
  color="text-electric"
- />
- <StatCard
- icon={Trophy}
- label="문화 참고 지표"
- value={`${company.culture.score}/10`}
- sub="참고용 추정값"
- color="text-primary"
  />
  <StatCard
  icon={Zap}
@@ -204,14 +146,19 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  <TrendingUp className="w-5 h-5 text-primary" />
  커리어 연봉 로드맵
  </h2>
- <DeferredRoadmapChart data={salaryData} />
- <p className="text-sm text-muted-foreground mt-4 text-center">
- {publicEntry ? "* 신입·임원은 공시, 나머지는 추정치입니다." : "* 기본급 + 성과급 평균 추정치입니다."}
+ {/* 상자 높이 300px 은 종전 그래프와 같다(아래에 광고가 있다) */}
+ <div className="h-[300px] w-full">
+ <SalaryLadder steps={numbers.ladder} />
+ </div>
+ {/* 견줄 회사를 고르는 쪽으로 — 이 회사를 고른 채로 연다. 종전 한 줄(20px)의 오른쪽 빈자리다(아래에 광고가 있다) */}
+ <p className="firm-ladder-foot mt-4 text-sm text-muted-foreground">
+ {publicCards ? "* 신입·임원은 공시, 나머지는 추정치입니다." : "* 기본급 + 성과급 평균 추정치입니다."}
+ <Link href={`/company/compare#${company.id}`} className="-my-3 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg font-semibold text-link">다른 회사와 비교<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
  </p>
  </section>
 
  {/* Life Simulator — data-msy-module: /car-loan 후속 링크 위임 클릭 계측(속성만) */}
- <section data-msy-module="company-savings-goal" className="ms-surface ms-panel">
+ <section data-msy-module="company-savings-goal" data-ms-scene="" className="ms-surface ms-panel">
  <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-foreground">
  <Car className="w-5 h-5" />
  목표 금액 모으기
@@ -222,10 +169,11 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  <span className="font-semibold text-foreground">목표 6,000만원</span>까지 얼마나 걸릴까요?
  </p>
  <div className="flex items-baseline gap-2">
- <span className="text-4xl font-bold tabular-nums text-link">
+ <span data-ms-count="" className="text-4xl font-bold tabular-nums text-link">
  {monthsToGoal === null ? "—" : monthsToGoal.toLocaleString("ko-KR")}
  </span>
  <span className="text-xl font-bold">개월</span>
+ {monthsToGoal !== null && <YearBar months={monthsToGoal} />}
  </div>
  <p className="mt-3 text-sm text-muted-foreground">
  {monthsToGoal === null ? "급여 자료를 확인해 주세요." : `(약 ${Math.max(1, Math.round(monthsToGoal / 12))}년 · 현재 저축액 0원, 이자·물가 변화 제외)`}
@@ -256,7 +204,7 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
 
  <div className="space-y-4">
  <div>
- <p className="text-sm text-muted-foreground mb-1">근무 형태</p>
+ <p className="flex justify-between gap-2 text-sm text-muted-foreground mb-1">근무 형태{numbers.average && <span>문화 참고 점수 <b className="font-semibold tabular-nums text-foreground">{company.culture.score}/10</b></span>}</p>
  <div className="flex items-center gap-2">
  <span className={`shrink-0 whitespace-nowrap px-2 py-1 rounded text-xs font-bold ${company.workLife.remoteWork.policy === 'remote' ? 'bg-primary/5 text-primary' :
  company.workLife.remoteWork.policy === 'hybrid' ? 'bg-canvas-dark text-electric' :
@@ -323,7 +271,24 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  );
 }
 
-function StatCard({ icon: Icon, label, value, sub, color, href, arrow }: {
+/** 한 칸이 한 해이고 앞에서부터 찬다. 개월 수 오른쪽 빈자리, 그 줄의 높이(40px) 안에 있다 */
+function YearBar({ months }: { months: number }) {
+ const years = Math.min(12, Math.ceil(months / 12));
+ return (
+ <span aria-hidden="true" className="ml-auto flex w-[46%] max-w-60 gap-1 self-center">
+ {Array.from({ length: years }, (_, year) => (
+ <span key={year} className="relative flex-1">
+ <span className="relative block h-2 overflow-hidden rounded-full bg-primary/15">
+ <span className="absolute inset-y-0 left-0 overflow-hidden rounded-full" style={{ ...vars(months / 12 - year, year * 3), width: "calc(var(--v) * 100%)" }}><i data-ms-run="" className="absolute inset-0 rounded-full bg-primary" /></span>
+ </span>
+ {years <= 5 && <span className="absolute inset-x-0 top-full whitespace-nowrap pt-0.5 text-center text-[11px] leading-4 text-muted-foreground">{`${year + 1}년`}</span>}
+ </span>
+ ))}
+ </span>
+ );
+}
+
+function StatCard({ icon: Icon, label, value, sub, color, href, arrow, go }: {
  icon: React.ElementType;
  label: string;
  value: string;
@@ -332,22 +297,25 @@ function StatCard({ icon: Icon, label, value, sub, color, href, arrow }: {
  href?: string;
  /** 누를 수 있는 칸이라는 표시 — 글자가 두 줄이 되지 않는 폭에서만 */
  arrow?: boolean;
+ /** 아래 글이 링크의 이름이다 — 뒤에 "보기"를 붙인다 */
+ go?: boolean;
 }) {
  const body = (
  <>
  <div className="mb-1.5 flex items-center gap-1.5 sm:mb-2 sm:gap-3">
- <div className={`shrink-0 rounded-lg sm:bg-secondary sm:p-2 ${color}`}>
+ <div className={`shrink-0 rounded-lg max-[359px]:hidden sm:bg-secondary sm:p-2 ${color}`}>
  <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
  </div>
  <span className="text-[13px] font-medium leading-5 text-muted-foreground sm:text-sm">{label}</span>
  {href && arrow && <ArrowRight className="ml-auto hidden h-3.5 w-3.5 shrink-0 text-link min-[390px]:block md:hidden lg:block" aria-hidden="true" />}
  </div>
- <p className="text-xl font-black tracking-tight sm:text-2xl">{value}</p>
- <p className={href && !arrow ? "mt-1 text-xs text-link" : "text-xs text-muted-foreground mt-1"}>{sub}</p>
+ <p data-ms-count="" className="text-xl font-black tracking-tight sm:text-2xl">{value}</p>
+ {/* 가장 좁은 휴대폰에서는 "보기"를 화면에서만 뺀다 — 두 글자가 한 줄을 더 쓰지 않게 */}
+ <p className={href && !arrow ? "mt-1 text-xs text-link" : "text-xs text-muted-foreground mt-1"}>{go ? <>{sub}<span className="max-[359px]:sr-only"> 보기</span></> : sub}</p>
  </>
  );
  return href ? (
- <Link href={href} className="ms-surface block p-4 transition-colors hover:border-link sm:p-5">{body}</Link>
+ <Link href={href} className="ms-surface block p-4 transition-colors firm-border-link sm:p-5">{body}</Link>
  ) : (
  <div className="ms-surface p-4 sm:p-5">{body}</div>
  );
