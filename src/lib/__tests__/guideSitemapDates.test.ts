@@ -290,7 +290,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "business-trip-expense-tax-2026": ["95ed9086e9ba1c34", "2026-12-25"],
   "career-gap-rehire-benefit-2026": ["bc6f7768570279b8", "2026-12-25"],
   "child-tuition-tax-free-2026": ["662d309e29c49a2d", "2026-12-25"],
-  "december-vs-january-bonus-2026": ["84321ff14a382f7e", "2026-12-25"],
+  "december-vs-january-bonus-2026": ["ce830f06d1c4b27d", "2026-12-29"],
   "dismissal-procedure-2026": ["aee882ea99e3a074", "2026-12-25"],
   "employer-blacklist-check-2026": ["c62507290e12ad34", "2026-12-25"],
   "overtime-night-holiday-pay-2026": ["18415456fd7a9f2c", "2026-12-25"],
