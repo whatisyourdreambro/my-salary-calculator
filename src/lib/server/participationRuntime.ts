@@ -8,6 +8,8 @@ export interface ParticipationBindings extends FeedbackBindings {
   PARTICIPATION_OPINIONS_ENABLED?: string;
   PARTICIPATION_REACTIONS_ENABLED?: string;
   PARTICIPATION_SUMMARY_ENABLED?: string;
+  /** One-tap votes hold no personal data and need no new table: on unless this is exactly "0". */
+  PARTICIPATION_VOTES_ENABLED?: string;
 }
 
 /** Cleanup health stays internal; public aggregate generation time is separate. */

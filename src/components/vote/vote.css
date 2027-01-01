@@ -1,0 +1,51 @@
+/* One-tap votes (src/components/vote/VoteBox.tsx). An answer is a button that becomes its own result bar: only the bar (transform), the tick
+   and the figures appear, no row changes its height. Everything stands still with reduced motion (globals.css). */
+.ms-vote { margin: 2.5rem auto; padding-inline: 1rem; }
+/* Directly below an ad: 124px of empty room, so that no tap lands on the wrong one. */
+.ms-vote-far { margin-top: 7.75rem; }
+.ms-vote-card { display: grid; gap: 1.125rem; padding: 1.25rem 1rem; border: 1px solid hsl(var(--border)); border-radius: 1.25rem; background: hsl(var(--card)); box-shadow: var(--shadow-card); word-break: keep-all; overflow-wrap: anywhere; }
+.ms-vote-ask h2 { color: hsl(var(--foreground)); font-size: 1.25rem; font-weight: 800; line-height: 1.75rem; }
+.ms-vote-ask p { margin-top: 0.5rem; color: hsl(var(--muted-foreground)); font-size: 0.875rem; line-height: 1.5rem; }
+.ms-vote-ask strong { color: hsl(var(--foreground)); white-space: nowrap; }
+.ms-vote-ask a { color: hsl(var(--link)); text-decoration: underline; text-underline-offset: 3px; }
+.ms-vote-note { color: hsl(var(--muted-foreground)); font-size: 0.75rem; line-height: 1.25rem; }
+/* My division */
+.ms-vote-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.875rem; }
+.ms-vote-groups > button { min-height: 2.75rem; padding: 0.25rem 0.5rem; border: 1px solid hsl(var(--border)); border-radius: 999px; color: hsl(var(--muted-foreground)); font-size: 0.875rem; font-weight: 700; transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast); }
+.ms-vote-groups > [aria-pressed="true"] { border-color: hsl(var(--link)); background: hsl(var(--accent)); color: hsl(var(--link)); }
+/* The answers */
+.ms-vote-rows { display: grid; gap: 0.5rem; border-radius: 1rem; }
+.ms-vote-row { position: relative; isolation: isolate; display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.25rem; padding: 0.5rem 1rem 0.5rem 0.75rem; overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 0.875rem; background: hsl(var(--background)); color: hsl(var(--foreground)); font-size: 0.9375rem; font-weight: 700; line-height: 1.375rem; text-align: left; transition: border-color var(--motion-fast), box-shadow var(--motion-fast); }
+.ms-vote-row[data-mine], .ms-vote-row[data-waiting] { border-color: hsl(var(--link)); box-shadow: inset 0 0 0 1px hsl(var(--link)); }
+.ms-vote-bar { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, hsl(var(--link) / 0.08), hsl(var(--link) / 0.18)); transform: scaleX(var(--v, 0)); transform-origin: 0 50%; transition: transform var(--motion-grow) var(--motion-ease); }
+.ms-vote-row[data-mine] > .ms-vote-bar { background: linear-gradient(90deg, hsl(var(--link) / 0.14), hsl(var(--link) / 0.3)); }
+.ms-vote-row:nth-child(2) > .ms-vote-bar { transition-delay: 60ms; }
+.ms-vote-row:nth-child(3) > .ms-vote-bar { transition-delay: 120ms; }
+.ms-vote-row:nth-child(4) > .ms-vote-bar { transition-delay: 180ms; }
+.ms-vote-row:nth-child(5) > .ms-vote-bar { transition-delay: 240ms; }
+.ms-vote-mark { display: grid; flex: none; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: hsl(var(--link) / 0.1); color: hsl(var(--link)); }
+.ms-vote-mark > svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+.ms-vote-moon { width: 1rem; height: 1rem; border: 2px solid hsl(var(--link)); border-radius: 999px; background: linear-gradient(0deg, hsl(var(--link)) calc(var(--f, 0) * 100%), transparent 0); }
+.ms-vote-row[data-mine] > .ms-vote-mark { background: hsl(var(--link)); color: hsl(var(--card)); animation: ms-vote-tick 460ms var(--motion-spring) backwards; }
+.ms-vote-label > b { margin-left: 0.25rem; padding: 0.125rem 0.5rem; border-radius: 999px; background: hsl(var(--success)); color: hsl(var(--success-foreground)); font-size: 0.75rem; }
+.ms-vote-count { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; animation: ms-vote-figure 420ms var(--motion-ease) 160ms backwards; }
+.ms-vote-count > span { margin-left: 0.25rem; font-size: 0.8125rem; font-weight: 500; }
+/* On its way: the bar creeps forward, and goes on from there to its real length (or back to nothing). */
+.ms-vote-row[data-waiting="first"] > .ms-vote-bar { transform: scaleX(0.28); transition: transform 4s var(--motion-ease); }
+@keyframes ms-vote-tick { from { scale: 0.4; } to { scale: none; } }
+@keyframes ms-vote-figure { from { opacity: 0; translate: 8px 0; } to { opacity: 1; translate: none; } }
+/* The line under the answers keeps the room of a usual result, so what follows does not move when it comes. */
+.ms-vote-foot { min-height: 4.5rem; margin-top: 0.75rem; color: hsl(var(--muted-foreground)); font-size: 0.875rem; line-height: 1.5rem; }
+.ms-vote-foot > [data-problem] { color: hsl(var(--destructive)); font-weight: 600; }
+.ms-vote-foot > button { min-height: 2.75rem; padding-right: 1rem; color: hsl(var(--link)); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { button.ms-vote-row:hover, .ms-vote-groups > button:hover { border-color: hsl(var(--link)); } }
+@media (min-width: 640px) { .ms-vote { padding-inline: 1.5rem; } .ms-vote-card { padding: 1.5rem; } }
+/* On the smallest phones the answer, the badge of the announced rate and the figures still share one line. */
+@media (max-width: 359.98px) { .ms-vote-foot { min-height: 6rem; } .ms-vote-row { gap: 0.5rem; padding-inline: 0.5rem 0.75rem; } .ms-vote-label > b { margin-left: 0; padding-inline: 0.375rem; } }
+@media (min-width: 1024px) { .ms-vote { padding-inline: 2rem; } }
+/* Question on the left, answers on the right. */
+@media (min-width: 768px) {
+  .ms-vote-card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; column-gap: 2.5rem; padding: 2rem; }
+  .ms-vote-answers { grid-area: 1 / 2 / span 2; }
+  .ms-vote-note { align-self: end; }
+}

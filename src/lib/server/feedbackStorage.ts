@@ -47,12 +47,18 @@ export async function feedbackPayloadHash(value: string): Promise<string> {
   return hex(await crypto.subtle.digest("SHA-256", encoder.encode(value)));
 }
 
-/** The IP is used only for this HMAC, never returned or stored with a receipt. */
-export async function feedbackRateKey(secret: string, ip: string, windowStart: number, scope: "contact" | "feedback" | "opinion" | "reaction" = "contact"): Promise<string> {
+/** HMAC-SHA-256 of each text under the server secret. Opaque: a stored value does not lead back to the text. */
+export async function feedbackHmac(secret: string, ...texts: string[]): Promise<string[]> {
   const key = await crypto.subtle.importKey(
     "raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
   );
-  return hex(await crypto.subtle.sign("HMAC", key, encoder.encode(`${scope}\0${windowStart}\0${rateLimitSubject(ip)}`)));
+  return Promise.all(texts.map(async text => hex(await crypto.subtle.sign("HMAC", key, encoder.encode(text)))));
+}
+
+/** The IP is used only for this HMAC, never returned or stored with a receipt. */
+export async function feedbackRateKey(secret: string, ip: string, windowStart: number, scope: "contact" | "feedback" | "opinion" | "reaction" = "contact"): Promise<string> {
+  const [key] = await feedbackHmac(secret, `${scope}\0${windowStart}\0${rateLimitSubject(ip)}`);
+  return key;
 }
 
 /**

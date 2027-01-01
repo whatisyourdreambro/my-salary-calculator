@@ -229,3 +229,98 @@ with tempfile.TemporaryDirectory(prefix="moneysalary-reaction-test-") as directo
     assert connection.execute("SELECT COUNT(*) FROM participation_reactions").fetchone() == (7,)
     connection.close()
 print("PASS: 24 concurrent public reactions accept exactly 7 at the shared daily cap.")
+
+# One-tap votes (voteSql.ts) live in the existing feedback_rate_limits table: no new migration.
+VOTES = statements("voteSql")
+assert set(VOTES) == {"previous", "reserveRate", "castVote", "dropSiblings", "count"}
+YEAR = 365 * 86400
+WINDOW_END = (NOW // 3600 + 1) * 3600
+GROUPS = ("ds", "mx", "vd-da-nw-med", "biz-support")
+
+
+def cast(db, group, person, answer, bucket="vote-hmac", now=NOW):
+    """The batch of voteHandler.ts for the four division polls, in its order."""
+    def key(name):
+        return f"vote:opi26.{name}:{person}"
+    try:
+        db.execute("BEGIN IMMEDIATE")
+        before = db.execute(VOTES["previous"], (key(group), now)).fetchone()
+        reserved = db.execute(VOTES["reserveRate"], (bucket, WINDOW_END, key(group), answer, now, 5)).rowcount
+        stored = db.execute(VOTES["castVote"], (key(group), now + YEAR, answer)).rowcount
+        dropped = db.execute(VOTES["dropSiblings"], tuple(key(name) for name in GROUPS if name != group)).rowcount
+        db.commit()
+        return before and before[0], reserved, stored, dropped
+    except Exception:
+        db.rollback()
+        raise
+
+
+def tally(db, poll, now=NOW):
+    return dict(db.execute(VOTES["count"], (f"vote:{poll}:", f"vote:{poll};", now)).fetchall())
+
+
+db = sqlite3.connect(":memory:")
+db.executescript(SCHEMA)
+db.execute("INSERT INTO participation_health VALUES (1, ?)", (NOW - 100,))
+db.commit()
+assert cast(db, "ds", "a", 4) == (None, 1, 1, 0)
+assert cast(db, "ds", "a", 4) == (4, 0, 0, 0)  # the same answer again: no write, no cost
+assert cast(db, "ds", "a", 5) == (4, 1, 1, 0)  # a change rewrites the one row
+assert tally(db, "opi26.ds") == {5: 1}
+assert cast(db, "mx", "a", 1) == (None, 1, 1, 1)  # another division takes the first vote back
+assert (tally(db, "opi26.ds"), tally(db, "opi26.mx")) == ({}, {1: 1})
+# Five writes an hour for one limit row, refused changes leave the earlier answer, a new row is not made.
+assert [cast(db, "ds", f"p{n}", 2)[1] for n in range(4)] == [1, 1, 0, 0]
+assert cast(db, "mx", "a", 3) == (1, 0, 0, 0)
+assert (tally(db, "opi26.ds"), tally(db, "opi26.mx")) == ({2: 2}, {1: 1})
+assert db.execute("SELECT attempts FROM feedback_rate_limits WHERE bucket_key='vote-hmac'").fetchone() == (5,)
+# Votes do not touch the limits of the other forms, and those do not touch votes.
+assert [react(db, f"beside-{n}", bucket="beside-hmac")[1] for n in range(6)] == [1, 1, 1, 1, 1, 0]
+assert submit(db, "beside-opinion", bucket="beside-opinion-hmac")[1] == 1
+assert tally(db, "opi26.ds") == {2: 2}
+# The scheduled cleanup removes the spent limit rows only; a vote goes after its year, and is not counted past it.
+db.execute("UPDATE feedback_rate_limits SET expires_at = ? WHERE bucket_key NOT LIKE 'vote:%'", (NOW,))
+db.commit()
+maintain(db)
+assert db.execute("SELECT COUNT(*) FROM feedback_rate_limits WHERE bucket_key NOT LIKE 'vote:%'").fetchone() == (0,)
+assert db.execute("SELECT COUNT(*) FROM feedback_rate_limits").fetchone() == (3,)
+assert db.execute("SELECT total, helpful FROM participation_snapshots WHERE target='samsung_bonus'").fetchone() == (5, 5)
+assert tally(db, "opi26.ds", NOW + YEAR) == {}
+db.execute(MAINTENANCE["deleteRate"], (NOW + YEAR,))
+db.commit()
+assert db.execute("SELECT COUNT(*) FROM feedback_rate_limits").fetchone() == (0,)
+# The table itself refuses what is not an answer from 1 to 5.
+for answer in (0, 6):
+    try:
+        cast(db, "ds", "bad", answer, bucket=f"bad-{answer}")
+        raise AssertionError("Expected the CHECK of migration 0001")
+    except sqlite3.IntegrityError:
+        pass
+assert db.execute("SELECT COUNT(*) FROM feedback_rate_limits").fetchone() == (0,)  # rolled back together
+# The count walks the primary key, never the whole table or the expiry index.
+plan = " ".join(row[3] for row in db.execute("EXPLAIN QUERY PLAN " + VOTES["count"], ("vote:opi26.ds:", "vote:opi26.ds;", NOW)))
+assert "sqlite_autoindex_feedback_rate_limits_1 (bucket_key>? AND bucket_key<?)" in plan and "SCAN" not in plan, plan
+db.close()
+
+with tempfile.TemporaryDirectory(prefix="moneysalary-votes-test-") as directory:
+    path = pathlib.Path(directory) / "votes.sqlite"
+    connection = sqlite3.connect(path)
+    connection.executescript(SCHEMA)
+    connection.close()
+
+    def cast_concurrent(number):
+        connection = sqlite3.connect(path, timeout=10)
+        try:
+            # Eight people on one connection change their minds at the same time; each limit row takes five writes.
+            return cast(connection, GROUPS[number % 4], f"person-{number % 8}", number % 5 + 1, bucket=f"limit-{number % 8}")
+        finally:
+            connection.close()
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        outcomes = list(pool.map(cast_concurrent, range(64)))
+    connection = sqlite3.connect(path)
+    assert connection.execute("SELECT COUNT(*) FROM feedback_rate_limits WHERE bucket_key LIKE 'vote:%'").fetchone() == (8,)
+    assert sum(sum(tally(connection, f"opi26.{group}").values()) for group in GROUPS) == 8
+    assert connection.execute("SELECT SUM(attempts) FROM feedback_rate_limits WHERE bucket_key LIKE 'limit-%'").fetchone()[0] == sum(o[1] for o in outcomes)
+    connection.close()
+print("PASS: one-tap votes in feedback_rate_limits: one row per browser, changes, divisions, limits, cleanup, summaries, key-range count, 64 concurrent changes by 8 people.")
