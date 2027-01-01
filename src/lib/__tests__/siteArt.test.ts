@@ -1,10 +1,14 @@
 // 사이트 그림(components/art, 2027-01-01)이 지켜야 할 것: 가볍고, 광고 옆에서는 반응하지 않고, 화면 읽기 도구를 방해하지 않고, 주소 표가 방문자에게 통째로 가지 않는다.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Art from "@/components/art/Art";
+import { BONUS_CALCS } from "@/data/bonusCalcHub";
+import { industriesData } from "@/data/industriesData";
+import { allOccupationPages } from "@/data/occupations";
+import { CARD_STILLS } from "@/lib/art/cardStills";
 import { ART_MOVES } from "@/lib/art/moves";
 import { ART_NAMES } from "@/lib/art/names";
 import { ART_TABLES, companyArt, industryArt, isArtName, jobArt } from "@/lib/art/pick";
@@ -17,17 +21,20 @@ const sources = readdirSync("src", { recursive: true, encoding: "utf8" }).map((f
 const folder = "src/assets/art";
 
 describe("그림 파일", () => {
-  it("이름마다 큰 정지 그림과 작은 정지 그림이 있고, 폴더에 남는 파일이 없다", () => {
-    const wanted = ART_NAMES.flatMap((name) => [`${name}.webp`, `${name}-s.webp`, ...(ART_MOVES[name] ? [`${name}.avif`] : [])]);
+  it("이름마다 큰 그림과 작은 그림이 AVIF 와 WebP 로 있고, 폴더에 남는 파일이 없다", () => {
+    const wanted = ART_NAMES.flatMap((name) => [`${name}-big.avif`, `${name}.webp`, `${name}-s.avif`, `${name}-s.webp`, ...(ART_MOVES[name] ? [`${name}.avif`] : [])]);
     expect(readdirSync(folder).sort()).toEqual([...wanted].sort());
     expect(Object.keys(ART_STILLS).sort()).toEqual([...ART_NAMES].sort());
   });
 
-  it("큰 그림 12KB, 작은 그림 5.5KB, 움직이는 그림 130KB 를 넘지 않는다", () => {
+  it("큰 그림 8KB(WebP 10KB), 작은 그림 3.6KB(WebP 4.5KB), 움직이는 그림 37KB 를 넘지 않는다", () => {
     for (const name of ART_NAMES) {
-      expect(statSync(`${folder}/${name}.webp`).size, name).toBeLessThanOrEqual(12 * 1024);
-      expect(statSync(`${folder}/${name}-s.webp`).size, name).toBeLessThanOrEqual(5.5 * 1024);
-      if (existsSync(`${folder}/${name}.avif`)) expect(statSync(`${folder}/${name}.avif`).size, name).toBeLessThanOrEqual(130 * 1024);
+      const size = (file: string) => statSync(`${folder}/${file}`).size;
+      expect(size(`${name}-big.avif`), name).toBeLessThanOrEqual(8 * 1024);
+      expect(size(`${name}.webp`), name).toBeLessThanOrEqual(10 * 1024);
+      expect(size(`${name}-s.avif`), name).toBeLessThanOrEqual(3.6 * 1024);
+      expect(size(`${name}-s.webp`), name).toBeLessThanOrEqual(4.5 * 1024);
+      if (ART_MOVES[name]) expect(size(`${name}.avif`), name).toBeLessThanOrEqual(37 * 1024);
     }
   });
 });
@@ -42,14 +49,24 @@ describe("그림 부품", () => {
     expect(html).toMatch(/<img [^>]*alt=""/);
     expect(html).toContain('width="240" height="240"');
     expect(html).toMatch(/fetchPriority="low"/i);
-    expect(renderToStaticMarkup(createElement(Art, { name: "chip", lazy: true }))).toMatch(/loading="lazy"[^>]*>|width="128"/);
+    expect(html).toMatch(/<source srcSet="[^"]*chip-big[^"]*\.avif" type="image\/avif"\/>/i);
+    expect(html).not.toContain("loading=");
+    const small = renderToStaticMarkup(createElement(Art, { name: "chip", lazy: true }));
+    expect(small).toContain('width="128" height="128"');
+    expect(small).toContain('loading="lazy"');
   });
 
   it("그림 주소 표는 서버에서 그리는 부품만 읽는다", () => {
     for (const file of sources) {
       const source = read(file);
       if (!/^["']use client["']/m.test(source.slice(0, 400))) continue;
-      expect(source, file).not.toMatch(/from "@\/(?:components\/art\/Art|lib\/art\/stills)"/);
+      expect(source, file).not.toMatch(/^import (?!type)[^\n]*from "(?:@\/components\/art\/Art|@\/lib\/art\/(?:stills|urls)|\.\/(?:stills|urls))"/m);
+    }
+    // 서버와 눌러서 바뀌는 부품이 함께 쓰는 추천 카드만 작은 표(cardStills)를 따로 갖는다 — 열여덟 개를 넘기지 않는다
+    expect(Object.keys(CARD_STILLS).length).toBeLessThanOrEqual(18);
+    for (const [name, { avif, webp }] of Object.entries(CARD_STILLS)) {
+      expect(avif, name).toContain(`/${name}-s.avif`);
+      expect(webp, name).toContain(`/${name}-s.webp`);
     }
     expect(sources.filter((file) => /^import (?!type).*lib\/art\/moves"/m.test(read(file)))).toEqual(["src/lib/motion/art.ts"]);
   });
@@ -60,11 +77,12 @@ describe("그림 부품", () => {
     }
   });
 
-  it("광고에서 96px 안쪽이면 움직이지도 눌리지도 않는다", () => {
+  it("광고에서 96px 안쪽이면 저절로 움직이지 않고, 56px 안쪽이면 눌러도 반응하지 않는다", () => {
     const play = read("src/lib/motion/art.ts");
     expect(play).toContain("export const ART_AD_GAP = 96;");
-    expect(play).toMatch(/busy\.has\(art\)[^\n]*calm\(\) \|\| byAd\(art\)\) return false;/);
-    expect(play).toContain("if (!art || byAd(art)) return;");
+    expect(play).toContain("export const ART_TAP_GAP = 56;");
+    expect(play).toMatch(/busy\.has\(art\)[^\n]*calm\(\) \|\| byAd\(art, asked \? ART_TAP_GAP : ART_AD_GAP\)\) return false;/);
+    expect(play).toContain("if (!art || byAd(art, ART_TAP_GAP)) return;");
     expect(Number(/ART_MS = (\d+)/.exec(play)?.[1])).toBeLessThanOrEqual(5000); // WCAG 2.2.2
   });
 });
@@ -78,6 +96,10 @@ describe("고르기", () => {
     expect(Object.keys(ART_TABLES.DETAIL).filter((name) => !raw.has(name))).toEqual([]);
     const jobs = new Set(jobsData.map((job) => job.id));
     expect(Object.keys(ART_TABLES.JOB).filter((id) => !jobs.has(id))).toEqual([]);
+    expect(Object.keys(ART_TABLES.INDUSTRY_HUB).sort()).toEqual(industriesData.map((industry) => industry.id).sort());
+    expect(Object.keys(ART_TABLES.BONUS).sort()).toEqual(BONUS_CALCS.map((calc) => calc.slug).sort());
+    const occupations = new Set(allOccupationPages.map((page) => page.slug));
+    expect(Object.keys(ART_TABLES.OCCUPATION).filter((slug) => !occupations.has(slug))).toEqual([]);
   });
 
   it("모든 회사와 주요 직업에 뜻이 맞는 그림이 있다 — 건물 그림(company)이나 가방으로 떨어지지 않는다", () => {

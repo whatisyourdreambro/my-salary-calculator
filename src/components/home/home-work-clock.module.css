@@ -8,9 +8,9 @@
 .intro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px; min-height: 190px; padding: 26px; border: 2px solid hsl(var(--primary)); border-radius: 18px; background: hsl(var(--accent)); }
 /* The stop watch stands in the free corner at the right of the three lines, out of the flow: the card keeps its height and its line breaks.
    Below 360px, and where the button comes beside the lines without room between them, it is not shown. */
-.art { position: absolute; top: 18px; right: 14px; width: clamp(56px, calc(100vw - 292px), 104px); aspect-ratio: 1; }
-@media (max-width: 359.98px), (min-width: 721px) and (max-width: 919.98px) { .art { display: none; } }
-@media (min-width: 920px) { .art { top: calc(50% - 62px); right: 340px; width: 124px; } }
+.intro .art { position: absolute; top: 18px; right: 14px; width: clamp(56px, calc(100vw - 292px), 104px); aspect-ratio: 1; }
+@media (max-width: 359.98px), (min-width: 721px) and (max-width: 919.98px) { .intro .art { display: none; } }
+@media (min-width: 920px) { .intro .art { top: calc(50% - 62px); right: 340px; width: 124px; } }
 .features { display: grid; gap: 17px; }
 .features p { display: flex; align-items: flex-start; gap: 10px; color: hsl(var(--muted-foreground)); font-size: 12px; line-height: 1.6; }
 .features svg { flex-shrink: 0; margin-top: 2px; color: hsl(var(--link)); }

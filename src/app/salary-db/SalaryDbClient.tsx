@@ -7,7 +7,7 @@
 import { Fragment, memo, useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import Link from "@/components/AppLink";
-import { Search, Building2, CalendarDays, TrendingUp, Users, ArrowRight, Database, X } from "lucide-react";
+import { Search, Building2, CalendarDays, TrendingUp, Users, ArrowRight, Database, Calculator, X } from "lucide-react";
 import ArtPicture from "@/components/art/ArtPicture";
 import type { ArtName } from "@/lib/art/names";
 import type { ArtStill, ArtUrls } from "@/lib/art/urls";
