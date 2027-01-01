@@ -19,7 +19,7 @@ import {
 import NumberInput from "@/components/NumberInput";
 import Link from "@/components/AppLink";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
-import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, WAGE_CAP_MULTIPLE_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { UNEMPLOYMENT_BENEFIT_FAQ } from "./faq";
 import "./unemployment-benefit.css";
 
@@ -75,7 +75,7 @@ export default function UnemploymentBenefitContent() {
   const dailyBenefit = dailyWage * 0.6;
 
   const lowerLimit = unemploymentDailyLowerBound(hoursPerDay, MINIMUM_WAGE_2027);
-  // 2027년 이직자: 하한(8시간 기준 68,480원)이 상한 68,100원보다 크다. 이때는 하한액을 지급한다(고용보험법 제46조 제2항) — max 를 바깥에 둘 것.
+  // 60% 금액이 하한보다 적으면 하한액을 지급한다(고용보험법 제46조 제2항) — max 를 바깥에 둘 것.
   const clampedDailyBenefit = Math.max(
    Math.min(dailyBenefit, DAILY_UPPER_LIMIT),
    lowerLimit
@@ -265,7 +265,7 @@ export default function UnemploymentBenefitContent() {
       <p className="flex items-start gap-2">
        <Info className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
        2027년 이직자 기준: 하한액은 최저시급(10,700원)의 80% × 1일 소정근로시간으로
-       8시간 기준 68,480원(월 약 205만원), 상한액은 그 103%인 70,534원입니다. 신청 후 7일 대기기간이 있어 첫 지급은 약 3주 후 시작됩니다.
+       8시간 기준 68,480원(월 약 205만원), 상한액은 하루 70,568원입니다. 신청 후 7일 대기기간이 있어 첫 지급은 약 3주 후 시작됩니다.
       </p>
      </div>
     </section>
@@ -482,16 +482,16 @@ export default function UnemploymentBenefitContent() {
    {/* 퇴사 연도별 하한액 — 모든 광고 아래. section 이 아니라 div: 자동광고가 저장한 형제 section 순번을 바꾸지 않는다 */}
    <div id="lower-bound-2027" className="scroll-mt-24 mt-10 bg-card rounded-2xl border border-border p-6">
     <h2 className="text-lg font-bold mb-3">
-     2027년 1월 1일 이후 퇴사: 하한액 하루 {formatNumber(LOWER_BOUND_ROWS[0].y2027)}원(8시간 기준)
+     2027년 1월 1일 이후 퇴사: 하루 {formatNumber(LOWER_BOUND_ROWS[0].y2027)}~{formatNumber(DAILY_UPPER_LIMIT)}원(8시간 기준)
     </h2>
     <p className="text-sm leading-7 text-muted-foreground mb-4">
      하한액은 이직일(고용보험 상실일의 전날)의 최저시급 × 80% × 1일 소정근로시간입니다. 이직일이 2026년
-     12월 31일이면 2026년 금액이 적용됩니다. 2027년 최저시급은{" "}
-     {formatNumber(MINIMUM_WAGE_2027.hourly)}원이라, 하루 8시간 일한 사람의 하한액이 2026년 이직자
-     상한액 {formatNumber(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원보다 많습니다. 하한액이 더 많으면 하한액을 받습니다.
+     12월 31일이면 2026년 금액이 적용됩니다. 상한액은 2026년까지 정해진 금액이었지만, 2027년에 그만둔 사람부터는
+     최저시급({formatNumber(MINIMUM_WAGE_2027.hourly)}원) × 8시간 × {WAGE_CAP_MULTIPLE_2027}배의 60%입니다. 위 계산기로는 월급{" "}
+     {formatNumber(LOWER_BOUND_ROWS[0].y2027 / 0.6 * 30)}원까지 하한액을 받고, 353만원부터 상한액을 받습니다.
     </p>
     <table className="w-full text-sm">
-     <caption className="mb-2 text-left text-xs">구직급여 1일 하한액</caption>
+     <caption className="mb-2 text-left text-xs">구직급여 1일 하한액과 상한액</caption>
      <thead>
       <tr>
        <th scope="col" className="px-2">1일 소정근로</th>
@@ -507,12 +507,17 @@ export default function UnemploymentBenefitContent() {
         <td className="px-2 text-right font-bold tabular-nums">{formatNumber(row.y2027)}원</td>
        </tr>
       ))}
+      <tr>
+       <th scope="row" className="px-2">상한액</th>
+       <td className="px-2 text-right tabular-nums">{formatNumber(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원</td>
+       <td className="px-2 text-right font-bold tabular-nums">{formatNumber(DAILY_UPPER_LIMIT)}원</td>
+      </tr>
      </tbody>
     </table>
     <p className="mt-4 text-xs leading-6 text-muted-foreground">
      위 계산기는 2027년 이직자 기준입니다. 2026년에 퇴사했다면 상한액은 {formatNumber(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원이고,
-     하한액은 표의 2026년 칸을 보세요. 근거: 고용보험법 제45조·제46조, 같은 법 시행령 제68조. 2027년 상한액은
-     하루 8시간 하한액의 103%입니다(2026년 12월 29일 국무회의 의결).
+     하한액은 표의 2026년 칸을 보세요. 근거: 고용보험법 제45조·제46조, 같은 법 시행령 제68조(대통령령 제37052호,
+     2026년 12월 31일 공포).
     </p>
     {/* 고용보험법 제45조 제2항 — 평균임금이 통상임금보다 적으면 통상임금이 기초일액. 위 계산기는 평균임금만 받는다(2026-12-25) */}
     <h3 className="mt-6 mb-2 text-base font-bold">통상임금이 평균임금보다 많으면 통상임금으로 계산합니다</h3>

@@ -26,16 +26,19 @@ vi.mock("@/components/ShareSection", () => ({ default: () => null }));
 
 import UnemploymentBenefitPage, { metadata } from "@/app/unemployment-benefit/page";
 import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
-import { UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound, WAGE_CAP_MULTIPLE_2027 } from "@/config/unemploymentBenefit";
 
 const EXPECTED =
-  "2027년 실업급여(구직급여) 수령액을 즉시 계산. 2027년 퇴사자는 8시간 근무 기준 1일 68,480원(하한액) 반영. 월급·가입기간 입력 → 예상 지급액과 지급 일수 자동 계산. 자진 퇴사 예외 조건, 신청 방법까지 정리.";
+  "2027년 실업급여(구직급여) 수령액을 즉시 계산. 2027년 퇴사자는 8시간 근무 기준 1일 68,480~70,568원. 월급·가입기간 입력 → 예상 지급액과 지급 일수 자동 계산. 자진 퇴사 예외 조건, 신청 방법까지 정리.";
 
 describe("/unemployment-benefit 검색 설명 (SEASONB ideas[6])", () => {
-  it("메타 설명은 2027년 하한액을 담고, 금액은 정본 상수와 같다", () => {
+  it("메타 설명은 2027년 하한액과 상한액을 담고, 금액은 정본 상수와 같다", () => {
     expect(metadata.description).toBe(EXPECTED);
     expect(Math.round(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))).toBe(68_480);
-    expect(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER).toBe(Math.floor(68_480 * 1.03)); // 상한은 하한의 103%
+    // 고용보험법 시행령 제68조 제1항(대통령령 제37052호, 2026-12-31 공포): 임금일액 상한 = 최저시급 × 8시간 × 1.374배, 그 60%
+    expect(WAGE_CAP_MULTIPLE_2027).toBe(1.374);
+    expect(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER).toBe(Math.floor(MINIMUM_WAGE_2027.hourly * 8 * 1.374 * 0.6));
+    expect(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER).toBe(70_568);
     expect(EXPECTED.length).toBeLessThanOrEqual(130);
   });
 

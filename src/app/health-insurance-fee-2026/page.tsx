@@ -169,6 +169,21 @@ export default function HealthInsuranceFee2026Page() {
           <ShareButtons title="2026 건강보험료 계산기" description="직장/지역 가입자별 본인 부담 + 장기요양" />
         </div>
 
+        {/* 2027년 값 — 마지막 광고(GuideMidAd) 아래. 노인장기요양보험법 시행령 제4조(대통령령 제37003호), 보건복지부고시 제2026-280호(2026-12-28), 국민건강보험법 시행령 제44조(2027-01-02 확인) */}
+        <section className="my-10" aria-labelledby="fee-2027">
+          <h2 id="fee-2027" className="text-lg font-black text-navy dark:text-canvas-50 mb-3">2027년에 달라지는 것</h2>
+          <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300">
+            건강보험료율 7.19%(본인 3.595%)와 지역가입자 점수당 211.5원은 2027년에도 같습니다. 장기요양보험료는 건강보험료의 13.14%에서{" "}
+            <strong className="text-navy dark:text-canvas-50">13.90%</strong>로 올라, 월급 400만원이면 본인 몫이 한 달 18,890원에서
+            19,980원이 됩니다. 직장인이 한 달에 내는 건강보험료의 상한은 본인 몫 4,591,740원에서 4,715,790원으로 올랐습니다.
+          </p>
+          <p className="mt-2 text-sm leading-7 text-muted-blue dark:text-canvas-300">
+            2027년 요율로 계산한 금액은{" "}
+            <Link href="/social-insurance-rates-2027" className="font-bold text-electric hover:underline">2027 4대보험 요율표</Link>와{" "}
+            <Link href="/table/2027/monthly" className="font-bold text-electric hover:underline">2027 월급 실수령액 표</Link>에 있습니다.
+          </p>
+        </section>
+
         <section className="my-10">
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-4">함께 보면 좋은 계산기</h2>
           <div className="grid grid-cols-2 gap-3">

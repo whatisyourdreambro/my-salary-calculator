@@ -46,7 +46,7 @@ import { legacyRewrite10 } from "@/lib/guides/legacy-rewrite-10";
 import { trendBriefGuides } from "@/lib/guides/trend-briefs";
 // 검색 전용 설명(META-07 2차)의 최저임금·구직급여 금액은 정본 상수에서 (verify:tax 감시 리터럴을 이 파일에 쓰지 않는다)
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
-import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { GRADE_PAY_2024, JOBKOREA_COMPANY_PAY, OCCUPATION_PAY_2025 } from "@/data/payStats2026";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 
@@ -382,7 +382,7 @@ const allRawGuides = [
 const wonKo = (n: number) => n.toLocaleString("ko-KR");
 const META_MINIMUM_WAGE_2026 = `2027년 최저임금은 시급 ${wonKo(MINIMUM_WAGE_2027.hourly)}원, 주휴 포함 월 ${wonKo(MINIMUM_WAGE_2027.monthly)}원입니다. 2026년은 시급 ${wonKo(MINIMUM_WAGE_2026.hourly)}원(월 ${wonKo(MINIMUM_WAGE_2026.monthly)}원)이었습니다. 산입범위·수습 감액·미달 시 대응을 정리했습니다.`;
 const META_MINIMUM_WAGE_IMPACT_2026 = `내 월급이 최저임금 미달인지는 월급을 209시간으로 나눠 2027년 시급 ${wonKo(MINIMUM_WAGE_2027.hourly)}원과 비교하면 됩니다. 2026년 12월까지 일한 몫은 ${wonKo(MINIMUM_WAGE_2026.hourly)}원이 기준이며, 미달 시 차액 청구 방법을 정리했습니다.`;
-const META_UNEMPLOYMENT_2026 = `실업급여는 하루(8시간) 2026년 이직자 ${wonKo(unemploymentDailyLowerBound())}~${wonKo(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 2027년 이직자 ${wonKo(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}원입니다. 가입기간·나이별 120~270일 수급 기간과 자발적 퇴사 인정 사유, 고용24 신청 절차를 정리했습니다.`;
+const META_UNEMPLOYMENT_2026 = `실업급여는 하루(8시간) 2026년 이직자 ${wonKo(unemploymentDailyLowerBound())}~${wonKo(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 2027년 이직자 ${wonKo(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}~${wonKo(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER)}원입니다. 가입기간·나이별 120~270일 수급 기간, 자진퇴사 인정 사유, 고용24 신청 절차입니다.`;
 // 2026-12-26 연봉 통계 세 편 — 금액은 표와 같은 정본(src/data/payStats2026.ts)에서 온다. 화면 요약(description)은 카드 줄 수 때문에 더 짧다.
 const [GRADE_1, GRADE_2, GRADE_3, GRADE_4] = GRADE_PAY_2024.office.map(([mean]) => formatManwonKorean(mean));
 const META_PAY_BY_SIZE = `대기업 평균 연봉은 ${formatManwonKorean(JOBKOREA_COMPANY_PAY.big.mean)}, 중견기업 ${formatManwonKorean(JOBKOREA_COMPANY_PAY.mid.mean)}, 중소기업 ${formatManwonKorean(JOBKOREA_COMPANY_PAY.small.mean)}입니다(잡코리아 2026년 11월). 정부 통계의 월급을 나이별, 근속별, 직원 수별로 나누고 세후 월급을 함께 적었습니다.`;

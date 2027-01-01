@@ -29,8 +29,8 @@ import {
 import { AGREEMENT_2026, BASIC_RATIO, H1_2026_PROFIT_TRIL, PS_HISTORY, Q1_Q3_2026_PROFIT_TRIL } from "@/app/calc/sk-hynix-bonus/psData";
 import { FIXED_BU_RATIO, FIXED_RERATE, FIXED_SA_RATIO, getThreshold } from "@/app/calc/samsung-bonus/model";
 import { SAMSUNG_OPI2_TRANCHES, SAMSUNG_WAGE_2026 } from "@/lib/bonusHome/compEngines";
-import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
-import { PENSION_BASE_2026 } from "@/lib/taxConstants2026";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { INSURANCE_RATES_2026, PENSION_BASE_2026 } from "@/lib/taxConstants2026";
 import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 import { dartInjection, type DartInjectionEntry } from "@/data/dart/dartInjection";
 
@@ -258,6 +258,7 @@ function dart(id: string): DartInjectionEntry {
 const UB_UPPER = won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER);
 const UB_LOWER = won(unemploymentDailyLowerBound());
 const UB_LOWER_2027 = won(unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2026.MAX_DAILY_HOURS, MINIMUM_WAGE_2027));
+const UB_UPPER_2027 = won(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER);
 const PENSION_RATE_2027 = `${(INSURANCE_RATES_2027.NATIONAL_PENSION * 100).toFixed(1)}%`;
 const CARE_RATIO_2027 = `${(INSURANCE_RATES_2027.LONG_TERM_CARE_RATIO * 100).toFixed(2)}%`;
 const NPS_MIN = won(PENSION_BASE_2026.MIN_MONTHLY);
@@ -290,6 +291,23 @@ const firstHomeSupplement = `
 const fourMajorInsuranceSupplement = `
 <h2>4대보험 상한·하한과 계산 도구</h2>
 <p>국민연금 기준소득월액은 ${NPS_MIN}~${NPS_MAX}원(2026년 7월~2027년 6월)입니다. 2027년 1월부터 국민연금 근로자 요율은 ${PENSION_RATE_2027}, 장기요양보험료는 건보료의 ${CARE_RATIO_2027}이고 건강보험료율은 2026년과 같습니다. 항목별 요율은 <a href="/social-insurance-rates-2027">4대보험 요율표</a>, 성과급을 포함한 상한·하한은 <a href="/guides/four-insurance-ceiling-summary-2026">4대보험 상한·하한 정리</a>, 노후 수령액은 <a href="/national-pension-estimate-2026">국민연금 예상액</a>에서 확인하세요.</p>
+`;
+
+// 2027년 값: 국민연금 5.0%(법률 제20903호 부칙 제4조), 건강보험료 상·하한 보건복지부고시 제2026-280호(2026-12-28), 고용보험 1.0% 대통령령 제37053호,
+// 실업급여 상한 대통령령 제37052호(모두 2026-12-31 공포) — 2027-01-02 확인. 본문은 2026년 요율로 고정한 글이라 여기서 2027년을 말한다.
+const insuranceCeiling2027Supplement = `
+<h2>2027년에는 이렇게 바뀌었습니다</h2>
+<table>
+<thead><tr><th>근로자 몫</th><th>2026년</th><th>2027년</th></tr></thead>
+<tbody>
+<tr><td>국민연금 월 최대</td><td>${won(PENSION_BASE_2026.MAX_MONTHLY * INSURANCE_RATES_2026.NATIONAL_PENSION)}원</td><td>${won(PENSION_BASE_2026.MAX_MONTHLY * INSURANCE_RATES_2027.NATIONAL_PENSION)}원</td></tr>
+<tr><td>건강보험료 월 상한</td><td>4,591,740원</td><td>4,715,790원</td></tr>
+<tr><td>고용보험</td><td>0.9%, 상한 없음</td><td>1.0%, 상한 없음</td></tr>
+<tr><td>실업급여 하루 상한</td><td>${UB_UPPER}원</td><td>${UB_UPPER_2027}원</td></tr>
+</tbody>
+</table>
+<p>국민연금을 매기는 소득의 상한 ${NPS_MAX}원은 2027년 6월까지 그대로입니다. 7월부터 쓸 새 상한은 3월 31일까지 고시합니다. 건강보험료 상한은 월 보수가 약 1억 3,118만원을 넘는 사람에게만 적용되고, 하한은 회사 몫을 합쳐 월 20,160원으로 2026년과 같습니다.</p>
+<p><em>출처: <a href="https://www.law.go.kr/행정규칙/월별건강보험료액의상한과하한에관한고시" target="_blank" rel="noopener noreferrer">보건복지부고시 제2026-280호</a> · <a href="https://www.law.go.kr/법령/고용보험법시행령/제68조" target="_blank" rel="noopener noreferrer">고용보험법 시행령 제68조</a> · <a href="/social-insurance-rates-2027">2027 4대보험 요율표</a></em></p>
 `;
 
 const healthInsuranceGuideSupplement = `
@@ -483,12 +501,13 @@ const sideHustleSupplement = `
 const unemploymentBenefitsSupplement = `
 <h2>실업급여 자주 묻는 질문</h2>
 <ul>
-<li><strong>Q. 2027년 실업급여 하루 금액은?</strong> — 2027년 이직자의 1일 하한은 최저시급의 80% × 8시간 = ${UB_LOWER_2027}원(8시간 기준)입니다. 상한 ${UB_UPPER}원보다 커서 8시간 근무자는 이 하한액을 받습니다(고용보험법 제46조). 상한이 바뀌는지는 고용노동부 발표(고용보험법 시행령 제68조)로 확인하세요. 2026년 이직자는 상한 ${UB_UPPER}원, 하한 ${UB_LOWER}원(최저시급 ${MW_HOURLY}원 기준)이며, 퇴직 전 3개월 평균임금의 60%가 그 사이면 그 금액을 받습니다.</li>
+<li><strong>Q. 2027년 실업급여 하루 금액은?</strong> — 8시간 근무자는 하루 ${UB_LOWER_2027}원에서 ${UB_UPPER_2027}원 사이입니다. 하한은 최저시급의 80% × 8시간이고, 상한은 2027년 이직자부터 최저시급 × 8시간 × 1.374배의 60%로 바뀌었습니다(고용보험법 시행령 제68조, 2026년 12월 31일 공포). 월급이 약 342만원보다 적으면 하한액, 353만원부터는 상한액을 받습니다. 2026년 이직자는 상한 ${UB_UPPER}원, 하한 ${UB_LOWER}원(최저시급 ${MW_HOURLY}원 기준)이며, 퇴직 전 3개월 평균임금의 60%가 그 사이면 그 금액을 받습니다.</li>
 <li><strong>Q. 50세 이상이면 며칠 받나요?</strong> — 50세 이상·장애인은 가입기간 1년 미만 120일, 1~3년 180일, 3~5년 210일, 5~10년 240일, 10년 이상 270일입니다(고용보험법 별표 1). 1년 이상 구간마다 50세 미만보다 30일 깁니다.</li>
 </ul>
 <p>조기재취업수당은 소정급여일수를 절반 이상 남기고 재취업해 12개월 이상 계속 고용(65세 이상은 6개월)돼야 받을 수 있습니다. 내 평균임금·나이·가입기간으로 계산하려면 <a href="/unemployment-benefit">실업급여 계산기</a>, 권고사직과 자진퇴사 비교는 <a href="/guides/voluntary-vs-recommended-resignation-2026">권고사직 vs 자진퇴사</a>를 이용하세요.</p>
 <p>수급 요건의 180일은 가입 일수가 아니라 보수 지급의 기초가 된 날(유급휴일 포함)이라 주 5일 근무자는 약 7개월 이상 일해야 채워집니다(고용보험법 제40조·제41조).</p>
-<p><em>출처: 고용보험법 제45·46·50조 별표 1, 고용노동부 구직급여 상한액 고시, 생활법령 조기재취업수당</em></p>
+<p>실업급여를 받는 동안 한 달 보수를 80만원 이상으로 정하고 일하거나 3개월 이상 이어서 일하면 취업으로 봅니다. 2026년까지는 월 60시간이 기준이었습니다(고용보험법 시행규칙 제92조, 2027년 1월 1일 시행). 하루만 일해도 실업인정일에 신고해야 합니다.</p>
+<p><em>출처: 고용보험법 제45·46·50조 별표 1, 같은 법 시행령 제68조(대통령령 제37052호), 시행규칙 제92조(고용노동부령 제495호), 생활법령 조기재취업수당</em></p>
 `;
 
 const vatFilingSupplement = `
@@ -506,6 +525,7 @@ export const guideSupplements: Record<string, string> = {
   "coupang-fulfillment-night-pay-2026": coupangNightPaySupplement,
   "etf-beginner": etfBeginnerSupplement,
   "first-home-2026-strategy": firstHomeSupplement,
+  "four-insurance-ceiling-summary-2026": insuranceCeiling2027Supplement,
   "four-major-insurance-complete": fourMajorInsuranceSupplement,
   "health-insurance-2026-guide": healthInsuranceGuideSupplement,
   "hl-mando-salary-2026": hlMandoSupplement,

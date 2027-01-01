@@ -45,9 +45,10 @@ describe("/unemployment-benefit", () => {
       ["4", "33,024", "34,240"],
     ]);
   });
-  it("2027년 상한은 하한의 103%(2026-12-29 국무회의 의결)이고 금액은 70,534원이다", () => {
-    expect(src).toContain("70,534원");
-    expect(src).toContain("하한액의 103%");
+  it("2027년 상한은 최저시급 × 8시간 × 1.374배의 60%(대통령령 제37052호, 2026-12-31 공포)인 70,568원이다", () => {
+    expect(src).toContain("70,568원");
+    expect(src).toContain("× 8시간 × {WAGE_CAP_MULTIPLE_2027}배의 60%입니다");
+    expect(src).not.toMatch(/70,534|103%/);
   });
   it("고르는 단추는 눌린 상태를 알린다", () => {
     expect(src.match(/aria-pressed=/g)).toHaveLength(3);

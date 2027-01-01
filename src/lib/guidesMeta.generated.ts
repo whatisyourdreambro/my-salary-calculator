@@ -908,7 +908,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-28",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2300
+  "contentChars": 2280
  },
  {
   "slug": "inheritance-tax-strategy",
@@ -2235,7 +2235,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3484
+  "contentChars": 3480
  },
  {
   "slug": "parental-leave-complete-guide",

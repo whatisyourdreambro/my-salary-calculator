@@ -12,7 +12,7 @@ export const hotKeywordsGuides = [
   publishedDate: "2026-05-16",
   views: 0,
   content: `
-<p class="lead">직장을 잃으면 가장 먼저 떠오르는 것이 <strong>실업급여(구직급여)</strong>입니다. 2027년 퇴사자는 8시간 근무 기준 하루 68,480원(30일 약 205만원)을 최대 270일간 받습니다. 하지만 조건과 절차를 정확히 알아야 한 푼도 놓치지 않습니다.</p>
+<p class="lead">직장을 잃으면 가장 먼저 떠오르는 것이 <strong>실업급여(구직급여)</strong>입니다. 2027년 퇴사자는 8시간 근무 기준 하루 68,480~70,568원을 최대 270일간 받습니다. 하지만 조건과 절차를 정확히 알아야 한 푼도 놓치지 않습니다.</p>
 
 <h2>✅ 실업급여 수급 자격 — 이 3가지를 충족해야 합니다</h2>
 <ol>
@@ -37,7 +37,7 @@ export const hotKeywordsGuides = [
 <h3 class="text-lg font-bold text-primary mb-3">1일 구직급여액 계산식</h3>
 <p><strong>퇴직 전 3개월 평균임금 × 60%</strong></p>
 <ul>
-<li>상한: 일 <strong>70,534원</strong> (하한의 103%)</li>
+<li>상한: 일 <strong>70,568원</strong> (하한의 약 103%)</li>
 <li>하한: 최저시급의 80% × 1일 소정근로시간 (8시간 기준 68,480원)</li>
 </ul>
 <h3 class="text-lg font-bold text-primary mb-3 mt-4">지급 일수 (50세 미만 기준)</h3>
@@ -139,7 +139,7 @@ export const hotKeywordsGuides = [
 <table class="w-full text-sm border-collapse mt-4">
 <tr class="bg-primary/10"><th class="p-2 text-left">구분</th><th class="p-2">출산전후휴가</th><th class="p-2">육아휴직</th></tr>
 <tr class="border-b"><td class="p-2 font-bold">기간</td><td class="p-2">90일 (다태아 120일)</td><td class="p-2">최대 18개월</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">급여</td><td class="p-2">통상임금 100% (상한 월 220만원)</td><td class="p-2">첫 6개월 100%, 이후 80%</td></tr>
+<tr class="border-b"><td class="p-2 font-bold">급여</td><td class="p-2">통상임금 100% (상한 월 225만원)</td><td class="p-2">첫 6개월 100%, 이후 80%</td></tr>
 <tr class="border-b"><td class="p-2 font-bold">재원</td><td class="p-2">고용보험 (대기업 초과분은 회사)</td><td class="p-2">고용보험 100%</td></tr>
 <tr><td class="p-2 font-bold">중복 가능</td><td class="p-2 text-center" colspan="2">불가. 순차 사용 (출산휴가 → 육아휴직)</td></tr>
 </table>
