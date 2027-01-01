@@ -29,7 +29,7 @@
 .ms-vote-row[data-mine] > .ms-vote-mark { background: hsl(var(--link)); color: hsl(var(--card)); animation: ms-vote-tick 460ms var(--motion-spring) backwards; }
 .ms-vote-label > b { margin-left: 0.25rem; padding: 0.125rem 0.5rem; border-radius: 999px; background: hsl(var(--success)); color: hsl(var(--success-foreground)); font-size: 0.75rem; }
 .ms-vote-count { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; animation: ms-vote-figure 420ms var(--motion-ease) 160ms backwards; }
-.ms-vote-count > span { color: hsl(var(--muted-foreground)); font-size: 0.8125rem; font-weight: 600; }
+.ms-vote-count > span { margin-left: 0.25rem; font-size: 0.8125rem; font-weight: 500; }
 .ms-vote-row[data-waiting] > .ms-vote-bar { animation: ms-vote-wait 900ms var(--motion-ease) 200ms infinite alternate backwards; }
 @keyframes ms-vote-tick { from { scale: 0.4; } }
 @keyframes ms-vote-figure { from { opacity: 0; translate: 8px 0; } }

@@ -119,7 +119,7 @@ Switch off without a release: set the Pages variable `PARTICIPATION_VOTES_ENABLE
 
 Closing the OPI vote: fill `OPI_VOTE_RESULT` in `src/data/opiVote.ts` from a press report (see `bonus-announcement-kit.md`). Without that it stops taking votes at 2027-02-01 00:00 KST.
 
-Checks: `npx vitest run voteContract voteHandler voteClient voteBox`, `node --test scripts/__tests__/votes-workerd.test.mjs`, `python3 scripts/verify-participation-storage.py`, and in a guarded browser against a QA build `npm run qa:run -- scripts/qa-votes.mjs`.
+Checks: `npx vitest run voteContract voteHandler voteClient voteBox`, `node --test scripts/__tests__/votes-workerd.test.mjs`, `python3 scripts/verify-participation-storage.py`, and in a guarded browser against a QA build `QA_VOTES_MODE=1 npm run qa:run -- scripts/qa-calculator-experience.mjs`.
 
 ```sql
 -- Counts of one poll, as the page shows them.

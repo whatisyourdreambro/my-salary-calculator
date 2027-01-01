@@ -1,6 +1,6 @@
 // 투표 상자의 모습과 자리 — 서버 HTML, 화면 읽기 도구가 읽는 이름, 마지막 광고 아래, 닫힌 뒤.
-// 진짜로 누르는 시험은 scripts/qa-votes.mjs(광고 없는 시험 빌드)가 한다.
-import { createElement, type ComponentType, type ReactNode } from "react";
+// 진짜로 누르는 시험은 scripts/lib/qa-votes.mjs 가 광고 없는 시험 빌드에서 한다(QA_VOTES_MODE=1, scripts/qa-calculator-experience.mjs).
+import { createElement, type ComponentType, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import postcss, { type AtRule, type Rule } from "postcss";
@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { OPI_ACTUAL_2025 } from "@/app/calc/samsung-bonus/opiData";
 import CompanyVote from "@/components/vote/CompanyVote";
 import OpiVote from "@/components/vote/OpiVote";
-import { OPI_ANSWERS, type OpiVoteResult } from "@/data/opiVote";
+import { OPI_ANSWERS, OPI_GROUP_IDS, type OpiVoteResult } from "@/data/opiVote";
 import type { VoteState } from "@/lib/voteClient";
 import { PAY_ANSWERS } from "@/lib/voteContract";
 
@@ -21,7 +21,7 @@ vi.mock("react", async (original) => {
 vi.mock("next/navigation", () => ({ usePathname: () => box.path }));
 vi.mock("@/components/AppLink", () => ({ default: ({ children, ...props }: { children?: ReactNode }) => createElement("a", props, children) }));
 
-const draw = (state: Partial<VoteState> | null, node = createElement(CompanyVote, { id: "naver", name: "네이버", entry: "6,500만원", senior: "1억 2,000만원" })) => {
+const draw = (state: Partial<VoteState> | null, node: ReactElement = createElement(CompanyVote, { id: "naver", name: "네이버", entry: "6,500만원", senior: "1억 2,000만원" })) => {
   box.state = state && { mine: 0, waiting: 0, counts: null, closed: false, fresh: false, ...state };
   const html = renderToStaticMarkup(node);
   box.state = null;
@@ -44,11 +44,18 @@ describe("서버 HTML — 누르기 전", () => {
     expect(html).toContain(">결과만 보기</button>");
   });
 
-  it("OPI 투표는 DS부문부터 묻고, 지난해 지급률은 계산기의 표와 같다", () => {
+  it("네 사업부의 지난해 지급률은 계산기의 표(opiData.ts)와 같다", () => {
+    const source = readFileSync("src/components/vote/OpiVote.tsx", "utf8");
+    const before = Object.fromEntries([...source.matchAll(/^ {2}"?([a-z-]+)"?: \{ short: .* before: (\d+) \},$/gm)].map(([, id, rate]) => [id, Number(rate)]));
+    expect(before).toEqual(Object.fromEntries(OPI_GROUP_IDS.map((id) => [id, OPI_ACTUAL_2025.rates.find((row) => row.id === (id === "ds" ? "ds-common" : id))!.rate])));
+    expect(OPI_ACTUAL_2025.payDate).toBe("2026-01-30");
+  });
+
+  it("OPI 투표는 DS부문부터 묻는다", () => {
     const html = draw(null, createElement(OpiVote, {}));
     expect(rows(html).map(({ name }) => name)).toEqual(OPI_ANSWERS.map(({ label }) => label));
     expect(text(html)).toContain("2026년 실적분 OPI, 몇 %로 예상하세요?");
-    expect(text(html)).toContain(`2025년 실적분은 ${OPI_ACTUAL_2025.rates.find(({ id }) => id === "ds-common")!.rate}%였습니다(2026년 1월 30일 지급)`);
+    expect(text(html)).toContain("2025년 실적분은 47%였습니다(2026년 1월 30일 지급)");
     expect(html).toMatch(/<div role="group" aria-label="내 사업부"[^>]*><button type="button" aria-pressed="true">DS부문<\/button>/);
     expect(text(html)).not.toMatch(/올해|내년|작년|!/);
   });

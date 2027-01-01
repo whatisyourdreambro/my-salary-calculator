@@ -5,7 +5,7 @@
 //  - 숫자는 서버가 센 것만 보인다. 받지 못하면 그렇다고 말하고, 지어낸 0 을 보이지 않는다.
 import { trackVote } from "@/lib/analytics";
 import { uuidV4 } from "@/lib/uuidV4";
-import { isVoterId, parsePoll, parseVoteCounts, VOTE_PATH } from "@/lib/voteContract";
+import { isVoterId, parseVoteCounts, VOTE_PATH } from "@/lib/voteContract";
 
 const KEY = "msy_votes";
 /** 이만큼(ms) 기다려도 답이 없으면 그만둔다 */
@@ -37,7 +37,7 @@ function write(memory: Memory) {
 /** 이 브라우저가 앞서 고른 답(1부터). 없으면 0 */
 export function myVote(poll: string): number {
   const answer = remember().mine[poll];
-  return Number.isInteger(answer) && answer > 0 && answer <= (parsePoll(poll)?.answers ?? 0) ? answer : 0;
+  return [1, 2, 3, 4, 5].includes(answer) ? answer : 0;
 }
 
 export type VoteProblem = "offline" | "busy" | "down";
@@ -84,15 +84,18 @@ async function ask(poll: string, answers: number, body?: object): Promise<Reply>
   return { problem: "down" };
 }
 
-/** 한 투표의 상태. React 는 useSyncExternalStore 로 구독한다 */
-export function createVote(poll: string) {
+/**
+ * 한 투표의 상태. React 는 useSyncExternalStore 로 구독한다.
+ * answers 는 답의 수, siblings 는 한 사람이 하나만 고르는 같은 물음의 다른 투표들(voteContract.ts parsePoll 과 같다 — 시험이 맞춰 본다.
+ * 그 함수를 여기서 부르지 않는 까닭: 회사 쪽 430여 곳이 사업부와 답의 목록까지 싣게 된다)
+ */
+export function createVote(poll: string, answers: number, siblings: readonly string[] = []) {
   let state = VOTE_START;
   const listeners = new Set<() => void>();
   const set = (next: Partial<VoteState>) => {
     state = { ...state, problem: undefined, ...next };
     listeners.forEach((listener) => listener());
   };
-  const { answers, siblings, company } = parsePoll(poll)!;
 
   /** 결과만 묻는다 */
   async function look() {
@@ -127,7 +130,7 @@ export function createVote(poll: string) {
         const first = ![poll, ...siblings].some((id) => mine[id]);
         write({ voter, mine: { ...Object.fromEntries(Object.entries(mine).filter(([id]) => !siblings.includes(id))), [poll]: answer } });
         set({ waiting: 0, mine: answer, counts: reply.counts, closed: !reply.open, fresh: true });
-        if (first) trackVote(company ? "company_pay" : "opi_rate");
+        if (first) trackVote(siblings.length ? "opi_rate" : "company_pay");
       } else if ("problem" in reply) {
         set({ waiting: 0, ...reply });
       } else {

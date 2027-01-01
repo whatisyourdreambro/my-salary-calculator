@@ -1,7 +1,7 @@
 // 투표 화면의 속(src/lib/voteClient.ts) — 언제 보내고, 무엇을 기억하고, 받지 못했을 때 무엇이라 말하는지.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { VoteState } from "@/lib/voteClient";
-import { isVoterId, PAY_ANSWERS } from "@/lib/voteContract";
+import { isVoterId, parsePoll, PAY_ANSWERS } from "@/lib/voteContract";
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock("@/lib/analytics", () => ({ trackVote: track }));
@@ -12,7 +12,7 @@ const counted = (counts: number[], open = true) => reply({ ok: true, open, count
 const server = vi.fn<typeof fetch>();
 const sent = () => server.mock.calls.map(([url, init]) => ({ url, method: init?.method ?? "GET", body: init?.body ? JSON.parse(init.body as string) : undefined }));
 let saved: Map<string, string>;
-let createVote: typeof import("@/lib/voteClient").createVote;
+let createVote: (poll: string) => import("@/lib/voteClient").Vote;
 let myVote: typeof import("@/lib/voteClient").myVote;
 let voteProblem: typeof import("@/lib/voteClient").voteProblem;
 let voteSummary: typeof import("@/lib/voteClient").voteSummary;
@@ -20,7 +20,10 @@ let SHARE_FROM: number;
 
 beforeEach(async () => {
   vi.resetModules(); // 쪽을 새로 연 것처럼
-  ({ createVote, myVote, voteProblem, voteSummary, SHARE_FROM } = await import("@/lib/voteClient"));
+  const client = await import("@/lib/voteClient");
+  ({ myVote, voteProblem, voteSummary, SHARE_FROM } = client);
+  // 화면이 넘기는 것과 같은 값 — 서버의 약속(parsePoll)에서 얻는다
+  createVote = (poll) => { const { answers, siblings } = parsePoll(poll)!; return client.createVote(poll, answers, siblings); };
   saved = new Map();
   vi.stubGlobal("localStorage", { getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => { saved.set(key, value); } });
   vi.stubGlobal("navigator", { onLine: true });
@@ -107,7 +110,7 @@ describe("한 브라우저에 한 표", () => {
   });
 
   it("저장된 것이 망가져 있으면 새로 시작한다", () => {
-    for (const broken of ["{", "null", "[]", '{"voter":"x","mine":{"pay.naver":1}}', '{"voter":"21926472-c435-4fe1-87c2-67d735a302bf","mine":{"pay.daum":9}}']) {
+    for (const broken of ["{", "null", "[]", '{"voter":"x","mine":{"pay.naver":1}}', '{"voter":"21926472-c435-4fe1-87c2-67d735a302bf","mine":{"pay.daum":9}}', '{"voter":"21926472-c435-4fe1-87c2-67d735a302bf","mine":{"pay.daum":"1"}}']) {
       saved.set(KEY, broken);
       expect(myVote("pay.daum"), broken).toBe(0);
     }

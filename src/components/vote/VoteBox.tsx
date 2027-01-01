@@ -12,6 +12,8 @@ import "./vote.css";
 export interface VoteBoxProps {
   /** voteContract.ts 의 투표 이름. 바뀌면 key 도 바꿔 새로 시작한다 */
   poll: string;
+  /** 한 사람이 하나만 고르는 같은 물음의 다른 투표들 */
+  siblings?: readonly string[];
   heading: string;
   headingId: string;
   /** 질문 아래의 설명 */
@@ -34,8 +36,8 @@ export interface VoteBoxProps {
 
 const HINT = "한 번 누르면 다른 사람들의 답이 바로 보입니다.";
 
-export default function VoteBox({ poll, heading, headingId, children, labels, marks, replies, note, closed = false, confirmed, lookNow, onResult, className = "" }: VoteBoxProps) {
-  const [vote] = useState(() => createVote(poll));
+export default function VoteBox({ poll, siblings, heading, headingId, children, labels, marks, replies, note, closed = false, confirmed, lookNow, onResult, className = "" }: VoteBoxProps) {
+  const [vote] = useState(() => createVote(poll, labels.length, siblings));
   const state = useSyncExternalStore(vote.subscribe, vote.get, () => VOTE_START);
   const rows = useRef<HTMLDivElement>(null);
   const asked = useRef(false);

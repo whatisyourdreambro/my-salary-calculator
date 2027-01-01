@@ -8,7 +8,9 @@ import type { FeedbackDatabase, FeedbackResult, FeedbackStatement } from "@/lib/
 import type { ParticipationBindings } from "@/lib/server/participationRuntime";
 import { handleVotes, VOTE_KEEP_SECONDS, voteCacheSeconds } from "@/lib/server/voteHandler";
 
-const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
+// Node 22 의 내장 SQLite — @types/node 20 에는 아직 없는 이름이라 쓰는 만큼만 적는다
+interface Sqlite { exec(sql: string): void; prepare(sql: string): { all(...values: unknown[]): unknown[]; run(...values: unknown[]): { changes: number | bigint } } }
+const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as { DatabaseSync: new (file: string) => Sqlite };
 const ORIGIN = "https://www.moneysalary.com"; // 시험용 Request 에 적는 이름일 뿐이다 — 아무 데도 보내지 않는다
 const NOW = Date.parse("2027-01-10T12:20:00+09:00");
 const voter = (n: number) => `21926472-c435-4fe1-87c2-${String(n).padStart(12, "0")}`;
