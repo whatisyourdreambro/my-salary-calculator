@@ -90,7 +90,7 @@ export const TOPIC_NEXT_STEPS: Record<string, readonly string[]> = {
   '/year-end-tax-settlement-2026': ['/year-end-tax-2027', '/year-end-tax-checklist', '/money-check'],
   '/chuseok-bonus-2026': ['/calc/holiday-bonus', '/calc/bonus-home-plan', '/year-end-tax-2027'],
   // 2027-01-01 — 세 계산기의 상자를 '그 회사의 직급별 연봉 · 맞수와의 비교 · 지급일 표'로 바꿨다. 종전의 내 집 마련·계산기 모음·연말정산은
-  // 성과급을 셈한 사람의 바로 다음 물음이 아니고, 같은 쪽의 카드와 머리글·바닥글에 이미 있다. 상자의 자리는 마지막 광고 아래 그대로다(calc/layout).
+  // 성과급을 셈한 사람의 바로 다음 물음이 아니고, 같은 쪽의 카드와 머리글·바닥글에 이미 있다(HD현대중공업 쪽의 연말 보너스 세금 계산기만 이 쪽에서 빠졌다 — 다른 회사 계산기 20곳에는 그대로 있다). 상자의 자리는 마지막 광고 아래 그대로다(calc/layout).
   '/calc/samsung-bonus': ['/salary-db/samsung-electronics', '/company/compare#samsung-electronics-vs-sk-hynix', '/insights/bonus-payout-history-2026'],
   '/calc/sk-hynix-bonus': ['/salary-db/sk-hynix', '/company/compare#samsung-electronics-vs-sk-hynix', '/insights/bonus-payout-history-2026'],
   '/calc/hd-hyundai-bonus': ['/salary-db/hd-hyundai-heavy', '/company/compare#hd-hyundai-heavy-vs-hanwha-ocean', '/insights/bonus-payout-history-2026'],

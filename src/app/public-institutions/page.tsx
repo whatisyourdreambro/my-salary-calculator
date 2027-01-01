@@ -5,6 +5,8 @@
 // ★ 지킬 것(y27PublicPayAds.test.ts): 광고끼리 잇지 않는다 · 단추·고르는 칸·링크에서 떨어뜨린다(실측은 docs/ad-experiments.md 2027-01-01 절) ·
 //   광고를 감싼 칸(aside)에는 움직임도 고정(sticky)도 걸지 않는다 · 새 글과 링크는 마지막 광고(GuideMid) 아래에 둔다.
 // 바깥 태그가 aside 인 이유: 이 쪽의 section·div 순번을 밀지 않는다(자동광고가 배운 CSS 경로 보존).
+// 제목 아래에 더한 안내 두 줄이 text-sm 이 아니라 text-[0.875rem](같은 크기)인 이유: 자동광고는 자리를 '클래스 경로의 몇 번째'로 적는다. 같은 클래스를 쓰면 순번이 하나씩 밀려
+//   유형별 평균 아래에 있던 자리가 순위표의 고르는 단추 바로 위로 온다.
 import TopicNextSteps from '@/components/TopicNextSteps';
 import type { Metadata } from "next";
 import { ArrowDown, ArrowRight, Building2, ExternalLink, FileCheck2, Landmark } from "lucide-react";
@@ -88,7 +90,7 @@ export default function PublicInstitutionsPage() {
 
         <section aria-labelledby="ranking-heading" className="mb-10">
           <h2 id="ranking-heading" className="mb-2 text-2xl font-bold">기관별 신입 초봉과 평균연봉</h2>
-          <p className="mb-4 text-sm leading-7 text-muted-foreground">신입 초봉에 붙은 *는 성과상여금이 들어 있다는 표시입니다. 표 머리의 평균연봉을 누르면 평균연봉이 높은 순서로 바뀝니다.</p>
+          <p className="mb-4 text-[0.875rem] leading-7 text-muted-foreground">신입 초봉에 붙은 *는 성과상여금이 들어 있다는 표시입니다. 표 머리의 평균연봉을 누르면 평균연봉이 높은 순서로 바뀝니다.</p>
           <PublicPayRanking rows={publicPayRows} />
           <ul className="mt-5 list-disc space-y-1.5 pl-5 text-sm leading-7 text-muted-foreground">
             <li>신입 초봉은 대졸 사무직, 군 미필, 무경력 신입이 대졸 최하위 직급에서 1년 동안 받는 세전 금액입니다.</li>
@@ -127,7 +129,7 @@ export default function PublicInstitutionsPage() {
 
         <section aria-labelledby="official-sources-heading" className="mt-12">
           <h2 id="official-sources-heading" className="mb-2 text-xl font-bold">원문은 여기에서 볼 수 있어요</h2>
-          <p className="mb-4 text-sm leading-7 text-muted-foreground">공공기관은 알리오에, 지방공기업은 클린아이에 해마다 급여를 공시합니다.</p>
+          <p className="mb-4 text-[0.875rem] leading-7 text-muted-foreground">공공기관은 알리오에, 지방공기업은 클린아이에 해마다 급여를 공시합니다.</p>
           <div className="grid gap-4 md:grid-cols-3">
             <a href="https://www.alio.go.kr/" target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <Building2 aria-hidden="true" className="mb-3 h-5 w-5 text-link" /><h3 className="font-bold">공기업·준정부·기타공공기관</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">ALIO에서 기관을 찾아 ‘직원 평균보수’와 ‘신입사원 초임’을 확인하세요.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-link">ALIO 공식 조회<ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></span>
