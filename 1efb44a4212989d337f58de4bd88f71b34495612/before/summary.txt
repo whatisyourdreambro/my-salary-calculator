@@ -1,0 +1,7 @@
+SHOT bank-tenure-390-light http 200
+SHOT bank-tenure-1280-light http 200
+SHOT samsung-chips-390-light http 200
+SHOT samsung-chips-1280-light http 200
+SWEEP 1837 rows, 0 failed
+PASS contrast
+PASS crawl
