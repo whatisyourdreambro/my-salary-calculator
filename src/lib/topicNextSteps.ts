@@ -61,7 +61,7 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/salary-db/hd-hyundai-heavy': { title: 'HD현대중공업 직급별 연봉과 세후 월급', description: '신입부터 임원까지 연봉과 세후 월급을 봅니다. 2025년 공시 평균은 1억 1,422만원입니다.' },
   '/company/compare#samsung-electronics-vs-sk-hynix': { title: '삼성전자와 SK하이닉스 연봉 비교', description: '신입은 SK하이닉스가 2,800만원 많습니다(추정). 팀장급까지 직급마다 나란히 봅니다.' },
   '/company/compare#hd-hyundai-heavy-vs-hanwha-ocean': { title: 'HD현대중공업과 한화오션 연봉 비교', description: '신입은 HD현대중공업이 1,500만원 많습니다(추정). 팀장급까지 직급마다 나란히 봅니다.' },
-  '/insights/bonus-payout-history-2026': { title: '2027 대기업 성과급 지급일·지급률', description: '회사마다 2026년에 언제 얼마나 줬는지 봅니다. 삼성전자 OPI는 1월 30일, SK하이닉스 PS는 2월 5일이었습니다.' },
+  '/insights/bonus-payout-history-2026': { title: '2027 대기업 성과급 지급일·지급률', description: '연봉 기준과 기본급 기준을 나눠, 회사마다 언제 얼마나 줬는지 봅니다. 2026년에 삼성전자 OPI는 1월 30일, SK하이닉스 PS는 2월 5일에 나왔습니다.' },
 };
 
 /** 두 회사를 골라 둔 비교 화면 — 그 짝의 비교 쪽이 있으면 그 쪽으로 바꾼다(TopicNextSteps.tsx) */
@@ -90,7 +90,7 @@ export const TOPIC_NEXT_STEPS: Record<string, readonly string[]> = {
   '/year-end-tax-settlement-2026': ['/year-end-tax-2027', '/year-end-tax-checklist', '/money-check'],
   '/chuseok-bonus-2026': ['/calc/holiday-bonus', '/calc/bonus-home-plan', '/year-end-tax-2027'],
   // 2027-01-01 — 세 계산기의 상자를 '그 회사의 직급별 연봉 · 맞수와의 비교 · 지급일 표'로 바꿨다. 종전의 내 집 마련·계산기 모음·연말정산은
-  // 성과급을 셈한 사람의 바로 다음 물음이 아니고, 같은 쪽의 카드와 머리글·바닥글에 이미 있다. 상자의 자리는 마지막 광고 아래 그대로다(calc/layout).
+  // 성과급을 셈한 사람의 바로 다음 물음이 아니고, 같은 쪽의 카드와 머리글·바닥글에 이미 있다(HD현대중공업 쪽의 연말 보너스 세금 계산기만 이 쪽에서 빠졌다 — 다른 회사 계산기 20곳에는 그대로 있다). 상자의 자리는 마지막 광고 아래 그대로다(calc/layout).
   '/calc/samsung-bonus': ['/salary-db/samsung-electronics', '/company/compare#samsung-electronics-vs-sk-hynix', '/insights/bonus-payout-history-2026'],
   '/calc/sk-hynix-bonus': ['/salary-db/sk-hynix', '/company/compare#samsung-electronics-vs-sk-hynix', '/insights/bonus-payout-history-2026'],
   '/calc/hd-hyundai-bonus': ['/salary-db/hd-hyundai-heavy', '/company/compare#hd-hyundai-heavy-vs-hanwha-ocean', '/insights/bonus-payout-history-2026'],

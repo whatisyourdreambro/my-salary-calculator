@@ -24,6 +24,10 @@ describe("성과급 실지급률 리포트", () => {
     expect(lines.join(" ")).toContain("나눠 모은");
     expect(boxes.length).toBeGreaterThanOrEqual(3);
     for (const text of [...lines, ...boxes]) expect(text).not.toContain("같은 기준으로 맞춘");
+    // 삼성전자·SK하이닉스 상자는 두 기준을 나눈다는 말을 그대로 지닌다(링크 줄에 있던 약속)
+    for (const path of ["/calc/samsung-bonus", "/calc/sk-hynix-bonus"]) {
+      expect(getTopicNextSteps(path).find(({ href }) => href === REPORT)?.description, path).toContain("연봉 기준과 기본급 기준을 나눠");
+    }
   });
 });
 

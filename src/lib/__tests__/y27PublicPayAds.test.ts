@@ -137,6 +137,21 @@ describe("광고를 감싼 칸", () => {
   });
 });
 
+describe("자동광고가 배운 자리", () => {
+  // 자동광고는 자리를 '클래스 경로의 몇 번째'로 적는다(scripts/autoads-placements.snapshot.json). 광고 네 자리를 넣으며 더한 글이 종전 글의 순번을 밀면
+  // 유형별 평균 아래의 자리가 순위표의 고르는 단추 바로 위로 옮겨 온다.
+  it.each([
+    ["순위표", 'id="ranking-heading"', 'aria-label="기관 유형"'],
+    ["원문 안내", 'id="official-sources-heading"', "<a "],
+  ])("%s 제목 아래에 더한 안내는 종전 문단과 같은 클래스(text-sm)를 쓰지 않는다", (_, from, to) => {
+    const added = html.slice(at(from), html.indexOf(to, at(from)));
+    expect(added).toMatch(/<p class="[^"]*text-muted-foreground/);
+    expect(added).not.toMatch(/class="(?:[^"]* )?text-sm[ "]/);
+    // 견주는 종전 문단(유형별 평균 아래)은 그 클래스 그대로다
+    expect(html.slice(at('id="kind-heading"'))).toContain('<p class="mt-3 text-sm leading-7 text-muted-foreground">기관마다 한 표씩');
+  });
+});
+
 describe("첫 화면의 답 — 공기업 다섯 곳", () => {
   const table = /<table aria-labelledby="top-corporations"[\s\S]*?<\/table>/.exec(html)![0];
   const rows = [...table.slice(table.indexOf("<tbody")).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((row) => [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => plain(cell[1])));

@@ -23,7 +23,7 @@ import { formatSalaryKorean } from "@/lib/seo";
 
 // 2027-01-01 운영자가 허락해 문(COMPANY_BONUS_TITLES_APPROVED)이 열렸다 — 흉내 내지 않고 실제 설정을 본다. 되돌린 상태는 y27CompanyBonusTitlesClosed.test.ts
 const companies = companyRepository.getAll();
-const BONUS = /성과급|성과금|격려금|OPI|TAI|\(PI\)/;
+const BONUS = /성과급|성과금|성과배분금|격려금|OPI|TAI|\(PI\)/;
 
 describe("제목에 성과급이 들어가는 회사", () => {
   it("23곳이고, 쪽에 성과급의 비율이나 금액을 연도와 함께 적은 회사뿐이다", () => {
@@ -35,8 +35,9 @@ describe("제목에 성과급이 들어가는 회사", () => {
       const line = COMPANY_BONUS_LINES[id];
       const notes = companyPayBelowNotes.get(id);
       expect(Boolean(line || notes?.meta), id).toBe(true);
-      if (line) continue;
-      const point = notes!.points.find(({ title, text }) => BONUS.test(title + text) && /20\d\d년/.test(title + text) && /[\d.]+%|\d[\d,]*(?:만원|억원)/.test(title + text));
+      // 성과급 한 줄이 있는 회사도 화면의 글(제목·설명·답) 안에 비율이나 금액과 연도가 함께 있어야 한다(2027-01-01)
+      const blocks = line ? [`${line.title} ${line.text} ${line.answer}`] : notes!.points.map(({ title, text }) => `${title} ${text}`);
+      const point = blocks.find((text) => BONUS.test(text) && /20\d\d년/.test(text) && /[\d.]+%|\d[\d,]*(?:만원|억원)/.test(text));
       expect(point, id).toBeDefined();
     }
     // 직원 지급률이 공개된 적 없는 곳과 성과급 사실이 없는 곳은 넣지 않는다
