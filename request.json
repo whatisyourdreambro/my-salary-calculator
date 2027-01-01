@@ -1,1 +1,8 @@
-{"runs":[{"label":"main","ref":"main"}],"shots":[{"route":"/","widths":[390,1280],"themes":["light","dark"]},{"route":"/calc/samsung-bonus","widths":[390]},{"route":"/salary-db/samsung-electronics","widths":[390]}],"sweep":{"routes":["/","/calc/samsung-bonus"],"widths":[390,1280]}}
+{"runs":[{"label":"after","ref":"claude/y27-duet-next"}],
+"shots":[
+{"name":"kt","route":"/salary-db/kt","widths":[320,360,390,768,1024,1280],"themes":["light","dark"],"height":700,"scale":2},
+{"name":"samsung","route":"/salary-db/samsung-electronics","widths":[390,1280],"themes":["light"],"height":700,"scale":2},
+{"name":"hyundai-tap","route":"/salary-db/hyundai","widths":[390],"themes":["light"],"motion":true,"wait":300,"scale":2,"actions":[{"scrollY":1,"wait":900},{"seq":7,"every":350,"element":"[data-art]","pad":40},{"wait":2500},{"click":"[data-art]","wait":60},{"seq":8,"every":250,"element":"[data-art]","pad":50}]},
+{"name":"nongshim","route":"/salary-db/nongshim","widths":[390],"themes":["dark"],"motion":true,"wait":300,"scale":2,"actions":[{"scrollY":1,"wait":1200},{"seq":5,"every":400,"element":"[data-art]","pad":40}]}
+],
+"sweep":{"routes":["/salary-db/kt","/salary-db/hyundai","/salary-db/samsung-electronics","/salary-db/khnp"],"widths":[320,360,375,390,412,430,640,768,1024,1280,1440]}}
