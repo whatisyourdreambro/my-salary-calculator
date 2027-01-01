@@ -1,0 +1,15 @@
+SHOT inst-kospole-360-light http 200
+SHOT inst-kospole-390-light http 200
+SHOT inst-cheonan-390-light http 200
+SHOT inst-cheonan-390-dark http 200
+SHOT inst-cheonan-1280-light http 200
+SHOT inst-cheonan-1280-dark http 200
+SHOT rank-daewi-390-light http 200
+SHOT rank-daewi-390-dark http 200
+SHOT rank-daewi-1280-light http 200
+SHOT rank-daewi-1280-dark http 200
+SHOT occ-exec-390-light http 200
+SHOT cmp-emart-360-dark http 200
+SWEEP 512 rows, 0 failed
+PASS contrast-new
+PASS crawl
