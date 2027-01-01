@@ -39,7 +39,7 @@ import {
 import { DART_INJECTED_SOURCE_TAIL, displayedDisclosedSource } from "@/lib/companyMetaGate";
 import { buildCompanySalaryFaq } from "@/lib/companySalaryBasis";
 import { companyPageModified } from "@/lib/pageModified";
-import { COMPANY_FAQ_REVIEW_DATE, COMPANY_META_DISCLOSED_DATE, COMPANY_PAY_FACTS_DATE, TAX_TABLE_EFFECTIVE_DATE } from "@/config/siteDates";
+import { COMPANY_BONUS_TITLE_DATE, COMPANY_FAQ_REVIEW_DATE, COMPANY_META_DISCLOSED_DATE, COMPANY_PAY_FACTS_DATE, TAX_TABLE_EFFECTIVE_DATE } from "@/config/siteDates";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { companyPayBelowNotes } from "@/data/companyPay/below";
 import { COMPANY_AVERAGE_CORRECTED_IDS } from "@/config/companyAverageCorrected";
@@ -212,7 +212,7 @@ const PUBLIC_PAY_TITLES: Readonly<Record<string, string>> = {
 };
 /** '{회사} 성과급'을 많이 찾고 쪽에 그 사실이 있는 회사 — '연봉 2026' 자리만 '연봉·성과급 2026'으로 바뀌었다(2026-12-27, src/config/companyBonusTitles.ts).
  *  금액은 위 목록과 같고, 사이트 이름까지 60자를 넘으면 끝의 '직급별 연봉표'가 '연봉표'다. 규칙은 y27CompanyBonusTitles.test.ts. */
-const BONUS_TITLES: Readonly<Record<string, string>> = !COMPANY_BONUS_TITLES_APPROVED ? {} /* 운영자 허락 전 */ : {
+const BONUS_TITLES: Readonly<Record<string, string>> = !COMPANY_BONUS_TITLES_APPROVED ? {} /* 되돌렸을 때 — 운영자 허락은 2027-01-01 */ : {
   "hyundai-steel": "현대제철 연봉·성과급 2026 — 신입 6,800만원~시니어 1억 1,600만원 직급별 연봉표 | 머니샐러리",
   "hanwha-ocean": "한화오션 연봉·성과급 2026 — 신입 5,500만원~시니어 9,700만원 직급별 연봉표 | 머니샐러리",
   korail: "한국철도공사 연봉·성과급 2026 — 신입 3,917만원~시니어 5,900만원 직급별 연봉표 | 머니샐러리",
@@ -678,8 +678,10 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
   it("페이지 수정일은 전 회사 max(데이터일, FAQ 검수일, 급여 사실·제목이 바뀐 회사는 그날) 그대로 — 적용일로 오르지 않는다", () => {
     at(BEFORE);
     for (const c of historicalCompanies) {
-      const changed = companyPayBelowNotes.has(c.id) || COMPANY_BONUS_TITLE_IDS.has(c.id) || COMPANY_AVERAGE_CORRECTED_IDS.has(c.id);
-      const expected = Math.max(new Date(c.lastUpdated).getTime(), COMPANY_FAQ_REVIEW_DATE.getTime(), changed ? COMPANY_PAY_FACTS_DATE.getTime() : 0);
+      const changed = companyPayBelowNotes.has(c.id) || COMPANY_AVERAGE_CORRECTED_IDS.has(c.id);
+      // 제목에 성과급이 들어간 23곳은 제목을 바꾼 날(2027-01-01)이 따로 있다
+      const retitled = COMPANY_BONUS_TITLE_IDS.has(c.id) ? COMPANY_BONUS_TITLE_DATE.getTime() : 0;
+      const expected = Math.max(new Date(c.lastUpdated).getTime(), COMPANY_FAQ_REVIEW_DATE.getTime(), changed ? COMPANY_PAY_FACTS_DATE.getTime() : 0, retitled);
       expect(companyPageModified(c).getTime(), c.id).toBe(expected);
     }
   });
