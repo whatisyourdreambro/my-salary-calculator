@@ -9,6 +9,12 @@ export const links: readonly CalcAfterAdsLinkItem[] = [
     after: "를 참고하세요(전망은 보도 기반이며 확정이 아닙니다).",
   },
   {
+    before: "PS 일부를 퇴직연금에 넣을 때와 현금으로 받을 때 남는 돈은 ",
+    href: "/calc/bonus-dc-pension",
+    label: "성과급 퇴직연금(DC) 계산기",
+    after: "에서 비교할 수 있습니다.",
+  },
+  {
     // SBS Biz 2026-02-04(기본급 2,964%, 5일 지급)·2026-09-16(당해 현금 50%·자사주 30%, 1·2년 뒤 자사주 10%씩), MTN 2026-09-16(내년 지급분부터)
     // — 값은 psData(PS_HISTORY 2025·AGREEMENT_2026.newSplit)와 같다
     before:
@@ -16,12 +22,6 @@ export const links: readonly CalcAfterAdsLinkItem[] = [
     href: "/guides/sk-hynix-ps-history-2026-prospect",
     label: "SK하이닉스 PS 연도별 지급률과 2026 지급 방식",
     after: "에서 볼 수 있습니다.",
-  },
-  {
-    before: "PS 일부를 퇴직연금에 넣을 때와 현금으로 받을 때 남는 돈은 ",
-    href: "/calc/bonus-dc-pension",
-    label: "성과급 퇴직연금(DC) 계산기",
-    after: "에서 비교할 수 있습니다.",
   },
   // RL-38(10월 c40f74d43 SK③, 7604b9581 이 보류) — 대상 가이드의 증권거래세 0.20% 정정(GUIDESB)과 같은 묶음에서만 싣는다.
   // 파이낸셜뉴스 2026-10-07(삼성 세후 자사주)·SBS Biz 2026-09-16(SK PS 현금 50%·자사주 30%·이연 자사주)

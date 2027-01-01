@@ -46,8 +46,8 @@ describe("성과급 계산기 → 전망·비교 가이드·리포트 링크 (RL
       // 2027-01-01: 삼성·SK 의 지급일·지급률 표(/insights/bonus-payout-history-2026) 줄은 '이어서 확인할 내용' 상자로 옮겼다
       "/calc/sk-hynix-bonus": [
         "/guides/sk-hynix-ps-forecast-2027",
-        "/guides/sk-hynix-ps-history-2026-prospect",
         "/calc/bonus-dc-pension", // 2026-12-26 성과급 퇴직연금(DC) 계산기
+        "/guides/sk-hynix-ps-history-2026-prospect",
         "/guides/samsung-vs-sk-hynix-stock-bonus-2026",
       ],
       "/calc/hyundai-bonus": ["/guides/lg-hyundai-posco-bonus-2026"],
