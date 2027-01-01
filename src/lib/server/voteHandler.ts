@@ -14,8 +14,12 @@ export const VOTE_KEEP_SECONDS = 365 * 86400;
 export const VOTE_WINDOW_SECONDS = 3600;
 export const VOTE_WINDOW_LIMIT = 5;
 export const VOTE_SHARDS = 12;
-/** 센 값을 엣지에 두는 시간 — 3분. 표가 많으면 세는 데 드는 줄도 많아 더 오래 둔다(15분까지). 그동안의 새 표는 센 값에 더해 보인다 */
-export const voteCacheSeconds = (counts: readonly number[]) => Math.min(900, 180 + Math.floor(counts.reduce((sum, n) => sum + n, 0) / 5));
+/**
+ * 센 값을 엣지에 두는 시간 — 3분에 한 표마다 1초씩 더한다(12시간까지). 표가 늘수록 세는 데 읽는 줄도 늘기 때문이다: 이렇게 두면 표가 4만이 될 때까지도
+ * 한 투표가 한 곳(엣지)에서 하루에 읽는 줄이 20만을 넘지 않는다(D1 무료 한도는 계정 전체에 하루 500만 줄).
+ * 그동안 이곳에 들어온 새 표는 둔 값에 바로 더해 보인다.
+ */
+export const voteCacheSeconds = (counts: readonly number[]) => Math.min(12 * 3600, 180 + counts.reduce((sum, n) => sum + n, 0));
 
 interface Tally {
   /** 센 때(초) */
@@ -82,6 +86,8 @@ export async function handleVotes(request: Request, bindings: ParticipationBindi
     } catch { return failure("UNAVAILABLE", 503); }
   }
 
+  // 담을 곳이 없는 곳(시험 빌드·일반 Next)은 먼저 그렇게 답한다 — 반응 접수(reactionHandler)와 같은 차례
+  if (!hasFeedbackStorage(bindings)) return failure("UNAVAILABLE", 503);
   const transport = validateParticipationTransport(request, bindings);
   if (transport) return transport;
   let input: unknown;
@@ -92,7 +98,7 @@ export async function handleVotes(request: Request, bindings: ParticipationBindi
   const { poll, answer, voter } = vote;
   if (!isPollOpen(poll, time)) return failure("CLOSED", 409);
   const ip = feedbackClientIp(request);
-  if (!hasFeedbackStorage(bindings) || !ip) return failure("UNAVAILABLE", 503);
+  if (!ip) return failure("UNAVAILABLE", 503);
 
   const windowEnd = (Math.floor(now / VOTE_WINDOW_SECONDS) + 1) * VOTE_WINDOW_SECONDS;
   // 같은 물음(네 사업부)에서는 같은 값이라 앞 표를 지울 수 있고, 회사마다는 다른 값이라 한 사람의 표를 이어 볼 수 없다
