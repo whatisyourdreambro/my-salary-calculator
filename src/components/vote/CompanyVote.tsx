@@ -31,7 +31,7 @@ export default function CompanyVote({ id, name, entry, senior, far }: CompanyVot
       className={`${far ? "ms-vote-far " : ""}max-w-5xl`}
       note="한 브라우저에 한 표이고 다른 답을 누르면 바뀝니다. 방문자 투표이며 공시 자료가 아닙니다. 이름과 연봉은 받지 않고, 고른 답만 1년 동안 셉니다."
     >
-      <p>{name}의 직급별 표에는 신입 <strong>{entry}</strong>, 시니어(6~10년차) <strong>{senior}</strong>으로 적혀 있습니다. 성과급을 넣은 세전 금액입니다.</p>
+      <p>{name}의 직급별 표에는 총 연봉(세전)이 신입 <strong>{entry}</strong>, 시니어(6~10년차) <strong>{senior}</strong>으로 적혀 있습니다.</p>
     </VoteBox>
   );
 }

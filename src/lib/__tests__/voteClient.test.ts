@@ -224,3 +224,10 @@ describe("결과 한 줄", () => {
     for (const problem of ["offline", "busy", "down"] as const) expect(voteProblem({ problem, minutes: 3 } as VoteState)).toMatch(/^[^!A-Z_]+습니다\. [^!A-Z_]+세요\.$/);
   });
 });
+
+describe("기록에 담기는 것", () => {
+  it("vote_cast 는 물음의 이름만 싣는다", async () => {
+    const source = (await import("node:fs")).readFileSync("src/lib/analytics.ts", "utf8");
+    expect(source).toContain('export function trackVote(question: "opi_rate" | "company_pay"): void {\n  trackEvent("vote_cast", { question });\n}');
+  });
+});

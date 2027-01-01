@@ -18,6 +18,10 @@ Coverage: home salary calculator, shared `SimpleCalculatorView` calculators, Sam
 
 Calculation events contain calculator type, sanitized page path, measurement version, and result origin where applicable. Amounts, income bands, family details, and result payloads are excluded. Custom event URLs remove calculation/share payloads and preserve campaign attribution parameters. Automatic Google tag events are separate and require their own URL-redaction verification; this wrapper is not proof that all automatic telemetry has been sanitized.
 
+## Votes
+
+`vote_cast` (2027-01-01): one event when this browser's first vote on a question was taken by the server. `question` is `opi_rate` (Samsung bonus calculator) or `company_pay` (company pages). The answer, the division and the counts are never sent; a changed vote, a look at the result and a refused vote send nothing. The real counts live in the database (see `feedback-operations.md`), this event only shows how many visitors take part.
+
 ## Advertising and partner events
 
 - `ad_request_attempt`: a manual slot is about to push an AdSense request. This is not a served impression.
