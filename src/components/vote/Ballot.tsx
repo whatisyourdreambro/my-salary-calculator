@@ -15,11 +15,11 @@ import { onVoteMemory, saveAnswer, savedAnswer, voterId } from "@/lib/voteMemory
 import { people, percentOf, topOf, votesAloud, voteSentence } from "@/lib/voteWords";
 import "./vote.css";
 
-/** 쌓인 동전 n 닢 — 0% 는 빈 자리 */
+/** 쌓인 동전 n 닢 — 0% 는 빈 자리. 몇 닢이든 네모의 한가운데에 선다 */
 const Coins = ({ n }: { n: number }) => (
   <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" className="ms-ballot-coins">
-    {Array.from({ length: n }, (_, i) => <path key={i} d={`M4.5 ${15.6 - i * 3.4}v3.4c0 1.6 3.4 2.7 7.5 2.7s7.5-1.1 7.5-2.7v-3.4`} />)}
-    <ellipse cx="12" cy={19 - n * 3.4} rx="7.5" ry="2.7" strokeDasharray={n ? undefined : "2.6 2.4"} />
+    {Array.from({ length: n }, (_, i) => <path key={i} d={`M4.5 ${(8.6 + n * 1.7 - i * 3.4).toFixed(1)}v3.4c0 1.6 3.4 2.7 7.5 2.7s7.5-1.1 7.5-2.7v-3.4`} />)}
+    <ellipse cx="12" cy={(12 - n * 1.7).toFixed(1)} rx="7.5" ry="2.7" strokeDasharray={n ? undefined : "2.6 2.4"} />
   </svg>
 );
 
@@ -62,7 +62,7 @@ async function ask(poll: string, answers: number, answer?: number): Promise<Resu
   }
 }
 
-interface BallotProps {
+export interface BallotProps {
   poll: string;
   kind: "opi" | "pay";
   labelledBy: string;
@@ -100,7 +100,8 @@ export default function Ballot({ poll, kind, labelledBy, closed, decided }: Ball
     busy.current = true;
     setTrouble("");
     setGoing(answer);
-    if (vote) void import("@/lib/motion/burst").then(({ burst }) => burst(tile, 40, 5), () => { /* 불꽃이 없어도 표는 간다 */ });
+    // 불꽃 넷 + 막대 다섯 + 고른 표시 + 한마디 + 왕관 = 12. 한꺼번에 움직이는 것은 여기까지다
+    if (vote) void import("@/lib/motion/burst").then(({ burst }) => burst(tile, 40, 4), () => { /* 불꽃이 없어도 표는 간다 */ });
     // 고른 표시가 톡 튀어나온 다음에 막대가 자란다
     const [reply] = await Promise.all([ask(poll, rows.length, vote ? answer : undefined), new Promise((done) => setTimeout(done, vote ? 360 : 0))]);
     busy.current = false;
@@ -125,7 +126,7 @@ export default function Ballot({ poll, kind, labelledBy, closed, decided }: Ball
 
   const counts = result?.counts, total = counts?.reduce((sum, n) => sum + n, 0) ?? 0;
   const pick = going || mine, top = counts && !decided ? topOf(counts) : -1;
-  const [before, crowd, after] = counts ? voteSentence(counts, { labels, mine, over, decided: decided?.answer }) : ["", 0, ""];
+  const [before, crowd, after, more] = counts ? voteSentence(counts, { labels, mine, over, decided: decided?.answer }) : ["", 0, "", ""];
 
   return (
     <div className="ms-ballot">
@@ -160,13 +161,13 @@ export default function Ballot({ poll, kind, labelledBy, closed, decided }: Ball
       </div>
       <div className="ms-ballot-foot">
         {counts
-          ? <p ref={summary} tabIndex={-1} data-ms-enter="new" className="ms-ballot-sum"><span>{before}{crowd > 0 && <AnimatedNumber value={crowd} suffix="명" />}{after}</span></p>
+          ? <p ref={summary} tabIndex={-1} className="ms-ballot-sum"><span>{before}{crowd > 0 && <AnimatedNumber value={crowd} suffix="명" />}{after}{more && <>{" "}<span className="inline-block">{more}</span></>}</span></p>
           : <button type="button" onClick={() => void go(0)} className="ms-ballot-peek">{mine || over ? "투표 결과 보기" : "결과만 보기"}</button>}
         {trouble && <p role="alert" data-ms-enter="shake" className="text-sm font-bold text-destructive">{trouble}</p>}
         {!over && <p className="text-xs leading-5 text-faint-blue">{!counts ? "이름도 연봉도 묻지 않습니다. 고른 답만 모읍니다." : mine ? "다른 답을 누르면 내 표가 바뀝니다." : "답을 누르면 투표에 들어갑니다."}</p>}
       </div>
       {/* "결과만 보기"를 누른 사람은 자리가 결과 문장으로 옮겨 가며 그 문장을 듣는다 — 여기서는 답마다의 수만 잇는다 */}
-      <p role="status" className="sr-only">{counts && `${result?.peeked ? "" : `${before}${crowd ? people(crowd) : ""}${after} `}${votesAloud(counts, labels)}`}</p>
+      <p role="status" className="sr-only">{counts && [...(result?.peeked ? [] : [`${before}${crowd ? people(crowd) : ""}${after}`, more]), votesAloud(counts, labels)].filter(Boolean).join(" ")}</p>
     </div>
   );
 }

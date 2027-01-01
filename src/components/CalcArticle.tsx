@@ -7,6 +7,7 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
+import IslandBoundary from "@/components/IslandBoundary";
 
 export const CALC_ARTICLES: Readonly<Record<string, ComponentType>> = {
   "/calc/civil-servant-net-pay": dynamic(() => import("@/components/calc-articles/civil-servant-net-pay")),
@@ -29,7 +30,7 @@ export const CALC_ARTICLES: Readonly<Record<string, ComponentType>> = {
   "/calc/weekend-pay-quick": dynamic(() => import("@/components/calc-articles/weekend-pay-quick")),
 };
 
-/** 글 바로 위의 투표 — 마지막 광고 아래에서 긴 글보다 먼저 보인다(2027-01-01 운영자 결정). 그 쪽에서만 받는다 */
+/** 글 바로 위의 투표 — 마지막 광고 아래에서 긴 글보다 먼저 보인다(2027-01-01 운영자 결정). 그 쪽에서만 받고, 못 받으면 투표만 빠진다 */
 export const CALC_VOTES: Readonly<Record<string, ComponentType>> = {
   "/calc/samsung-bonus": dynamic(() => import("@/components/vote/OpiVote")),
 };
@@ -38,5 +39,5 @@ export default function CalcArticle() {
   const pathname = usePathname();
   const path = pathname && pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname ?? "";
   const Article = CALC_ARTICLES[path], Vote = CALC_VOTES[path];
-  return <>{Vote && <Vote />}{Article && <Article />}</>;
+  return <>{Vote && <IslandBoundary name="vote" fallback={null}><Vote /></IslandBoundary>}{Article && <Article />}</>;
 }

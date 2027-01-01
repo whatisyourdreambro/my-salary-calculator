@@ -4,6 +4,7 @@
 //  - 사업부는 위 계산기에서 고른 부문을 따른다(opiGroup). 다시 온 사람에게는 앞서 표를 준 사업부가 먼저 보인다.
 //  - 닫기는 상수 하나: src/data/opiVote.ts 의 OPI_VOTE_RESULT. 채우면 확정 지급률과 투표 결과가 나란히 선다.
 // ★ 자리: CalcArticle 이 마지막 광고 아래, 긴 글 위에 둔다. 광고에서 128px 떨어진다(vote.css .ms-vote-first).
+//   바로 위 광고 묶음(calc/layout.tsx)이 비어 있는 동안에만 다가선다 — 나중에라도 거기에 무엇이 보이면 다시 128px 물러난다.
 import { useSyncExternalStore } from "react";
 import { OPI_LATEST } from "@/app/calc/samsung-bonus/opiData";
 import Ballot from "@/components/vote/Ballot";
@@ -15,6 +16,14 @@ import { onVoteMemory, savedAnswer } from "@/lib/voteMemory";
 const pollOf = (id: OpiGroupId) => `opi26.${id}`;
 const nothing = () => () => {};
 const votedGroup = () => OPI_GROUPS.find(({ id }) => savedAnswer(pollOf(id)))?.id ?? null;
+/** 위 상자가 비어 있으면 data-snug. 같은 광고가 위에 이미 있어 묶음이 비면 화면 한 장의 삼분의 일이 빈자리로 남는다 */
+const closeUp = (me: HTMLElement | null) => {
+  const above = me?.previousElementSibling;
+  if (!me || !above) return;
+  const watch = new ResizeObserver(([{ contentRect }]) => { me.toggleAttribute("data-snug", contentRect.height === 0); });
+  watch.observe(above);
+  return () => watch.disconnect();
+};
 /** "2027-01-15" → "1월 15일" */
 const day = (date: string) => date.replace(/^\d+-0?(\d+)-0?(\d+)$/, "$1월 $2일");
 
@@ -32,6 +41,7 @@ export default function OpiVote() {
 
   return (
     <VoteCard
+      ref={closeUp}
       id="opi-vote-title"
       className="ms-vote-first max-w-4xl"
       eyebrow={open ? undefined : "투표를 마쳤습니다"}
@@ -51,7 +61,7 @@ export default function OpiVote() {
         <div role="group" aria-label="내 사업부" className="mt-3 flex flex-wrap gap-1.5">
           {OPI_GROUPS.map((item) => (
             <button key={item.id} type="button" aria-pressed={item.id === id} onClick={() => opiGroup.set(item.id)}
-              className={`min-h-11 rounded-full px-3.5 text-[13px] font-bold transition-colors ${item.id === id ? "bg-electric text-white" : "bg-canvas-50 text-muted-blue hover:bg-accent hover:text-link dark:bg-canvas-800"}`}>
+              className={`min-h-11 rounded-full px-3 text-[13px] font-bold transition-colors sm:px-3.5 ${item.id === id ? "bg-electric text-white" : "bg-canvas-50 text-muted-blue hover:bg-accent hover:text-link dark:bg-canvas-800"}`}>
               {item.label}
             </button>
           ))}

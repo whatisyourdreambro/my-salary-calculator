@@ -29,14 +29,13 @@ interface Say {
   decided?: number;
 }
 
-/** 결과 아래의 한 문장 = [앞말, 사람 수, 뒷말]. 사람 수는 화면에서 굴러 올라가므로 따로 준다(0 이면 쓰지 않는다) */
-export function voteSentence(counts: readonly number[], { labels, mine, over, decided }: Say): [string, number, string] {
+/** 결과 아래의 말 = [앞말, 사람 수, 뒷말, 다음 문장]. 사람 수는 화면에서 굴러 올라가고(0 이면 쓰지 않는다), 다음 문장은 좁은 화면에서 통째로 아랫줄로 간다 */
+export function voteSentence(counts: readonly number[], { labels, mine, over, decided }: Say): [string, number, string, string] {
   const total = sum(counts), top = topOf(counts);
-  if (!total) return ["", 0, over ? "참여한 분이 없습니다." : "아직 아무도 답하지 않았습니다. 첫 번째로 골라 주세요."];
-  if (total === 1 && mine && !over) return ["", 0, "첫 번째로 답해 주셨어요. 감사합니다!"];
-  if (decided) return ["", total, `이 참여했고, ${people(counts[decided - 1])}이 맞혔습니다.`];
-  const more = mine ? ` 나와 같은 답은 ${people(counts[mine - 1])}입니다.` : top >= 0 ? ` 1위는 ‘${labels[top]}’입니다.` : "";
-  return [total < ENOUGH && !over ? "아직 " : "", total, `이 참여했습니다.${more}`];
+  if (!total) return over ? ["", 0, "참여한 분이 없습니다.", ""] : ["", 0, "아직 아무도 답하지 않았습니다.", "첫 번째로 골라 주세요."];
+  if (total === 1 && mine && !over) return ["", 0, "첫 번째로 답해 주셨어요.", "감사합니다!"];
+  if (decided) return ["", total, `이 참여했고, ${people(counts[decided - 1])}이 맞혔습니다.`, ""];
+  return [total < ENOUGH && !over ? "아직 " : "", total, "이 참여했습니다.", mine ? `나와 같은 답은 ${people(counts[mine - 1])}입니다.` : top >= 0 ? `1위는 ‘${labels[top]}’입니다.` : ""];
 }
 
 /** 화면 읽기 도구에 한 번 읽어 줄 답마다의 수 */

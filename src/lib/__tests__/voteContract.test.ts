@@ -49,8 +49,8 @@ describe("투표의 이름과 한 표", () => {
 describe("결과를 말로", () => {
   const labels = [...PAY_ANSWERS];
   const say = (counts: number[], more: Partial<Parameters<typeof voteSentence>[1]> = {}) => {
-    const [before, crowd, after] = voteSentence(counts, { labels, mine: 0, ...more });
-    return `${before}${crowd ? `${crowd.toLocaleString("ko-KR")}명` : ""}${after}`;
+    const [before, crowd, after, next] = voteSentence(counts, { labels, mine: 0, ...more });
+    return `${before}${crowd ? `${crowd.toLocaleString("ko-KR")}명` : ""}${after}${next && ` ${next}`}`;
   };
 
   it("아무도 없으면 없다고, 첫 사람은 반갑게, 적으면 '아직'을 붙인다", () => {

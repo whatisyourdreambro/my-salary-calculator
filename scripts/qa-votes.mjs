@@ -3,7 +3,7 @@
 //   QA_COMPANIES=naver,kepco 회사 바꾸기 · QA_WIDTHS=320,390 폭 바꾸기
 // 서버의 답은 쪽 안에서 만든다 — POST 는 안전장치가 막고, QA 서버에는 데이터베이스가 없다.
 // 한 쪽마다
-//  1) 스크립트가 돌기 전과 뒤 모두 투표가 모든 광고 아래에 있고 120px 넘게 떨어져 있다
+//  1) 스크립트가 돌기 전과 뒤 모두 투표가 모든 광고 아래에 있고 120px 넘게 떨어져 있다. 바로 위 광고 묶음이 비면 빈자리를 남기지 않고, 거기에 무엇이 나타나면 다시 물러난다
 //  2) 열고 끝까지 훑는 동안 서버에 묻지 않는다
 //  3) 누르면 그 답만 골라지고, 사람 수와 막대가 맞고, 줄과 상자의 높이가 그대로이고, 한꺼번에 12개 넘게 움직이지 않는다
 //  4) 다른 답을 누르면 표가 옮겨 가고, 다시 열면 서버에 묻지 않고도 내 답이 보인다
@@ -209,6 +209,31 @@ async function keyboard(browser, route) {
   await ctx.close();
 }
 
+/** 바로 위 광고 묶음이 비었을 때와 거기에 늦게 무엇이 나타났을 때의 자리 */
+async function keepsAway(browser) {
+  const { ctx, page } = await open(browser, '/calc/samsung-bonus', 390);
+  const room = () => page.evaluate(VOTE => {
+    const vote = document.querySelector(VOTE), box = vote.previousElementSibling;
+    return { empty: box.getBoundingClientRect().height === 0, main: Math.round(vote.firstElementChild.getBoundingClientRect().top - document.querySelector('main').getBoundingClientRect().bottom), box: Math.round(vote.firstElementChild.getBoundingClientRect().top - box.getBoundingClientRect().bottom) };
+  }, VOTE);
+  const first = await room();
+  assert.ok(!first.empty || first.main <= 48, `광고 묶음이 비었는데 ${first.main}px 을 비워 두었다`);
+  await page.evaluate(VOTE => {
+    const late = document.createElement('div');
+    late.className = 'qa-late';
+    late.style.height = '250px';
+    document.querySelector(VOTE).previousElementSibling.append(late);
+  }, VOTE);
+  await page.waitForFunction(VOTE => !document.querySelector(VOTE).hasAttribute('data-snug'), VOTE);
+  const late = await room();
+  assert.ok(late.box >= 120, `늦게 나타난 것에서 ${late.box}px 뿐이다`);
+  await page.evaluate(() => document.querySelector('.qa-late').remove());
+  await page.waitForTimeout(200);
+  assert.deepEqual(await room(), first);
+  await ctx.close();
+  return { first, late };
+}
+
 /** 계산기에서 고른 부문을 투표가 따라간다. 광고 위의 높이는 그대로다 */
 async function follows(browser) {
   const { ctx, page } = await open(browser, '/calc/samsung-bonus', 390);
@@ -234,6 +259,7 @@ const run = async (label, work) => {
 try {
   for (const width of widths) for (const route of ['/calc/samsung-bonus', ...companies.map(id => `/salary-db/${id}`)]) await run(`${width}px ${route}`, () => check(browser, route, width));
   for (const route of ['/calc/samsung-bonus', '/salary-db/hanwha-ocean']) await run(`키보드·낭독·동작 줄이기·어두운 화면 ${route}`, () => keyboard(browser, route));
+  await run('광고 묶음과의 사이', () => keepsAway(browser));
   await run('계산기에서 고른 부문', () => follows(browser));
 } finally { await browser.close(); }
 console.log(failed ? `실패 ${failed}` : '모두 통과');

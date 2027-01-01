@@ -9,9 +9,13 @@ vi.mock("next/navigation", () => ({ usePathname: () => place.path, useSearchPara
 // next/dynamic 은 시험에서 늦게 받으므로 그 자리에 바로 그린다
 vi.mock("next/dynamic", () => ({ default: (load: () => Promise<unknown>) => () => createElement("i", { "data-lazy": /@\/components\/([\w/-]+)|components\/([\w/-]+)/.exec(String(load))?.slice(1).find(Boolean) ?? String(load) }) }));
 
+// 회사 쪽 투표의 답은 따로 받는 조각이다(BallotLazy). 답의 모습은 그 안의 진짜 조각으로 본다
+vi.mock("@/components/vote/BallotLazy", async () => ({ default: (await import("@/components/vote/Ballot")).default }));
+
 import CalcArticle, { CALC_ARTICLES, CALC_VOTES } from "@/components/CalcArticle";
 import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import CompanyVote from "@/components/vote/CompanyVote";
+import OpiVote from "@/components/vote/OpiVote";
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
@@ -22,6 +26,9 @@ const code = (file: string) => read(file).replace(/\{\/\*[\s\S]*?\*\/\}/g, "").r
 const css = read("src/components/vote/vote.css");
 const modules = (html: string) => [...html.matchAll(/data-msy-module="([^"]+)"/g)].map((m) => m[1]);
 const companies = companyRepository.getAll();
+const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__")).map((f) => `src/${f.replace(/\\/g, "/")}`);
+/** 이 글이 (주석 밖에) 든 파일 */
+const sources = (text: string) => files.filter((file) => code(file).includes(text)).sort();
 
 describe("자리", () => {
   it("삼성 성과급 계산기에서만, 긴 글 바로 위에 선다 — 그 글은 calc/layout 의 모든 광고 아래다(r5AfterAdsCalcLayout)", () => {
@@ -32,16 +39,23 @@ describe("자리", () => {
       expect(html.match(/<i /g)?.length ?? 0, path).toBe(path.startsWith("/calc/samsung-bonus") ? 2 : CALC_ARTICLES[path] ? 1 : 0);
     }
     const source = code("src/components/CalcArticle.tsx");
-    expect(source.indexOf("{Vote && <Vote />}")).toBeGreaterThan(-1);
-    expect(source.indexOf("{Vote && <Vote />}")).toBeLessThan(source.indexOf("{Article && <Article />}"));
+    // 투표 조각을 못 받으면 투표만 빠진다 — 오류가 쪽 전체(광고까지)를 바꾸지 않는다
+    expect(source).toContain('return <>{Vote && <IslandBoundary name="vote" fallback={null}><Vote /></IslandBoundary>}{Article && <Article />}</>;');
     // 다른 계산기에는 실리지 않는다
     expect(source).not.toMatch(/^import .*vote/m);
   });
 
-  it("광고 묶음 바로 아래에서는 128px 떨어진다. 그 묶음이 비었을 때(같은 광고가 위에 이미 있다)만 좁힌다", () => {
+  it("광고 묶음 바로 아래에서는 128px 떨어진다. 그 묶음에 아무것도 보이지 않는 동안에만 다가선다", () => {
     expect(css).toMatch(/\.ms-vote-first \{ margin-top: 8rem;/);
-    expect(css).toMatch(/div\.mx-auto:empty ~ \.ms-vote-first \{ margin-top: 1rem; \}/);
-    // 좁히는 규칙이 보는 상자가 calc/layout 의 광고 묶음이고, 그 안에는 광고뿐이다
+    expect(css).toMatch(/\.ms-vote-first\[data-snug\] \{ margin-top: 1rem; \}/);
+    // data-snug 는 바로 위 상자의 높이가 0 일 때만 켜지고, 상자가 커지면 꺼진다(브라우저로는 scripts/qa-votes.mjs 가 본다)
+    const vote = code("src/components/vote/OpiVote.tsx");
+    expect(vote.match(/data-snug/g)).toHaveLength(1);
+    expect(vote).toContain('me.toggleAttribute("data-snug", contentRect.height === 0)');
+    expect(vote).toContain("me?.previousElementSibling");
+    // 서버가 그린 화면에서는 늘 떨어져 있다
+    expect(renderToStaticMarkup(createElement(OpiVote))).not.toContain("data-snug");
+    // 바로 위 상자가 calc/layout 의 광고 묶음이고, 그 안에는 광고뿐이다
     const layout = code("src/app/calc/layout.tsx");
     const box = /<div className="max-w-4xl mx-auto [^"]*">([\s\S]*?)<\/div>/.exec(layout)![1];
     expect(box.replace(/responsive=\{\{[^}]*\}\}/, "").match(/<\w+/g)).toEqual(["<InArticleAd", "<CoupangBanner", "<HomeTopAd"]);
@@ -62,11 +76,23 @@ describe("자리", () => {
   });
 
   it("쪽(page)과 광고 위의 조각에는 투표를 두지 않는다", () => {
-    const sources = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__")).map((f) => `src/${f.replace(/\\/g, "/")}`);
-    const users = (name: string) => sources.filter((file) => new RegExp(`components/vote/${name}"`).test(read(file))).sort();
+    const users = (name: string) => sources(`components/vote/${name}"`);
     expect(users("OpiVote")).toEqual(["src/components/CalcArticle.tsx"]);
     expect(users("CompanyVote")).toEqual(["src/components/CompanyBelowAdsBlocks.tsx"]);
-    expect(users("(?:Ballot|VoteCard)")).toEqual(["src/components/vote/CompanyVote.tsx", "src/components/vote/OpiVote.tsx"]);
+    expect(users("VoteCard")).toEqual(["src/components/vote/CompanyVote.tsx", "src/components/vote/OpiVote.tsx"]);
+    expect(users("Ballot")).toEqual(["src/components/vote/BallotLazy.tsx", "src/components/vote/OpiVote.tsx"]);
+  });
+
+  it("투표가 없는 비교 쪽·상장사 쪽은 투표의 모양과 스크립트를 받지 않는다 — 회사 쪽은 답을 따로 받고, 오류는 그 자리에서 멈춘다", () => {
+    const lazy = code("src/components/vote/BallotLazy.tsx");
+    expect(read("src/components/vote/BallotLazy.tsx").startsWith('"use client";')).toBe(true);
+    // 옵션이 없어야 Suspense 경계가 생기지 않고 서버 HTML 에 답이 그대로 남는다(privateFeedbackLazy.test.ts)
+    expect(lazy).toContain('const Ballot = dynamic(() => import("@/components/vote/Ballot"));');
+    expect(lazy).not.toMatch(/\bloading\b|\bssr\b|Suspense/);
+    expect(lazy).toMatch(/<IslandBoundary name="vote" fallback=\{<IslandFallback [\s\S]*?<Ballot \{\.\.\.props\} \/>\s*<\/IslandBoundary>/);
+    expect(code("src/components/vote/CompanyVote.tsx")).toContain('import Ballot from "@/components/vote/BallotLazy";');
+    // 모양은 답(Ballot)과 함께만 온다
+    expect(sources("vote.css")).toEqual(["src/components/vote/Ballot.tsx"]);
   });
 
   it("계산기에서 부문을 고르면 투표가 따라가고, 투표는 계산기를 움직이지 않는다", () => {

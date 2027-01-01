@@ -1,10 +1,11 @@
 /* One-tap votes (src/components/vote). A row has the same height before and after the tap; only the bar behind its text grows. */
 .ms-vote { display: grid; gap: 1.25rem; }
 @media (min-width: 768px) { .ms-vote { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 2.5rem; } }
-/* Right below the ads of calc/layout.tsx: 8rem is more than the 120px a vote keeps from an ad. On the Samsung page those three are copies
-   that leave after hydration (the page has shown each of them already); then their box is empty and the gap would only be a hole. */
+/* Right below the ads of calc/layout.tsx: 8rem is more than the 120px a vote keeps from an ad. On the Samsung page those ads are copies that
+   leave after hydration (the page has shown each of them already). Only while nothing is shown in their box does the vote come closer: OpiVote
+   watches the box and sets data-snug. */
 .ms-vote-first { margin-top: 8rem; margin-bottom: 3rem; }
-div.mx-auto:empty ~ .ms-vote-first { margin-top: 1rem; }
+.ms-vote-first[data-snug] { margin-top: 1rem; }
 .ms-ballot-row { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.5rem; padding: 0.5rem 0.875rem 0.5rem 0.5625rem; border: 1px solid hsl(var(--border)); border-radius: 0.875rem; color: hsl(var(--card-foreground)); font-size: 0.9375rem; line-height: 1.4; text-align: start; transition: border-color var(--motion-normal), box-shadow var(--motion-normal); }
 /* The bar runs in from the left and overshoots a little: the full length lies outside the row and is moved in by the share (--v). */
 .ms-vote { --bar: var(--link); }

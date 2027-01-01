@@ -1,7 +1,7 @@
 // 회사 쪽(/salary-db/[id])의 투표 — "이 연봉, 실제와 비슷한가요?" (2027-01-01 운영자 결정)
 // 무엇을 묻는지 알 수 있게 위 연봉표의 두 금액(신입, 6~10년차)을 다시 적는다. 금액은 표와 같은 함수에서 온다.
 // ★ 자리: CompanyBelowAdsBlocks 가 마지막 광고 아래, 비교·순위 상자 바로 위에 둔다(그 위에는 늘 직업 연봉 상자가 있어 광고에서 120px 넘게 떨어진다).
-import Ballot from "@/components/vote/Ballot";
+import Ballot from "@/components/vote/BallotLazy";
 import VoteCard from "@/components/vote/VoteCard";
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
