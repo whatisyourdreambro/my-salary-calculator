@@ -138,8 +138,8 @@ export default async function PublicInstitutionPage({ params }: Props) {
         <dl className={`mt-4 grid grid-cols-2 gap-3 ${cards.length > 2 ? "sm:grid-cols-4" : ""}`}>
           {cards.map(([label, value, sub]) => (
             <div key={label} className="rounded-2xl border border-border bg-card p-4">
-              <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="mt-1"><strong className="block text-lg tabular-nums">{value}</strong><span className="text-xs text-muted-foreground">{sub}</span></dd>
+              <dt className="break-keep text-sm text-muted-foreground">{label}</dt>
+              <dd className="mt-1"><strong className="block text-lg tabular-nums">{value}</strong><span className="block break-keep text-xs text-muted-foreground">{sub}</span></dd>
             </div>
           ))}
         </dl>

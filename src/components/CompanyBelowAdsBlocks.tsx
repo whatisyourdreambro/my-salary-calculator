@@ -41,14 +41,15 @@ function withDemandPairs(path: string, content: CompanyNextStepsContent | null):
   const ids = compare ? compare.split("-vs-") : content.kind === "company" ? [content.company.id] : [];
   const lists = ids.map((id) => getComparePairsOf(id).filter((p) => p.demand && p.slug !== compare));
   const mixed = Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.flatMap((l) => l.slice(i, i + 1))).flat();
-  const links = [...new Set(mixed)].slice(0, 4).map((p) => ({
+  // 회사 쪽에는 그 회사의 짝을 모두 둔다(가장 많은 삼성전자가 11개) — 마지막 광고 아래라 길어져도 광고가 움직이지 않는다
+  const links = [...new Set(mixed)].slice(0, compare ? 4 : 12).map((p) => ({
     href: `/salary-db/compare/${p.slug}`,
     label: `${plainName(p.aId)} vs ${plainName(p.bId)} 연봉 비교`,
   }));
   if (!links.length) return content;
   const rest = content.links.filter((link) => !links.some((l) => l.href === link.href));
   // 회사 쪽의 업종 짝은 광고 사이(CompanyConnections)에 이미 있다 — 많이 찾는 짝이 있으면 그것과 성과급·순위만 둔다
-  return { ...content, links: [...links, ...(content.kind === "company" ? rest.filter((l) => !l.href.includes("/compare/")) : rest)].slice(0, 6) };
+  return { ...content, links: [...links, ...(content.kind === "company" ? rest.filter((l) => !l.href.includes("/compare/")) : rest)].slice(0, Math.max(6, links.length + 2)) };
 }
 
 /** 비교 쪽에서 공시 평균 표를 만들 수 없지만 두 회사 모두 확인한 자료(companyPay 의 본문용이나 광고 아래용)가 있는 쌍 — 그 자료. 아니면 null */

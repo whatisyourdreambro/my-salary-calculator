@@ -365,7 +365,7 @@ export default function OccupationPage({ page }: { page: Page }) {
           {/* 금액 쪽(/salary)은 직장인의 세후라, 공무원연금·군인연금으로 셈한 직업에는 막대를 두지 않는다 */}
           {netHref && high.annual > low.annual && (
             <PaySlide
-              title="내 연봉으로 세후 월급 보기"
+              title="세후 실수령액 바로 계산"
               name={name}
               from={low.annual}
               to={high.annual}

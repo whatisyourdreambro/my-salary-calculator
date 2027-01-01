@@ -40,16 +40,21 @@ describe("많이 찾는 짝", () => {
     expect(titles.size).toBe(demand.length);
   }, 60_000);
 
-  it("회사 쪽의 광고 사이 비교 칸은 수가 늘지 않고, 많이 찾는 짝이 앞에 온다", () => {
+  it("회사 쪽의 광고 사이 비교 칸은 처음부터 있던 업종 짝 그대로다 — 이름이 긴 짝으로 바꾸면 아래 광고가 내려간다", () => {
     for (const company of companyRepository.getAll()) {
-      const pairs = getComparePairsOf(company.id);
-      const before = Math.min(6, pairs.filter((p) => !p.demand).length);
+      const before = getComparePairs().filter((p) => !p.demand && (p.aId === company.id || p.bId === company.id)).slice(0, 6);
       const shown = links(renderToStaticMarkup(createElement(CompanyConnections, { company: company })));
-      expect(shown, company.id).toHaveLength(before);
-      expect(shown).toEqual(pairs.slice(0, before).map((p) => `/salary-db/compare/${p.slug}`));
+      expect(shown, company.id).toEqual(before.map((p) => `/salary-db/compare/${p.slug}`));
     }
-    const samsung = links(renderToStaticMarkup(createElement(CompanyConnections, { company: companyRepository.getById("samsung-electronics")! })));
-    expect(samsung[0]).toBe("/salary-db/compare/samsung-electronics-vs-sk-hynix");
+  });
+
+  it("마지막 광고 아래에는 그 회사의 많이 찾는 짝이 모두, 먼저 온다", () => {
+    for (const id of ["samsung-electronics", "sk-hynix", "hana-bank", "toss", "emart"]) {
+      const mine = getComparePairsOf(id).filter((p) => p.demand).map((p) => `/salary-db/compare/${p.slug}`);
+      const shown = links(renderToStaticMarkup(createElement(CompanyBelowAdsBlocks, { path: `/salary-db/${id}` })));
+      expect(mine.length, id).toBeGreaterThan(0);
+      expect(shown.slice(0, mine.length), id).toEqual(mine);
+    }
   });
 
   it("마지막 광고 아래에서 모든 짝으로 가는 길이 있다", () => {
