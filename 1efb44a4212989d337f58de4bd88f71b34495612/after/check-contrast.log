@@ -1,0 +1,33 @@
+
+> my-salary-calculator@0.1.0 qa:run
+> node scripts/qa-run.mjs scripts/qa-calculator-experience.mjs
+
+{
+  "scannedExecutableFiles": 2682,
+  "retiredBrowserScripts": 0,
+  "guardedBrowserScripts": 9,
+  "guardedProductionHttpScripts": 5,
+  "violations": []
+}
+light 390px /public-institutions/seoul-metro: 132 measured, 0 failed, 0 unassessed
+light 390px /police-pay/gyeonggam: 397 measured, 0 failed, 0 unassessed
+light 390px /salary-db/compare/samsung-electronics-vs-sk-hynix: 156 measured, 0 failed, 5 unassessed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected the one link beside the pay slider
+
+0 !== 1
+
+    at auditContrastCases (file:///home/runner/work/my-salary-calculator/my-salary-calculator/site/scripts/qa-calculator-experience.mjs:1075:18)
+    at async file:///home/runner/work/my-salary-calculator/my-salary-calculator/site/scripts/qa-calculator-experience.mjs:1115:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0
