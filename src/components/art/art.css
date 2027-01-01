@@ -1,0 +1,8 @@
+/* Toy-like pictures (components/art/Art.tsx). The object fills 74% of its file, the rest is room to move in, so the picture is drawn 135% wide
+   around its box: the box alone takes part in the layout, and a moving picture never changes a height. */
+.ms-art { position: relative; display: block; flex-shrink: 0; pointer-events: none; }
+.ms-art > img { position: absolute; left: -17.5%; top: -17.5%; width: 135%; height: 135%; max-width: none; }
+.ms-art[data-art-tap] { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) { .ms-art[data-art-auto] { pointer-events: auto; } }
+@media (forced-colors: active) { .ms-art { forced-color-adjust: none; } }
+@media print { .ms-art { display: none; } }

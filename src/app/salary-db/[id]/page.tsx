@@ -1,3 +1,5 @@
+import Art from "@/components/art/Art";
+import { companyArt } from "@/lib/art/pick";
 import { Metadata } from "next";
 import type { CompanyProfile } from "@/types/company";
 import { companyRepository, companyAlternateNames } from "@/lib/salary-data/CompanyRepository";
@@ -164,6 +166,7 @@ export default async function CompanyDetailPage({
  {/* 첫 광고(CalcResultAd)는 CompanyDetailClient 내부 Quick Stats 직후에 배치 */}
  <CompanyDetailClient
  company={bodyCompany(company)}
+ art={<Art name={companyArt(company)} big auto tap className="!absolute -left-1.5 bottom-0 h-[4.25rem] w-[4.25rem] md:-bottom-2 md:-left-3.5 md:h-[5.25rem] md:w-[5.25rem]" />}
  numbers={bodyNumbers(company, publicEntry)}
  summary={company.id === "samsung-electronics" ? <SamsungCompanySummary company={company} dartSalaryManwon={dartSalaryManwon} /> : undefined}
  publicCards={publicPay ? publicPayCards(publicPay) : undefined}

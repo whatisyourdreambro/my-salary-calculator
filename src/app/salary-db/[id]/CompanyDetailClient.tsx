@@ -33,8 +33,10 @@ const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"]
  remote: "재택",
 };
 
-export default function CompanyDetailClient({ company, numbers, summary, publicCards, entryHref, bonusHref }: {
+export default function CompanyDetailClient({ company, art, numbers, summary, publicCards, entryHref, bonusHref }: {
  company: BodyCompany;
+ /** 서버가 그린 업종 그림(<Art />) — 그림 주소 표를 방문자에게 보내지 않는다 */
+ art: ReactNode;
  numbers: BodyNumbers;
  summary?: ReactNode;
  /** 급여 공시를 옮긴 공공기관(src/data/publicPay.ts)만 — 맨 위 네 칸을 신입 초임·평균보수·평균 근속·성과급 공시값으로 바꾼다. 칸 수와 구조는 같다 */
@@ -55,10 +57,11 @@ export default function CompanyDetailClient({ company, numbers, summary, publicC
  {/* Hero Header */}
  <header className="border-b border-border bg-card py-8 firm-py-12">
  <div className="ms-page relative flex flex-col items-start gap-5 md:flex-row md:gap-6">
- <div data-ms-enter="pop" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-secondary text-2xl font-bold text-link" aria-hidden="true">
- {company.name.ko.slice(0, 1)}
+ {/* 업종 그림(2027-01-01 운영자 요청) — 종전 회사 첫 글자 상자의 56px 자리 그대로다. 그림만 상자 밖으로 조금 크게 보인다 */}
+ <div data-ms-enter="pop" className="relative h-14 w-14 shrink-0" aria-hidden="true">
+ {art}
  </div>
- {/* 휴대폰에서는 분류 배지를 위 줄(회사 첫 글자 상자 오른쪽 빈자리)에 둔다(2026-12-25). 제목 옆에 두면 웹 글꼴이 도착하는 순간
+ {/* 휴대폰에서는 분류 배지를 위 줄(업종 그림 오른쪽 빈자리)에 둔다(2026-12-25). 제목 옆에 두면 웹 글꼴이 도착하는 순간
      배지가 다음 줄 → 제목 옆으로 튀면서 화면 전체 밀림(CLS)이 0.2 까지 커졌다. 제목·아래 광고의 높이는 같거나 줄어든다. */}
  <div data-ms-enter="each" className="relative min-w-0">
  {/* 이 줄은 상자째로 움직이지 않는다 — 배지의 기준 자리가 위 상자라, 제목과 배지가 따로 자리 잡는다 */}

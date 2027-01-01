@@ -35,8 +35,20 @@ export function startMotion() {
   document.addEventListener("touchstart", () => {}, { passive: true });
   addEventListener("pageshow", stopProgress);
   const arrive = startReveal();
+  // 그림(components/art)은 그림이 있는 쪽에서만 받는다
+  let art: (() => void) | undefined;
+  let asked = false;
+  const pictures = () => {
+    if (art) art();
+    else if (!asked && document.querySelector("[data-art]")) {
+      asked = true;
+      import("./art").then((module) => { art = module.startArt(); }, () => {});
+    }
+  };
+  pictures();
   return () => {
     finishProgress();
     arrive();
+    pictures();
   };
 }
