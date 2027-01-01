@@ -86,7 +86,7 @@ describe("성과급 계산기 → 전망·비교 가이드·리포트 링크 (RL
 
   it("SK 줄의 PS 지급률·지급일·지급 비율은 psData 정본과 같다", () => {
     const ps2025 = PS_HISTORY.find((r) => r.year === 2025)!;
-    const line = CALC_AFTER_ADS_LINKS.get("/calc/sk-hynix-bonus")![1].before;
+    const line = CALC_AFTER_ADS_LINKS.get("/calc/sk-hynix-bonus")!.find((i) => i.href === "/guides/sk-hynix-ps-history-2026-prospect")!.before;
     expect(line).toContain(`기본급의 ${(ps2025.psRatePct ?? 0).toLocaleString("ko-KR")}%(2026년 2월 5일 지급)`);
     expect(ps2025.note).toContain("2026-02-05");
     const n = AGREEMENT_2026.newSplit;
