@@ -9,7 +9,8 @@ const nav = vi.hoisted(() => ({ pathname: "/calc/bonus-dc-pension" }));
 vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
 
 import { ROUTE_OVERRIDES, staticRouteLastModified } from "@/app/sitemap";
-import CalcAfterAdsLink, { CALC_AFTER_ADS_LINKS } from "@/components/calc-after/all";
+import CalcAfterAdsLink from "@/components/CalcAfterAdsLink";
+import { CALC_AFTER_ADS_LINKS } from "@/components/calc-after/all";
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
 import { CALC_TO_GUIDES, STATIC_CALC_CARDS } from "@/lib/crossLink";
 import { guideSupplements } from "@/lib/guides/supplements";
