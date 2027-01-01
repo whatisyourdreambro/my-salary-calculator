@@ -1,0 +1,1 @@
+{"runs":[{"label":"main","ref":"main"}],"shots":[{"route":"/","widths":[390,1280],"themes":["light","dark"]},{"route":"/calc/samsung-bonus","widths":[390]},{"route":"/salary-db/samsung-electronics","widths":[390]}],"sweep":{"routes":["/","/calc/samsung-bonus"],"widths":[390,1280]}}

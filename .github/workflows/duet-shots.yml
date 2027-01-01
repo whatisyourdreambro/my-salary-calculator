@@ -1,0 +1,85 @@
+# Temporary helper for the 2027-01 work: takes pictures and measures of the ad-free QA build only.
+# Lives on throwaway claude/duet-shots-* branches, never on main. It opens nothing but 127.0.0.1 through
+# the repository's own guard (scripts/lib/qa-safety.cjs): no advertising, no analytics, no live site.
+name: duet-shots
+on:
+  push:
+    branches: ['claude/duet-shots-*']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      runs: ${{ steps.p.outputs.runs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: p
+        run: echo "runs=$(jq -c .runs request.json)" >> "$GITHUB_OUTPUT"
+  shots:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ${{ fromJson(needs.plan.outputs.runs) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: tool
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: site
+          ref: ${{ matrix.run.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install and build the ad-free version
+        working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run qa:build > ../build.log 2>&1 || { tail -60 ../build.log; mkdir -p ../out; cp ../build.log ../out/; exit 1; }
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji > /dev/null
+      - name: Pictures, measures and checks
+        working-directory: site
+        env:
+          MSY_QA_MODE: '1'
+          NEXT_PUBLIC_ADS_DISABLED: '1'
+          LABEL: ${{ matrix.run.label }}
+        run: |
+          mkdir -p ../out
+          setsid npm run qa:start -- --port 3100 > ../out/server.log 2>&1 &
+          SERVER=$!
+          trap 'kill -- "-$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 60); do curl -sf -o /dev/null --max-time 5 -A MoneySalary-QA/1.0 http://127.0.0.1:3100/ && break; sleep 1; done
+          node ../tool/shots.mjs ../tool/request.json ../out || echo "shots exit $?" >> ../out/summary.txt
+          export BASE_URL=http://127.0.0.1:3100
+          jq -r '.checks[]? | @base64' ../tool/request.json | while read -r line; do
+            name=$(echo "$line" | base64 -d | jq -r .name); cmd=$(echo "$line" | base64 -d | jq -r .cmd)
+            if timeout 2400 bash -c "$cmd" > "../out/check-$name.log" 2>&1 < /dev/null; then echo "PASS $name" >> ../out/summary.txt; else echo "FAIL $name ($?)" >> ../out/summary.txt; fi
+          done
+          cat ../out/summary.txt 2>/dev/null || true
+      - name: Hand the pictures over on a separate branch
+        if: always()
+        env:
+          LABEL: ${{ matrix.run.label }}
+          TOKEN: ${{ github.token }}
+        run: |
+          [ -d out ] || exit 0
+          UNIT="${GITHUB_REF_NAME#claude/duet-shots-}"; OUT="claude/duet-out-$UNIT"
+          git config --global user.name duet-shots; git config --global user.email noreply@github.com
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3 4 5; do
+            rm -rf hand; if ! git clone -q --depth 1 -b "$OUT" "$URL" hand 2>/dev/null; then git init -q hand; git -C hand checkout -q --orphan "$OUT"; git -C hand remote add origin "$URL"; fi
+            mkdir -p "hand/$GITHUB_SHA"; rm -rf "hand/$GITHUB_SHA/$LABEL"; cp -r out "hand/$GITHUB_SHA/$LABEL"
+            git -C hand add -A; git -C hand commit -q -m "shots $GITHUB_SHA $LABEL"
+            git -C hand push -q origin "HEAD:refs/heads/$OUT" && exit 0; sleep $((i * 4))
+          done
+          exit 1
