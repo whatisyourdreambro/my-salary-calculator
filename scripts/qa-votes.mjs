@@ -288,7 +288,7 @@ async function follows(browser) {
   await page.getByRole('button', { name: 'DX부문', exact: true }).tap();
   await page.getByRole('button', { name: /^VD·DA 등/ }).first().tap();
   assert.equal(await chip(), 'VD·DA 등');
-  assert.match(await page.locator(VOTE).textContent(), /VD·DA 등의 2025년 실적분은 12%였습니다\./);
+  assert.match(await page.locator(VOTE).textContent(), /VD·생활가전·네트워크·의료기기의 2025년 실적분은 12%였습니다\./);
   await page.locator(`${VOTE} [aria-label="내 사업부"] button`).nth(1).tap();
   assert.equal(await chip(), 'MX');
   assert.equal(await page.locator('#div-select-label').locator('xpath=../..').getByRole('button', { name: /^VD·DA 등/ }).getAttribute('aria-pressed'), 'true', '투표가 계산기를 움직였다');
