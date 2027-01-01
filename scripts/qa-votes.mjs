@@ -1,0 +1,239 @@
+// 한 번 누르는 투표를 실제 브라우저로 써 본다(2027-01-02). 광고 없는 로컬 QA 서버에만 붙고, 광고 자리는 빈 상자다.
+//   qa:build 뒤 qa:start(개발 서버에는 광고 자리가 없다), 그다음  BASE_URL=http://127.0.0.1:3100 npm run qa:run -- scripts/qa-votes.mjs
+//   QA_COMPANIES=naver,kepco 회사 바꾸기 · QA_WIDTHS=320,390 폭 바꾸기
+// 서버의 답은 쪽 안에서 만든다 — POST 는 안전장치가 막고, QA 서버에는 데이터베이스가 없다.
+// 한 쪽마다
+//  1) 스크립트가 돌기 전과 뒤 모두 투표가 모든 광고 아래에 있고 120px 넘게 떨어져 있다
+//  2) 열고 끝까지 훑는 동안 서버에 묻지 않는다
+//  3) 누르면 그 답만 골라지고, 사람 수와 막대가 맞고, 줄과 상자의 높이가 그대로이고, 한꺼번에 12개 넘게 움직이지 않는다
+//  4) 다른 답을 누르면 표가 옮겨 가고, 다시 열면 서버에 묻지 않고도 내 답이 보인다
+//  5) 키보드만으로 결과를 보고 표를 준다. 결과는 낭독 구역에서 한 번 말한다
+//  6) '동작 줄이기'에서는 바로 끝 모습이다. 서버가 답하지 않으면 그렇다고 말하고 고른 표시를 되돌린다
+import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import qaSafety from './lib/qa-safety.cjs';
+const { assertLocalQaTarget, assertQaEnvironment, launchQaBrowser } = qaSafety;
+const { chromium } = createRequire(import.meta.url)('playwright-core');
+
+const base = assertLocalQaTarget(process.env.BASE_URL || 'http://127.0.0.1:3100');
+assertQaEnvironment();
+const companies = (process.env.QA_COMPANIES || 'samsung-electronics,hanwha-ocean,shinhan-financial,kepco').split(',').filter(Boolean);
+const widths = (process.env.QA_WIDTHS || '320,390,768,1280').split(',').map(Number);
+const pictures = '.artifacts/votes-qa';
+mkdirSync(pictures, { recursive: true });
+const AD = '.ad-container,ins.adsbygoogle,.google-auto-placed,[data-affiliate-offer],[data-msy-ad],.coupang-banner-wrapper,iframe';
+const VOTE = '[data-msy-module="vote"]';
+const START = { opi: [6, 9, 31, 402, 786], pay: [23, 14, 5] };
+
+/** 투표 서버 흉내. window.__VOTES__ = { calls, mode } */
+function fakeServer(start) {
+  const real = window.fetch.bind(window), polls = {}, mine = {}, state = window.__VOTES__ = { calls: [], mode: 'ok' };
+  window.fetch = async (input, init = {}) => {
+    const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+    if (url.pathname !== '/api/participation/votes') return real(input, init);
+    const body = init.body ? JSON.parse(init.body) : null, poll = body ? body.poll : url.searchParams.get('poll');
+    state.calls.push({ method: init.method || 'GET', poll, body });
+    await new Promise(done => setTimeout(done, 120));
+    if (state.mode === 'offline') throw new TypeError('Synthetic offline response');
+    if (state.mode !== 'ok') return new Response(JSON.stringify({ ok: false, error: state.mode }), { status: 503 });
+    const counts = polls[poll] ||= [...start[poll.startsWith('pay.') ? 'pay' : 'opi']];
+    if (body) { if (mine[poll]) counts[mine[poll] - 1]--; counts[body.answer - 1]++; mine[poll] = body.answer; }
+    return new Response(JSON.stringify({ ok: true, open: true, counts }), { headers: { 'Content-Type': 'application/json' } });
+  };
+}
+
+async function open(browser, route, width, { theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true } = {}) {
+  const mobile = width < 768;
+  const ctx = await browser.newContext({ viewport: { width, height: mobile ? 800 : 900 }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1, serviceWorkers: 'block', reducedMotion, colorScheme: theme, javaScriptEnabled });
+  const errors = [], network = [];
+  ctx.on('request', request => { if (new URL(request.url()).pathname.startsWith('/api/participation/votes')) network.push(request.method()); });
+  if (javaScriptEnabled) {
+    await ctx.addInitScript(value => { try { localStorage.setItem('theme', value); sessionStorage.setItem('msy_sharebar_dismissed', '1'); } catch { /* 저장소가 막힌 화면 */ } }, theme);
+    await ctx.addInitScript(fakeServer, START);
+  }
+  const page = await ctx.newPage();
+  page.on('pageerror', error => errors.push(String(error).slice(0, 200)));
+  page.on('console', message => { if (message.type() === 'error' && /hydrat|did not match|Minified React error/i.test(message.text())) errors.push(message.text().slice(0, 200)); });
+  await page.goto(base + route, { waitUntil: 'load', timeout: 120000 });
+  if (javaScriptEnabled) {
+    await page.evaluate(() => document.fonts.ready.then(() => 1));
+    await page.waitForTimeout(1500);
+  }
+  return { ctx, page, errors, network };
+}
+
+const calls = page => page.evaluate(() => window.__VOTES__.calls);
+const said = page => page.locator(`${VOTE} [role="status"]`).textContent();
+const row = (page, n) => page.locator(`${VOTE} button.ms-ballot-row`).nth(n - 1);
+/** 결과가 서고 움직임이 멎을 때까지 */
+const settle = page => page.waitForFunction(vote => document.querySelector(`${vote} [role="status"]`).textContent
+  && !document.querySelector('.ms-burst') && !document.querySelector(vote).getAnimations({ subtree: true }).some(a => a.playState === 'running'), VOTE, { timeout: 8000 });
+
+/** 투표와 가장 가까운 위쪽 광고의 거리, 아래쪽 광고의 수 */
+const distance = page => page.evaluate(([AD, VOTE]) => {
+  const vote = document.querySelector(VOTE).firstElementChild.getBoundingClientRect();
+  const ads = [...document.querySelectorAll(AD)].filter(el => !el.closest('dialog')).map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
+  return { ads: ads.length, above: Math.min(...ads.map(r => vote.top - r.bottom)), below: ads.filter(r => r.bottom > vote.top).length };
+}, [AD, VOTE]);
+
+const shape = page => page.evaluate(VOTE => {
+  const card = document.querySelector(VOTE).firstElementChild, top = card.getBoundingClientRect().top;
+  return [card.getBoundingClientRect().height, ...[...card.querySelectorAll('.ms-ballot-row')].flatMap(el => { const r = el.getBoundingClientRect(); return [r.top - top, r.height]; })].map(v => Math.round(v * 2) / 2);
+}, VOTE);
+
+/** 누른 뒤 결과가 설 때까지 매 프레임 세어, 한꺼번에 움직인 가장 많은 수를 돌려준다 */
+const busiest = page => page.evaluate(async VOTE => {
+  let most = 0;
+  const end = performance.now() + 2200;
+  while (performance.now() < end) {
+    await new Promise(requestAnimationFrame);
+    most = Math.max(most, [...document.querySelector(VOTE).getAnimations({ subtree: true }), ...[...document.querySelectorAll('.ms-burst')].flatMap(el => el.getAnimations({ subtree: true }))].filter(a => a.playState === 'running' && !/^(?:background-color|color|border|box-shadow)/.test(a.transitionProperty || '')).length);
+  }
+  return most;
+}, VOTE);
+
+async function press(page, n, mobile) {
+  const button = row(page, n);
+  await button.scrollIntoViewIfNeeded();
+  await (mobile ? button.tap() : button.click());
+}
+
+async function check(browser, route, width) {
+  const kind = route.startsWith('/salary-db/') ? 'pay' : 'opi', start = START[kind], total = start.reduce((a, b) => a + b), mobile = width < 768;
+  const [first, second] = kind === 'pay' ? [1, 3] : [5, 2], name = `${kind}-${route.split('/').pop()}-${width}`;
+
+  // 1) 스크립트가 돌기 전
+  const plain = await open(browser, route, width, { javaScriptEnabled: false });
+  const before = await distance(plain.page);
+  assert.ok(before.ads > 0, '광고 자리가 하나도 없다 — 개발 서버가 아니라 qa:build 로 확인할 것');
+  assert.equal(before.below, 0, '투표 아래에 광고가 있다');
+  assert.ok(before.above >= 120, `스크립트 전 광고까지 ${before.above}px`);
+  await plain.ctx.close();
+
+  const { ctx, page, errors, network } = await open(browser, route, width);
+  const after = await distance(page);
+  assert.equal(after.below, 0, '투표 아래에 광고가 있다');
+  assert.ok(after.above >= 120, `광고까지 ${after.above}px`);
+
+  // 2) 훑는 동안 묻지 않는다
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 30)); } });
+  await page.locator(VOTE).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  assert.deepEqual(await calls(page), [], '누르기 전에 서버에 물었다');
+  assert.equal(await said(page), '');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, '옆으로 넘친다');
+  for (const size of await page.locator(`${VOTE} button`).evaluateAll(list => list.map(el => { const r = el.getBoundingClientRect(); return [el.textContent.trim(), r.width, r.height]; }))) assert.ok(size[1] >= 44 && size[2] >= 44, `누르는 자리가 작다: ${size}`);
+  await page.locator(VOTE).screenshot({ path: `${pictures}/${name}-before.png` });
+
+  // 3) 첫 표
+  const still = await shape(page);
+  await press(page, first, mobile);
+  const most = await busiest(page);
+  await settle(page);
+  assert.ok(most <= 12, `한꺼번에 ${most}개가 움직였다`);
+  assert.deepEqual(await shape(page), still, '누른 뒤 줄이나 상자의 높이가 달라졌다');
+  const [cast] = await calls(page);
+  assert.deepEqual([cast.method, Object.keys(cast.body).sort(), cast.body.answer], ['POST', ['answer', 'poll', 'voter'], first]);
+  assert.match(cast.body.voter, /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/);
+  const pressed = () => page.locator(`${VOTE} button.ms-ballot-row`).evaluateAll(list => list.flatMap((el, i) => (el.getAttribute('aria-pressed') === 'true' ? [i + 1] : [])));
+  const verify = async (counts, mine) => {
+    assert.deepEqual(await pressed(), [mine]);
+    const seen = await page.locator(`${VOTE} button.ms-ballot-row`).evaluateAll(list => list.map(el => {
+      const bar = el.querySelector(':scope > i').getBoundingClientRect(), box = el.getBoundingClientRect();
+      return [el.querySelector('.ms-ballot-count b').textContent, (bar.right - box.left) / box.width];
+    }));
+    for (const [i, [text, share]] of seen.entries()) {
+      assert.equal(text, `${counts[i].toLocaleString('ko-KR')}명`);
+      assert.ok(Math.abs(share - counts[i] / (total + 1)) < 0.02, `막대 ${i + 1}: ${share} / ${counts[i] / (total + 1)}`);
+    }
+    const words = await said(page);
+    assert.ok(words.includes(`${(total + 1).toLocaleString('ko-KR')}명이 참여했습니다. 나와 같은 답은 ${counts[mine - 1].toLocaleString('ko-KR')}명입니다.`), words);
+  };
+  const counts = start.map((n, i) => n + (i + 1 === first ? 1 : 0));
+  await verify(counts, first);
+  await page.locator(VOTE).screenshot({ path: `${pictures}/${name}-after.png` });
+
+  // 4) 바꾸기, 같은 답 또 누르기, 다시 열기
+  await press(page, second, mobile);
+  await page.waitForFunction(() => window.__VOTES__.calls.length === 2);
+  await page.waitForTimeout(600);
+  await settle(page);
+  await verify(start.map((n, i) => n + (i + 1 === second ? 1 : 0)), second);
+  await press(page, second, mobile);
+  await page.waitForTimeout(300);
+  const all = await calls(page);
+  assert.equal(all.length, 2, '같은 답을 또 눌렀는데 다시 보냈다');
+  assert.equal(all[1].body.voter, cast.body.voter, '표를 바꿀 때 번호가 달라졌다');
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForTimeout(1500);
+  assert.deepEqual(await pressed(), [second], '다시 열었을 때 내 답이 보이지 않는다');
+  assert.deepEqual(await calls(page), []);
+  assert.equal(await page.locator(`${VOTE} .ms-ballot-peek`).textContent(), '투표 결과 보기');
+
+  // 서버가 답하지 않을 때: 고른 표시를 되돌리고 까닭을 말한다
+  await page.evaluate(() => { window.__VOTES__.mode = 'offline'; });
+  await press(page, first, mobile);
+  await page.locator(`${VOTE} [role="alert"]`).waitFor();
+  assert.deepEqual(await pressed(), [second]);
+  assert.deepEqual(errors, [], '화면 오류');
+  assert.deepEqual(network, [], '흉내 낸 서버 밖으로 요청이 나갔다');
+  await ctx.close();
+  return { before: Math.round(before.above), after: Math.round(after.above), most };
+}
+
+/** 키보드와 낭독, 동작 줄이기, 어두운 화면 */
+async function keyboard(browser, route) {
+  const { ctx, page, errors } = await open(browser, route, 390, { theme: 'dark', reducedMotion: 'reduce' });
+  const peek = page.locator(`${VOTE} .ms-ballot-peek`);
+  await peek.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(vote => document.querySelector(`${vote} .ms-ballot-sum`) === document.activeElement, VOTE);
+  // 자리가 옮겨 가며 들은 문장을 낭독 구역이 되풀이하지 않는다
+  const sentence = await page.locator(`${VOTE} .ms-ballot-sum`).textContent();
+  assert.match(sentence, /명이 참여했습니다\. 1위는 ‘/);
+  assert.ok(!(await said(page)).includes(sentence.slice(0, 12)) && /명 \d+%/.test(await said(page)), await said(page));
+  const running = await page.evaluate(vote => document.querySelector(vote).getAnimations({ subtree: true }).filter(a => a.playState === 'running' && Number(a.effect.getComputedTiming().duration) > 1).length, VOTE);
+  assert.equal(running, 0, '동작 줄이기인데 움직였다');
+  await page.keyboard.press('Shift+Tab');
+  const last = await page.evaluate(() => document.activeElement.className);
+  assert.equal(last, 'ms-ballot-row');
+  await page.keyboard.press('Space');
+  await page.waitForFunction(() => window.__VOTES__.calls.length === 2);
+  await page.waitForFunction(vote => document.querySelector(`${vote} [role="status"]`).textContent.includes('나와 같은 답은'), VOTE);
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-pressed')), 'true', '표를 준 단추에 자리가 남아 있다');
+  assert.equal(await page.locator('.ms-burst').count(), 0, '동작 줄이기인데 불꽃이 튀었다');
+  await page.locator(VOTE).screenshot({ path: `${pictures}/${route.split('/').pop()}-390-dark.png` });
+  assert.deepEqual(errors, []);
+  await ctx.close();
+}
+
+/** 계산기에서 고른 부문을 투표가 따라간다. 광고 위의 높이는 그대로다 */
+async function follows(browser) {
+  const { ctx, page } = await open(browser, '/calc/samsung-bonus', 390);
+  const chip = () => page.locator(`${VOTE} [aria-label="내 사업부"] button[aria-pressed="true"]`).textContent();
+  assert.equal(await chip(), 'DS부문');
+  await page.getByRole('button', { name: 'DX부문', exact: true }).tap();
+  await page.getByRole('button', { name: /^VD·DA 등/ }).first().tap();
+  assert.equal(await chip(), 'VD·DA 등');
+  assert.match(await page.locator(VOTE).textContent(), /VD·DA 등의 2025년 실적분은 12%였습니다\./);
+  await page.locator(`${VOTE} [aria-label="내 사업부"] button`).nth(1).tap();
+  assert.equal(await chip(), 'MX');
+  assert.equal(await page.locator('#div-select-label').locator('xpath=../..').getByRole('button', { name: /^VD·DA 등/ }).getAttribute('aria-pressed'), 'true', '투표가 계산기를 움직였다');
+  assert.deepEqual(await calls(page), [], '사업부를 바꾸기만 했는데 서버에 물었다');
+  await ctx.close();
+}
+
+const browser = await launchQaBrowser(chromium, base, { ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : process.platform === 'win32' ? { channel: 'chrome' } : {}) });
+let failed = 0;
+const run = async (label, work) => {
+  try { const more = await work(); console.log(`통과 ${label}${more ? ' ' + JSON.stringify(more) : ''}`); }
+  catch (error) { failed++; console.error(`실패 ${label}: ${String(error.message).slice(0, 900)}`); }
+};
+try {
+  for (const width of widths) for (const route of ['/calc/samsung-bonus', ...companies.map(id => `/salary-db/${id}`)]) await run(`${width}px ${route}`, () => check(browser, route, width));
+  for (const route of ['/calc/samsung-bonus', '/salary-db/hanwha-ocean']) await run(`키보드·낭독·동작 줄이기·어두운 화면 ${route}`, () => keyboard(browser, route));
+  await run('계산기에서 고른 부문', () => follows(browser));
+} finally { await browser.close(); }
+console.log(failed ? `실패 ${failed}` : '모두 통과');
+process.exitCode = failed ? 1 : 0;
