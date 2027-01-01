@@ -88,24 +88,29 @@ function Sources({ facts, label }: { facts: readonly { source: Source | readonly
   );
 }
 
+/** 좁은 칸에 넣는 금액 — "1,500,000원"은 "150만원"으로. 원 단위는 아래 표에 있다 */
+const short = (amount: string) => (/^[\d,]+0000원$/.test(amount.replace(/,/g, "")) ? `${won(Number(amount.replace(/\D/g, "")) / 10_000)}만원` : amount);
+
+/** "연봉 60,991,000원" → 두 줄 */
+const twoLines = (text: string) => [text.split(" ")[0], text.split(" ").slice(1).join(" ")];
+
 /** 첫 화면의 답 — 세후 월급 하나, 그 옆에 2027년 예상(공포된 뒤에는 2026년과의 차이), 아래에 계급들 가운데의 자리 */
 function Hero({ picture, family, year, confirmed }: { picture: RankPicture; family: RankFamily; year: PayYear; confirmed: boolean }) {
   const { lead: [label, amount, sub], next, ladder } = picture;
-  const figure = /^[\d,]+원$/.test(amount) ? `${(Number(amount.replace(/\D/g, "")) / 10_000).toLocaleString("ko-KR")}만원` : amount;
   const aside = !next
-    ? sub
+    ? twoLines(sub)
     : confirmed
       ? [`2026년보다`, `월 ${next.gap >= 0 ? "+" : "−"}${Math.abs(next.gap).toFixed(1)}만원`]
       : ["2027년 예상", `월 약 ${Math.round(next.net).toLocaleString("ko-KR")}만원`];
   return (
     <PayHero
       label={`${year}년 ${label} 월급`}
-      amount={figure}
-      aside={<p className={`${ASIDE} border border-electric/30 bg-white text-electric dark:bg-canvas-900`}><span>{typeof aside === "string" ? aside : <>{aside[0]}<br /> {aside[1]}</>}</span></p>}
+      amount={short(amount)}
+      aside={<p className={`${ASIDE} border border-electric/30 bg-white text-electric dark:bg-canvas-900`}><span>{aside[0]}<br /> {aside[1]}</span></p>}
       place={ladder ?? undefined}
       note={
         <>
-          {ladder && `${RANK_FAMILIES[family].groupLabel.replace(/ 월급$/, "")} ${ladder.others.length}개의 ${year}년 1호봉 세후를 놓은 줄입니다(만원). `}
+          {ladder && `${RANK_FAMILIES[family].groupLabel.replace(/별 월급$/, "")} ${ladder.others.length}개의 ${year}년 1호봉 세후를 놓은 줄입니다(만원). `}
           {next && !confirmed && `2027년 예상은 봉급이 ${next.raise}% 오른다고 놓고 2027년 보험료율로 셈했습니다. 봉급표가 공포되면 달라질 수 있습니다.`}
         </>
       }
@@ -279,7 +284,7 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
           {picture.rest.map(([label, value, sub]) => (
             <div key={label} className="rounded-2xl border border-border bg-card p-3 sm:p-4">
               <dt className="break-keep text-xs text-muted-foreground sm:text-sm">{label}</dt>
-              <dd className="mt-1"><strong className="block whitespace-nowrap text-base tabular-nums sm:text-lg">{value}</strong><span className="block break-keep text-xs text-muted-foreground">{sub}</span></dd>
+              <dd className="mt-1"><strong className="block whitespace-nowrap text-base tabular-nums sm:text-lg">{short(value)}</strong><span className="block break-keep text-xs text-muted-foreground">{sub}</span></dd>
             </div>
           ))}
         </dl>

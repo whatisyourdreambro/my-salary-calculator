@@ -345,7 +345,7 @@ export default function OccupationPage({ page }: { page: Page }) {
 
           <Card id="quartiles" title={`하위·${word}·상위 연봉과 세후 월급`}>
             <div className="mt-4">
-              <Quartiles marks={[["하위 25%", formatManwonShort(low.annual)], [`${word} (상위 50%)`, formatManwonShort(middle.annual)], ["상위 25%", formatManwonShort(high.annual)]]} />
+              <Quartiles marks={[["하위 25%", formatManwonShort(low.annual)], [word === "가운데" ? "가운데 사람" : `${word} (상위 50%)`, formatManwonShort(middle.annual)], ["상위 25%", formatManwonShort(high.annual)]]} />
             </div>
             <QuartileTable view={view} />
             <p className={`mt-3 ${small}`}>{quartileNote(view)}</p>

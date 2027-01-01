@@ -127,11 +127,11 @@ export default async function PublicInstitutionPage({ params }: Props) {
         </header>
         <div className="mt-4">
           <PayHero
-            label={`신입 초봉 (세전 1년, ${YEAR}년 결산)`}
+            label={`신입 초봉 (${YEAR}년 결산)`}
             amount={formatManwonShort(manwon)}
             aside={<Link href={jobSalaryHref(manwon)} className={`${ASIDE} bg-electric text-white transition-colors hover:bg-electric/90`}><span>세후 월 약<br /> {text.net}만원 →</span></Link>}
             place={{ name: "여기", value: manwon, others: place.others }}
-            note={`신입 초봉이 공시된 ${text.kindText} ${place.total}곳 가운데 ${place.rank}위입니다. 줄의 숫자는 만원입니다.`}
+            note={`신입 초봉이 공시된 ${text.kindText} ${place.total}곳 가운데 ${place.rank}위입니다. 1년치 세전 금액이고, 줄의 숫자는 만원입니다.`}
           />
         </div>
         <p className="speakable-summary mt-4 break-keep text-base leading-7 text-muted-foreground">{text.lead}</p>
