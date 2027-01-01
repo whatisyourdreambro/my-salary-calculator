@@ -131,7 +131,8 @@ export function publicInstitutionText(item: PublicInstitution) {
     const [total, next, youth, female, highschool] = item.hires;
     const hired = total[0]!;
     const parts = hired > 0 ? [youth && `청년 ${people(youth)}`, female && `여성 ${people(female)}`, highschool && `고졸 ${people(highschool)}`].filter(Boolean) : [];
-    hiring = `${PUBLIC_INSTITUTION_YEAR}년에 정규직 ${people(hired)}을 새로 뽑았습니다.${parts.length ? ` 이 가운데 ${parts.join(", ")}입니다.` : ""}${next !== null ? ` ${PUBLIC_INSTITUTION_YEAR + 1}년에는 9월까지 ${people(next)}을 뽑았습니다.` : ""}`;
+    const now = next === null ? "" : ` ${PUBLIC_INSTITUTION_YEAR + 1}년에는 9월까지 ${next ? `${people(next)}을 뽑았습니다.` : "새로 뽑은 사람이 없습니다."}`;
+    hiring = `${PUBLIC_INSTITUTION_YEAR}년에 ${hired ? `정규직 ${people(hired)}을 새로 뽑았습니다.` : "새로 뽑은 정규직은 없습니다."}${parts.length ? ` 이 가운데 ${parts.join(", ")}입니다.` : ""}${now}`;
   }
 
   const ranks = publicInstitutionRanks(item);
@@ -174,7 +175,7 @@ export function publicInstitutionText(item: PublicInstitution) {
     },
     item.leave && item.leave[0] + item.leave[1] > 0 && {
       question: `${name}에서 육아휴직을 쓰는 사람이 많나요?`,
-      answer: `${PUBLIC_INSTITUTION_YEAR}년에 ${people(item.leave[0] + item.leave[1])}이 육아휴직을 썼습니다. 남성이 ${people(item.leave[0])}, 여성이 ${people(item.leave[1])}입니다.`,
+      answer: `${PUBLIC_INSTITUTION_YEAR}년에 ${people(item.leave[0] + item.leave[1])}이 육아휴직을 썼습니다. ${item.leave[0] && item.leave[1] ? `남성이 ${people(item.leave[0])}, 여성이 ${people(item.leave[1])}` : `모두 ${item.leave[0] ? "남성" : "여성"}`}입니다.`,
     },
   ].filter((entryItem): entryItem is { question: string; answer: string } => Boolean(entryItem));
 

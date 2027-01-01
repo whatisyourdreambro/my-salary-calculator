@@ -53,7 +53,7 @@ describe("문장", () => {
     for (const { item, text } of texts) {
       expect(text.title.length, text.title).toBeLessThanOrEqual(45);
       expect(text.description.length, text.description).toBeLessThanOrEqual(150);
-      expect(JSON.stringify(text), item.name).not.toMatch(/undefined|NaN|null만|-만원|, 입니다|\(\)/);
+      expect(JSON.stringify(text), item.name).not.toMatch(/undefined|NaN|null만|-만원|, 입니다|\(\)|(?<![\d,])0(?:명|만원)/);
     }
   });
 
