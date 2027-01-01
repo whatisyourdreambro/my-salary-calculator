@@ -1,6 +1,7 @@
 // 호봉마다 봉급·월 세전·월 세후·한 해 세전 — 계급별 월급 쪽과 /job/civil-servant-9·7·5 맨 아래가 함께 쓴다(서버 컴포넌트).
 // 열다섯 줄만 먼저 보이고 나머지는 닫힌 상자 안에 HTML 로 남긴다. 두 표의 칸이 어긋나지 않게 너비를 고정한다.
-// 360px 휴대폰에서 옆으로 밀지 않고 들어가도록 봉급만 원 단위로 쓰고 나머지는 만원 단위다.
+// 360px 휴대폰에서 옆으로 밀지 않고 들어가도록 봉급만 원 단위로 쓰고 나머지는 만원 단위다. 그보다 좁으면 글자와 여백을 한 번 더 줄인다
+// (320px 에서 앞뒤 숫자가 붙거나 겹쳤다 — 2027-01-02, 28개 표 모두 숫자 사이가 4px 이상인 것을 재서 정한 너비다).
 import { isAnnualGrade } from "@/lib/annualGradePay";
 import { MILITARY_MEAL } from "@/lib/militaryNetPay";
 import { MILITARY_RANKS, type MilitaryRank } from "@/lib/militaryPayFull";
@@ -35,12 +36,12 @@ function columnsOf(name: SteppedRank): Column[] {
   }
   if (isMilitary(name)) {
     return [
-      { head: "호봉", width: 12, cell: (r) => String(r.step) },
-      { head: "복무", width: 16, cell: (r) => (r.step === 1 ? `~${serviceFrom(name, 2)}년` : `${serviceFrom(name, r.step)}년~`) },
-      { head: "봉급(원)", width: 25, cell: (r) => won(r.pay) },
+      { head: "호봉", width: 10.5, cell: (r) => String(r.step) },
+      { head: "복무", width: 15, cell: (r) => (r.step === 1 ? `~${serviceFrom(name, 2)}년` : `${serviceFrom(name, r.step)}년~`) },
+      { head: "봉급(원)", width: 26, cell: (r) => won(r.pay) },
       { head: "월 세전", width: 15.5, cell: (r) => man(r.gross) },
-      { head: "월 세후", width: 15.5, cell: (r) => man(r.net) },
-      { head: "한 해 세전", width: 16, cell: (r) => manInt(r.annual) },
+      { head: "월 세후", width: 16, cell: (r) => man(r.net) },
+      { head: "한 해 세전", width: 17, cell: (r) => manInt(r.annual) },
     ];
   }
   if (name === "교감" || name === "교장") {
@@ -63,7 +64,7 @@ function columnsOf(name: SteppedRank): Column[] {
 
 function Rows({ rows, columns, caption }: { rows: readonly StepPay[]; columns: readonly Column[]; caption: string }) {
   return (
-    <table className="ms-tight-table mt-3 w-full table-fixed text-sm tabular-nums [&_:is(td,th)]:!px-1 [&_tbody_th]:bg-transparent [&_td]:text-right [&_thead_th:not(:first-child)]:text-right">
+    <table className="ms-tight-table mt-3 w-full table-fixed text-sm tabular-nums [&_:is(td,th)]:!px-1 max-[359px]:[&_:is(td,th)]:!px-0.5 max-[359px]:[&_:is(td,th)]:!text-xs [&_tbody_th]:bg-transparent [&_td]:text-right [&_thead_th:not(:first-child)]:text-right">
       <caption className="sr-only">{caption}</caption>
       <colgroup>
         {columns.map((column) => (
@@ -116,8 +117,8 @@ export default function RankStepTable({ name, label = name }: { name: SteppedRan
       <p className="mt-4 text-right text-xs text-muted-foreground">봉급은 원, 나머지 금액은 만원</p>
       <Rows rows={first} columns={columns} caption={caption} />
       {rest.length > 0 && (
-        <details className="mt-3 rounded-xl border border-border px-3 py-1">
-          <summary className="min-h-11 cursor-pointer text-sm font-semibold leading-[2.75rem] text-link">
+        <details className="mt-3 rounded-xl border border-border px-1 py-1 sm:px-3">
+          <summary className="min-h-11 cursor-pointer px-2 text-sm font-semibold leading-[2.75rem] text-link sm:px-0">
             {rest[0].step}호봉부터 {rest.at(-1)!.step}호봉까지 보기
           </summary>
           <Rows rows={rest} columns={columns} caption={`${caption} (${rest[0].step}~${rest.at(-1)!.step}호봉)`} />

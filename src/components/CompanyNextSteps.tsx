@@ -95,17 +95,19 @@ function DisclosedTable({ companies }: { companies: [NextStepsCompany, NextSteps
               <th scope="col" className="px-3 py-3 font-bold">회사</th>
               <th scope="col" className="px-3 py-3 font-bold">평균연봉</th>
               {hasTenure && <th scope="col" className="px-3 py-3 font-bold">평균 근속</th>}
-              <th scope="col" className="px-3 py-3 font-bold">출처</th>
+              {/* 휴대폰에서는 출처를 회사 이름 아래에 적는다 — 네 칸이면 360px 에서도 마지막 칸이 잘렸다(2027-01-02) */}
+              <th scope="col" className="hidden px-3 py-3 font-bold sm:table-cell">출처</th>
             </tr>
           </thead>
           <tbody>
             {companies.map((company) => (
               <tr key={company.id} data-ms-scene="" className="border-t border-canvas-100 dark:border-canvas-800">
-                <th scope="row" className="relative bg-transparent px-3 py-3 text-left font-medium text-navy dark:text-canvas-100">
+                <th scope="row" className="relative bg-transparent px-3 py-3 text-left font-medium text-navy [overflow-wrap:anywhere] dark:text-canvas-100">
                   <RowBar value={company.disclosed!.avgSalaryManwon / top} quiet={company.disclosed!.avgSalaryManwon < top} />
                   <Link href={`/salary-db/${company.id}`} className="underline underline-offset-2 hover:text-electric">
                     {company.name}
                   </Link>
+                  <span className="mt-1 block text-xs font-normal text-muted-blue sm:hidden dark:text-canvas-300">{SOURCE_LABEL[company.disclosed!.source]}</span>
                 </th>
                 <td className="whitespace-nowrap px-3 py-3 font-bold tabular-nums text-electric">
                   {formatManwonKorean(company.disclosed!.avgSalaryManwon)}
@@ -115,7 +117,7 @@ function DisclosedTable({ companies }: { companies: [NextStepsCompany, NextSteps
                     {company.disclosed!.avgTenureYears == null ? "—" : `${company.disclosed!.avgTenureYears}년`}
                   </td>
                 )}
-                <td className="px-3 py-3 text-xs text-muted-blue dark:text-canvas-300">
+                <td className="hidden px-3 py-3 text-xs text-muted-blue sm:table-cell dark:text-canvas-300">
                   {SOURCE_LABEL[company.disclosed!.source]}
                 </td>
               </tr>
