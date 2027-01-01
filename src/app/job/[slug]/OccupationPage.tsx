@@ -34,6 +34,7 @@ import {
   occupationTitle,
   occupationView,
   outlookLine,
+  payTableNote,
   quartileNote,
   rankLine,
   sourceNotes,
@@ -144,6 +145,7 @@ function SourceTableView({ view }: { view: OccupationView }) {
 
 /** 급여가 정해지는 방식 — 공식 자료에서 직접 확인한 직업만 */
 function PayFacts({ name, facts }: { name: string; facts: OccupationFacts }) {
+  const payNote = payTableNote(facts);
   return (
     <Card id="pay-facts" title={`${name} 급여는 이렇게 정해집니다`}>
       <p className="mt-3 text-sm leading-7 text-gray-700 dark:text-gray-200">{facts.lead}</p>
@@ -165,6 +167,12 @@ function PayFacts({ name, facts }: { name: string; facts: OccupationFacts }) {
           )}
         </div>
       ))}
+      {payNote && (
+        <p className={`mt-4 rounded-xl bg-gray-50 px-4 py-3 dark:bg-gray-700/40 ${body}`}>
+          {payNote.text}{" "}
+          <Link href={payNote.href} data-msy-module="occupation-links" className="font-bold text-blue-600 underline underline-offset-4 dark:text-blue-400">{payNote.label}</Link>
+        </p>
+      )}
       {facts.links.length > 0 && (
         <ul data-msy-module="occupation-links" className="mt-6 space-y-2 text-sm">
           {facts.links.map((link) => (

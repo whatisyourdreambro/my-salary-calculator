@@ -18,6 +18,7 @@ import {
 import { CIVIL_MEAL_ALLOWANCE_2026 } from "@/lib/civilServantAllowances2026";
 import { jobPayMonthlyNet } from "@/lib/jobPayNet";
 import { josaParticle } from "@/lib/josa";
+import { PAY_APPROVAL_2027, PAY_FULL_2027, ratePct } from "@/lib/payTablesFull2027";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { rankedOccupation } from "@/lib/occupationRanking";
 import { netMonthlyManwon } from "@/lib/salary-data/listedCompanyText";
@@ -267,6 +268,27 @@ export function outlookLine({ page }: OccupationView): OutlookLine | null {
     };
   }
   return { change: GRADE_TEXT[outlook.grade], basis: `워크피디아 직업전망, 앞으로 10년${outlook.writtenYear ? `(${outlook.writtenYear}년에 쓴 글)` : ""}` };
+}
+
+/** 봉급표가 경찰·소방·교원의 것인 직업은 그 표의 쪽으로 잇는다. 나머지는 일반직 */
+const PAY_2027_PAGES: Readonly<Record<string, readonly [href: string, label: string]>> = {
+  "coast-guard": ["/police-pay-2027", "2027년 경찰 봉급 보기"],
+  paramedic: ["/firefighter-pay-2027", "2027년 소방 봉급 보기"],
+  "kindergarten-director": ["/teacher-pay-2027", "2027년 교사 봉급 보기"],
+  "special-education-teacher": ["/teacher-pay-2027", "2027년 교사 봉급 보기"],
+};
+
+/**
+ * 급여 사실이 공무원 봉급표에서 나온 직업(교도관·학예사·특수교사 등)에 붙이는 한 줄 — 본문의 봉급이 어느 해의 표인지, 2027년 표가 어디까지 왔는지 (2027-01-02).
+ * 봉급표가 공포되면(PAY_FULL_2027) 저절로 바뀐 문장이 된다. 군인 두 쪽은 국방부 발표까지 질문답에 따로 적혀 있어 붙이지 않는다. 그 밖의 직업은 null.
+ */
+export function payTableNote(facts: OccupationFacts): { text: string; href: string; label: string } | null {
+  if (OCCUPATION_PENSIONS[facts.slug] === "military" || !facts.sources.some((source) => /공무원\s?보수규정/.test(source.label))) return null;
+  const [href, label] = PAY_2027_PAGES[facts.slug] ?? ["/civil-servant-pay-2027", "2027년 공무원 봉급 보기"];
+  if (PAY_FULL_2027) return { text: "위의 공무원 봉급은 2026년 금액입니다. 2027년 봉급표는 공포됐습니다.", href, label };
+  if (!PAY_APPROVAL_2027) return null;
+  const { date, commonRate, entryRate } = PAY_APPROVAL_2027;
+  return { text: `위의 공무원 봉급은 공포된 2026년 봉급표의 금액입니다. 2027년 봉급을 ${ratePct(commonRate)}%(7~9급 1호봉은 ${ratePct(entryRate)}%) 올리는 개정안은 ${date} 국무회의에서 의결됐고, 공포되면 확정됩니다.`, href, label };
 }
 
 // ── 질문답 ────────────────────────────────────────────────────────────

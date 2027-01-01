@@ -88,9 +88,9 @@ describe("이 쪽에서 나가는 추천", () => {
 });
 
 describe("이 쪽으로 오는 링크는 마지막 광고 아래에만", () => {
-  it("SK하이닉스 성과급·퇴직금 비교 계산기: 마지막 광고 아래 링크 줄 하나씩", () => {
+  it("SK하이닉스·현대차 성과급, 퇴직금 비교 계산기: 마지막 광고 아래 링크 줄 하나씩", () => {
     const from = [...CALC_AFTER_ADS_LINKS].filter(([, items]) => items.some((item) => item.href === HREF)).map(([path]) => path);
-    expect(from).toEqual(["/calc/sk-hynix-bonus", "/calc/severance-vs-pension"]);
+    expect(new Set(from)).toEqual(new Set(["/calc/sk-hynix-bonus", "/calc/hyundai-bonus", "/calc/severance-vs-pension"]));
     for (const path of from) {
       // 화면은 글을 묶음으로 나눠 그 쪽에서만 받는다(next/dynamic, 2026-12-27) — 여기서는 같은 그림(LinksView)에 글을 바로 넣어 본다.
       // 그 쪽이 묶음에 올라 있는지도 함께 본다(글과 묶음이 어긋나는지는 calcAfterSlots.test.ts).

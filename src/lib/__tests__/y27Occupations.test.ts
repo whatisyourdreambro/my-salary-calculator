@@ -52,6 +52,7 @@ import {
   OCCUPATION_TITLE_MAX,
   occupationTitle,
   occupationView,
+  payTableNote,
   outlookLine,
   quartileNote,
   rankLine,
@@ -561,6 +562,22 @@ describe("급여 사실(facts)", () => {
     expect(files.sort()).toEqual(facts.map(([slug]) => slug).sort());
     // 손으로 고친 .ts 는 다음에 옮길 때 덮이지 않는다 — JSON 을 고치고 다시 옮긴다
     for (const slug of files) expect(isHandEdited(readFileSync(`src/data/occupations/facts/${slug}.ts`, "utf8")), slug).toBe(false);
+  });
+
+  it("봉급표에서 나온 금액에는 어느 해의 표인지와 2027년 표의 상태를 적는다 — 그 밖의 직업에는 적지 않는다", () => {
+    const noted = facts.filter(([, fact]) => payTableNote(fact)).map(([slug]) => slug).sort();
+    expect(noted).toEqual(["bodyguard", "chef", "coast-guard", "correctional-officer", "curator", "kindergarten-director", "librarian", "medical-laboratory-technologist", "paramedic", "safety-manager", "secretary", "special-education-teacher", "stenographer", "tax-officer"]);
+    for (const [slug, fact] of facts) {
+      const note = payTableNote(fact);
+      const text = textOf(htmlOf.get(slug)!);
+      if (!note) { expect(text, slug).not.toContain("위의 공무원 봉급은"); continue; }
+      expect(text, slug).toContain(note.text);
+      expect(routeExists(note.href), slug).toBe(true);
+      // 본문이 2026년 금액이라고 말하는 쪽에만 붙는다
+      expect(factTexts(fact).join(" "), slug).toContain("2026년");
+    }
+    // 군인 두 쪽은 질문답에 국방부 발표까지 적었다
+    for (const slug of ["army-officer", "non-commissioned-officer"]) expect(factTexts(occupationFacts[slug]).join(" "), slug).toMatch(/2026년 12월 31일 발표|국방부 발표/);
   });
 
   it("사이트 안 링크는 모두 실재한다", () => {
