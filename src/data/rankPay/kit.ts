@@ -8,7 +8,7 @@
 //   - '보통 몇 년'은 공식 통계가 없어 쓰지 않는다. 법에 적힌 최저 기간과 근속승진 기간만 쓴다
 //   - 숫자만 갈아 끼운 문장을 두 쪽에 쓰지 않는다(y27RankPayPages.test.ts 가 막는다)
 import { ANNUAL_LIMITS, type AnnualGrade } from "@/lib/annualGradePay";
-import { HEAD_YEAR, headConfirmed, overtimeHour, positionPay, rankConfirmed, stepPay, tablePay, yearOfRank, type PayYear, type RankFamily, type SteppedRank } from "@/lib/rankPay";
+import { HEAD_YEAR, headConfirmed, overtimeHour, positionPay, rankConfirmed, stepPay, tablePay, yearOfRank, type PayYear, type SteppedRank } from "@/lib/rankPay";
 import { ALLOWANCE_DRAFT_NOTICE_URL, PAY_DRAFT_NOTICE_URL } from "@/lib/payForecast2027";
 
 export interface Source {

@@ -5,7 +5,7 @@ import { MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { HEAD_YEAR, allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import {
-  APPROVED_RELEASE, BUDGET_PASSED, JUNIOR_ANNOUNCED, JUNIOR_RAISE, about, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netGap, netRange, overtimeRow, payGap, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  APPROVED_RELEASE, JUNIOR_ANNOUNCED, JUNIOR_RAISE, about, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netGap, netRange, overtimeRow, payGap, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
