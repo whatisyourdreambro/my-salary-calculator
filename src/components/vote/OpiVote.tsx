@@ -46,7 +46,7 @@ export default function OpiVote({ result = OPI_VOTE_RESULT }: { result?: OpiVote
       poll={pollOf(group)}
       siblings={OPI_GROUP_IDS.filter((id) => id !== group).map(pollOf)}
       headingId="opi-vote-title"
-      heading={result ? "2026년 실적분 OPI, 예상과 확정 지급률" : "2026년 실적분 OPI, 몇 %로 예상하세요?"}
+      heading={`2026년 실적분 OPI, ${result ? "예상과 확정 지급률" : open ? "몇 %로 예상하세요?" : "이렇게 예상했습니다"}`}
       labels={LABELS}
       marks={MARKS}
       replies={REPLIES}
