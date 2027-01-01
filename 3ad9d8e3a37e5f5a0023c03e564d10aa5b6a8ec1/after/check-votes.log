@@ -1,0 +1,21 @@
+
+> my-salary-calculator@0.1.0 qa:run
+> node scripts/qa-run.mjs scripts/qa-calculator-experience.mjs
+
+{
+  "scannedExecutableFiles": 2658,
+  "retiredBrowserScripts": 0,
+  "guardedBrowserScripts": 9,
+  "guardedProductionHttpScripts": 5,
+  "violations": []
+}
+/calc/samsung-bonus 320px light: 6373px below the last ad and 124px below the ad block, rows 52/52/52/52/52
+/salary-db/samsung-electronics 320px light: 1362px below the last ad, rows 52/52/52
+/salary-db/naver 320px light: 1054px below the last ad, rows 52/52/52
+/calc/samsung-bonus 390px dark: 5591px below the last ad and 124px below the ad block, rows 52/52/52/52/52
+/salary-db/samsung-electronics 390px dark: 1206px below the last ad, rows 52/52/52
+/salary-db/naver 390px dark: 962px below the last ad, rows 52/52/52
+/calc/samsung-bonus 1280px light: 4484px below the last ad and 124px below the ad block, rows 52/52/52/52/52
+/salary-db/samsung-electronics 1280px light: 940px below the last ad, rows 52/52/52
+/salary-db/naver 1280px light: 798px below the last ad, rows 52/52/52
+PASS: 10 vote cases; no request before a tap, keyboard, names, changes, errors, closing and distance from the last ad.

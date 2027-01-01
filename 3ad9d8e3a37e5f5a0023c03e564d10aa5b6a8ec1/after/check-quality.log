@@ -1,0 +1,13 @@
+
+> my-salary-calculator@0.1.0 qa:crawl
+> node scripts/qa-run.mjs scripts/qa-crawl.ts
+
+{
+  "scannedExecutableFiles": 2658,
+  "retiredBrowserScripts": 0,
+  "guardedBrowserScripts": 9,
+  "guardedProductionHttpScripts": 5,
+  "violations": []
+}
+[qa-crawl] 대상 270페이지 (동시성 6)
+[qa-crawl] ✅ 270페이지 전 항목 통과 (3.5s) — qa-report.md 기록
