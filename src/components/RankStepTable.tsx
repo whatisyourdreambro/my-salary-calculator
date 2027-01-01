@@ -2,6 +2,7 @@
 // 열다섯 줄만 먼저 보이고 나머지는 닫힌 상자 안에 HTML 로 남긴다. 두 표의 칸이 어긋나지 않게 너비를 고정한다.
 // 360px 휴대폰에서 옆으로 밀지 않고 들어가도록 봉급만 원 단위로 쓰고 나머지는 만원 단위다.
 import { isAnnualGrade } from "@/lib/annualGradePay";
+import { MILITARY_MEAL } from "@/lib/militaryNetPay";
 import { MILITARY_RANKS, type MilitaryRank } from "@/lib/militaryPayFull";
 import { lastStep, overtimeHour, serviceFrom, stepPay, stepRows, yearOfRank, type RankFamily, type StepPay, type SteppedRank } from "@/lib/rankPay";
 
@@ -133,11 +134,13 @@ const SENIOR: readonly SteppedRank[] = ["대령", "준장", "소장"];
 export function RankAssumption({ family, ranks }: { family: RankFamily; ranks: readonly SteppedRank[] }) {
   const [name] = ranks;
   const hours = overtimeHour(name) > 0;
+  // 군 간부의 급식비는 국방예산이 정하고 2026년에는 공무원 정액급식비보다 적다(militaryNetPay.ts)
+  const meal = family === "military" ? `급식비 ${won(MILITARY_MEAL[yearOfRank(name)])}원(부대 밖에 살 때)` : "정액급식비 160,000원";
   // 소위와 중위는 의무복무 3년 이하인 단기복무 장교로 보아 정근수당 가산금이 없다
   const allowances =
     family === "teacher"
       ? "직급보조비, 정액급식비 160,000원, 교직수당, 보전수당, 정근수당 가산금과 교장의 관리업무수당, 교감의 시간외근무 10시간"
-      : ["직급보조비", "정액급식비 160,000원", ...(name === "소위" || name === "중위" ? [] : ["정근수당 가산금"]), ...(hours ? ["시간외근무 10시간"] : [])].join(", ");
+      : ["직급보조비", meal, ...(name === "소위" || name === "중위" ? [] : ["정근수당 가산금"]), ...(hours ? ["시간외근무 10시간"] : [])].join(", ");
   const pension = family === "military" ? "군인연금 기여금 7%" : "공무원연금 기여금 9%";
   if (isAnnualGrade(name)) {
     return (

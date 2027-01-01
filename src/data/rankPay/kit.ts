@@ -10,6 +10,7 @@
 import { ANNUAL_LIMITS, type AnnualGrade } from "@/lib/annualGradePay";
 import { HEAD_YEAR, headConfirmed, overtimeHour, positionPay, rankConfirmed, stepPay, tablePay, yearOfRank, type PayYear, type SteppedRank } from "@/lib/rankPay";
 import { ALLOWANCE_DRAFT_NOTICE_URL, PAY_DRAFT_NOTICE_URL } from "@/lib/payForecast2027";
+import { MILITARY_2027_CONFIRMED, MILITARY_MEAL } from "@/lib/militaryNetPay";
 
 export interface Source {
   label: string;
@@ -39,6 +40,8 @@ export const JUNIOR_ANNOUNCED = link("아주경제 2026년 12월 31일 보도(�
 
 /** 2027년 예산과 추가 인상 — 공포되기 전의 글(next.intro)에만 쓰는 발표와 보도. 2026-12-26 에 열어 확인했다 */
 export const JUNIOR_RAISE = link("정책브리핑 2027년 국방예산안(초급간부 기본급 5.9%)", "https://www.korea.kr/news/policyNewsView.do?newsId=148971153");
+/** 국회를 통과한 2027년 국방예산 — 간부 급식비(2026년 월 13.7만원, 2027년 16만원)와 실무직 소령의 초과근무보전수당. 2027-01-02 에 첨부 원문을 읽었다 */
+export const DEFENCE_BUDGET = link("국방부 2026년 12월 3일 보도자료(2027년 국방예산 확정)", "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792063");
 export const BUDGET_PASSED = link("시대 2026년 12월 3일 보도(2027년 예산 국회 통과)", "https://www.sidae.com/article/2026120222091230857");
 
 const ALLOWANCE_LAW = "공무원수당 등에 관한 규정";
@@ -155,6 +158,10 @@ export const positionRow = (name: SteppedRank, note = ""): FactRow => ({
   source: POSITION_TABLE,
   year: positionPay(name) === positionPay(name, 2026) ? 2026 : 2027,
 });
+/** 군 간부의 급식비 줄 — 금액은 militaryNetPay.ts MILITARY_MEAL(표의 세전과 세후에 들어 있다) */
+export const MEAL_ROW: FactRow = MILITARY_2027_CONFIRMED
+  ? { label: "급식비", value: `월 ${won(MILITARY_MEAL[2027])} (부대 밖에 살 때)`, source: DEFENCE_BUDGET, year: 2027 }
+  : { label: "급식비", value: `월 ${won(MILITARY_MEAL[2026])}, 2027년부터 ${won(MILITARY_MEAL[2027])} (부대 밖에 살 때)`, source: DEFENCE_BUDGET, year: 2026 };
 /** 위험근무수당을 받는 현장에서 시간외근무를 40시간 했을 때의 세후 */
 export const fieldRow = (label: string, name: SteppedRank, step: number, note: string): FactRow => ({
   label,

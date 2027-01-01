@@ -3,7 +3,7 @@ import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
 import { ENLISTED_PAY, MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
 import { allowancesConfirmed, overtimeHour, stepPay, tablePay } from "@/lib/rankPay";
 import {
-  APPROVED_RELEASE, BUDGET_PASSED, JUNIOR_ANNOUNCED, JUNIOR_RAISE, about, afterTop, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netRange, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  APPROVED_RELEASE, BUDGET_PASSED, JUNIOR_ANNOUNCED, JUNIOR_RAISE, MEAL_ROW, about, afterTop, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netRange, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -127,6 +127,7 @@ export function hasa(): RankContent {
         positionRow("하사", DECREE ? "중사와 같음" : "별표 금액 가운데 가장 적음"),
         overtimeRow("하사", "10호봉 봉급에 근속가봉 5번을 더해 계산"),
         ...bonusRows("하사", 3, "3호봉, 근무 2년"),
+        MEAL_ROW,
         HOUSING,
         { label: "부사관 장려수당", value: "월 150,000원, 전방은 월 200,000원 (장교나 부사관으로 3년을 넘긴 사람)", source: NCO_BONUS },
         { label: "함정근무수당", value: "잠수함 월 600,000원, 전투함 월 169,100원", source: NCO_BONUS },
@@ -207,6 +208,7 @@ export function jungsa(): RankContent {
         ...bonusRows("중사", 6, "6호봉, 근무 7년"),
         { label: "함정근무수당", value: "잠수함 월 650,000원, 전투함 월 274,000원", source: NCO_BONUS },
         { label: "위험근무수당", value: "특수전 임무 월 320,400원 (하사보다 97,000원 많음)", source: table(SPECIAL, "1") },
+        MEAL_ROW,
         HOUSING,
         performanceRow(2_359_600),
       ],
@@ -284,6 +286,7 @@ export function sangsa(): RankContent {
         ...bonusRows("상사", 10, "10호봉, 근무 14년"),
         { label: "부사관 장려수당", value: "월 150,000원, 전방은 월 200,000원", source: NCO_BONUS },
         { label: "항공수당", value: "월 194,000원 (항공기에 함께 타는 정비사·조작사·항공구조사)", source: NCO_BONUS },
+        MEAL_ROW,
         HOUSING,
         performanceRow(3_548_300, "기준액이 중사보다 1,188,700원 많음"),
       ],
@@ -354,6 +357,7 @@ export function wonsa(): RankContent {
         overtimeRow("원사", DECREE ? "1호봉 봉급의 60%로 계산" : "1호봉 봉급의 55%로 계산"),
         ...bonusRows("원사", 8, "8호봉, 근무 20년"),
         { label: "부사관 장려수당", value: "월 150,000원, 전방은 월 200,000원. 전방 중대급 이하 근접전투 부대는 70,000원을 더함", source: NCO_BONUS },
+        MEAL_ROW,
         HOUSING,
         performanceRow(4_658_500, "기준액이 대위 3,217,300원보다 많음"),
       ],
@@ -421,6 +425,7 @@ export function junwi(): RankContent {
         overtimeRow("준위", DECREE ? "11호봉 봉급의 60%로 계산" : "11호봉 봉급의 55%로 계산"),
         ...bonusRows("준위", 15, "15호봉, 근무 14년"),
         { label: "함정근무수당", value: "잠수함 월 650,000원, 전투함 월 274,000원", source: NCO_BONUS },
+        MEAL_ROW,
         HOUSING,
         performanceRow(4_681_300, "기준액이 소령 4,453,100원보다 많음"),
       ],

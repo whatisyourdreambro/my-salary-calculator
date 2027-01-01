@@ -311,6 +311,37 @@ describe("2027년 봉급표의 상태", () => {
     expect(slides).toBe(28 * 2);
   });
 
+  it("첫 화면의 줄: 사람이 선 자리가 큰 금액과 같고, 같은 계급은 어느 쪽의 줄에서도 같은 값이다", async () => {
+    for (const state of ["예상", "모두 공포"] as const) {
+      mockPayState(STATES[state]);
+      const { rankEntry } = await import("@/data/rankPay");
+      const { rankPicture } = await import("@/lib/rankPicture");
+      let lines = 0;
+      for (const family of Object.keys(ROUTES) as RankFamily[]) {
+        const seen = new Map<string, number>();
+        const pictures = ranksOf(family).map(({ slug }) => rankPicture(family, slug, rankEntry(family, slug)!.content())).filter((picture) => picture.ladder);
+        // 쪽마다의 큰 금액 — 계급의 값은 이것 하나다
+        for (const { ladder, lead } of pictures) {
+          // 큰 금액은 소수 첫째 자리까지, 줄은 만원까지 적는다
+          expect(Math.abs(ladder!.value - parseFloat(lead[1])), `${state} ${ladder!.name} ${ladder!.value} ${lead[1]}`).toBeLessThanOrEqual(0.56);
+          seen.set(ladder!.name, ladder!.value);
+        }
+        for (const { ladder } of pictures) {
+          for (const [rank, value] of ladder!.others) if (seen.has(rank)) expect(value, `${state} ${ladder!.name} 쪽의 ${rank}`).toBe(seen.get(rank));
+          const values = ladder!.others.map(([, value]) => value);
+          expect(values, ladder!.name).toEqual([...values].sort((a, b) => a - b));
+          expect(ladder!.ends.map(([rank]) => rank), ladder!.name).toEqual([ladder!.others[0][0], ladder!.others.at(-1)![0]]);
+          lines += 1;
+        }
+      }
+      // 교장·교감과 병에는 줄이 없다
+      expect(lines, state).toBe(27);
+    }
+    const general = of("예상").find((shot) => shot.path === "/military-pay/general")!;
+    expect(general.text).toContain("줄에는 군인 계급 13개를 한 호봉씩 놓았습니다(2027년 세후, 만원).");
+    expect(general.text).toContain("소장은 9호봉입니다.");
+  }, 60_000);
+
   it("더 오른다고 발표된 칸만 5.9%로 셈하고, 그 위의 호봉이 1호봉보다 적게 나오지 않는다", async () => {
     vi.doUnmock("@/lib/payTablesFull2027"); vi.doUnmock("@/lib/militaryPayFull"); vi.doUnmock("@/lib/civilServantAllowances2027");
     vi.resetModules();

@@ -1,11 +1,11 @@
 // 소위에서 소장까지 장교의 월급 쪽 글. 규칙은 kit.ts 머리말.
 // 소령부터는 시간외근무수당이 없고, 대신 받는 관리업무수당은 비율이 공개돼 있지 않아 세후 표에서 뺐다고 적는다.
 import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
-import { MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
+import { MILITARY_MEAL, MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { HEAD_YEAR, allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import {
-  APPROVED_RELEASE, JUNIOR_ANNOUNCED, JUNIOR_RAISE, about, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netGap, netRange, overtimeRow, payGap, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  APPROVED_RELEASE, DEFENCE_BUDGET, JUNIOR_ANNOUNCED, JUNIOR_RAISE, MEAL_ROW, about, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netGap, netRange, overtimeRow, payGap, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -47,6 +47,7 @@ export function sowi(): RankContent {
         positionRow("소위", "중사·중위와 같음"),
         overtimeRow("소위", "3호봉 봉급에 근속가봉 3번을 더해 계산"),
         ...bonusRows("소위", 1, "1호봉, 근무 2년 미만"),
+        MEAL_ROW,
         HOUSING,
         performanceRow(2_255_800, "중위와 같음"),
       ],
@@ -118,6 +119,7 @@ export function jungwi(): RankContent {
         overtimeRow("중위", "7호봉 봉급의 60%로 계산"),
         ...bonusRows("중위", 2, "2호봉, 근무 2년"),
         { label: "항공수당", value: "월 738,200원 (공군 비행부대에서 전투기를 조종하는 중위)", source: SPECIAL_2 },
+        MEAL_ROW,
         HOUSING,
         performanceRow(2_255_800),
       ],
@@ -186,7 +188,7 @@ export function daewi(): RankContent {
       title: "대위의 시간외수당과 특수근무 수당",
       facts: [
         { text: `${Y}년 시간외근무수당은 1시간에 ${hour("대위").now}입니다.${highestOvertime ? " 군인 가운데 가장 높은 단가입니다." : ""} 8호봉 봉급으로 계산해 1호봉도 12호봉도 같은 금액을 받습니다.`, source: [OVERTIME_SCOPE, allowanceTable("12")] },
-        { text: "소령부터는 이 수당이 없으므로 진급하면 시간외근무를 해도 따로 받지 않습니다.", source: OVERTIME_SCOPE },
+        { text: "소령부터는 이 수당이 없습니다. 2026년 10월부터는 실무를 맡은 소령에게 초과근무보전수당을 줄 수 있게 됐습니다.", source: [OVERTIME_SCOPE, DEFENCE_BUDGET] },
       ],
       rows: [
         positionRow("대위", "5급·경정과 같음"),
@@ -194,6 +196,7 @@ export function daewi(): RankContent {
         ...bonusRows("대위", 5, "5호봉, 근무 7년"),
         { label: "항공수당", value: "월 960,500원 (전투기를 조종하는 대위)", source: SPECIAL_2 },
         { label: "함정근무수당", value: "잠수함 월 742,000원, 전투함 월 324,200원", source: SPECIAL_2 },
+        MEAL_ROW,
         HOUSING,
         performanceRow(3_217_300, "기준액이 중위보다 961,500원 많음"),
       ],
@@ -257,6 +260,7 @@ export function soryeong(): RankContent {
       title: "소령이 되면 수당이 이렇게 바뀝니다",
       facts: [
         { text: "시간외근무수당은 대위까지만 받으므로 소령으로 진급하면 없어집니다.", source: OVERTIME_SCOPE },
+        { text: "초과근무를 명령할 권한이 없는 실무직 소령은 2026년 10월부터 미리 지정되면 초과근무보전수당을 받습니다. 한 달 시간외근무에서 25시간을 뺀 나머지에 시간당 17,754원을 곱한 금액입니다(2026년).", source: [allowance("제17조의2"), allowanceTable("13의2"), DEFENCE_BUDGET] },
         { text: "대신 관리업무수당이 있습니다. 국방부장관이 관계 부처와 협의해 정하는데 규정에 비율이 적혀 있지 않아, 이 쪽의 세전과 세후에는 넣지 않았습니다.", source: allowanceTable("13") },
       ],
       rows: [
@@ -264,6 +268,7 @@ export function soryeong(): RankContent {
         ...bonusRows("소령", 6, "6호봉, 근무 11년"),
         { label: "항공수당", value: "월 1,201,900원 (전투기를 조종하는 영관 장교)", source: SPECIAL_2 },
         { label: "조종사 장려수당", value: "월 1,000,000원 (임용 16~21년차의 전투기·수송기·고정익 조종사, 항공수당과 따로)", source: SPECIAL_2 },
+        MEAL_ROW,
         HOUSING,
         performanceRow(4_453_100),
       ],
@@ -330,6 +335,7 @@ export function jungryeong(): RankContent {
       rows: [
         positionRow("중령", "소령보다 100,000원 많고 일반직 3급·경무관과 같음"),
         ...bonusRows("중령", 9, "9호봉, 근무 17년"),
+        MEAL_ROW,
         { label: "함정근무수당", value: "잠수함 월 952,000원, 전투함 월 394,100원 (영관 장교)", source: SPECIAL_2 },
         performanceRow(5_635_700, "기준액이 소령보다 1,182,600원 많음"),
       ],
@@ -371,7 +377,7 @@ export function jungryeong(): RankContent {
 }
 
 /** 대령 — 봉급, 정근수당과 가산금, 명절휴가비, 직급보조비만 더한 한 해 금액(급식비·관리업무수당·성과상여금 제외) */
-const colonelYear = (step: number) => stepPay("대령", step).annual - 160_000 * 12;
+const colonelYear = (step: number) => stepPay("대령", step).annual - MILITARY_MEAL[Y] * 12;
 
 export function daeryeong(): RankContent {
   const over = colonelYear(15) >= 100_000_000;
@@ -395,6 +401,7 @@ export function daeryeong(): RankContent {
       rows: [
         positionRow("대령", "치안감과 같음"),
         ...bonusRows("대령", 11, "11호봉, 근무 22년"),
+        MEAL_ROW,
         performanceRow(6_183_000),
       ],
     },
@@ -457,6 +464,7 @@ export function general(): RankContent {
       rows: [
         { label: "직급보조비", value: "준장 월 750,000원, 소장 월 900,000원", source: allowanceTable("15") },
         ...bonusRows("준장", 9, "준장 9호봉, 근무 26년"),
+        MEAL_ROW,
         { label: "성과상여금 1년", value: `지급기준액 준장 ${won(7_147_500)}, 소장 ${won(7_642_400)}. S등급은 172.5%, B등급은 85%`, source: [rule("공무원보수 등의 업무지침", "제8장 성과상여금 지급기준액"), allowanceTable("2의4")] },
       ],
     },

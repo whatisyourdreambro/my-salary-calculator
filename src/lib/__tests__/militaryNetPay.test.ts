@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
 import { CIVIL_RULES_2026, CIVIL_RULES_2027 } from "@/lib/civilServantAllowances2027";
-import { ENLISTED_PAY, MILITARY_2027_CONFIRMED, MILITARY_YEAR, militaryPayOf, officerPay, officerPosition, officerUnitPrices, type OfficerRank } from "@/lib/militaryNetPay";
+import { ENLISTED_PAY, MILITARY_2027_CONFIRMED, MILITARY_MEAL, MILITARY_YEAR, militaryPayOf, officerPay, officerPosition, officerUnitPrices, type OfficerRank } from "@/lib/militaryNetPay";
 
 /** 공무원보수 등의 업무지침(인사혁신처예규 제226호) 별표 2 — 2026년 시간외근무 1시간 단가 */
 const OFFICIAL_HOUR_2026: Record<OfficerRank, number> = {
@@ -27,17 +27,17 @@ describe("시간외근무 단가", () => {
 describe("평달 세후와 1월", () => {
   it("하사 1호봉 신규 — 손 계산", () => {
     // 과세 급여 = 봉급 2,133,000 + 직급보조비 165,000 + 정근수당 가산금 30,000 + 시간외 10시간 108,830 = 2,436,830
-    // 세전 = 2,436,830 + 정액급식비 160,000 = 2,596,830
+    // 세전 = 2,436,830 + 급식비 137,000(국방부 2026-12-03, 영외 거주간부 2026년 월 13.7만원) = 2,573,830
     // 기준소득월액 = (2,436,830×12 + (명절휴가비 1,279,800 + 정근수당 213,300)×2) ÷ 12 = 2,685,680
-    // 기여금 7% 187,990 · 건강 96,550 · 장기요양 12,680 · 소득세 33,340 · 지방세 3,330 → 2,262,940
+    // 기여금 7% 187,990 · 건강 96,550 · 장기요양 12,680 · 소득세 33,340 · 지방세 3,330 → 2,239,940
     const r = officerPay({ rank: "하사", hobong: 1, years: 0, hours: 10 });
-    expect(r).toMatchObject({ pay: 2_133_000, gross: 2_596_830, net: 2_262_940, jeonggeunEach: 213_300, holidayBonusEach: 1_279_800 });
+    expect(r).toMatchObject({ pay: 2_133_000, gross: 2_573_830, net: 2_239_940, jeonggeunEach: 213_300, holidayBonusEach: 1_279_800 });
   });
 
   it("소위와 중위는 단기복무 장교로 보아 정근수당 가산금이 없다", () => {
     const withoutAddon = officerPay({ rank: "소위", hobong: 1, years: 0 });
-    expect(withoutAddon.gross).toBe(2_150_400 + 175_000 + 160_000);
-    expect(officerPay({ rank: "대위", hobong: 1, years: 0 }).gross).toBe(militaryPayOf("대위", 1, 2026) + 250_000 + 30_000 + 160_000);
+    expect(withoutAddon.gross).toBe(2_150_400 + 175_000 + 137_000);
+    expect(officerPay({ rank: "대위", hobong: 1, years: 0 }).gross).toBe(militaryPayOf("대위", 1, 2026) + 250_000 + 30_000 + 137_000);
   });
 
   it("1월은 시간외 대신 정근수당, 2월은 명절휴가비가 붙고 기여금과 보험료는 그대로다", () => {
@@ -54,6 +54,21 @@ describe("평달 세후와 1월", () => {
   it("하사 직급보조비만 수당규정에 따라 달라진다", () => {
     expect(officerPosition("하사", CIVIL_RULES_2026)).toBe(165_000);
     expect(officerPosition("하사", CIVIL_RULES_2027)).toBe(officerPosition("중사", CIVIL_RULES_2026));
+  });
+});
+
+describe("급식비", () => {
+  it("국방부 발표(하사 1호봉 월평균 보수 2026년 282만5,680원)와 견주면 16만원은 많다", () => {
+    // 봉급, 직급보조비, 정근수당 가산금, 시간외 10시간, 명절휴가비와 정근수당의 한 달치까지는 같은 셈이다. 남는 급식비가 정확히 14만원(13.7만원을 반올림한 값)이다
+    const r = officerPay({ rank: "하사", hobong: 1, years: 0, hours: 10 });
+    const withoutMeal = r.annualGross / 12 - MILITARY_MEAL[2026];
+    expect(Math.round(2_825_680 - withoutMeal)).toBe(140_000);
+    expect(MILITARY_MEAL).toEqual({ 2026: 137_000, 2027: 160_000 });
+  });
+
+  it("2027년 예상에는 2027년 급식비가 들어간다 — 비과세라 그만큼 그대로 더해진다", () => {
+    const at = (year: 2026 | 2027) => officerPay({ rank: "대위", hobong: 1, years: 3, hours: 0 }, { year, pay: 2_805_000 });
+    expect(at(2027).gross - at(2026).gross).toBe(23_000);
   });
 });
 

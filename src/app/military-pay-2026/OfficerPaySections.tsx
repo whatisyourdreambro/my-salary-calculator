@@ -8,7 +8,7 @@ import { CIVIL_RULES_2027 } from "@/lib/civilServantAllowances2027";
 import { ALLOWANCE_DRAFT_NOTICE_URL } from "@/lib/payForecast2027";
 import { PAY_FULL_2027, ratePct } from "@/lib/payTablesFull2027";
 import { ALLOWANCE_2027_CONFIRMED, RULES_IN_FORCE_2027, man, risePct, won } from "@/lib/publicPay2027";
-import { ENLISTED_PAY, MILITARY_2027_CONFIRMED, MILITARY_YEAR, militaryPayOf, officerPay, officerUnitPrices, type OfficerPayCase, type OfficerRank } from "@/lib/militaryNetPay";
+import { ENLISTED_PAY, MILITARY_2027_CONFIRMED, MILITARY_MEAL, MILITARY_YEAR, militaryPayOf, officerPay, officerUnitPrices, type OfficerPayCase, type OfficerRank } from "@/lib/militaryNetPay";
 
 /** [계급, 호봉, 근무연수] — 평달은 시간외 정액분 10시간 */
 const CASES: ReadonlyArray<readonly [OfficerRank, number, number]> = [
@@ -36,14 +36,14 @@ function NetTable() {
         })}
       />
       <p>
-        본인 1명 기준으로 대략 계산한 금액입니다. 봉급에 직급보조비, 정액급식비 16만원, 정근수당 가산금, 시간외근무 10시간을 더하고 군인연금 기여금 7%,
+        본인 1명 기준으로 대략 계산한 금액입니다. 봉급에 직급보조비, {`급식비 월 ${won(MILITARY_MEAL[MILITARY_YEAR])}원`}, 정근수당 가산금, 시간외근무 10시간을 더하고 군인연금 기여금 7%,
         건강보험료, 소득세를 뺐습니다. 소위와 중위는 의무복무가 3년 이하인 단기복무 장교로 보아 정근수당 가산금을 넣지 않았습니다. {ownRates}
       </p>
       <PayList>
         <li>관사나 간부숙소를 쓰지 않으면 주택수당 16만원이 더 나옵니다. 세후로는 12만~14만원쯤입니다.</li>
         <li>
-          영외에 사는 간부에게는 급식비가 따로 나옵니다. 국방부는 2026년 9월, 이 돈을 2027년에 월 16만원으로 올리겠다고 밝혔습니다. 위 금액에는 넣지
-          않았습니다.
+          급식비는 부대 밖에 사는 간부가 받는 돈입니다. 국회를 통과한 <PayLink href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792063">2027년 국방예산</PayLink>에서
+          2026년 월 13만7,000원이 2027년 16만원으로 올랐습니다.
         </li>
         <li>
           비무장지대, 함정, 낙하산 강하처럼 근무지와 임무에 따라 붙는 수당은 <PayLink href="/job/soldier">직업군인 연봉</PayLink>에 정리했습니다.

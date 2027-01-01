@@ -30,16 +30,33 @@ export interface RankPicture {
   columns: { name: string; rows: PayColumn[]; at: number };
   /** 호봉을 미는 막대의 칸 — 병에는 없다 */
   slide: { name: string; rows: RankSlideRow[]; at: number } | null;
-  /** 같은 묶음 계급들의 1호봉 세후(만원) — 셋이 안 되면 null */
-  ladder: { name: string; value: number; others: (readonly [string, number])[] } | null;
+  /** 같은 묶음 계급들을 한 호봉씩 놓은 줄(세후, 만원) — 셋이 안 되면 null. ends 는 양 끝의 [계급, 호봉] */
+  ladder: { name: string; value: number; others: (readonly [string, number])[]; ends: (readonly [string, string])[] } | null;
 }
 
-/** 줄 위에 적는 짧은 이름 — '8급 공무원' → '8급' */
-function ladderOf(family: RankFamily, name: SteppedRank): RankPicture["ladder"] {
+/**
+ * 줄에 놓는 호봉 — 그 계급의 쪽이 크게 적는 호봉과 같아야 큰 금액과 사람이 선 자리가 맞는다(y27RankPayPages.test.ts 가 쪽마다 견준다).
+ * 1호봉끼리 놓으면 '준장 613만원'이 '소장 567만원'의 왼쪽에 서고, 20호봉 금액을 적은 경감이 순경 옆에 선다(2027-01-02 고침). 적지 않은 계급은 1호봉이다
+ */
+const LADDER_STEP: Partial<Record<SteppedRank, number>> = {
+  상사: 3, 원사: 2, 소령: 6, 중령: 9, 대령: 11, 준장: 9, 소장: 9,
+  경장: 4, 경사: 8, 경감: 20, 경정: 15, 총경: 14,
+  소방교: 4, 소방장: 8, 소방경: 20,
+  "6급": 10, "4급": 10,
+};
+
+/** 이 쪽의 계급은 큰 금액(lead) 그대로, 나머지는 LADDER_STEP 의 호봉. 이름은 '8급 공무원'이 아니라 '8급' */
+function ladderOf(family: RankFamily, name: SteppedRank, [label, amount]: RankContent["cards"][number]): RankPicture["ladder"] {
   const names = new Set<SteppedRank>(family === "general" ? ["9급", "8급", "7급", "6급", "5급", "4급"] : ranksOf(family).flatMap((nav) => [...rankEntry(family, nav.slug)!.ranks]));
   if (names.size < 3) return null;
-  const others = [...names].map((rank) => [rank, Math.round(manwon(stepPay(rank, 1, { year: HEAD_YEAR }).net))] as const);
-  return { name, value: others.find(([rank]) => rank === name)![1], others };
+  const rows = [...names].map((rank) => {
+    const step = rank === name ? stepOf(label) : LADDER_STEP[rank] ?? 1;
+    // '하한액 세후'처럼 호봉이 없는 칸은 그 이름과 금액을 적는다(2027년 연봉 한계액이 들어온 뒤의 연봉제 쪽)
+    return step
+      ? { rank, value: Math.round(manwon(stepPay(rank, step, { year: HEAD_YEAR }).net)), at: `${step}호봉` }
+      : { rank, value: Math.round(parseFloat(amount)), at: label.replace(/ 세후$/, "") };
+  }).sort((a, b) => a.value - b.value);
+  return { name, value: rows.find(({ rank }) => rank === name)!.value, others: rows.map(({ rank, value }) => [rank, value] as const), ends: [rows[0], rows[rows.length - 1]].map(({ rank, at }) => [rank, at] as const) };
 }
 
 const isMilitary = (name: SteppedRank): name is MilitaryRank => (MILITARY_RANKS as readonly string[]).includes(name);
@@ -92,6 +109,6 @@ export function rankPicture(family: RankFamily, slug: string, { title, cards }: 
     before: same ? null : { net: manwon(then.net), gap: manwon(now.net - then.net), raise: draftRaise(name, step) },
     columns: { name, rows, at: Math.max(0, steps.indexOf(step)) },
     slide: { name, rows: slide, at: step - from },
-    ladder: ladderOf(family, name),
+    ladder: ladderOf(family, name, lead),
   };
 }

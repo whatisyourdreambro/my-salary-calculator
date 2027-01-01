@@ -40,6 +40,7 @@ import { occupationFacts } from "@/data/occupations/facts";
 import { guideCards } from "@/lib/guidesMeta.generated";
 import { jobPayMonthlyNet } from "@/lib/jobPayNet";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import { MILITARY_MEAL } from "@/lib/militaryNetPay";
 import { getStaticMonthlyAmounts } from "@/lib/monthlyStaticParams";
 import { hasNamesakeLicence, HUMANITIES_SHARE, NO_COLLEGE_SHARE, occupationNeighbors, occupationRanking, newPagesNearJob, rankingByField, shortRankings } from "@/lib/occupationRanking";
 import {
@@ -47,7 +48,6 @@ import {
   occupationFaq,
   occupationLead,
   OCCUPATION_DESCRIPTION_MAX,
-  MILITARY_MEAL,
   OCCUPATION_PENSIONS,
   OCCUPATION_TITLE_MAX,
   occupationTitle,

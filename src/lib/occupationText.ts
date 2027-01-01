@@ -3,7 +3,7 @@
 // 말의 규칙: '평균'과 '중위'를 섞지 않는다. 재직자 조사는 그 직업의 값, 고용보험·채용공고는 소분류 묶음의 값이라 묶음 이름을 함께 적는다.
 // 모든 쪽에 똑같이 나오는 글은 셈한 법과 자료의 뜻뿐이다. 숫자만 다른 정보(보수의 변화·전망·순위)는 문장으로 되풀이하지 않고 표와 짧은 이름표로 적는다.
 // 해가 바뀌어도 맞게 연도를 쓴다(올해·내년 금지). ★ 서버 전용.
-import { CURRENT_RATES_YEAR, type RateYear } from "@/config/currentRates";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { MINIMUM_WAGE_2025, MINIMUM_WAGE_2026, MONTHLY_HOURS } from "@/config/minimumWage";
 import {
   getOccupationFacts,
@@ -18,6 +18,7 @@ import {
 import { CIVIL_MEAL_ALLOWANCE_2026 } from "@/lib/civilServantAllowances2026";
 import { jobPayMonthlyNet } from "@/lib/jobPayNet";
 import { josaParticle } from "@/lib/josa";
+import { MILITARY_MEAL } from "@/lib/militaryNetPay";
 import { PAY_APPROVAL_2027, PAY_FULL_2027, ratePct } from "@/lib/payTablesFull2027";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { rankedOccupation } from "@/lib/occupationRanking";
@@ -46,12 +47,7 @@ const PENSION_TEXT = {
   military: "군인연금 기여금 7%",
 } as const;
 
-/**
- * 부대 밖에 사는 군 간부의 급식비(월, 원) — 공무원 정액급식비(16만원)와 2026년 금액이 다르다.
- * 국방부 2027년 국방예산 확정 보도자료(2026-12-03): 영외 거주간부 급식비 2026년 월 13.7만원 → 2027년 16만원
- */
-export const MILITARY_MEAL: Readonly<Record<RateYear, number>> = { 2026: 137_000, 2027: 160_000 };
-/** 세후를 셈할 때 비과세로 빼는 급식비(월, 원) */
+/** 세후를 셈할 때 비과세로 빼는 급식비(월, 원) — 군 간부의 2026년 급식비는 공무원 정액급식비와 다르다(militaryNetPay.ts) */
 const mealOf = (pension: "civil" | "teacher" | "military"): number => (pension === "military" ? MILITARY_MEAL[CURRENT_RATES_YEAR] : CIVIL_MEAL_ALLOWANCE_2026);
 
 /** 세전 연봉(만원) → 월 실수령액(만원) */

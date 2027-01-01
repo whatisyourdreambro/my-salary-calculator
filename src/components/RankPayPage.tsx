@@ -21,7 +21,8 @@ import { rankEntry } from "@/data/rankPay";
 import { ALLOWANCE_NOTICE, APPROVED_RELEASE, PAY_NOTICE, allowance, payTable, type FactRow, type RankContent, type Source } from "@/data/rankPay/kit";
 import { RANK_FAMILIES, findRank, rankPath, ranksOf } from "@/data/rankPay/nav";
 import { isAnnualGrade } from "@/lib/annualGradePay";
-import { ENLISTED_PAY } from "@/lib/militaryNetPay";
+import { josa } from "@/lib/josa";
+import { ENLISTED_PAY, MILITARY_MEAL } from "@/lib/militaryNetPay";
 import { HEAD_YEAR, allowancesConfirmed, draftRaise, rankConfirmed, rankYear, stepPay, type PayYear, type RankFamily, type SteppedRank } from "@/lib/rankPay";
 import { rankPicture, type RankPicture } from "@/lib/rankPicture";
 import { buildPageMetadata } from "@/lib/seo";
@@ -124,9 +125,9 @@ function Hero({ picture, family, confirmed }: { picture: RankPicture; family: Ra
       place={ladder ?? undefined}
       note={
         <>
-          {ladder && `${RANK_FAMILIES[family].groupLabel.replace(/별 월급$/, "")} ${ladder.others.length}개의 ${HEAD_YEAR}년 1호봉 세후를 놓은 줄입니다(만원). `}
+          {ladder && `줄에는 ${RANK_FAMILIES[family].groupLabel.replace(/별 월급$/, "")} ${ladder.others.length}개를 한 호봉씩 놓았습니다(${HEAD_YEAR}년 세후, 만원). ${ladder.ends.map(([rank, at]) => `${josa(rank, "은/는")} ${at}`).join(", ")}입니다. `}
           {!confirmed && (before
-            ? `2026년 봉급에 ${before.raise}% 인상을 넣고 2027년 보험료율로 셈했습니다. 새 봉급표가 공포되면 달라질 수 있습니다.`
+            ? `2026년 봉급에 ${before.raise}% 인상을 넣고 2027년 ${family === "military" ? "급식비와 " : ""}보험료율로 셈했습니다. 새 봉급표가 공포되면 달라질 수 있습니다.`
             : family === "military" ? "2027년 병 봉급은 새 봉급표가 공포되어야 확정됩니다." : "새 봉급표가 공포되면 달라질 수 있습니다.")}
         </>
       }
@@ -245,10 +246,11 @@ const CAREER_NOTE: Readonly<Record<RankFamily, string>> = {
 };
 
 /** 막대의 예상을 셈한 방법 — 호봉마다 넣은 인상률이 다른 계급은 그렇게 적는다 */
-function slideBasis(name: SteppedRank): string {
+function slideBasis(name: SteppedRank, family: RankFamily): string {
   const [first, later] = [draftRaise(name, 1), draftRaise(name, 2)];
   const rates = first === later ? `모든 호봉에 ${first}% 인상을` : `1호봉에 ${first}%, 2호봉부터 ${later}% 인상을`;
-  return `2026년 봉급표의 ${rates} 넣은 예상입니다. 수당은 2026년 금액, 보험료율은 2027년 값입니다.`;
+  // 군 간부의 급식비는 2027년 예산에서 올랐다(militaryNetPay.ts MILITARY_MEAL)
+  return `2026년 봉급표의 ${rates} 넣은 예상입니다. 수당은 2026년 금액, ${family === "military" ? `급식비(월 ${MILITARY_MEAL[2027] / 10_000}만원)와 ` : ""}보험료율은 2027년 값입니다.`;
 }
 
 /** 군인의 특수지근무·위험근무·특수업무수당(함정·항공 등)은 하나만 준다(수당규정 제19조 제2항). 부사관 장려수당은 예외다 */
@@ -312,7 +314,7 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
           ))}
         </dl>
         {picture.slide && (
-          <RankSlide {...picture.slide} year={HEAD_YEAR} estimate={!confirmed} annual={annual} basis={confirmed ? undefined : slideBasis(picture.slide.name as SteppedRank)} />
+          <RankSlide {...picture.slide} year={HEAD_YEAR} estimate={!confirmed} annual={annual} basis={confirmed ? undefined : slideBasis(picture.slide.name as SteppedRank, family)} />
         )}
 
         <section aria-labelledby="step-heading" className={card}>
