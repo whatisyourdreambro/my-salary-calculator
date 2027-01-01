@@ -19,7 +19,7 @@ const pollOf = (group: OpiGroupId) => `opi26.${group}`;
 const LABELS = OPI_ANSWERS.map(({ label }) => label);
 const REPLIES = ["마음을 비우셨네요.", "조심스럽게 보셨네요.", "중간쯤으로 보셨네요.", "상한 바로 아래로 보셨네요.", "상한을 꽉 채우셨네요."];
 /** 답이 클수록 차오르는 동그라미 */
-const MARKS = [0, 0.2, 0.55, 0.88, 1].map((full) => <i key={full} className="ms-vote-moon" style={{ "--f": full } as CSSProperties} />);
+const MARKS = [0, 0.25, 0.5, 0.78, 1].map((full) => <i key={full} className="ms-vote-moon" style={{ "--f": full } as CSSProperties} />);
 
 const dayOf = (date: string) => { const [year, month, day] = date.split("-").map(Number); return `${year}년 ${month}월 ${day}일`; };
 

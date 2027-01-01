@@ -4,7 +4,6 @@
 // 답 단추가 그대로 결과 막대가 된다 — 누르면 다른 사람의 답이 그 자리에서 자라고, 줄의 높이는 바뀌지 않는다.
 // ★ 마지막 광고 아래에만 둔다. 바깥 태그가 aside 인 이유는 CompanyNextSteps 와 같다 — 뒤에 오는 형제 section·div 의 순번을 밀지 않는다.
 // 쪽을 열기만 하면 아무 요청도 가지 않는다(src/lib/voteClient.ts).
-import { Check } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { createVote, people, SHARE_FROM, sum, VOTE_START, voteProblem, voteSummary } from "@/lib/voteClient";
 import "./vote.css";
@@ -33,6 +32,9 @@ export interface VoteBoxProps {
   onResult?: () => void;
   className?: string;
 }
+
+/** 동그라미 안의 선 그림 — 선의 굵기와 색은 vote.css 가 정한다(그림 넷에 아이콘 묶음을 부르지 않는다) */
+export const Line = ({ d }: { d: string }) => <svg viewBox="0 0 24 24"><path d={d} /></svg>;
 
 const HINT = "한 번 누르면 다른 사람들의 답이 바로 보입니다.";
 
@@ -82,7 +84,7 @@ export default function VoteBox({ poll, siblings, heading, headingId, children, 
               const body = (
                 <>
                   <i className="ms-vote-bar" style={{ "--v": count && total ? (count / total).toFixed(4) : 0 } as CSSProperties} />
-                  <span aria-hidden="true" className="ms-vote-mark">{chosen ? <Check key="mine" strokeWidth={3} /> : marks[i]}</span>
+                  <span aria-hidden="true" className="ms-vote-mark">{chosen ? <Line key="mine" d="M20 6 9 17l-5-5" /> : marks[i]}</span>
                   <span className="ms-vote-label">{label}{confirmed === answer && <b> 확정</b>}</span>
                   {count !== undefined && <span className="ms-vote-count">{" "}<b>{people(count)}</b>{total >= SHARE_FROM && <span>{" "}{Math.round((count / total) * 100)}%</span>}</span>}
                 </>

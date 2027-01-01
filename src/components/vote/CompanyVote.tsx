@@ -2,11 +2,11 @@
 
 // 회사 쪽(/salary-db/[id])의 투표 — 이 쪽에 적힌 연봉이 실제와 비슷한지. CompanyBelowAdsBlocks 가 마지막 광고 아래, 비교 블록 바로 앞에 그린다
 // (회사 쪽 @below/[id] 만 넘긴다).
-import { ArrowDown, ArrowUp, Equal } from "lucide-react";
 import { PAY_ANSWERS } from "@/lib/voteContract";
-import VoteBox from "./VoteBox";
+import VoteBox, { Line } from "./VoteBox";
 
-const MARKS = [<Equal key="same" strokeWidth={2.5} />, <ArrowUp key="high" strokeWidth={2.5} />, <ArrowDown key="low" strokeWidth={2.5} />];
+/** 같음, 위, 아래 */
+const MARKS = ["M5 9h14M5 15h14", "m5 12 7-7 7 7M12 19V5", "M12 5v14m7-7-7 7-7-7"].map((d) => <Line key={d} d={d} />);
 const REPLIES = ["비슷하다니 다행입니다.", "실제로는 더 적군요. 알려 주셔서 고맙습니다.", "실제로는 더 많군요. 알려 주셔서 고맙습니다."];
 
 export interface CompanyVoteProps {

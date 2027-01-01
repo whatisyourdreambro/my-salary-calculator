@@ -69,11 +69,16 @@ export async function auditVotes(browser, base, { auditPage, report, output }) {
         const top = el => el.getBoundingClientRect().top + scrollY;
         const vote = document.querySelector('[data-vote] .ms-vote-card');
         const ads = [...document.querySelectorAll('.ad-container,[data-msy-ad],.coupang-banner-wrapper,[data-affiliate-offer],ins.adsbygoogle')].filter(el => el.getBoundingClientRect().height > 0);
-        return { top: top(vote), ads: ads.length, last: Math.max(...ads.map(el => top(el) + el.getBoundingClientRect().height)), after: ads.filter(el => vote.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).length };
+        return { top: top(vote), ads: ads.length, last: Math.max(...ads.map(el => top(el) + el.getBoundingClientRect().height)), after: ads.filter(el => vote.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).length,
+          // The ad block of the calculator layout: this build draws neither its second copy of a slot nor the affiliate banner, so measure from the block itself.
+          neighbour: vote.parentElement.previousElementSibling ? top(vote.parentElement.previousElementSibling) + vote.parentElement.previousElementSibling.getBoundingClientRect().height : -Infinity,
+          far: vote.parentElement.matches('.ms-vote-far') };
       });
       assert(place.ads >= 3, `${where}: ad places were found`);
       assert.equal(place.after, 0, `${where}: no ad follows the vote`);
       assert(place.top - place.last >= 120, `${where}: ${Math.round(place.top - place.last)}px below the last ad`);
+      assert.equal(place.far, route === '/calc/samsung-bonus', where);
+      if (place.far) assert(place.top - place.neighbour >= 120, `${where}: ${Math.round(place.top - place.neighbour)}px below the ad block`);
 
       // Names and sizes before the tap.
       const size = () => group.evaluate(el => [...el.children].map(row => Math.round(row.getBoundingClientRect().height)));
@@ -147,7 +152,7 @@ export async function auditVotes(browser, base, { auditPage, report, output }) {
       assert.deepEqual(transport, [], `${where}: the fixture answered everything`);
       assert.deepEqual(errors, [], where);
       report.push({ route, width, theme, motion, place, rows: before, measured: colours.coverage.measured });
-      console.log(`${where}: ${Math.round(place.top - place.last)}px below the last ad, rows ${before.join('/')}`);
+      console.log(`${where}: ${Math.round(place.top - place.last)}px below the last ad${place.far ? ` and ${Math.round(place.top - place.neighbour)}px below the ad block` : ''}, rows ${before.join('/')}`);
     } catch (error) {
       await page.screenshot({ path: path.join(output, `failed${route.replaceAll('/', '_')}-${width}-${theme}.png`) }).catch(() => {});
       throw error;
