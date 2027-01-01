@@ -168,7 +168,7 @@ export const companyPayPart05: CompanyPayPart = {
       },
       {
         title: "2026년분 성과급 763%",
-        text: "비연봉제 직원이 2026년 12월 31일에 받았습니다. 이들 직영 약 1만 명의 평균은 2,200만원으로 보도됐고, 연봉제는 2027년 2월에 받을 예정입니다.",
+        text: "비연봉제 직원이 2026년 12월 31일에 받았습니다. 연봉제는 2027년 2월에 받을 예정입니다.",
       },
       {
         title: "관리직과 비관리직 평균",
@@ -180,7 +180,6 @@ export const companyPayPart05: CompanyPayPart = {
       { label: "뉴스투데이 2026-10-27", url: "https://www.news2day.co.kr/article/20261027500331" },
       { label: "대한경제 2026-02-09", url: "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292" },
       { label: "디지털데일리 2026-12-30", url: "https://www.ddaily.co.kr/page/view/2026123015594780071" },
-      { label: "연합뉴스 2026-12-31", url: "https://www.yna.co.kr/view/AKR20261231054000057" },
     ],
   },
   "hd-ksoe": {

@@ -443,9 +443,9 @@ export default function ParentalLeaveContent() {
      <tbody>
       {LEAVE_CAPS_2027.map(([name, before, after]) => (
        <tr key={name}>
-        <th scope="row" className="px-2 text-left">{name}</th>
-        <td className="px-2 text-right tabular-nums">{before}</td>
-        <td className="px-2 text-right font-bold tabular-nums">{after}</td>
+        <th scope="row" className="break-keep px-2 text-left">{name}</th>
+        <td className="whitespace-nowrap px-1 text-right text-xs tabular-nums sm:px-2 sm:text-sm">{before}</td>
+        <td className="whitespace-nowrap px-1 text-right text-xs font-bold tabular-nums sm:px-2 sm:text-sm">{after}</td>
        </tr>
       ))}
      </tbody>

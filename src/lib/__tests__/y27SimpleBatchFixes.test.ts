@@ -33,7 +33,7 @@ describe("실업급여 간편 계산기 — 하한을 상한보다 나중에 적
 
   it("2027년 하한과 상한을 답과 유의사항에 적는다", () => {
     const def = calc("unemployment-benefit");
-    expect(def.faqs!.map((f) => f.a).join("\n")).toContain("2027년 이직자는 일액이 하한 68,480원(8시간 근무 기준)에서 상한 70,568원(하한의 약 103%) 사이로");
+    expect(def.faqs!.map((f) => f.a).join("\n")).toContain("2027년 이직자는 일액이 하한 68,480원(8시간 근무 기준)에서 상한 70,568원(하한의 103%) 사이로");
     expect(def.caveats!.join("\n")).toContain("2027년 이직자 기준 상한 70,568원·하한 68,480원");
     // 기본값 설명의 금액 — 68,480 × 150일, × 30일
     expect(def.details).toContain("예상 총 수급액은 10,272,000원, 월 환산 수급액은 2,054,400원");

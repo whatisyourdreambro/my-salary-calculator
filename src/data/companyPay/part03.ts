@@ -95,8 +95,8 @@ export const companyPayPart03: CompanyPayPart = {
     average: "2025년 직원 1인 평균 보수는 임원을 빼고 1억 1,692만원입니다(은행연합회 경영현황 보고서).",
     points: [
       {
-        title: "특별성과급 200%와 500만원",
-        text: "2026년 12월 28일 임금 3.0% 인상과 함께 합의한 금액입니다. 2025년에는 200%, 2024년에는 200%와 300만원이었습니다.",
+        title: "특별성과급 200%+500만원",
+        text: "2026년 12월 28일 임금 3.0% 인상과 함께 합의했습니다. 2025년에는 200%만 받았습니다.",
       },
       {
         title: "2월과 8월 변동성과급",
@@ -117,7 +117,6 @@ export const companyPayPart03: CompanyPayPart = {
     ],
     sources: [
       { label: "연합인포맥스 2026-12-29", url: "https://news.einfomax.co.kr/news/articleView.html?idxno=4451749" },
-      { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
       { label: "은행연합회 2025년 경영현황 보고서", url: KFB_REPORT_URL },
       { label: "프레스나인 2026-11-20", url: "https://www.press9.kr/news/articleView.html?idxno=86768" },
       { label: "은행연합회 지배구조공시 2026-03-06", url: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6034" },
@@ -172,7 +171,7 @@ export const companyPayPart03: CompanyPayPart = {
     points: [
       {
         title: "성과급 합의안 가결",
-        text: "2026년 12월 29일 가결됐고, 150%는 12월 30일에 나왔습니다. 350%+α이며, 2027년 3월 결산을 반영하면 최대 520%로 전망됩니다.",
+        text: "2026년 12월 29일 가결됐고, 150%는 이튿날 나왔습니다. 350%+α이며, 2027년 3월 결산을 반영하면 최대 520%로 전망됩니다.",
       },
       {
         title: "2025년에 받은 경영성과급",

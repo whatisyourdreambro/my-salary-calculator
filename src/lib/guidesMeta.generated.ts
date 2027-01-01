@@ -2235,7 +2235,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3480
+  "contentChars": 3477
  },
  {
   "slug": "parental-leave-complete-guide",

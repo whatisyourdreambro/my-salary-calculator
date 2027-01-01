@@ -130,7 +130,7 @@ export default function HdHyundaiBonusPage() {
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              보도된 지급률을 고르고 월 기본급만 입력하면 세전·세후 금액이 바로 나옵니다. 2025년 638%, 2026년 763%, HD현대삼호 1,000%를 견줘 보세요.
+              지급률을 고르고 월 기본급만 입력하면 세전·세후 금액이 바로 나옵니다. 2025년 638%, 2026년 763%, HD현대삼호 1,000%를 견줘 보세요.
             </p>
             <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
@@ -248,7 +248,7 @@ export default function HdHyundaiBonusPage() {
             <p className="flex items-start gap-1.5">
               <Info className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
               <span>
-                <strong>데이터 출처</strong>: 해사신문(2024년 377%), 파이낸셜뉴스 2025-12-30,
+                <strong>데이터 출처</strong>: 파이낸셜뉴스 2025-12-30,
                 대한경제 2026-02-09, 디지털데일리 2026-12-30, 전자신문 2026-12-17. {CURRENT_RATES_YEAR} 세법 반영.
               </span>
             </p>

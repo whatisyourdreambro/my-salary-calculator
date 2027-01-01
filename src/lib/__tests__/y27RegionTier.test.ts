@@ -32,7 +32,7 @@ describe("권역 표", () => {
 
   it("표는 이름과 감면 기간을 함께 보여 주고, 다른 쪽의 링크가 가리키는 자리가 있다", () => {
     expect(html).toContain('<h2 id="region-tier">');
-    for (const words of ["청년 5년, 그 외 70%", "청년 6년, 그 외 75%", "청년 7년, 그 외 80%", "청년 10년, 그 외 90%"]) expect(html).toContain(words);
+    for (const words of ["청년 5년<br>그 외 70%", "청년 6년<br>그 외 75%", "청년 7년<br>그 외 80%", "청년 10년<br>그 외 90%"]) expect(html).toContain(words);
     for (const file of ["src/app/donation-tax-credit-2026/page.tsx", "src/lib/guides/supplements-2026-12-f.ts"]) {
       expect(readFileSync(file, "utf8"), file).toContain("/calc/smb-income-tax-break#region-tier");
     }

@@ -72,15 +72,15 @@ export const REGION_TIERS: readonly { tier: string; areas: readonly (readonly [s
     ],
   },
 ];
-const TIER_BENEFIT: Record<string, string> = { "1권역": "청년 5년, 그 외 70%", "2권역": "청년 6년, 그 외 75%", "3권역": "청년 7년, 그 외 80%", "4권역": "청년 10년, 그 외 90%" };
+const TIER_BENEFIT: Record<string, string> = { "1권역": "청년 5년<br>그 외 70%", "2권역": "청년 6년<br>그 외 75%", "3권역": "청년 7년<br>그 외 80%", "4권역": "청년 10년<br>그 외 90%" };
 const tierRows = REGION_TIERS.map(({ tier, areas }) =>
-  `<tr><td><strong>${tier}</strong><br>${TIER_BENEFIT[tier]}</td><td>${areas.map(([sido, names]) => `<strong>${sido}</strong> ${names === "전 지역" ? names : names.split(" ").join(", ")}`).join("<br>")}</td></tr>`,
+  `<tr><td class="whitespace-nowrap"><strong>${tier}</strong><br>${TIER_BENEFIT[tier]}</td><td>${areas.map(([sido, names]) => `<strong>${sido}</strong> ${names === "전 지역" ? names : names.split(" ").join(", ")}`).join("<br>")}</td></tr>`,
 ).join("\n");
 
 export const html = `
 <h2 id="region-tier">회사가 있는 곳은 몇 권역인가요</h2>
 <p>2027년 소득부터 감면 기간과 비율은 일하는 사업장의 시·군으로 정합니다. 재정경제부는 행정안전부가 2026년 11월에 나눈 아래 권역을 쓴다고 안내했습니다. 청년은 어디서나 90%이고 기간이 다르며, 60세 이상·장애인·경력단절 근로자는 3년이고 비율이 다릅니다.</p>
-<table class="ms-tight-table w-full text-sm">
+<table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>권역</th><th>시·군·구</th></tr></thead>
 <tbody>
 ${tierRows}

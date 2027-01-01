@@ -12,7 +12,7 @@ export const hotKeywordsGuides = [
   publishedDate: "2026-05-16",
   views: 0,
   content: `
-<p class="lead">직장을 잃으면 가장 먼저 떠오르는 것이 <strong>실업급여(구직급여)</strong>입니다. 2027년 퇴사자는 8시간 근무 기준 하루 68,480~70,568원을 최대 270일간 받습니다. 하지만 조건과 절차를 정확히 알아야 한 푼도 놓치지 않습니다.</p>
+<p class="lead">직장을 잃으면 가장 먼저 떠오르는 것이 <strong>실업급여(구직급여)</strong>입니다. 2027년 퇴사자는 8시간 근무 기준 하루 68,480~70,568원씩 최대 270일 받습니다. 하지만 조건과 절차를 정확히 알아야 한 푼도 놓치지 않습니다.</p>
 
 <h2>✅ 실업급여 수급 자격 — 이 3가지를 충족해야 합니다</h2>
 <ol>
@@ -37,7 +37,7 @@ export const hotKeywordsGuides = [
 <h3 class="text-lg font-bold text-primary mb-3">1일 구직급여액 계산식</h3>
 <p><strong>퇴직 전 3개월 평균임금 × 60%</strong></p>
 <ul>
-<li>상한: 일 <strong>70,568원</strong> (하한의 약 103%)</li>
+<li>상한: 일 <strong>70,568원</strong> (하한의 103%)</li>
 <li>하한: 최저시급의 80% × 1일 소정근로시간 (8시간 기준 68,480원)</li>
 </ul>
 <h3 class="text-lg font-bold text-primary mb-3 mt-4">지급 일수 (50세 미만 기준)</h3>
