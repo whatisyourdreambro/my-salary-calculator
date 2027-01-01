@@ -1,0 +1,58 @@
+
+> my-salary-calculator@0.1.0 qa:run
+> node scripts/qa-run.mjs scripts/qa-calculator-experience.mjs
+
+{
+  "scannedExecutableFiles": 2682,
+  "retiredBrowserScripts": 0,
+  "guardedBrowserScripts": 9,
+  "guardedProductionHttpScripts": 5,
+  "violations": []
+}
+light 390px /public-institutions/seoul-metro: 132 measured, 0 failed, 0 unassessed
+light 390px /police-pay/gyeonggam: 397 measured, 0 failed, 0 unassessed
+light 390px /job/corporate-executive: 204 measured, 2 failed, 0 unassessed
+light 390px /calc/bonus-dc-pension: 306 measured, 0 failed, 0 unassessed
+light 390px /public-institutions/kr: 181 measured, 0 failed, 0 unassessed
+light 390px /military-pay/enlisted: 214 measured, 0 failed, 0 unassessed
+dark 390px /public-institutions/seoul-metro: 132 measured, 0 failed, 0 unassessed
+dark 390px /police-pay/gyeonggam: 397 measured, 0 failed, 0 unassessed
+dark 390px /job/corporate-executive: 204 measured, 0 failed, 0 unassessed
+dark 390px /calc/bonus-dc-pension: 306 measured, 0 failed, 0 unassessed
+dark 390px /public-institutions/kr: 181 measured, 0 failed, 0 unassessed
+dark 390px /military-pay/enlisted: 214 measured, 0 failed, 0 unassessed
+light 1280px /public-institutions/seoul-metro: 133 measured, 0 failed, 0 unassessed
+light 1280px /police-pay/gyeonggam: 397 measured, 0 failed, 0 unassessed
+light 1280px /job/corporate-executive: 205 measured, 2 failed, 0 unassessed
+light 1280px /calc/bonus-dc-pension: 306 measured, 0 failed, 0 unassessed
+light 1280px /public-institutions/kr: 182 measured, 0 failed, 0 unassessed
+light 1280px /military-pay/enlisted: 214 measured, 0 failed, 0 unassessed
+dark 1280px /public-institutions/seoul-metro: 133 measured, 0 failed, 0 unassessed
+dark 1280px /police-pay/gyeonggam: 397 measured, 0 failed, 0 unassessed
+dark 1280px /job/corporate-executive: 205 measured, 0 failed, 0 unassessed
+dark 1280px /calc/bonus-dc-pension: 306 measured, 0 failed, 0 unassessed
+dark 1280px /public-institutions/kr: 182 measured, 0 failed, 0 unassessed
+dark 1280px /military-pay/enlisted: 214 measured, 0 failed, 0 unassessed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Text contrast is below threshold or cannot be guaranteed across the full gradient
+
+4 !== 0
+
+    at auditContrastCases (file:///home/runner/work/my-salary-calculator/my-salary-calculator/site/scripts/qa-calculator-experience.mjs:1104:10)
+    at async file:///home/runner/work/my-salary-calculator/my-salary-calculator/site/scripts/qa-calculator-experience.mjs:1115:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 4,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0
+lowContrast /job/corporate-executive light 390 {"tag":"span","text":"–","class":"text-gray-400","foreground":"rgb(156, 163, 175)","fontSizePx":13,"fontWeight":400,"threshold":4.5,"background":[255,255,255],"compositedForeground":[156,163,175],"ratio":2.5388412065932826,"pass":false}
+lowContrast /job/corporate-executive light 390 {"tag":"span","text":"–","class":"text-gray-400","foreground":"rgb(156, 163, 175)","fontSizePx":13,"fontWeight":400,"threshold":4.5,"background":[255,255,255],"compositedForeground":[156,163,175],"ratio":2.5388412065932826,"pass":false}
+lowContrast /job/corporate-executive light 1280 {"tag":"span","text":"–","class":"text-gray-400","foreground":"rgb(156, 163, 175)","fontSizePx":14,"fontWeight":400,"threshold":4.5,"background":[255,255,255],"compositedForeground":[156,163,175],"ratio":2.5388412065932826,"pass":false}
+lowContrast /job/corporate-executive light 1280 {"tag":"span","text":"–","class":"text-gray-400","foreground":"rgb(156, 163, 175)","fontSizePx":14,"fontWeight":400,"threshold":4.5,"background":[255,255,255],"compositedForeground":[156,163,175],"ratio":2.5388412065932826,"pass":false}

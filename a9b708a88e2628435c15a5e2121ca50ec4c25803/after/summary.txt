@@ -1,0 +1,24 @@
+SHOT inst-kr-320-light http 200
+SHOT inst-kepco-390-light http 200
+SHOT inst-kepco-390-dark http 200
+SHOT inst-kepco-1280-light http 200
+SHOT inst-kepco-1280-dark http 200
+SHOT occ-bus-390-light http 200
+SHOT occ-bus-390-dark http 200
+SHOT occ-teaching-390-light http 200
+SHOT occ-teaching-1280-light http 200
+SHOT samsung-below-390-light http 200
+SHOT samsung-below-1280-light http 200
+SHOT cmp-toss-390-light http 200
+SHOT cmp-toss-390-dark http 200
+SHOT cmp-toss-1280-light http 200
+SHOT cmp-toss-1280-dark http 200
+SHOT rank-sunghyeong-390-light http 200
+SHOT rank-sunghyeong-390-dark http 200
+SWEEP 1408 rows, 0 failed
+FAIL contrast-new (1)
+FAIL contrast-compare-new (1)
+PASS contrast-compare-old
+FAIL contrast-existing (1)
+PASS contrast-existing-old
+PASS crawl
