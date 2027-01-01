@@ -1,0 +1,16 @@
+SHOT samsung-box-360-light http 200
+SHOT samsung-box-390-light http 200
+SHOT samsung-box-1280-light http 200
+SHOT sk-hynix-box-360-light http 200
+SHOT sk-hynix-box-390-light http 200
+SHOT sk-hynix-box-1280-light http 200
+SHOT hd-hyundai-box-360-light http 200
+SHOT hd-hyundai-box-390-light http 200
+SHOT hd-hyundai-box-1280-light http 200
+SHOT company-kt-bonus-390-light http 200
+SHOT public-pension-390-light FAILED locator.scrollIntoViewIfNeeded: Timeout 8000ms exceeded.
+SWEEP 130 rows, 0 failed
+PASS gaps
+PASS motion
+FAIL contrast (1)
+PASS crawl
