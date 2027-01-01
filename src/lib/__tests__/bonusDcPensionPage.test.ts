@@ -31,7 +31,9 @@ const ARTICLE = "src/app/calc/bonus-dc-pension/article.ts";
 const FILES = [PAGE, CLIENT, ARTICLE, "src/lib/bonusDcPension.ts"];
 
 const decode = (html: string) => html.replace(/&amp;/g, "&").replace(/&#x27;|&apos;/g, "'").replace(/&quot;/g, '"');
-const text = (html: string) => decode(html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+/** 도는 숫자(Reels)는 읽는 글 하나로 — 드럼은 화면 읽기 도구와 검색이 읽지 않는 그림이고, 줄의 높이는 자리 수와 상관없이 같다 */
+const undrum = (html: string) => html.replace(/<span><span class="sr-only">([^<]*)<\/span><span aria-hidden="true" class="ms-reels">(?:<i[^>]*><\/i>|<span>[^<]*<\/span>)*<\/span><\/span>/g, "$1");
+const text = (html: string) => decode(undrum(html).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
 type State = Record<string, string>;
 const render = (initial: State = {}) =>
   renderToStaticMarkup(createElement(BonusDcPensionClient as never, { initial } as never)).replace(/<!-- -->/g, "");
@@ -73,7 +75,7 @@ describe("광고 자리 — /calc/severance-vs-pension 과 같다", () => {
 describe("결과 — 첫 문장이 답이다", () => {
   it("기본값: 적립 쪽이 약 727만원 더 남습니다, 이어서 값과 안내 세 줄", () => {
     const result = resultOf(defaults);
-    expect(result).toMatch(/<p aria-live="polite" aria-atomic="true"[^>]*>적립 쪽이 <span[^>]*>약 727만원 더 남습니다<\/span><\/p>/);
+    expect(undrum(result)).toMatch(/<p id="bdc-answer" aria-live="polite" aria-atomic="true"[^>]*>적립 쪽이 <span[^>]*>약 727만원 더 남습니다<\/span><\/p>/);
     const t = text(result);
     for (const line of [
       "2,000만원을 한 번 넣고 근속 25년에 퇴직해 한 번에 받는 경우",
@@ -138,7 +140,7 @@ describe("결과 — 첫 문장이 답이다", () => {
   });
 
   it("어떤 입력에서도 결과 상자의 줄 구성이 같고 깨진 값이 없다 — 아래 광고가 오르내리지 않게", () => {
-    const shape = (html: string) => [...resultOf(html).matchAll(/<(\w+)/g)].map((m) => m[1]);
+    const shape = (html: string) => [...undrum(resultOf(html)).matchAll(/<(\w+)/g)].map((m) => m[1]);
     const base = shape(defaults);
     expect(base.length).toBeGreaterThan(30);
     const states: State[] = [
@@ -156,8 +158,13 @@ describe("결과 — 첫 문장이 답이다", () => {
 
 describe("입력 — 휴대폰에서 치기 쉽고, 이름과 상태를 읽을 수 있다", () => {
   it("칸 여덟 개에 모두 라벨이 있고, 금액은 만원 단위, 숫자 자판을 띄운다", () => {
-    const inputs = [...defaults.matchAll(/<input [^>]*>/g)].map((m) => m[0]);
+    const all = [...defaults.matchAll(/<input [^>]*>/g)].map((m) => m[0]);
+    const inputs = all.filter((input) => !input.includes('type="range"'));
     expect(inputs).toHaveLength(8);
+    // 연봉·성과급·근속·넣는 해의 칸 밑 막대 넷(2027-01-01) — 같은 값을 치는 칸이 옆에 있어 키보드와 화면 읽기 도구에는 내놓지 않는다
+    const sliders = all.filter((input) => input.includes('type="range"'));
+    expect(sliders).toHaveLength(4);
+    for (const slider of sliders) expect(slider).toMatch(/(?=.*aria-hidden="true")(?=.*tabindex="-1")/i);
     for (const input of inputs) {
       const id = /\bid="([^"]+)"/.exec(input)![1];
       expect(defaults, id).toContain(`<label for="${id}"`);

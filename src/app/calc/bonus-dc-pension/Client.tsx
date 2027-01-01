@@ -4,9 +4,14 @@
 // - 금액 칸은 휴대폰에서 치기 쉽게 만원 단위다(기본값은 다른 성과급 계산기처럼 숫자만 적는다).
 // - 친 글자는 그대로 두고, 셈은 범위에 맞춘 값(result.input)으로 한다. 칸을 벗어나면 그 칸의 글자만 그 값으로 맞춘다.
 // - 결과 상자는 어떤 입력에서도 줄 구성이 같다 — 값만 바뀌어 아래 광고가 오르내리지 않게 한다.
+// - 연봉·성과급·근속·넣는 해는 칸의 아래 테두리를 밀어도 바뀐다(Slider edge). 결과가 화면 아래에 있으면 머리글 밑에 답이 뜬다(LiveAnswer, 2027-01-01).
 // - 광고 자리는 /calc/severance-vs-pension 과 같다: 입력 → 결과 → CalcResultAd 하나.
 import { useMemo, useState, type ReactNode } from "react";
 import { CalcResultAd } from "@/components/AdPlacement";
+import LiveAnswer from "@/components/calc/LiveAnswer";
+import Slider from "@/components/calc/Slider";
+import Meter from "@/components/motion/Meter";
+import Reels from "@/components/motion/Reels";
 import NumberInput from "@/components/NumberInput";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 import {
@@ -49,12 +54,12 @@ const DEFAULT_RAW: Raw = {
 const num = (raw: string) => Number(raw) || 0;
 const signedWon = (won: number) => `${won > 0 ? "+" : ""}${formatWonKorean(won)}`;
 
-/** 결과의 첫 문장 — 어느 쪽이 얼마 더 남는지 두 줄로 */
-function headlineOf(result: BonusDcPensionResult, ready: boolean): [string, string] {
+/** 결과의 첫 문장 — 어느 쪽이 얼마 더 남는지 두 줄로. 셋째 값은 바뀔 때 드럼으로 도는 금액 */
+function headlineOf(result: BonusDcPensionResult, ready: boolean): [side: string, rest: string, amount?: string] {
   if (!ready) return ["연봉과 성과급을 넣으면", "차이가 나옵니다"];
   if (result.deposit === 0) return ["넣는 돈이 0원이라", "차이가 없습니다"];
   if (result.difference === 0) return ["두 쪽에", "같은 돈이 남습니다"];
-  return [result.difference > 0 ? "적립 쪽이" : "현금 쪽이", `약 ${formatWonKorean(Math.abs(result.difference))} 더 남습니다`];
+  return [result.difference > 0 ? "적립 쪽이" : "현금 쪽이", " 더 남습니다", formatWonKorean(Math.abs(result.difference))];
 }
 
 const INPUT =
@@ -74,6 +79,7 @@ function Field({
   unit,
   hint,
   warn = false,
+  slide,
   children,
 }: {
   id: string;
@@ -82,6 +88,8 @@ function Field({
   hint?: string;
   /** 넣은 값이 범위를 넘어 맞춘 값으로 셈하고 있을 때 */
   warn?: boolean;
+  /** 칸의 아래 테두리에 얹는 막대 — 손잡이의 아래 절반이 나오므로 안내 글을 그만큼 내린다 */
+  slide?: { value: number; min: number; max: number; step: number; onChange: (value: number) => void };
   children: ReactNode;
 }) {
   return (
@@ -92,9 +100,10 @@ function Field({
       <div className="relative">
         {children}
         <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue sm:right-3">{unit}</span>
+        {slide && <Slider edge quiet label={label} text="" {...slide} />}
       </div>
       {hint && (
-        <p id={`${id}-hint`} className={`${HINT} mt-1.5 ${warn ? "font-bold text-rose-600 dark:text-rose-400" : "text-faint-blue"}`}>
+        <p id={`${id}-hint`} className={`${HINT} ${slide ? "mt-5" : "mt-1.5"} ${warn ? "font-bold text-rose-600 dark:text-rose-400" : "text-faint-blue"}`}>
           {hint}
         </p>
       )}
@@ -111,9 +120,7 @@ function CompareBar({ label, value, share, strong, children }: { label: string; 
           {value}
         </span>
       </div>
-      <div aria-hidden className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-canvas-100 dark:bg-canvas-800">
-        <div className={`h-full rounded-full ${strong ? "bg-electric" : "bg-canvas-500"}`} style={{ width: `${share}%` }} />
-      </div>
+      <Meter value={share / 100} color={strong ? "var(--pay-net)" : "hsl(var(--muted-foreground) / 0.7)"} className="mt-1.5 h-2.5" />
       <div className="mt-1.5 break-keep text-xs leading-5 text-faint-blue">{children}</div>
     </div>
   );
@@ -156,6 +163,8 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
   // 함께 고치면 근속을 잘못 쳤다가 바로잡아도 '몇 해 넣나요'가 말없이 줄어든 채로 남는다.
   const settle = (key: "ratio" | "tenure" | "times" | "yearsLeft" | "returnRate") => () => set(key, String(input[key]));
 
+  const slideTo = (key: "salary" | "bonus" | "tenure" | "times") => (value: number) => set(key, String(value));
+
   const maxTenure = BONUS_DC_LIMITS.tenure[1];
   const maxTimes = Math.min(BONUS_DC_LIMITS.times[1], input.tenure);
   const maxYearsLeft = Math.min(BONUS_DC_LIMITS.yearsLeft[1], input.tenure - input.times);
@@ -174,7 +183,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
 
   const receive = RECEIVE_METHODS.find((method) => method.id === input.receive) ?? RECEIVE_METHODS[0];
   const taxShare = `${Math.round(receive.taxFactor * 100)}%`;
-  const [headSide, headAmount] = headlineOf(result, ready);
+  const [headSide, headRest, headAmount] = headlineOf(result, ready);
   const longest = Math.max(result.atRetirement, result.cashKept, 1);
   const shareOf = (won: number) => (ready ? Math.max(0, Math.min(100, (won / longest) * 100)) : 0);
   const show = (text: string) => (ready ? text : "–");
@@ -191,7 +200,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
       >
         <div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <Field id="bdc-salary" label="연봉(세전, 성과급 제외)" unit="만원" hint={`세전 ${formatWonKorean(input.salary)}`}>
+            <Field id="bdc-salary" label="연봉(세전, 성과급 제외)" unit="만원" hint={`세전 ${formatWonKorean(input.salary)}`} slide={{ value: num(raw.salary), min: 0, max: 20_000, step: 100, onChange: slideTo("salary") }}>
               <NumberInput
                 id="bdc-salary"
                 inputMode="numeric"
@@ -205,7 +214,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
                 className={`${INPUT} pr-10 sm:pr-12`}
               />
             </Field>
-            <Field id="bdc-bonus" label="한 해 성과급(세전)" unit="만원" hint={`세전 ${formatWonKorean(input.bonus)}`}>
+            <Field id="bdc-bonus" label="한 해 성과급(세전)" unit="만원" hint={`세전 ${formatWonKorean(input.bonus)}`} slide={{ value: num(raw.bonus), min: 0, max: 20_000, step: 100, onChange: slideTo("bonus") }}>
               <NumberInput
                 id="bdc-bonus"
                 inputMode="numeric"
@@ -278,6 +287,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
             unit="년"
             hint={tenureOver ? `${maxTenure}년으로 셈합니다` : `1~${maxTenure}년`}
             warn={tenureOver}
+            slide={{ value: num(raw.tenure), min: 1, max: 40, step: 1, onChange: slideTo("tenure") }}
           >
             <NumberInput
               id="bdc-tenure"
@@ -299,6 +309,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
             unit="해"
             hint={timesOver ? `${maxTimes}해로 셈합니다` : `근속 안에서 ${maxTimes}해까지`}
             warn={timesOver}
+            slide={{ value: num(raw.times), min: 1, max: Math.max(2, maxTimes), step: 1, onChange: slideTo("times") }}
           >
             <NumberInput
               id="bdc-times"
@@ -427,6 +438,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
       </div>
 
       {/* 결과 */}
+      <LiveAnswer to="bdc-answer" label={headAmount ? headSide : "차이"} text={headAmount ? `+${headAmount}` : "–"} />
       <section
         ref={measurement.resultRef}
         aria-label="계산 결과"
@@ -435,11 +447,12 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
       >
         <div className="px-4 py-6 text-center min-[380px]:px-5 sm:px-8" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
           <p
+            id="bdc-answer"
             aria-live="polite"
             aria-atomic="true"
-            className="break-keep text-[length:clamp(1.25rem,6.2vw,2.25rem)] font-black leading-tight tracking-tight text-white"
+            className="scroll-mt-44 break-keep text-[length:clamp(1.25rem,6.2vw,2.25rem)] font-black leading-tight tracking-tight text-white"
           >
-            {headSide} <span className="block md:inline">{headAmount}</span>
+            {headSide} <span className="block md:inline">{headAmount ? <>약 <Reels text={headAmount} /></> : null}{headRest}</span>
           </p>
           <p className="mt-3 min-h-10 text-balance break-keep text-sm font-medium leading-5 text-white/90 sm:min-h-5">
             {ready ? `${formatWonKorean(result.deposit)}을 ${putText} 넣고 ` : "금액은 만원 단위로 적습니다. "}
