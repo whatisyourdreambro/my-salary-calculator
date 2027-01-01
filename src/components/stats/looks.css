@@ -58,7 +58,9 @@
 .wage-min-360px-grid-cols-6 { @apply min-[360px]:grid-cols-6; }
 .wage-grid-cols-1-2fr-1fr { @apply grid-cols-[1.2fr_1fr]; }
 .wage-a-text-link { @apply [&_a]:text-link [&_a]:underline-offset-4 [&_td]:tabular-nums; }
-.wage-max-389px-break-all { @apply max-[389px]:!break-all; }
+/* Names of public bodies. From 390 px they could not be divided: sorted by average pay or filtered (지방, 부산 …) the table grew up to 70 px past its box on 390-459 px phones
+   and the amounts of the last column were cut off. A long name is now divided only when the row would not fit; the first view does not change. */
+.wage-max-389px-break-all { @apply max-[389px]:!break-all; overflow-wrap: anywhere; }
 /* /public-institutions: the first answer (five public corporations). It stands right above the first ad, so it does not move with the rest of the header
    (data-ms-enter). From 1024 px it is beside the title; the third row takes the height that is left, so title and text keep together. */
 .wage-top { animation: none; }
