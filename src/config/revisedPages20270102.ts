@@ -27,7 +27,7 @@ const BY_PREFIX: Readonly<Record<string, string>> = {
     연봉-5000만원인데-실수령액은-왜-350만원-정도인가요
     출산휴가와-육아휴직은-다른-건가요-둘-다-받을-수-있나요`,
   '/salary-db/': `
-    hd-hyundai hd-hyundai-heavy hd-ksoe nh-bank`,
+    hd-hyundai hd-hyundai-heavy hd-ksoe nh-bank shinhan-bank`,
 };
 const REVISED: ReadonlySet<string> = new Set(
   Object.entries(BY_PREFIX).flatMap(([prefix, names]) => names.trim().split(/\s+/).map((name) => `${prefix}${name}`)),

@@ -343,9 +343,10 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     title: "성과급 350%와 520%의 세후",
     text: "월 기본급이 400만원이면 350%는 1,400만원으로 세후 약 996만원, 520%는 2,080만원으로 세후 약 1,480만원입니다(연봉 8,000만원, 2027년 요율). 우리사주나 퇴직연금으로 받는 몫도 급여처럼 셈했습니다. 2025년 임단협은 350%, 2024년은 280%였습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
-    answer: "합의안이 12월 29일 조합원 투표에서 가결됐고, 150%를 12월 30일에 먼저 받습니다. 노조 설명은 520%+α, 은행 설명은 350%+α이며, 더 받을 몫은 2027년 3월 결산을 반영해 정합니다.",
+    answer: "합의안이 2026년 12월 29일 조합원 투표에서 가결됐고, 150%가 12월 30일에 먼저 나왔습니다. 노조 설명은 520%+α, 은행 설명은 350%+α이며, 더 받을 몫은 2027년 3월 결산을 반영해 정합니다.",
     examples: [[80000000, 14000000], [80000000, 20800000]],
     sources: [
+      { label: "조선비즈 2027-01-01", url: "https://biz.chosun.com/stock/stock_general/2027/01/01/MY3WGMLCME2DKNJRMVRDIMLEMQ/" },
       { label: "연합뉴스 2026-12-29", url: "https://www.yna.co.kr/view/AKR20261229135800002" },
       { label: "이데일리 2026-12-28", url: "https://news.nate.com/view/20261228n27860" },
       { label: "스마트비즈 2026-12-28", url: "https://news.nate.com/view/20261228n12457" },
