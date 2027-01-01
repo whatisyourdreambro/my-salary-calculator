@@ -1,9 +1,9 @@
 // 한 번 누르는 투표의 틀 — 물음과 설명(왼쪽), 답(오른쪽). 좁은 화면에서는 위아래로 선다 (2027-01-01 운영자 결정: 글은 받지 않는다).
 // ★ 자리: 마지막 광고 아래에만, 광고에서 120px 넘게 떨어뜨린다. 쓰는 곳은 CalcArticle(삼성 성과급 계산기)과 CompanyBelowAdsBlocks(회사 쪽) 둘이다.
 // 바깥 태그가 aside 인 이유: 형제 section·div 의 순번을 밀지 않는다(자동광고가 배운 CSS 경로 보존).
-// 모양(vote.css)은 Ballot 이 불러온다 — 여기서 부르면 투표가 없는 비교 쪽·상장사 쪽에도 실린다(BallotLazy.tsx).
 import { Vote } from "lucide-react";
 import type { ReactNode, Ref } from "react";
+import "./vote.css";
 
 interface VoteCardProps {
   id: string;
