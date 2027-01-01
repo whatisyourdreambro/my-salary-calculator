@@ -7,7 +7,7 @@ import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import { PROMOTION_RAISE_2026, annualGradePay, performancePay, promotedSalary } from "@/lib/annualGradePay";
 import { HAZARD_2027 } from "@/lib/publicPay2027";
 import {
-  BUDGET_PASSED, LOW_GRADE_RAISE, aboutRange, about, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, fieldRow, isConfirmed, law, net, netGap, netRange, overtimeRow, pay, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  BUDGET_PASSED, APPROVED_RELEASE, aboutRange, about, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, fieldRow, isConfirmed, law, net, netGap, netRange, overtimeRow, pay, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -77,8 +77,8 @@ export function sungyeong(): RankContent {
     next: {
       intro: CONFIRMED
         ? `순경 1호봉 봉급은 2027년에 ${raised("순경", 1)} 올라 월 ${payWon("순경", 1)}입니다. 5호봉에서는 ${raised("순경", 5)} 늘었습니다.`
-        : "2026년 봉급에 예산의 공통 인상률 3.9%를 넣은 예상입니다. 9급에게는 추가 인상이 예고돼 있지만 순경도 같은 비율인지는 2026년 12월 26일까지 확인된 발표가 없어 넣지 않았습니다.",
-      sources: [LOW_GRADE_RAISE],
+        : "첫 호봉이 가장 많이 오릅니다. 12월 29일에 의결된 2027년 개정안에서 9급과 봉급이 같은 순경 1호봉은 5.9%, 나머지 호봉은 3.9%입니다. 새 봉급표가 아직 공포되지 않아 2026년 봉급에 이 비율을 넣어 예상했습니다.",
+      sources: [APPROVED_RELEASE],
       steps: [["순경", 1], ["순경", 3], ["순경", 5], ["순경", 10]],
       items: [
         {
@@ -369,7 +369,7 @@ export function gyeonggam(): RankContent {
     next: {
       intro: CONFIRMED
         ? `경감 봉급표는 2027년 1호봉 ${payWon("경감", 1)}, 32호봉 ${payWon("경감", 32)}입니다.`
-        : "개정안에는 봉급표를 3.9% 인상에 맞춰 바꾼다는 내용만 있고 경감 금액은 없습니다. 2026년 표의 1호봉, 20호봉, 32호봉에 3.9%를 넣어 어림했습니다.",
+        : "공고된 개정안에는 봉급표를 3.9% 인상에 맞춰 바꾼다는 내용만 있고 경감 금액은 없습니다. 2026년 표의 1호봉, 20호봉, 32호봉에 3.9%를 넣어 어림했습니다.",
       steps: [["경감", 1], ["경감", 20], ["경감", 32]],
       items: [
         {

@@ -2,6 +2,7 @@
 // 쓰는 곳: 봉급표 다섯 쪽(/military-pay-2026·/police-pay-2027·/firefighter-pay-2027·/civil-servant-pay-2027·/teacher-pay-2027)의 맨 아래와
 // 계급별 쪽(RankPayPage)의 맨 아래. 금액은 봉급표에서 셈하므로 2027년 표가 들어오면 함께 바뀐다.
 import Link from "@/components/AppLink";
+import RowBar, { BARS } from "@/components/stats/RowBar";
 import { RANK_FAMILIES, rankPath, ranksOf } from "@/data/rankPay/nav";
 import { ENLISTED_PAY } from "@/lib/militaryNetPay";
 import { payCase } from "@/lib/publicPay2027";
@@ -47,6 +48,8 @@ export default function RankPayLinks({ family, current, className = "" }: { fami
   const { groupLabel, hub } = RANK_FAMILIES[family];
   // 봉급표 쪽(current 없음)에 놓일 때는 그 쪽 자신을 잇지 않는다 — /teacher-pay-2027 의 '교사 30호봉' 줄
   const here = current ?? hub.path;
+  const rows = rowsOf(family);
+  const most = Math.max(...rows.map((item) => item.net));
   const headingId = `rank-links-${family}`;
   const step = family === "teacher" ? "" : "1호봉 ";
   return (
@@ -64,6 +67,7 @@ export default function RankPayLinks({ family, current, className = "" }: { fami
         {/* 군인사법 제26조의 최저 기간과 군인보수법 별표 2 — 상사 3호봉, 원사 2호봉, 소령 6호봉, 중령·준장·소장 9호봉, 대령 11호봉 */}
         {family === "military" && " 상사·원사와 소령 이상은 최저 기간에 진급해도 1호봉보다 높은 호봉에서 시작합니다."}
       </p>
+      <div className={BARS}>
       <table className="ms-tight-table mt-4 w-full text-sm tabular-nums [&_tbody_th]:bg-transparent [&_td]:text-right [&_thead_th:not(:first-child)]:text-right">
         <caption className="sr-only">
           {year}년 {groupLabel}
@@ -76,9 +80,10 @@ export default function RankPayLinks({ family, current, className = "" }: { fami
           </tr>
         </thead>
         <tbody>
-          {rowsOf(family).map((item) => (
-            <tr key={item.name} className={item.href === current ? "bg-accent/50" : undefined}>
+          {rows.map((item) => (
+            <tr key={item.name} data-ms-quiet="" {...(item.href === current && { "data-mine": "" })}>
               <th scope="row">
+                <RowBar value={item.net / most} />
                 {item.href && item.href !== here ? (
                   <Link href={item.href} className="inline-flex min-h-8 items-center text-link underline underline-offset-4">
                     {item.name}
@@ -94,6 +99,7 @@ export default function RankPayLinks({ family, current, className = "" }: { fami
           ))}
         </tbody>
       </table>
+      </div>
       {current && (
         <p className="mt-5 flex flex-wrap gap-3">
           <Link href={hub.path} className="inline-flex min-h-12 items-center rounded-xl bg-primary px-5 font-semibold text-primary-foreground">

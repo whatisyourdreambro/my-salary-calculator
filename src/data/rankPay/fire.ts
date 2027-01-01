@@ -4,7 +4,7 @@ import { CIVIL_PAY_YEAR as Y } from "@/lib/civilServantNetPay";
 import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import { HAZARD_2027, RULES_IN_FORCE_2027 } from "@/lib/publicPay2027";
 import {
-  LOW_GRADE_RAISE, allowance, allowanceTable, bonusRows, card, fieldRow, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, rule, stepTitle, table, won,
+  APPROVED_RELEASE, allowance, allowanceTable, bonusRows, card, fieldRow, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -81,8 +81,8 @@ export function sobangsa(): RankContent {
     next: {
       intro: CONFIRMED
         ? `소방사 봉급은 2027년 1호봉 ${payWon("소방사", 1)}, 10호봉 ${payWon("소방사", 10)}으로 정해졌습니다.`
-        : "봉급 예상은 공무원 전체 인상률 3.9%를 넣은 값입니다. 7~9급 저연차에게 준다는 추가 인상이 소방사 1호봉에도 적용되는지는 2026년 12월 26일까지 나온 공식 발표에서 찾지 못했습니다.",
-      sources: [LOW_GRADE_RAISE],
+        : "2026년 12월 29일 국무회의에서 의결된 개정안은 7~9급 상당의 1호봉을 5.9% 올립니다. 소방사 1호봉에는 이 비율을, 2호봉부터는 공통 인상률 3.9%를 넣은 예상입니다.",
+      sources: [APPROVED_RELEASE],
       steps: [["소방사", 1], ["소방사", 3], ["소방사", 10]],
       items: [
         { kind: "allowance", draft: "화재진화·인명구조 업무를 하는 소방공무원의 특수직무수당 상한이 월 80,000원에서 120,000원으로 오르는 개정안이 나와 있습니다.", done: "화재진화와 인명구조를 맡으면 받는 특수직무수당의 상한이 2027년에 월 80,000원에서 120,000원으로 올랐습니다." },

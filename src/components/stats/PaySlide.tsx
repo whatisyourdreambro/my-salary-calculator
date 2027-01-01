@@ -25,6 +25,8 @@ interface PaySlideProps {
   marks: [text: string, manwon: number][];
   money: (manwon: number) => string;
   href: (manwon: number) => string;
+  /** 넓은 화면에만 보이는 범위 설명 — 안 적으면 "신입 하한부터 시니어 상한까지" */
+  span?: string;
   /** 다른 상자와 나란히 놓을 때 — 넓은 화면에서도 위아래로 쌓는다(높이 214px) */
   stacked?: boolean;
 }
@@ -32,7 +34,7 @@ interface PaySlideProps {
 /** 칸이 예순을 넘지 않게 — 범위가 넓은 직업은 성기게 */
 const stepOf = (span: number) => [50, 100, 200, 500, 1_000].find((step) => span / step <= 60) ?? 2_000;
 
-export default function PaySlide({ title, heading = true, name, from, to, start, marks, money, href, stacked }: PaySlideProps) {
+export default function PaySlide({ title, heading = true, name, from, to, start, marks, money, href, span, stacked }: PaySlideProps) {
   const step = stepOf(to - from);
   const first = Math.floor(from / step) * step;
   const amounts = Array.from({ length: Math.ceil((to - first) / step) + 1 }, (_, i) => first + i * step);
@@ -52,7 +54,7 @@ export default function PaySlide({ title, heading = true, name, from, to, start,
       style={{ "--foreground": "0 0% 100%", "--border": "0 0% 100% / 0.32", "--card": "223 90% 47%", "--content-muted": "220 100% 94%" } as CSSProperties}>
       <div>
         <Title className="text-lg font-bold">{title}</Title>
-        <p className={`mt-1 text-sm leading-5 wage-blue-100 ${stacked ? "" : "sm:leading-6"}`}>막대를 밀면 한 달에 들어오는 돈이 바뀌어요.{!stacked && <span className="max-sm:hidden">{` 신입 하한부터 시니어 상한까지, ${name} 연봉의 범위입니다.`}</span>}</p>
+        <p className={`mt-1 text-sm leading-5 wage-blue-100 ${stacked ? "" : "sm:leading-6"}`}>막대를 밀면 한 달에 들어오는 돈이 바뀌어요.{!stacked && <span className="max-sm:hidden">{` ${span ?? "신입 하한부터 시니어 상한까지"}, ${name} 연봉의 범위입니다.`}</span>}</p>
       </div>
       <SlideBox label="연봉으로 세후 월급 보기" texts={{ annual, net, to: amounts.map(href) }} say={["연봉 ", "annual", ", 세후 월 약 ", "net", "만원"]} className={stacked ? "mt-1.5" : "mt-1 min-[460px]:mt-0"}>
         <p className="whitespace-nowrap text-[13px] leading-5 wage-blue-100">연봉 <b data-q="annual" className="text-white">{annual[at]}</b>이면 세후 월 약</p>

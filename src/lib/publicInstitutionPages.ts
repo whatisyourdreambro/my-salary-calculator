@@ -4,6 +4,10 @@ import { PUBLIC_INSTITUTIONS, type PublicInstitution } from "@/data/publicInstit
 import { PUBLIC_PAY_ALL } from "@/data/publicPayAll";
 import { tenureYears } from "@/data/publicPay";
 import { formatManwonKorean } from "./manwonFormat";
+import { josa } from "./josa";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
+import type { MonthlyPay } from "./payParts";
+import { calculatePublicInstitutionSalary } from "./publicInstitutionSalary";
 import { netMonthlyManwon } from "./publicPayRows";
 import { PUBLIC_PAY_KINDS } from "./publicPayRanking";
 
@@ -31,12 +35,50 @@ export function publicInstitutionRanks(item: PublicInstitution) {
   };
 }
 
-/** 같은 부처(지방공기업은 지방공기업끼리)에서 신입 초봉이 가까운 기관 */
+/**
+ * 같은 유형(공기업·준정부기관·기타공공기관·지방공기업) 안의 자리 — 첫 화면의 한 줄에 찍는 점과 순위.
+ * 점은 1%보다 가까운 것을 하나로 합친다(기타공공기관은 200곳이 넘는다). 금액은 만원.
+ */
+export function publicInstitutionPlace(item: PublicInstitution) {
+  const same = byEntry.filter((row) => row[2] === item.kind).map((row) => row[4]!);
+  const [high, low] = [same[0], same[same.length - 1]];
+  const near = (value: number) => Math.round(((value - low) / (high - low)) * 100);
+  const dots = [...new Map([...same, high].map((value) => [near(value), value])).values()].sort((a, b) => a - b);
+  return {
+    rank: same.findIndex((value) => value <= item.entry![0]) + 1,
+    total: same.length,
+    others: dots.map((value, i) => [i === 0 ? "가장 낮은 곳" : i === dots.length - 1 ? "가장 높은 곳" : String(i), Math.round(value / 10)] as const),
+  };
+}
+
+/** 지방공기업은 하는 일이 비슷한 곳끼리 견준다 — 교통공사, 시설과 환경을 맡는 지방공단, 나머지(도시·개발·에너지) 지방공사 */
+const LOCAL_GROUPS = [["교통공사", /교통공사$/], ["지방공단", /공단$/], ["교통공사를 뺀 지방공사", /공사$/]] as const;
+export const localGroup = (item: PublicInstitution) => (item.kind === 3 ? LOCAL_GROUPS.find(([, pattern]) => pattern.test(plainName(item)))! : null);
+/** 묶음 안의 지방공기업 전부(쪽이 없는 곳까지) 가운데 신입 초봉 순위 */
+function localRank(item: PublicInstitution) {
+  const group = localGroup(item);
+  if (!group) return null;
+  // 먼저 맞는 묶음 하나에만 든다
+  const rows = byEntry.filter((row) => row[2] === 3 && LOCAL_GROUPS.find(([, pattern]) => pattern.test(row[1].replace(/\(.*\)/, "")))?.[0] === group[0]);
+  return { name: group[0], rank: rows.findIndex((row) => row[1] === item.name) + 1, total: rows.length };
+}
+
+/** 신입 초봉 한 달치의 공제 — 세후 월급과 같은 셈(본인 1명, 비과세 월 20만원) */
+export function entryPayslip(item: PublicInstitution): MonthlyPay & { gross: number } {
+  const annualPay = item.entry![0] * 1000;
+  const result = calculatePublicInstitutionSalary({ annualPay, additionalBonus: 0, nonTaxableMonthly: 200_000, dependents: 1, children: 0, pensionSystem: "national" });
+  if (!result.ok) throw new Error(`[publicInstitutionPages] ${item.name}: ${result.message}`);
+  const pay = result.monthlyBeforeBonus;
+  return { gross: pay.netPay + pay.totalDeductions, monthlyNet: pay.netPay, pension: pay.nationalPension, health: pay.healthInsurance, longTermCare: pay.longTermCare, employment: pay.employmentInsurance, incomeTax: pay.incomeTax, localTax: pay.localIncomeTax };
+}
+
+/** 같은 부처(지방공기업은 하는 일이 같은 곳)에서 신입 초봉이 가까운 기관 */
 export function publicInstitutionPeers(item: PublicInstitution, count = 6): readonly PublicInstitution[] {
   const at = item.entry?.[0] ?? item.average[0] / 2;
   const near = (list: readonly PublicInstitution[]) => [...list].sort((a, b) => Math.abs(a.entry![0] - at) - Math.abs(b.entry![0] - at));
   const others = PUBLIC_INSTITUTIONS.filter((other) => other !== item && other.entry);
-  const same = near(others.filter((other) => (item.ministry ? other.ministry === item.ministry : other.kind === 3)));
+  const group = localGroup(item);
+  const same = near(others.filter((other) => (group ? localGroup(other) === group : other.ministry === item.ministry)));
   const rest = near(others.filter((other) => !same.includes(other) && other.kind === item.kind));
   return [...same, ...rest].slice(0, count).sort((a, b) => b.entry![0] - a.entry![0]);
 }
@@ -91,9 +133,31 @@ export function publicInstitutionText(item: PublicInstitution) {
   }
 
   const ranks = publicInstitutionRanks(item);
-  const rank = `${ranks.entry ? `신입 초봉은 값이 있는 공공기관·지방공기업 ${ranks.entryTotal}곳 가운데 ${ranks.entry}위, ` : ""}평균연봉은 ${ranks.averageTotal}곳 가운데 ${ranks.average}위입니다.`;
+  const local = localRank(item);
+  const rank = `${ranks.entry ? `신입 초봉은 값이 있는 공공기관·지방공기업 ${ranks.entryTotal}곳 가운데 ${ranks.entry}위, ` : ""}평균연봉은 ${ranks.averageTotal}곳 가운데 ${ranks.average}위입니다.${local ? ` 초봉 값이 있는 ${local.name} ${local.total}곳만 보면 ${local.rank}위입니다.` : ""}`;
+
+  // 클린아이에는 성과급·기관장·육아휴직 칸이 없다 — 지방공기업 쪽의 질문은 초봉의 세후와 같은 일을 하는 곳과의 차이로 답한다
+  const localFaq = () => {
+    const pay = entryPayslip(item);
+    const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
+    const [near] = publicInstitutionPeers(item, 1);
+    const gap = Math.round(item.entry![0] / 10) - Math.round(near.entry![0] / 10);
+    const averageGap = Math.round(average / 10) - Math.round(near.average[0] / 10);
+    const than = (value: number) => (value === 0 ? "만원 단위까지 같습니다" : `${formatManwonKorean(Math.abs(value))} ${value > 0 ? "많습니다" : "적습니다"}`);
+    return [
+      {
+        question: `${name} 신입 첫 월급은 세후로 얼마인가요?`,
+        answer: `초봉 ${money(item.entry![0])}을 열두 달로 나누면 세전 ${won(pay.gross)}입니다. ${CURRENT_RATES_YEAR}년 요율로 4대보험 ${won(pay.pension + pay.health + pay.longTermCare + pay.employment)}과 세금 ${won(pay.incomeTax + pay.localTax)}을 떼면 ${won(pay.monthlyNet)}이 남습니다. 성과급은 빠진 금액입니다.`,
+      },
+      {
+        question: `${josa(name, "과/와")} ${plainName(near)} 가운데 어디가 더 받나요?`,
+        answer: `${gap === 0 ? "신입 초봉은" : `신입 초봉은 ${josa(name, "이/가")} ${plainName(near)}보다`} ${than(gap)}. 정규직 평균연봉은 ${than(averageGap)}. ${item.men?.[0] && near.men?.[0] ? `남성 평균은 ${money(item.men[0])}과 ${money(near.men[0])}입니다.` : ""}`.trim(),
+      },
+    ];
+  };
 
   const faq = [
+    ...(item.kind === 3 ? localFaq() : []),
     contract !== null && {
       question: `${name} 공무직(무기계약직) 연봉은 얼마인가요?`,
       answer: `${PUBLIC_INSTITUTION_YEAR}년 결산 기준 무기계약직 1인당 평균은 ${money(contract)}입니다.${contractTenure ? ` 평균 근속은 ${tenureYears(contractTenure)}년입니다.` : ""} 직무마다 임금표가 달라 채용 공고의 금액을 함께 확인하세요.`,

@@ -5,7 +5,7 @@ import { formatManwonKorean } from "@/lib/manwonFormat";
 import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import { PROMOTION_RAISE_2026, annualGradePay, performancePay, promotedSalary } from "@/lib/annualGradePay";
 import {
-  BUDGET_PASSED, LOW_GRADE_RAISE, POSITION_TABLE, about, aboutRange, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, table, won,
+  BUDGET_PASSED, APPROVED_RELEASE, POSITION_TABLE, about, aboutRange, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -69,8 +69,8 @@ export function grade8(): RankContent {
     next: {
       intro: CONFIRMED
         ? `8급 1호봉 봉급은 ${raised("8급", 1)} 오른 ${payWon("8급", 1)}이고, 9급에서 올라온 5호봉은 ${raised("8급", 5)} 올랐습니다(2027년).`
-        : "2027년 예산안 보도에 따르면 7~9급 저연차에게는 공통 인상률 3.9%에 추가 인상률이 더 붙습니다. 추가분이 몇 %인지 2026년 12월 26일까지 나오지 않아 여기서는 3.9%만 넣었습니다. 낮은 호봉은 예상보다 더 오를 수 있습니다.",
-      sources: [LOW_GRADE_RAISE],
+        : "7~9급 1호봉은 공통 인상률 3.9%에 2.0%를 더해 5.9% 오릅니다(인사혁신처 2026년 12월 29일 발표). 8급 1호봉에는 5.9%를, 5호봉과 12호봉에는 3.9%를 넣었습니다. 봉급표가 공포되면 호봉마다의 금액이 정해집니다.",
+      sources: [APPROVED_RELEASE],
       steps: [["8급", 1], ["8급", 5], ["8급", 12]],
       items: [
         {
@@ -138,8 +138,8 @@ export function grade6(): RankContent {
     next: {
       intro: CONFIRMED
         ? `6급 10호봉의 2027년 봉급은 ${payWon("6급", 10)}으로, 오른 금액은 ${raised("6급", 10)}입니다.`
-        : "국회를 통과한 2027년 예산의 총보수 인상률은 3.9%입니다. 6급 봉급표에 이 비율을 넣은 예상입니다. 보도에 나온 추가 인상은 7~9급 저연차가 대상이라 6급에는 넣지 않았습니다.",
-      sources: [BUDGET_PASSED, LOW_GRADE_RAISE],
+        : "국회를 통과한 2027년 예산의 총보수 인상률은 3.9%입니다. 6급 봉급표에 이 비율을 넣은 예상입니다. 1호봉을 5.9% 올리는 추가 인상은 7~9급이 대상이라 6급에는 넣지 않았습니다.",
+      sources: [BUDGET_PASSED, APPROVED_RELEASE],
       steps: [["6급", 1], ["6급", 10], ["6급", 21], ["6급", 32]],
       items: [
         {

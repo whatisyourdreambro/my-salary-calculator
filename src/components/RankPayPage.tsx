@@ -1,23 +1,27 @@
 // 계급·급수별 월급 쪽의 틀 — /military-pay/[rank]·/police-pay/[rank]·/firefighter-pay/[rank]·/civil-servant-pay/[rank]·/teacher-pay/[rank].
 // 글과 금액은 src/data/rankPay, 계산은 src/lib/rankPay.ts. 봉급표가 공포되면 화면의 해가 저절로 바뀐다.
+// 첫 화면은 세후 월급 하나와 2027년 예상, 같은 묶음 계급들 가운데의 자리(PayHero)이고, 호봉표 위에는 호봉마다의 기둥(PayColumns)을 둔다.
 // 광고는 기관별 연봉 쪽(/public-institutions/[slug])과 같은 컴포넌트를 같은 차례로 둔다: 호봉표 뒤 CalcResultAd, 승진 뒤 GuideMidAd,
-// 본문 끝 PageFooterAds. 새 구역을 넣을 때 광고 사이를 비우지 않는다. 다른 계급으로 가는 표는 모든 광고 아래다.
+// 2027년 구역 뒤 HomeTopAd, 질문과 출처 사이 InArticleAd, 끝에 쿠팡. 둘이 맞닿지 않게 사이마다 글을 둔다. 다른 계급으로 가는 표는 모든 광고 아래다.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
-import { CalcResultAd, GuideMidAd } from "@/components/AdPlacement";
+import { CalcResultAd, GuideMidAd, HomeTopAd, InArticleAd } from "@/components/AdPlacement";
 import AutoShareSection from "@/components/AutoShareSection";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import CoupangBanner from "@/components/CoupangBanner";
 import JsonLd from "@/components/JsonLd";
-import PageFooterAds from "@/components/PageFooterAds";
 import RankPayLinks from "@/components/RankPayLinks";
 import RankStepTable, { RankAssumption } from "@/components/RankStepTable";
+import PayColumns from "@/components/stats/PayColumns";
+import PayHero, { ASIDE } from "@/components/stats/PayHero";
 import { rankEntry } from "@/data/rankPay";
-import { ALLOWANCE_NOTICE, PAY_NOTICE, allowance, payTable, type FactRow, type RankContent, type Source } from "@/data/rankPay/kit";
+import { ALLOWANCE_NOTICE, APPROVED_RELEASE, PAY_NOTICE, allowance, payTable, type FactRow, type RankContent, type Source } from "@/data/rankPay/kit";
 import { RANK_FAMILIES, findRank, rankPath, ranksOf } from "@/data/rankPay/nav";
 import { isAnnualGrade } from "@/lib/annualGradePay";
 import { ENLISTED_PAY } from "@/lib/militaryNetPay";
 import { allowancesConfirmed, rankYear, stepPay, type PayYear, type RankFamily } from "@/lib/rankPay";
+import { rankPicture, type RankPicture } from "@/lib/rankPicture";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, faqLd } from "@/lib/structuredData";
 
@@ -84,6 +88,31 @@ function Sources({ facts, label }: { facts: readonly { source: Source | readonly
   );
 }
 
+/** 첫 화면의 답 — 세후 월급 하나, 그 옆에 2027년 예상(공포된 뒤에는 2026년과의 차이), 아래에 계급들 가운데의 자리 */
+function Hero({ picture, family, year, confirmed }: { picture: RankPicture; family: RankFamily; year: PayYear; confirmed: boolean }) {
+  const { lead: [label, amount, sub], next, ladder } = picture;
+  const figure = /^[\d,]+원$/.test(amount) ? `${(Number(amount.replace(/\D/g, "")) / 10_000).toLocaleString("ko-KR")}만원` : amount;
+  const aside = !next
+    ? sub
+    : confirmed
+      ? [`2026년보다`, `월 ${next.gap >= 0 ? "+" : "−"}${Math.abs(next.gap).toFixed(1)}만원`]
+      : ["2027년 예상", `월 약 ${Math.round(next.net).toLocaleString("ko-KR")}만원`];
+  return (
+    <PayHero
+      label={`${year}년 ${label} 월급`}
+      amount={figure}
+      aside={<p className={`${ASIDE} border border-electric/30 bg-white text-electric dark:bg-canvas-900`}><span>{typeof aside === "string" ? aside : <>{aside[0]}<br /> {aside[1]}</>}</span></p>}
+      place={ladder ?? undefined}
+      note={
+        <>
+          {ladder && `${RANK_FAMILIES[family].groupLabel.replace(/ 월급$/, "")} ${ladder.others.length}개의 ${year}년 1호봉 세후를 놓은 줄입니다(만원). `}
+          {next && !confirmed && `2027년 예상은 봉급이 ${next.raise}% 오른다고 놓고 2027년 보험료율로 셈했습니다. 봉급표가 공포되면 달라질 수 있습니다.`}
+        </>
+      }
+    />
+  );
+}
+
 /** 이름과 값 두 칸짜리 표. 금액을 확인한 해가 모두 같으면 머리글에 한 번, 다르면 칸마다 적는다 */
 function FactTable({ rows, caption, amounts = false }: { rows: readonly FactRow[]; caption: string; amounts?: boolean }) {
   const years = new Set(rows.map((row) => row.year ?? 2026));
@@ -134,11 +163,14 @@ function EnlistedTable() {
   );
 }
 
-function CompareTable({ compare }: { compare: RankContent["gap"]["compare"] }) {
+function CompareTable({ compare, here }: { compare: RankContent["gap"]["compare"]; here?: string }) {
   // '같은 20호봉'이면 머리글마다 호봉을 되풀이하지 않는다
   const same = compare.label.startsWith("같은 ");
   const cells = compare.columns.map(([name, step]) => ({ label: same ? name : `${name} ${step}호봉`, ...stepPay(name, step) }));
+  const at = Math.max(0, compare.columns.findIndex(([name]) => name === here));
   return (
+    <>
+    <PayColumns className="mt-4" rows={cells.map((cell) => ({ label: cell.label, value: cell.net / 10_000 }))} at={at} />
     <table className={numbers}>
       <caption className="sr-only">{compare.label}으로 견준 봉급과 세후</caption>
       <thead><tr><th scope="col">{compare.label}</th>{cells.map((cell) => <th key={cell.label} scope="col" className="break-keep">{cell.label}</th>)}</tr></thead>
@@ -148,6 +180,7 @@ function CompareTable({ compare }: { compare: RankContent["gap"]["compare"] }) {
         <tr><th scope="row">한 해 세전(만원)</th>{cells.map((cell) => <td key={cell.label}>{won(Math.round(cell.annual / 10_000))}</td>)}</tr>
       </tbody>
     </table>
+    </>
   );
 }
 
@@ -206,6 +239,7 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
   const decree = allowancesConfirmed(family);
   const content = entry.content();
   const { extras, career, gap, next, faq } = content;
+  const picture = rankPicture(family, slug, content);
   const path = rankPath(nav);
   const { hub } = RANK_FAMILIES[family];
   const oneOf = family === "military" ? oneOfRule(extras.rows) : null;
@@ -218,10 +252,11 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
     return text ? [text] : [];
   });
   const notices: Source[] = [
-    confirmed ? source : PAY_NOTICE,
+    // 아래의 '인상률을 알린 발표' 줄에 이미 있으면 여기서는 뺀다
+    ...(confirmed ? [source] : next.sources?.includes(APPROVED_RELEASE) ? [PAY_NOTICE] : [APPROVED_RELEASE, PAY_NOTICE]),
     ...(next.items.some((item) => item.kind === "allowance") ? [decree ? allowance("제15조") : ALLOWANCE_NOTICE] : []),
   ];
-  const noticeLabel = !confirmed ? "2026년 12월 22일 공고된 개정안(공포되어야 확정):" : decree || notices.length === 1 ? "바탕이 된 규정:" : "봉급표는 공포된 규정, 수당은 2026년 12월 22일 공고된 개정안:";
+  const noticeLabel = !confirmed ? "2026년 12월 29일 국무회의에서 의결된 개정안(공포되어야 확정):" : decree || notices.length === 1 ? "바탕이 된 규정:" : "봉급표는 공포된 규정, 수당은 2026년 12월 29일 의결된 개정안:";
 
   return (
     <div className="bg-background pt-[var(--header-height)] text-foreground">
@@ -235,12 +270,13 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
           <h1 className="break-keep text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
             {nav.name} 월급 {year}년{"\u00a0"}— {annual ? "연봉과 세후" : entry.ranks.length ? "호봉별 봉급과 세후" : "계급별 봉급"}
           </h1>
-          <div className="speakable-summary mt-3 space-y-2 break-keep text-base leading-7 text-muted-foreground">
-            {content.lead.map((sentence) => <p key={sentence}>{sentence}</p>)}
-          </div>
         </header>
-        <dl className={`mt-5 grid gap-2 sm:gap-3 ${content.cards.length === 3 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"}`}>
-          {content.cards.map(([label, value, sub]) => (
+        <div className="mt-4"><Hero picture={picture} family={family} year={year} confirmed={confirmed} /></div>
+        <div className="speakable-summary mt-4 space-y-2 break-keep text-base leading-7 text-muted-foreground">
+          {content.lead.map((sentence) => <p key={sentence}>{sentence}</p>)}
+        </div>
+        <dl className={`mt-4 grid gap-2 sm:gap-3 ${picture.rest.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+          {picture.rest.map(([label, value, sub]) => (
             <div key={label} className="rounded-2xl border border-border bg-card p-3 sm:p-4">
               <dt className="break-keep text-xs text-muted-foreground sm:text-sm">{label}</dt>
               <dd className="mt-1"><strong className="block whitespace-nowrap text-base tabular-nums sm:text-lg">{value}</strong><span className="block break-keep text-xs text-muted-foreground">{sub}</span></dd>
@@ -252,6 +288,12 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
           <h2 id="step-heading" className={heading}>
             {entry.ranks.length ? `${nav.name} 호봉별 ${annual ? "연봉과 세후" : "봉급과 세후"} (${year}년)` : `계급별 월급과 전역까지 받는 돈 (${year}년)`}
           </h2>
+          {picture.columns && (
+            <figure className="mt-3">
+              <PayColumns rows={picture.columns.rows} at={picture.columns.at} />
+              <figcaption className="mt-2 text-center text-xs text-muted-foreground">{`${picture.columns.name} ${entry.ranks.length ? "호봉마다 세후 월급" : "계급마다 월급"} (만원, ${year}년)`}</figcaption>
+            </figure>
+          )}
           {entry.ranks.length === 0 && <EnlistedTable />}
           {family === "teacher" ? <RankStepTable name="교장" label="교감·교장" /> : entry.ranks.map((name) => (
             <div key={name}>
@@ -294,7 +336,7 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
           <h2 id="gap-heading" className={heading}>{gap.title}</h2>
           <p className="mt-1 text-xs text-muted-foreground">{year}년 봉급표 기준</p>
           {gap.text.map((sentence) => <p key={sentence} className={note}>{sentence}</p>)}
-          <CompareTable compare={gap.compare} />
+          <CompareTable compare={gap.compare} here={entry.ranks[0]} />
         </section>
 
         <section aria-labelledby="next-heading" className={card}>
@@ -309,20 +351,32 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
           <Sources facts={notices.map((item) => ({ source: item }))} label={noticeLabel} />
           {!confirmed && next.sources && <Sources facts={[{ source: next.sources }]} label="인상률을 알린 발표와 보도:" />}
         </section>
+      </div>
 
-        <section aria-labelledby="faq-heading" className="mt-8">
+      <HomeTopAd />
+
+      <div className="mx-auto max-w-4xl px-4 pb-10 sm:px-6">
+        <section aria-labelledby="faq-heading">
           <h2 id="faq-heading" className={`${heading} mb-4`}>{nav.name} 월급, 자주 묻는 질문</h2>
           <div className="space-y-3">{faq.map((item) => (
             <details key={item.question} className="rounded-2xl border border-border bg-card p-5"><summary className="cursor-pointer break-keep font-semibold leading-7">{item.question}</summary><p className="faq-answer mt-3 break-keep text-sm leading-7 text-muted-foreground">{item.answer}</p></details>
           ))}</div>
+          <p className={note}>
+            {entry.ranks.length > 0
+              ? "세후는 이 사이트가 셈한 값입니다. 명세서의 기여금은 지난해 소득으로 정한 기준소득월액에 매기고, 부양가족과 초과근무 시간도 사람마다 달라 실제 입금액과 차이가 납니다."
+              : "병의 월급은 계급마다 한 금액입니다. 사람마다 다른 것은 적금에 넣는 돈과 특수지근무수당처럼 자리에 붙는 수당입니다."}
+          </p>
         </section>
+      </div>
 
-        <section aria-labelledby="source-heading" className="mt-8 break-keep text-sm leading-7 text-muted-foreground">
+      <InArticleAd />
+
+      <div className="mx-auto max-w-4xl px-4 pb-10 sm:px-6">
+        <section aria-labelledby="source-heading" className="break-keep text-sm leading-7 text-muted-foreground">
           <h2 id="source-heading" className="text-base font-bold text-foreground">자료의 출처</h2>
           <p className="mt-2">
             봉급은 공무원보수규정 별표 {PAY_TABLE_NO[family]}의 {year}년 표이고, {entry.ranks.length > 0 ? "승진과 정년, 수당은" : "진급과 수당은"} 2026년 12월 26일에 시행 중인 법령을 국가법령정보센터에서 확인했습니다.
             {decree && " 2027년에 바뀐 수당은 공포된 개정 규정을 따랐습니다."}
-            {entry.ranks.length > 0 && " 세후는 이 사이트가 셈한 값입니다. 명세서의 기여금은 지난해 소득으로 정한 기준소득월액에 매기고, 부양가족과 초과근무 시간도 사람마다 달라 실제 입금액과 차이가 납니다."}
           </p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
             {[source, { label: "공무원보수규정 전문", href: "https://www.law.go.kr/법령/공무원보수규정" }, { label: "공무원수당 등에 관한 규정 전문", href: "https://www.law.go.kr/법령/공무원수당등에관한규정" }].map((item) => (
@@ -331,8 +385,8 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
           </ul>
         </section>
       </div>
-      <PageFooterAds maxWidth="4xl" />
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <CoupangBanner responsive={{ mobile: "mobile-banner", desktop: "leaderboard" }} />
         <RankPayLinks family={family} current={path} />
       </div>
       <AutoShareSection contentType="page" maxWidth="4xl" className="pb-16" />

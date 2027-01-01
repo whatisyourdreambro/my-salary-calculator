@@ -3,7 +3,7 @@ import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
 import { ENLISTED_PAY, MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
 import { allowancesConfirmed, overtimeHour, stepPay, tablePay } from "@/lib/rankPay";
 import {
-  BUDGET_PASSED, JUNIOR_RAISE, about, afterTop, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netRange, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  APPROVED_RELEASE, BUDGET_PASSED, JUNIOR_RAISE, about, afterTop, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netRange, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -87,7 +87,7 @@ export function enlisted(): RankContent {
         ? same
           ? "2027년 병 봉급은 2026년과 같습니다."
           : `2027년 병장 봉급은 ${won(top)}으로 2026년 ${won(before.병장)}보다 ${won(top - before.병장)} 많습니다. 이병은 ${won(before.이등병)}에서 ${won(first)}이 됐습니다.`
-        : "2027년 병 봉급은 2026년 12월 26일 현재 정해지지 않았습니다. 2026년 12월 22일 공고된 개정안에는 봉급표를 바꾼다는 문장만 있고 병 계급별 금액이 없습니다. 2026년에는 2025년 금액 그대로였기 때문에 여기서는 예상 금액을 적지 않습니다.",
+        : "2027년 병 봉급은 새 봉급표(별표 13)가 공포되어야 확정됩니다. 12월 22일에 공고된 개정안과 2026년 12월 29일 국무회의 의결 보도자료에서 병 계급별 금액을 찾지 못했습니다. 2026년에는 2025년 금액 그대로였기 때문에 여기서는 예상 금액을 적지 않습니다.",
       steps: [],
       items: [
         {
@@ -159,8 +159,8 @@ export function hasa(): RankContent {
     next: {
       intro: CONFIRMED
         ? `하사 1호봉 봉급은 2026년보다 ${raised("하사", 1)} 많은 ${payWon("하사", 1)}으로 정해졌습니다. 10호봉은 ${raised("하사", 10)} 올랐습니다.`
-        : "표의 예상은 공무원 전체 인상률 3.9%만 넣은 값입니다. 하사는 이보다 더 오를 수 있습니다. 국방부가 하사·중사와 소위·중위의 기본급을 5.9% 올리는 예산을 잡았기 때문입니다. 호봉마다 얼마인지는 봉급표가 공포되어야 나옵니다.",
-      sources: [JUNIOR_RAISE],
+        : "표의 예상은 공무원 전체 인상률 3.9%만 넣은 값입니다. 하사는 이보다 더 오를 수 있습니다. 국방부가 하사·중사와 소위·중위의 기본급을 5.9% 올리는 예산을 잡았고, 의결된 개정안에도 초급간부를 더 올린다는 내용이 있기 때문입니다. 호봉마다 얼마인지는 봉급표가 공포되어야 나옵니다.",
+      sources: [JUNIOR_RAISE, APPROVED_RELEASE],
       steps: [["하사", 1], ["하사", 3], ["하사", 5], ["하사", 10]],
       items: [
         {

@@ -23,7 +23,7 @@ import {
 import { MILITARY_PAY_FULL, MILITARY_RANKS, type MilitaryRank } from "./militaryPayFull";
 import { MILITARY_YEAR, hasOvertime, militaryPayOf, officerPay, officerPosition, officerUnitPrices } from "./militaryNetPay";
 import { GENERAL_GRADES_FULL, GENERAL_PAY_FULL_2026, POLICE_FIRE_PAY_FULL_2026, POLICE_FIRE_RANKS_FULL } from "./payTablesFull2026";
-import { PAY_2027_PAGES_MODIFIED } from "./payTablesFull2027";
+import { PAY_2027_PAGES_MODIFIED, PAY_APPROVAL_2027, PAY_FULL_2027 } from "./payTablesFull2027";
 import { ALLOWANCE_2027_CONFIRMED, RULES_IN_FORCE_2027, payCase, unitPrices } from "./publicPay2027";
 import { CIVIL_RULES_2026, type CivilAllowanceRules } from "./civilServantAllowances2027";
 import { annualGradeOvertime, annualGradePay, annualGradePosition, annualGradeTablePay, isAnnualGrade, startingSalary, type AnnualGrade } from "./annualGradePay";
@@ -85,12 +85,24 @@ export function lastStep(name: SteppedRank): number {
   return table.filter((row) => row[columnOf(name)] !== null).length;
 }
 
-/** 봉급표의 월 봉급. 공포되지 않은 해는 3.9%를 넣은 예상(forecast2027) */
+/**
+ * 7~9급과 순경·소방사의 1호봉 — 2026년 12월 29일 국무회의가 의결한 1호봉 인상률(5.9%)로 셈한 2027년 봉급, 백원 단위.
+ * 봉급표가 공포되면 null 이라 그 표를 쓴다. 다른 호봉은 공통 인상률이다.
+ */
+function approvedEntry(name: SteppedRank, step: number, year: PayYear): number | undefined {
+  if (year !== 2027 || step !== 1 || PAY_FULL_2027 || !PAY_APPROVAL_2027) return undefined;
+  if (!["9급", "8급", "7급"].includes(name) && !(PAY_APPROVAL_2027.entryRateCoversPoliceFire && (name === "순경" || name === "소방사"))) return undefined;
+  return Math.round((payCase({ name, hobong: 1, years: 0 }, { year: 2026 }).pay * (1 + PAY_APPROVAL_2027.entryRate)) / 100) * 100;
+}
+/** 공포되기 전의 예상에 넣은 인상률(%) — '5.9' 또는 '3.9' */
+export const draftRaise = (name: SteppedRank, step: number): string => (approvedEntry(name, step, 2027) ? (PAY_APPROVAL_2027!.entryRate * 100).toFixed(1) : "3.9");
+
+/** 봉급표의 월 봉급. 공포되지 않은 해는 의결된 인상률을 넣은 예상(공통 3.9%, 7~9급·순경·소방사 1호봉 5.9%) */
 export function tablePay(name: SteppedRank, step: number, year: PayYear = yearOfRank(name)): number {
   if (isMilitary(name)) return militaryPayOf(name, step, year);
   if (isAnnualGrade(name)) return annualGradeTablePay(name, step, year);
   if (isTeacher(name)) return civilPayOf("teacher", 0, step, year);
-  return payCase({ name, hobong: step, years: 0 }, { year }).pay;
+  return approvedEntry(name, step, year) ?? payCase({ name, hobong: step, years: 0 }, { year }).pay;
 }
 
 export interface StepPay {
@@ -170,7 +182,7 @@ export function stepPay(name: SteppedRank, step: number, options: PayOptions = {
     const input = { ...CIVIL_DEFAULT_INPUT, kind: "teacher" as const, hobong: step, yearsOfService: years, overtimeHours: 0, otherTaxableMonthly: head.position + head.keep + extra };
     return fromCivil(step, years, computeCivilNetPay(input, { year, rules: rulesOf(year), month }));
   }
-  return fromCivil(step, years, payCase({ name, hobong: step, years, hours, field: options.field }, { year, month }));
+  return fromCivil(step, years, payCase({ name, hobong: step, years, hours, field: options.field }, { year, month, pay: approvedEntry(name, step, year) }));
 }
 
 /** 1호봉부터 마지막 호봉까지 */

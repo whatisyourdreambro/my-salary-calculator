@@ -30,10 +30,12 @@ export const link = (label: string, href: string): Source => ({ label, href });
 export const PAY_NOTICE = link("인사혁신처 공고 제2026-670호(공무원보수규정 개정안)", PAY_DRAFT_NOTICE_URL);
 export const ALLOWANCE_NOTICE = link("인사혁신처 공고 제2026-671호(수당규정 개정안)", ALLOWANCE_DRAFT_NOTICE_URL);
 
+/** 개정안은 2026년 12월 29일 국무회의에서 의결됐다 — 인사혁신처 보도자료(2026-12-29 원문 확인, payTablesFull2027.ts PAY_APPROVAL_2027) */
+export const APPROVED_RELEASE = link("인사혁신처 2026년 12월 29일 보도자료(국무회의 의결)", "https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&mode=view&cntId=4396");
+
 /** 2027년 예산과 추가 인상 — 공포되기 전의 글(next.intro)에만 쓰는 발표와 보도. 2026-12-26 에 열어 확인했다 */
 export const JUNIOR_RAISE = link("정책브리핑 2027년 국방예산안(초급간부 기본급 5.9%)", "https://www.korea.kr/news/policyNewsView.do?newsId=148971153");
 export const BUDGET_PASSED = link("시대 2026년 12월 3일 보도(2027년 예산 국회 통과)", "https://www.sidae.com/article/2026120222091230857");
-export const LOW_GRADE_RAISE = link("한국경제 2026년 9월 1일 보도(7~9급 저연차 추가 인상)", "https://www.hankyung.com/article/202609017426v");
 
 const ALLOWANCE_LAW = "공무원수당 등에 관한 규정";
 export const POSITION_TABLE = table(ALLOWANCE_LAW, "15");

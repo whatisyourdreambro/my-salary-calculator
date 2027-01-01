@@ -36,7 +36,8 @@ const ROUTES = {
 } as const satisfies Record<RankFamily, unknown>;
 
 const STATES = {
-  예상: {},
+  // 2026-12-29 에 개정안이 의결됐다 — 공포 전의 지금 상태
+  예상: { approval: true },
   "봉급표만 공포": { pay: true, military: true },
   "모두 공포": { pay: true, military: true, allowance: true },
   "모두 공포, 병 봉급도 인상": { pay: true, military: "enlisted", allowance: true },
@@ -263,7 +264,7 @@ describe("2027년 봉급표의 상태", () => {
   it("공포 전에는 2026년 쪽이고, 2027년은 3.9%를 넣은 예상이라고 적는다", () => {
     for (const shot of of("예상")) {
       expect(shot.year, shot.path).toBe(2026);
-      expect(shot.text, shot.path).toContain("2026년 12월 22일 공고된 개정안(공포되어야 확정)");
+      expect(shot.text, shot.path).toContain("2026년 12월 29일 국무회의에서 의결된 개정안(공포되어야 확정)");
       if (shot.path.endsWith("/enlisted")) {
         // 병 봉급은 공고에 금액이 없고 2026년에 동결이라 예상을 적지 않는다
         expect(shot.text).not.toContain("2027년 예상");
@@ -286,7 +287,7 @@ describe("2027년 봉급표의 상태", () => {
     }
     const drafts = of("봉급표만 공포").filter((shot) => shot.text.includes("개정안"));
     expect(drafts.length).toBeGreaterThan(15);
-    for (const shot of drafts) expect(shot.text, shot.path).toContain("봉급표는 공포된 규정, 수당은 2026년 12월 22일 공고된 개정안");
+    for (const shot of drafts) expect(shot.text, shot.path).toContain("봉급표는 공포된 규정, 수당은 2026년 12월 29일 의결된 개정안");
   });
 
   it("추가 인상과 예산 통과를 말하는 글에는 발표나 보도를 달고, 공포된 뒤에는 그 줄이 사라진다", () => {
@@ -296,7 +297,7 @@ describe("2027년 봉급표의 상태", () => {
       const { intro, sources = [] } = shot.content.next;
       if (/5\.9%|추가 인상|국회를 통과/.test(intro)) expect(sources.length, `${shot.path} ${intro}`).toBeGreaterThan(0);
       expect(shot.text.includes(label), shot.path).toBe(sources.length > 0);
-      for (const { href } of sources) expect(shot.body, shot.path).toContain(`href="${href}"`);
+      for (const { href } of sources) expect(shot.body.replaceAll("&amp;", "&"), shot.path).toContain(`href="${href}"`);
       cited += sources.length;
     }
     expect(cited).toBeGreaterThan(10);
