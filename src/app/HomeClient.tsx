@@ -56,7 +56,7 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
 
     {/* 바로가기로 오면 계산기 탭이 머리글 바로 아래에 — 이 구역의 위 여백이 머리글 자리를 대신한다. 종전(scroll-mt-24)에는 위의 시즌 배너가 먼저 보였다 */}
     <section id="calculator-section" className="page-width ms-section -scroll-mt-9 lg:-scroll-mt-14">
-      <noscript><p className="ms-panel mb-6">계산기를 사용하려면 자바스크립트를 켜 주세요. <a href="/table/2027/annual" className="font-semibold text-link underline">2027 연봉별 실수령액 표</a>는 바로 읽을 수 있습니다.</p></noscript>
+      <noscript><p className="ms-panel mb-6">계산기를 사용하려면 자바스크립트를 켜 주세요. <a href="/table/2026/annual" className="font-semibold text-link underline">2026 연봉별 실수령액 표</a>는 바로 읽을 수 있습니다.</p></noscript>
       <CalculatorTabs />
       <div className="mx-auto mt-10 max-w-3xl"><Display2Ad /></div>
     </section>
