@@ -12,6 +12,7 @@ import { pickPropertyTaxPeriodKey, type PropertyTaxPeriodKey } from "@/lib/prope
 import { SEASON_TOP_BY_KEY } from "@/config/seasonLinks";
 import { SEASON_KEY } from "@/config/seasonKey.generated";
 import type { SeasonKey } from "@/lib/seasonKey";
+import { pairHref } from "@/lib/pairHref";
 import "../pay/looks.css";
 
 // 목적별 계산기 칩의 보유세 라벨 — 납부기간 게이트(propertyTaxPeriod.ts, 지방세법 제115조·종부세 12/1~15)로
@@ -67,8 +68,12 @@ export default function HomeSeoSection() {
           <h2 className="text-2xl font-semibold text-foreground tracking-tight sm:text-3xl mb-2">
             연봉 구간별 실수령액 보기
           </h2>
+          {/* 마지막 광고 바로 아래의 첫 글 — 회사 쪽으로 이어지는 링크 셋(2027-01-01). 종전에는 회사 링크가 이 아래 2,700px 뒤에 처음 나왔다 */}
           <p className="text-muted-foreground text-[15px] font-medium mb-6">
-            연봉 구간별 {CURRENT_RATES_YEAR}년 예상 월 실수령액과 계산 조건을 확인하세요.
+            {CURRENT_RATES_YEAR}년 예상 월 실수령액입니다. 회사가 궁금하다면{" "}
+            <Link href="/salary-db/ranking" className="text-link underline underline-offset-4">대기업 연봉 순위 100곳</Link>,{" "}
+            <Link href={pairHref("samsung-electronics-vs-sk-hynix")} className="text-link underline underline-offset-4">삼성전자와 SK하이닉스 비교</Link>,{" "}
+            <Link href="/insights/bonus-payout-history-2026" className="text-link underline underline-offset-4">성과급 지급일 표</Link>를 보세요.
           </p>
           <div className="flex flex-wrap gap-2.5">
             {POPULAR_SALARY_LINKS.map(({ label, amount }) => (

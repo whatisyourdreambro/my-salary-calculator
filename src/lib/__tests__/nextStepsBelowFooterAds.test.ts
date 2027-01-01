@@ -78,6 +78,7 @@ import InsightsLayout from "@/app/insights/layout";
 import EnglishLayout from "@/app/en/layout";
 import { salaryTableFromPath } from "@/components/SalaryTableNextStepsFromPath";
 import { englishToolSlugFromPath } from "@/components/english/EnglishAfterAdsLinks";
+import { PAIR_PAGES } from "@/components/TopicNextSteps";
 import { getTopicNextSteps, TOPIC_NEXT_STEPS } from "@/lib/topicNextSteps";
 import { calcNewsNoteFor } from "@/components/calc-after/all";
 import { ENGLISH_TOOLS } from "@/lib/englishTools";
@@ -185,7 +186,7 @@ describe("맵에 있는 계산기 전부: 이어서 확인할 내용 상자는 c
     expectInOrder(html, [BODY, 'data-placement="article"', 'data-placement="affiliate"', 'data-placement="home"', SHARE, ...news, TOPIC_BOX, ...trust]);
     expectLastElement(html, trust.length ? TRUST_NOTE : TOPIC_BOX, "section");
     if (!trust.length) expect(html).not.toContain(TRUST_NOTE);
-    const expected = getTopicNextSteps(path).map((item) => item.href);
+    const expected = getTopicNextSteps(path, PAIR_PAGES).map((item) => item.href); // 비교 쪽이 있는 짝은 그 쪽으로(2027-01-01)
     expect(expected.length).toBeGreaterThan(0);
     expect(hrefs(sliceBox(html, TOPIC_BOX, TRUST_NOTE))).toEqual(expected);
   });

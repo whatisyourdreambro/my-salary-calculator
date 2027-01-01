@@ -2,12 +2,17 @@
 // 상자는 렌더 위치가 모든 광고 뒤인 곳에서만 키를 더한다:
 //  - calc/layout: InArticleAd·쿠팡·HomeTopAd → 공유 → CalcNewsNote → TopicNextSteps (아래 위치 검사)
 // 키를 더하면 PAGE_LINK_REVIEW_PATHS 에도 들어간다(사이트맵 날짜 하한 2026-10-19 — 실제 수정일은 통합 원장 단계가 올린다).
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { TOPIC_NEXT_STEPS, getTopicNextSteps } from "@/lib/topicNextSteps";
+import { PAIR_PAGES } from "@/components/TopicNextSteps";
+import { formatManwonKorean } from "@/lib/manwonFormat";
+import { hasPairPage, pairHref } from "@/lib/pairHref";
+import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { getComparePairBySlug } from "@/lib/salary-data/companyComparePairs";
+import { LINKED_PAIRS, TOPIC_NEXT_STEPS, getTopicNextSteps } from "@/lib/topicNextSteps";
 import { PAGE_LINK_REVIEW_PATHS } from "@/config/pageContentRevisions";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
@@ -75,12 +80,61 @@ describe("시즌·퇴직 계산기 6곳 (SEASONA calc ideas[6])", () => {
   });
 });
 
-describe("SK하이닉스 성과급 계산기 (SEASONA components ideas[6])", () => {
-  it("calc/layout 상자 — 내 집 마련·회사별 성과급 모음·연말정산 2027", () => {
-    const targets = ["/calc/bonus-home-plan", "/calc/bonus-calculators", "/year-end-tax-2027"];
-    expect(TOPIC_NEXT_STEPS["/calc/sk-hynix-bonus"]).toEqual(targets);
-    for (const href of targets) expect(pageExists(href), href).toBe(true);
-    expect(getTopicNextSteps("/calc/sk-hynix-bonus").every((c) => c.title && c.description.length > 20)).toBe(true);
+// 2027-01-01: 종전 목적지(내 집 마련·계산기 모음·연말정산)를 성과급을 셈한 사람의 다음 물음으로 바꿨다 — 세 쪽 모두 셋을 넘지 않는다
+describe("성과급 계산기 세 곳 — 그 회사의 직급별 연봉 · 맞수와의 비교 · 지급일 표", () => {
+  const ROWS = {
+    "/calc/samsung-bonus": ["samsung-electronics", "samsung-electronics-vs-sk-hynix"],
+    "/calc/sk-hynix-bonus": ["sk-hynix", "samsung-electronics-vs-sk-hynix"],
+    "/calc/hd-hyundai-bonus": ["hd-hyundai-heavy", "hd-hyundai-heavy-vs-hanwha-ocean"],
+  } as const;
+  const total = (id: string) => companyRepository.getById(id)!.salary.entry.base + (companyRepository.getById(id)!.salary.entry.incentive.avgAmount || 0);
+
+  it.each(Object.entries(ROWS))("%s", (source, [company, pair]) => {
+    expect(TOPIC_NEXT_STEPS[source]).toEqual([`/salary-db/${company}`, `/company/compare#${pair}`, "/insights/bonus-payout-history-2026"]);
+    const [own, duel, payday] = getTopicNextSteps(source);
+    const { name, disclosed } = companyRepository.getById(company)!;
+    expect(own.title).toBe(`${name.ko} 직급별 연봉과 세후 월급`);
+    expect(own.description).toContain(`${disclosed!.fiscalYear}년 공시 평균은 ${formatManwonKorean(disclosed!.avgSalaryManwon)}입니다`);
+    // 신입 금액은 사이트 추정이라 추정이라고 적는다
+    const [a, b] = pair.split("-vs-");
+    const [high, low] = total(a) > total(b) ? [a, b] : [b, a];
+    expect(duel.description).toContain(`신입은 ${companyRepository.getById(high)!.name.ko}`);
+    expect(duel.description).toContain(`${formatManwonKorean((total(high) - total(low)) / 10_000)} 많습니다(추정)`);
+    expect(pageExists(payday.href)).toBe(true);
+  });
+
+  it("비교 쪽이 있는 짝은 그 쪽으로, 없는 짝은 두 회사를 골라 둔 화면으로 간다", () => {
+    expect([...LINKED_PAIRS].sort()).toEqual([...new Set(Object.values(ROWS).map(([, pair]) => pair))].sort());
+    expect(PAIR_PAGES).toEqual(LINKED_PAIRS.filter((pair) => getComparePairBySlug(pair)));
+    expect(PAIR_PAGES).toContain("hd-hyundai-heavy-vs-hanwha-ocean");
+    for (const pair of LINKED_PAIRS) expect(pairHref(pair)).toBe(getComparePairBySlug(pair) ? `/salary-db/compare/${pair}` : `/company/compare#${pair}`);
+    expect(hasPairPage("samsung-electronics-vs-nowhere")).toBe(false);
+    for (const [source, [, pair]] of Object.entries(ROWS)) {
+      expect(getTopicNextSteps(source, [pair])[1].href).toBe(`/salary-db/compare/${pair}`);
+      expect(getTopicNextSteps(source, [])[1].href).toBe(`/company/compare#${pair}`);
+    }
+  });
+
+  it("짝 목록을 읽는 서버 쪽 상자를 클라이언트 파일이 가져다 쓰지 않는다", () => {
+    const users = (readdirSync("src", { recursive: true }) as string[]).map((file) => `src/${file.replace(/\\/g, "/")}`)
+      .filter((file) => file.endsWith(".tsx") && !file.includes("__tests__") && /components\/TopicNextSteps["']/.test(read(file)));
+    expect(users.length).toBeGreaterThan(10);
+    for (const file of users) expect(read(file), file).not.toMatch(/^["']use client["']/);
+    expect(read("src/components/TopicNextStepsView.tsx")).not.toMatch(/comparePairSlugs|pairHref/);
+  });
+});
+
+describe("홈 — 마지막 광고 바로 아래의 첫 글 (2027-01-01)", () => {
+  it("회사 쪽으로 이어지는 링크 셋: 대기업 순위 · 삼성전자와 SK하이닉스 비교 · 성과급 지급일 표", async () => {
+    const HomeSeoSection = (await import("@/components/home/HomeSeoSection")).default;
+    const html = renderToStaticMarkup(createElement(HomeSeoSection));
+    const first = html.slice(html.indexOf("<p "), html.indexOf("</p>"));
+    expect([...first.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).toEqual(["/salary-db/ranking", pairHref("samsung-electronics-vs-sk-hynix"), "/insights/bonus-payout-history-2026"]);
+    // 이 구역은 홈의 마지막 광고(HomeClient 끝 MultiplexAd) 뒤에 그려지고 광고를 품지 않는다
+    const page = code("src/app/page.tsx");
+    expect(page.indexOf("<HomeSeoSection />")).toBeGreaterThan(page.indexOf("<HomeClient"));
+    expect(adsAt(code("src/components/home/HomeSeoSection.tsx"))).toEqual([]);
+    expect(adsAt(page)).toEqual([]);
   });
 });
 

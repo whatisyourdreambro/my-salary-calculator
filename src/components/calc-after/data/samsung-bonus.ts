@@ -1,6 +1,6 @@
 import type { CalcAfterAdsFacts, CalcAfterAdsLinkItem } from "../LinksView";
-import { PAYOUT_REPORT } from "./shared";
 
+// 대기업 지급일·지급률 표로 가는 줄은 2027-01-01 에 '이어서 확인할 내용' 상자로 옮겼다(src/lib/topicNextSteps.ts) — 같은 곳을 두 번 잇지 않는다
 export const links: readonly CalcAfterAdsLinkItem[] = [
   {
     // 아이뉴스24 2026-10-07: DS 특별경영성과급은 2027년 정기 주총 뒤 3월 말~4월 초 지급 예정
@@ -22,12 +22,6 @@ export const links: readonly CalcAfterAdsLinkItem[] = [
     href: "/guides/samsung-bonus-treasury-stock-15-trillion-2026",
     label: "삼성전자 자사주 15조 매입과 성과급 주식 수",
     after: "에 정리돼 있습니다.",
-  },
-  {
-    // 비즈한국 2026-01-16: OPI 는 개인 연봉의 최대 50%, SK하이닉스 PS 는 기본급 대비(상한 1,000% 폐지)
-    before: "삼성전자 OPI는 연봉 대비, SK하이닉스 PS는 기본급 대비로 지급률 기준이 다릅니다(비즈한국 보도 기준). 두 회사를 포함한 대기업별 실제 지급률은 ",
-    ...PAYOUT_REPORT,
-    after: " 리포트에서 기준별로 비교할 수 있습니다.",
   },
   {
     // 국세청 해석(원천세과-600): 주식을 지급받은 날의 시가를 근로소득으로 본다

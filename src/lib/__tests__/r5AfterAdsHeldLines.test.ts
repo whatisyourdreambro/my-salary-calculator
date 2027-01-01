@@ -5,17 +5,18 @@ import { describe, expect, it } from "vitest";
 import { CALC_AFTER_ADS_LINKS } from "@/components/calc-after/all";
 
 describe("보류했던 삼성②·SK③ 링크 줄 (RL-38)", () => {
-  it("삼성 둘째 줄은 OPI·TAI 총정리 다음, 실지급률 리포트 앞에서 자사주 15조 가이드로 간다", () => {
+  // 2027-01-01: 두 쪽의 실지급률 리포트 줄은 '이어서 확인할 내용' 상자로 옮겼다(topicNextSteps.ts) — 이웃한 줄만 달라졌다
+  it("삼성 셋째 줄은 OPI·TAI 총정리 다음, 주식과 현금 세금 비교 앞에서 자사주 15조 가이드로 간다", () => {
     const hrefs = CALC_AFTER_ADS_LINKS.get("/calc/samsung-bonus")!.map((i) => i.href);
     const at = hrefs.indexOf("/guides/samsung-bonus-treasury-stock-15-trillion-2026");
     expect(at).toBe(hrefs.indexOf("/guides/samsung-opi-tai-complete-2026") + 1);
-    expect(hrefs[at + 1]).toBe("/insights/bonus-payout-history-2026");
+    expect(hrefs[at + 1]).toBe("/guides/it-rsu-vs-cash-bonus-2026");
   });
 
-  it("SK 셋째 줄은 실지급률 리포트 다음 맨 끝에서 삼성 vs SK 비교 가이드로 간다", () => {
+  it("SK 셋째 줄은 연도별 지급률 다음 맨 끝에서 삼성 vs SK 비교 가이드로 간다", () => {
     const hrefs = CALC_AFTER_ADS_LINKS.get("/calc/sk-hynix-bonus")!.map((i) => i.href);
     expect(hrefs.at(-1)).toBe("/guides/samsung-vs-sk-hynix-stock-bonus-2026");
-    expect(hrefs.at(-2)).toBe("/insights/bonus-payout-history-2026");
+    expect(hrefs.at(-2)).toBe("/guides/sk-hynix-ps-history-2026-prospect");
   });
 
   it("두 줄의 성과급 사실은 매체 보도 기준이고, 다시 확인하지 못한 '3분의 1 즉시 매도'는 쓰지 않는다", () => {
