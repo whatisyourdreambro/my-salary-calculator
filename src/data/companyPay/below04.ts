@@ -206,7 +206,7 @@ export const companyPayBelow04: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["초봉", "성과급", "임금협상"],
     meta: "2025년 2월 신작 4개를 만든 부서에 성과급 1,600억원을 줬습니다(보도).",
-    card: ["1,600억원", "2025년, 신작 부서"],
+    card: ["1,600억원", "2025년 신작 팀 합계"],
     points: [
       {
         title: "2026년 기본급 재원 6% 증액",

@@ -28,6 +28,7 @@ import PublicInstitutionsPage from "@/app/public-institutions/page";
 import RankingPage from "@/app/salary-db/ranking/page";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { publicCorporations, publicPayRows } from "@/lib/publicPayRows";
+import { parseHtml, parseSelector, querySelectorAll } from "../../../scripts/verify-autoads-paths.mjs";
 
 const visible = (html: string) => html.replace(/<script\b[\s\S]*?<\/script>/g, "");
 const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -111,15 +112,15 @@ describe("광고를 감싼 칸", () => {
     }
   });
 
-  it("움직이거나 고정되거나 자르지 않고, 위아래 간격은 32px 이상이다", () => {
+  it("움직이거나 고정되거나 자르지 않고, 위아래 간격은 40px 이상이다", () => {
     for (const [, attrs] of asides) {
       const classes = /class="([^"]*)"/.exec(attrs)![1].split(" ");
       expect(attrs).not.toMatch(/data-ms-|style=/);
       expect(classes.filter((name) => /sticky|fixed|absolute|overflow|animate|transition|transform|opacity|order-/.test(name))).toEqual([]);
       const gap = (side: string) => Number(classes.find((name) => new RegExp(`^m(?:y|${side})-\\d+$`).test(name))?.split("-")[1] ?? 0) * 4;
-      expect(gap("b"), attrs).toBeGreaterThanOrEqual(32);
+      expect(gap("b"), attrs).toBeGreaterThanOrEqual(40);
       // 둘째 광고의 위 간격은 앞 구역(순위표)의 아래 여백이 맡는다
-      if (!attrs.includes("public-table")) expect(gap("t"), attrs).toBeGreaterThanOrEqual(32);
+      if (!attrs.includes("public-table")) expect(gap("t"), attrs).toBeGreaterThanOrEqual(40);
     }
     expect(html).toContain('<section aria-labelledby="ranking-heading" class="mb-10">');
   });
@@ -149,6 +150,26 @@ describe("자동광고가 배운 자리", () => {
     expect(added).not.toMatch(/class="(?:[^"]* )?text-sm[ "]/);
     // 견주는 종전 문단(유형별 평균 아래)은 그 클래스 그대로다
     expect(html.slice(at('id="kind-heading"'))).toContain('<p class="mt-3 text-sm leading-7 text-muted-foreground">기관마다 한 표씩');
+  });
+
+  // 저장소의 경로 함수(verify-autoads-paths.mjs)로 앞 판(b9f3973e4)의 자리를 지금 쪽에서 다시 찾는다: 'n 번째'가 가리키는 구역이 그대로여야 한다
+  type Node = { attrs: Record<string, string>; parent: Node | null };
+  const dom = parseHtml(html);
+  const answered = (selector: string) => (querySelectorAll(dom, parseSelector(selector)!) as Node[]).map((element) => {
+    for (let node: Node | null = element; node; node = node.parent) if (node.attrs?.["aria-labelledby"]) return node.attrs["aria-labelledby"];
+    return "";
+  });
+
+  it("같은 경로의 몇 번째 자리가 앞 판과 같은 구역이다", () => {
+    expect(answered("SECTION>P.text-sm.text-muted-foreground")).toEqual(["kind-heading", "calculator-heading", "calculator-heading", "reading-disclosure-heading"]);
+    expect(answered("SECTION>DIV.grid")).toEqual(["kind-heading", "calculator-heading", "official-sources-heading", "reading-disclosure-heading"]);
+    expect(answered("SECTION>DIV").slice(0, 3)).toEqual(["ranking-heading", "kind-heading", "calculator-heading"]);
+    expect(answered("DIV.mx-auto>SECTION").slice(0, 3)).toEqual(["ranking-heading", "kind-heading", "calculator-heading"]);
+  });
+
+  it("머리의 배지는 휴대폰에서 숨기되 클래스를 지우지 않는다", () => {
+    expect(answered("HEADER>P.inline-flex.items-center.rounded-full.bg-accent.text-sm.font-semibold.text-accent-foreground")).toHaveLength(1);
+    expect(html).toMatch(/<p class="mb-3 inline-flex [^"]*max-sm:hidden">/);
   });
 });
 
