@@ -181,11 +181,11 @@ describe("코드의 한계", () => {
     expect(read("src/lib/motion/fold.ts")).not.toMatch(/preventDefault|\.open = /);
   });
 
-  it("DOM 과 클래스를 바꾸지 않는다 — body 끝에 붙였다 지우는 진행 줄·불꽃·표 복사 단추·낱말 뜻과, 테마를 바꾸는 순간의 style 하나만 예외", () => {
+  it("DOM 과 클래스를 바꾸지 않는다 — body 끝에 붙였다 지우는 진행 줄·불꽃·표 복사 단추·낱말 뜻, 제 상자에 잠시 얹는 움직이는 그림(art)과, 테마를 바꾸는 순간의 style 하나만 예외", () => {
     for (const file of engine) {
       const source = read(file).replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
       expect(source, file).not.toMatch(/classList|innerHTML|insertBefore|replaceWith|\.wrap|appendChild|viewTransitionName|willChange/);
-      if (!/(?:progress|burst|bubble|copyRow|terms|theme)\.ts$/.test(file)) expect(source, file).not.toMatch(/createElement|\.append\(|className\s*=/);
+      if (!/(?:art|progress|burst|bubble|copyRow|terms|theme)\.ts$/.test(file)) expect(source, file).not.toMatch(/createElement|\.append\(|className\s*=/);
     }
   });
 
@@ -218,8 +218,11 @@ describe("코드의 한계", () => {
     for (const file of [...engine, "src/components/motion/MotionRuntime.tsx", "src/components/motion/Meter.tsx", "src/components/AnimatedNumber.tsx"]) expect(read(file), file).not.toMatch(/from "(?:framer-motion|react-countup)"/);
   });
 
+  // 그림을 움직이는 조각(art.ts)은 그림이 있는 쪽에서만 따로 받으므로 아래에서 따로 잰다(2027-01-01)
+  const ART = { name: "art-apart", setup: (b: { onResolve: (o: { filter: RegExp }, f: () => { path: string; external: boolean }) => void }) => b.onResolve({ filter: /^\.\/art$/ }, () => ({ path: "./art", external: true })) };
   it("모든 쪽에 더해지는 스크립트는 gzip 6KB 를 넘지 않는다", async () => {
     const result = await build({
+      plugins: [ART],
       stdin: { contents: 'export * from "@/components/motion/MotionRuntime"; export { startMotion } from "@/lib/motion/runtime"; export { default } from "@/components/AnimatedNumber";', resolveDir: process.cwd(), loader: "ts" },
       bundle: true, minify: true, write: false, format: "esm", target: "es2022", jsx: "automatic", logLevel: "silent",
       external: ["react", "react-dom", "react/jsx-runtime", "next/*"], loader: { ".css": "empty" }, alias: { "@": path.resolve("src") },
