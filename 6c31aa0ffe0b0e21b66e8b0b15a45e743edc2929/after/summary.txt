@@ -1,0 +1,30 @@
+SHOT opi-before-320-light http 200
+SHOT opi-before-320-dark http 200
+SHOT opi-before-390-light http 200
+SHOT opi-before-390-dark http 200
+SHOT opi-before-1280-light http 200
+SHOT opi-before-1280-dark http 200
+SHOT opi-after-320-light http 200
+SHOT opi-after-320-dark http 200
+SHOT opi-after-390-light http 200
+SHOT opi-after-390-dark http 200
+SHOT opi-after-1280-light http 200
+SHOT opi-after-1280-dark http 200
+SHOT pay-before-320-light http 200
+SHOT pay-before-320-dark http 200
+SHOT pay-before-390-light http 200
+SHOT pay-before-390-dark http 200
+SHOT pay-before-1280-light http 200
+SHOT pay-before-1280-dark http 200
+SHOT pay-after-320-light http 200
+SHOT pay-after-320-dark http 200
+SHOT pay-after-390-light http 200
+SHOT pay-after-390-dark http 200
+SHOT pay-after-1280-light http 200
+SHOT pay-after-1280-dark http 200
+SHOT opi-place-320-light http 200
+SHOT opi-place-390-light http 200
+SHOT opi-place-1280-light http 200
+SWEEP 110 rows, 0 failed
+FAIL votes (1)
+PASS pages
