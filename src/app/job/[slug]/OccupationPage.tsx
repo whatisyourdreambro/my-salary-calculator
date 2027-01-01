@@ -1,7 +1,7 @@
 // src/app/job/[slug]/OccupationPage.tsx
 //
 // 정부 조사(워크피디아)로 만든 직업 쪽 111개의 화면 — 같은 폴더의 page.tsx 가 주소를 보고 고른다 (2026-12-26).
-// 차례: 답(중위와 세후를 크게) → 사분위 깃발과 표 → 세 가지 자료 → 세후 막대 → 급여가 정해지는 방식(자료가 있는 직업만) → 질문 → 되는 길과 전망 → 비슷한 직업.
+// 차례: 답(중위와 세후를 크게) → 사분위 깃발과 표 → 세 가지 자료 → 세후 막대 → 급여가 정해지는 방식(자료가 있는 직업만) → 되는 길과 전망 → 질문 → 비슷한 직업.
 // 2027-01-01 — 종전 직업 쪽의 새 화면(12월 28일)과 같은 그림을 쓴다. 누르는 질문은 GuideMidAd 아래에 둔다(광고 바로 위에는 글만 온다).
 // 광고는 종전 직업 쪽(page.tsx)과 같은 컴포넌트를 같은 차례로 쓴다: HomeTop → CalcResult → InArticle → GuideMid → 쿠팡 → 공유 → Multiplex.
 // 두 화면은 주소로 갈려 함께 그려지지 않는다(scripts/ad-audit-allow.json 의 /job/[slug] 항목).
@@ -57,6 +57,8 @@ const small = "text-xs leading-6 text-gray-500 dark:text-gray-400";
 const list = "divide-y wage-divide-gray-100 rounded-xl border border-gray-100 text-sm break-keep [overflow-wrap:anywhere] dark:divide-gray-700 dark:border-gray-700";
 const table = "ms-tight-table w-full [&_:is(td,th)]:text-sm [&_tbody_th]:bg-transparent [&_tbody_th]:text-left [&_td]:text-right wage-td-tabular-nums [&_thead_th:not(:first-child)]:text-right";
 
+/** "2026-12-26" → "2026년 12월 26일" */
+const day = (iso: string) => iso.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1년 $2월 $3일");
 const wagepedia = (code: string) => `https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=${code}`;
 
 export function occupationMetadata(page: Page): Metadata {
@@ -183,7 +185,7 @@ function PayFacts({ name, facts }: { name: string; facts: OccupationFacts }) {
         </ul>
       )}
       <div className={`mt-4 border-t border-gray-100 pt-4 dark:border-gray-700 ${small}`}>
-        <p>자료 확인 {facts.checkedOn}</p>
+        <p>자료 확인 {day(facts.checkedOn)}</p>
         <ul>
           {facts.sources.map((source) => (
             <li key={source.url}>
@@ -432,7 +434,7 @@ export default function OccupationPage({ page }: { page: Page }) {
 
           {/* 이 중위 연봉이 전체 근로자 가운데 어디쯤인지 — 마지막 광고 아래 */}
           <div data-msy-module="occupation-pay-rank" className="mt-8">
-            <PayRankHill manwon={middle.annual}>
+            <PayRankHill manwon={middle.annual} word={word}>
               <PayRankLine label={`${name} ${word} 연봉`} manwon={middle.annual} basis="salary" />
             </PayRankHill>
           </div>
@@ -444,7 +446,7 @@ export default function OccupationPage({ page }: { page: Page }) {
               임금직업포털 워크피디아 ‘{page.name}’
               <ExternalLink aria-hidden="true" className="ml-0.5 inline h-3 w-3" />
             </a>
-            {" "}(한국고용정보원, {OCCUPATIONS_CHECKED_ON} 확인). 조사한 사람이 직업마다 30명쯤이라 경력과 회사에 따라 실제 급여와 다를 수 있습니다. 하위 25%는 신입 초봉이라는 뜻이 아닙니다.
+            {" "}(한국고용정보원, {day(OCCUPATIONS_CHECKED_ON)} 확인). 조사한 사람이 직업마다 30명쯤이라 경력과 회사에 따라 실제 급여와 다를 수 있습니다. 하위 25%는 신입 초봉이라는 뜻이 아닙니다.
           </p>
         </div>
       </div>

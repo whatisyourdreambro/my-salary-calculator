@@ -1,4 +1,4 @@
-// 헬스트레이너 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 d50730bb0b87
+// 헬스트레이너 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 b1dc85f6d4a0
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -55,7 +55,7 @@ export const facts: OccupationFacts = {
     },
     {
       "q": "헬스트레이너 연봉은 직원과 프리랜서가 어떻게 다른가요?",
-      "a": "직원이면 회사가 4대보험료를 절반 내고 1년 뒤 퇴직금이 생깁니다. 프리랜서로 3.3%를 떼고 받으면 보험료와 5월 종합소득세 신고를 스스로 챙겨야 하고, 같은 금액이라도 손에 남는 돈과 퇴직금이 달라집니다. 실제로 지시받으며 일했다면 이름이 프리랜서여도 근로자로 인정될 수 있습니다."
+      "a": "직원이면 회사가 4대보험료를 절반 내고 1년 뒤 퇴직금이 생깁니다. 프리랜서로 2.2%(2026년 지급분까지는 3.3%)만 떼고 받으면 보험료와 5월 종합소득세 신고를 스스로 챙겨야 하고, 같은 금액이라도 손에 남는 돈과 퇴직금이 달라집니다. 실제로 지시받으며 일했다면 이름이 프리랜서여도 근로자로 인정될 수 있습니다."
     }
   ],
   "links": [
@@ -88,6 +88,10 @@ export const facts: OccupationFacts = {
     {
       "label": "한국고용정보원 워크피디아 — 스포츠강사 및 트레이너 임금(2025년 재직자 조사)",
       "url": "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000000957"
+    },
+    {
+      "label": "국가법령정보센터 — 소득세법 제129조(사업소득 원천징수 세율)",
+      "url": "https://www.law.go.kr/법령/소득세법"
     }
   ]
 };

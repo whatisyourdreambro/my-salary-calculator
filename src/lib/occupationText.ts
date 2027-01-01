@@ -102,12 +102,19 @@ export function occupationView(page: OccupationPage): OccupationView {
 // ── 제목·설명·첫 문단 ─────────────────────────────────────────────────
 /** 사이트 이름 앞의 제목 길이 — 넘으면 '만원'의 '원'과 쉼표를 차례로 줄인다 */
 export const OCCUPATION_TITLE_MAX = 40;
+/**
+ * 세후 대신 제목 끝에 적는 말. 임원은 '대기업 임원 연봉'으로 찾는 사람이 많은데 조사의 중위(1억원)는 회사 크기를 가리지 않은 값이라,
+ * 대기업의 금액(쪽의 표 — 미등기임원이 100명 넘는 여덟 곳의 평균)을 함께 적는다(2027-01-02, 쪽 이름도 '대기업 임원'에서 '임원'으로 고침)
+ */
+const TITLE_TAILS: Readonly<Record<string, string>> = { "corporate-executive": "대기업 8곳은 4억~9억원" };
 export const OCCUPATION_DESCRIPTION_MAX = 155;
 
 export function occupationTitle({ page, rows: [, middle] }: OccupationView): string {
   const head = `${page.searchName} 연봉 ${CURRENT_RATES_YEAR} — ${middleWord(page.slug).short} `;
   const pay = won(middle.annual);
   const net = `세후 월 ${count(middle.net)}만원`;
+  const tail = TITLE_TAILS[page.slug];
+  if (tail) return `${head}${pay}, ${tail}`;
   const shorter = pay.replace(/원$/, "");
   const forms = [`${head}${pay}, ${net}`, `${head}${shorter}, ${net}`, `${head}${shorter}·${net}`];
   return forms.find((title) => title.length <= OCCUPATION_TITLE_MAX) ?? forms[2];
@@ -133,7 +140,7 @@ export function occupationLead({ page, rows: [low, middle, high] }: OccupationVi
 
 /** 찾는 이름보다 조사한 직업이 넓거나 좁은 곳 — 조사 이름만 적어서는 오해하기 쉬운 직업 */
 const SCOPE_NOTES: Readonly<Record<string, string>> = {
-  "corporate-executive": "조사 이름은 ‘기업 대표 및 기업 고위 임원’이고 회사 크기를 가리지 않아, 대기업 임원만의 값이 아닙니다.",
+  "corporate-executive": "조사 이름은 ‘기업 대표 및 기업 고위 임원’이고 회사 크기를 가리지 않습니다. 대기업은 훨씬 많아서, 미등기임원이 100명 넘는 여덟 곳의 평균은 4억4,600만~9억200만원입니다(2025년).",
   "semiconductor-operator": "조사 이름은 ‘전자 부품 및 제품 생산기계 조작원’이라, 반도체 공장만의 값이 아닙니다.",
   "auto-assembler": "조사 이름은 ‘자동차조립원’이고 회사 크기를 가리지 않아, 완성차 대기업만의 값이 아닙니다.",
   farmer: "조사 이름은 ‘곡식작물재배원’으로 벼 같은 곡식을 기르는 사람의 값입니다. 채소와 과일 농사는 따로 조사합니다.",
