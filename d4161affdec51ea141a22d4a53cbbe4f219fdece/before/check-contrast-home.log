@@ -1,0 +1,34 @@
+
+> my-salary-calculator@0.1.0 qa:run
+> node scripts/qa-run.mjs scripts/qa-calculator-experience.mjs
+
+{
+  "scannedExecutableFiles": 2642,
+  "retiredBrowserScripts": 0,
+  "guardedBrowserScripts": 9,
+  "guardedProductionHttpScripts": 5,
+  "violations": []
+}
+light 390px /: 302 measured, 0 failed, 4 unassessed
+dark 390px /: 302 measured, 0 failed, 4 unassessed
+light 1280px /: 307 measured, 0 failed, 5 unassessed
+dark 1280px /: 307 measured, 0 failed, 5 unassessed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Strict contrast coverage includes unassessed paint
+
+18 !== 0
+
+    at auditContrastCases (file:///home/runner/work/my-salary-calculator/my-salary-calculator/site/scripts/qa-calculator-experience.mjs:1103:10)
+    at async file:///home/runner/work/my-salary-calculator/my-salary-calculator/site/scripts/qa-calculator-experience.mjs:1115:26 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 18,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0
