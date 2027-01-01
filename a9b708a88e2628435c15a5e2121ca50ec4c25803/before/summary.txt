@@ -1,0 +1,7 @@
+SWEEP 1408 rows, 0 failed
+PASS contrast-new
+PASS contrast-compare-new
+FAIL contrast-compare-old (1)
+PASS contrast-existing
+FAIL contrast-existing-old (1)
+PASS crawl
