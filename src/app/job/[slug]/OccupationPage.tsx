@@ -2,7 +2,7 @@
 //
 // 정부 조사(워크피디아)로 만든 직업 쪽 111개의 화면 — 같은 폴더의 page.tsx 가 주소를 보고 고른다 (2026-12-26).
 // 차례: 답(중위와 세후를 크게) → 사분위 깃발과 표 → 세 가지 자료 → 세후 막대 → 급여가 정해지는 방식(자료가 있는 직업만) → 질문 → 되는 길과 전망 → 비슷한 직업.
-// 2027-01-01 — 종전 직업 쪽의 새 화면(12월 28일)과 같은 그림을 쓴다. 누르는 질문이 GuideMidAd 바로 위에 오지 않게 되는 길과 전망을 그 사이에 둔다.
+// 2027-01-01 — 종전 직업 쪽의 새 화면(12월 28일)과 같은 그림을 쓴다. 누르는 질문은 GuideMidAd 아래에 둔다(광고 바로 위에는 글만 온다).
 // 광고는 종전 직업 쪽(page.tsx)과 같은 컴포넌트를 같은 차례로 쓴다: HomeTop → CalcResult → InArticle → GuideMid → 쿠팡 → 공유 → Multiplex.
 // 두 화면은 주소로 갈려 함께 그려지지 않는다(scripts/ad-audit-allow.json 의 /job/[slug] 항목).
 // 글과 숫자는 src/lib/occupationText.ts, 링크는 src/lib/occupationRanking.ts 에서 온다. 서버 컴포넌트.
@@ -381,6 +381,10 @@ export default function OccupationPage({ page }: { page: Page }) {
 
           <InArticleAd />
 
+          <PathAndOutlook view={view} />
+
+          <GuideMidAd />
+
           <Card id="faq" title="자주 묻는 질문">
             <div className="mt-2 divide-y wage-divide-gray-100 dark:divide-gray-700">
               {faq.map((item) => (
@@ -391,10 +395,6 @@ export default function OccupationPage({ page }: { page: Page }) {
               ))}
             </div>
           </Card>
-
-          <PathAndOutlook view={view} />
-
-          <GuideMidAd />
 
           <Card id="neighbors" title="다른 직업 연봉">
             <div data-msy-module="occupation-links">
