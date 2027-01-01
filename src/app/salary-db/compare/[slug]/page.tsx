@@ -542,6 +542,10 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         <Link href={`/company/compare#${a.id}-vs-${b.id}`} className="absolute right-2 -top-3 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-[13px] font-semibold leading-5 text-link sm:right-4 lg:right-6">
           <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />회사 바꾸기
         </Link>
+        {/* 두 회사가 하는 일의 그림 — 같은 띠의 왼쪽 빈자리. 둘의 그림이 같으면 하나만 */}
+        <span aria-hidden="true" className="absolute left-4 -top-3 flex gap-2 sm:left-6 lg:left-8">
+          {[...new Set([companyArt(a), companyArt(b)])].map((name, i) => <Art key={name} name={name} auto={!i} className="h-9 w-9" />)}
+        </span>
         <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-navy dark:text-canvas-50 mb-3">
           {`${a.name.ko} vs ${b.name.ko} 연봉 비교`}
         </h1>

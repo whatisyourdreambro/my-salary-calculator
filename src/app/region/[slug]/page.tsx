@@ -242,7 +242,7 @@ export default async function RegionDetailPage({
         {/* 헤더 */}
         <header className="mb-10">
           <div className="flex items-center gap-4 mb-4">
-            <Art name={regionArt(region.id)} big auto tap className="-mx-1 -my-2 h-16 w-16" />
+            <Art name={regionArt(region.id)} big auto tap className="-my-0.5 h-[3.25rem] w-[3.25rem]" />
             <div>
               <p className="text-sm font-bold text-muted-blue dark:text-canvas-400 uppercase tracking-wider mb-1">
                 {region.name}

@@ -29,12 +29,12 @@ describe("그림 파일", () => {
     expect(Object.keys(ART_STILLS).sort()).toEqual([...ART_NAMES].sort());
   });
 
-  it("큰 그림 8KB(WebP 10KB), 작은 그림 3.6KB(WebP 4.5KB), 움직이는 그림 37KB 를 넘지 않는다", () => {
+  it("큰 그림 8KB(WebP 10KB), 작은 그림 3KB(WebP 4.5KB), 움직이는 그림 37KB 를 넘지 않는다", () => {
     for (const name of ART_NAMES) {
       const size = (file: string) => statSync(`${folder}/${file}`).size;
       expect(size(`${name}-big.avif`), name).toBeLessThanOrEqual(8 * 1024);
       expect(size(`${name}.webp`), name).toBeLessThanOrEqual(10 * 1024);
-      expect(size(`${name}-s.avif`), name).toBeLessThanOrEqual(3.6 * 1024);
+      expect(size(`${name}-s.avif`), name).toBeLessThanOrEqual(3 * 1024);
       expect(size(`${name}-s.webp`), name).toBeLessThanOrEqual(4.5 * 1024);
       if (ART_MOVES[name]) expect(size(`${name}.avif`), name).toBeLessThanOrEqual(37 * 1024);
     }
