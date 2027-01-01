@@ -23,16 +23,16 @@ export interface BonusSeasonRow {
   status: string;
 }
 
-export const BONUS_SEASON_UPDATED = "2026-12-29";
+export const BONUS_SEASON_UPDATED = "2026-12-31";
 export const BONUS_SEASON_ANNUAL = 60_000_000;
 export const BONUS_SEASON_GROUPS = ["1월 말", "2월", "3~5월", "타결 뒤와 연말"] as const;
 
 /** 최근에 바뀐 다섯 줄 — 새것이 위 */
 export const BONUS_SEASON_NEWS: readonly { date: string; text: string; url: string; source: string }[] = [
+  { date: "12월 31일", text: "HD현대중공업, 협력사까지 3만 7천 명에게 성과금 5,013억원 지급", url: "https://www.yna.co.kr/view/AKR20261231054000057", source: "연합뉴스 12/31" },
   { date: "12월 29일", text: "신한은행 성과급 안 가결, 350%+α이고 결산 뒤 최대 520% 전망", url: "https://www.yna.co.kr/view/AKR20261229135800002", source: "연합뉴스 12/29" },
   { date: "12월 24일", text: "삼성전기·삼성중공업·삼성E&A 등 6곳이 한계돌파 격려금을 주기로 한 날", url: "https://v.daum.net/v/20261215162608702", source: "뉴스1 12/15" },
   { date: "12월 22일", text: "삼성전자 하반기 TAI 발표(메모리 100%, 생활가전 12.5%), OPI는 2027년 1월 말에 지급할 예정", url: "https://v.daum.net/v/20261222194005769", source: "대한경제 12/22" },
-  { date: "12월 17일", text: "HD현대중공업이 비연봉제 성과급을 12월 31일에 준다는 보도", url: "https://www.etnews.com/20261217000225", source: "전자신문 12/17" },
   { date: "12월 15일", text: "SK이노베이션 노사가 기본급 200% 수준의 연말 격려금에 합의했다는 보도", url: "https://newsway.co.kr/news/view?ud=2026121516023853892", source: "뉴스웨이 12/15" },
 ];
 
@@ -90,7 +90,7 @@ export const BONUS_SEASON_ROWS: readonly BonusSeasonRow[] = [
   { group: "타결 뒤와 연말", companies: [["s-oil", "S-OIL"]], rate: "타결금·축하금 400%(기준은 기사에 없음)", paid: "11/30", net: { calc: "/calc/s-oil-bonus" }, status: "성과급 보도 전", sourceLabel: "아주경제 2026-12-02", sourceUrl: "https://www.ajunews.com/view/20261202165643139" },
   { group: "타결 뒤와 연말", companies: [["sk-innovation", "SK이노베이션"]], rate: "연말 격려금, 기본급의 200% 수준", paid: "12/15 보도", net: { calc: "/calc/sk-innovation-bonus" }, status: "경영성과급 협의 중(12/15)", sourceLabel: "뉴스웨이 2026-12-15", sourceUrl: "https://newsway.co.kr/news/view?ud=2026121516023853892" },
   { group: "타결 뒤와 연말", companies: [["hd-hyundai-electric", "HD현대일렉트릭"]], rate: "약정임금(기본급+고정수당)의 1,195%", paid: "2025년 12/31", net: "convert", status: "보도 전", sourceLabel: "뉴스1 2025-12-30", sourceUrl: "https://v.daum.net/v/20251230162234137" },
-  { group: "타결 뒤와 연말", companies: [["hd-hyundai-heavy", "HD현대중공업"]], rate: "기준임금의 638%(옛 미포 559%)", paid: "2025년 12/31", net: { calc: "/calc/hd-hyundai-bonus" }, status: "2026년분 12/31 지급 예정", sourceLabel: "뉴스1 2025-12-30", sourceUrl: "https://v.daum.net/v/20251230163140503" },
+  { group: "타결 뒤와 연말", companies: [["hd-hyundai-heavy", "HD현대중공업"]], rate: "기준임금의 638%(옛 미포 559%)", paid: "2025년 12/31", net: { calc: "/calc/hd-hyundai-bonus" }, status: "2026년분 12/31 지급", sourceLabel: "뉴스1 2025-12-30", sourceUrl: "https://v.daum.net/v/20251230163140503" },
 ];
 
 /** 공공기관 — 알리오에 공시된 1인당 경영평가 성과급(원, 결산)과 재정경제부가 2026년 6월 19일에 낸 2025년도 경영평가 등급 */

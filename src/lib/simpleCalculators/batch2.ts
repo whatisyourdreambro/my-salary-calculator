@@ -469,8 +469,8 @@ const BUSINESS: CalculatorDef[] = [
  fields: [{ name: "monthly", label: "월 급여", defaultValue: 3000000, suffix: "원" }],
  compute: ({ monthly }) => {
  // 회사 부담 = 국민연금 + 건강보험(장기요양 포함) + 고용보험(실업급여 + 150인 미만 고용안정·직능개발) + 산재 평균 — 2027년 약 11.81%
- // 2027 요율 고정 — 설명·공식·FAQ·유의사항이 2027 값을 적으므로 포인터(CURRENT_RATES_YEAR)를 따르지 않는다. 산재 평균은 2027년 고시 전이라 2026년 값(1.47%)이다:
- // 고시가 나오면 EMPLOYER_ONLY_RATES 와 문구의 1.47%·11.81% 를 함께 본다.
+ // 2027 요율 고정 — 설명·공식·FAQ·유의사항이 2027 값을 적으므로 포인터(CURRENT_RATES_YEAR)를 따르지 않는다. 산재 평균은 2027년에도 1.47%로 동결됐다
+ // (고용노동부 2026-12-31).
  const R = INSURANCE_RATES_2027;
  const employerRate = R.NATIONAL_PENSION + R.HEALTH_INSURANCE * (1 + R.LONG_TERM_CARE_RATIO) + R.EMPLOYMENT_INSURANCE
  + EMPLOYER_ONLY_RATES_2026.EMPLOYMENT_STABILITY_UNDER_150 + EMPLOYER_ONLY_RATES_2026.INDUSTRIAL_ACCIDENT_AVG;

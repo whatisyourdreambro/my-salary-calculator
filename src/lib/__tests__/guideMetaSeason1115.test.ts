@@ -67,7 +67,7 @@ describe("시즌 옛 글 14편 검색 설명", () => {
     expect(body("tax-refund-mistakes-2026")).toContain("출산 1회당 200만 한도");
     expect(body("tax-refund-mistakes-2026")).toContain("1인당 연 50만 한도");
     expect(body("child-education-tax-strategy")).toContain("1인당 300만 한도 15% 세액공제");
-    expect(body("social-insurance-reduction")).toContain("본인 부담 합계 약 9.7%");
+    expect(body("social-insurance-reduction")).toContain("본인 부담 합계 약 <strong>10.1%</strong>".replace(/<[^>]+>/g, ""));
     expect(body("semiconductor-performance-bonus-tax")).toContain("별도의 우대 세율은 없습니다");
     expect(body("overtime-pay-calculation")).toContain("5인 이상 사업장");
     expect(body("bonus-split-payout-1000-saving-2026")).toContain("매년 연봉 8,000만원에 성과급 총액 1억원");

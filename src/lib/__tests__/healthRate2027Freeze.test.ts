@@ -113,12 +113,12 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
     expect(text).toMatch(/name: "건강보험", totalRate: "7\.19% \(2027 동결\)", selfRate: "3\.595%", companyRate: "3\.595%"/);
   });
 
-  it("장기요양 카드는 2027 확정(2026-10-30 의결)을 담고, 미확정(준용) 목록에서 빠지며 산재는 고시를 보라고 안내한다", () => {
+  it("장기요양 카드는 2027 확정(2026-10-30 의결)을 담고, 미확정(준용) 목록에서 빠지며 산재는 2027년 평균 1.47% 동결(2026-12-31 고용노동부)을 적는다", () => {
     const rates = flat(RATES_PAGE);
     expect(rates).toContain('totalRate: "건강보험료의 13.90% (2027 확정)"');
     expect(rates).toContain('status: "확정 — 2026-10-30 장기요양위원회 의결"');
     expect(rates).not.toContain("미확정");
-    expect(rates).toContain('status: "2027 요율은 고용노동부 고시 확인"');
+    expect(rates).toContain('status: "확정 — 2027 평균 1.47% 동결"');
     expect(flat(TABLE_LAYOUT)).not.toContain("미확정(2026 기준 준용)");
     // 확정 전(2026-08-30~10-31)에 쓰던 '장기요양 = 미확정·2026 준용' 문구가 2027 페이지 7곳에 남지 않는다
     const staleLtc = [

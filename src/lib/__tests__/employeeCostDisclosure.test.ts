@@ -7,9 +7,9 @@ import { allCalculators } from "@/lib/simpleCalculators";
 const calc = allCalculators.find((c) => c.slug === "employee-cost-quick")!;
 
 describe("employee-cost-quick 안내", () => {
-  it("FAQ 가 11.81% 의 구성(2027년 요율, 산재는 2026년 고시 평균 1.47%·고용안정 0.25%)을 밝힌다", () => {
+  it("FAQ 가 11.81% 의 구성(2027년 요율, 산재는 2027년 평균 1.47%·고용안정 0.25%)을 밝힌다", () => {
     const faq = calc.faqs?.find((f) => f.q.includes("11.8%"))?.a ?? "";
-    expect(faq).toContain("산재보험(평균 1.47%, 2026년 고시)을 더하면 약 11.81%");
+    expect(faq).toContain("산재보험(2027년 평균 1.47%)을 더하면 약 11.81%");
     expect(faq).toContain("150인 미만 기업의 고용안정·직능개발 0.25%");
     expect(faq).not.toContain("0.5%p 안팎만 들어 있는 어림값");
     expect(faq).not.toContain("10.5%");

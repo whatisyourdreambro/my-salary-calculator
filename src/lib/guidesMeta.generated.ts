@@ -823,7 +823,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "comprehensive-income-tax-2026",
-  "title": "2026 종합소득세 신고 완전정복: 5월 한 달, 환급금 100만원 더 받는 법",
+  "title": "2026 종합소득세 신고 완전정복: 5월 한 달, 환급금 제대로 받는 법",
   "description": "프리랜서·N잡러·임대소득자 필독. 5월 1~31일 종합소득세 신고 일정, 필요 경비 인정 범위, 절세 전략과 가산세 회피법까지 한 페이지로.",
   "category": "세금",
   "tags": [
@@ -838,7 +838,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2860
+  "contentChars": 2789
  },
  {
   "slug": "n-job-tax-2026",
@@ -856,12 +856,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2472
+  "contentChars": 2417
  },
  {
   "slug": "real-estate-capital-gains-2026",
   "title": "2026 부동산 양도소득세 완벽 가이드: 1주택자·다주택자 세율 한눈에",
-  "description": "1주택자 12억 비과세 한도, 다주택자 중과세, 장기보유특별공제율 변경사항. 2026년 세법 기준 양도세 절세 전략.",
+  "description": "1주택자 12억 비과세 한도, 다주택자 중과세, 장기보유특별공제율 변경사항. 양도세 줄이는 방법.",
   "category": "세금",
   "tags": [
    "양도소득세",
@@ -874,11 +874,11 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-10",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2748
+  "contentChars": 2738
  },
  {
   "slug": "crypto-tax-2026",
-  "title": "가상자산 과세 2026: 코인 양도세 22% 시행 D-?, 절세 타이밍",
+  "title": "가상자산 과세 2029년부터: 코인 세금 22%, 절세 타이밍",
   "description": "비트코인·이더리움·알트코인 소득세 22% 시행 일정, 250만원 기본공제, 절세 매도 타이밍과 해외거래소 신고 의무.",
   "category": "세금",
   "tags": [
@@ -891,12 +891,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-05",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1883
+  "contentChars": 1810
  },
  {
   "slug": "social-insurance-reduction",
   "title": "4대보험료 줄이는 합법적 방법 7가지: 비과세 100% 활용법",
-  "description": "비과세 식대 20만원, 출장비, 자가운전 보조금 등 4대보험료 산정에서 빠지는 항목 활용. 월 5~10만원 보험료 절약.",
+  "description": "비과세 식대 20만원, 출장비, 자가운전 보조금 등 4대보험료 산정에서 빠지는 항목 활용. 월 약 4만원 보험료 절약.",
   "category": "세금",
   "tags": [
    "4대보험",
@@ -908,7 +908,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-28",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2297
+  "contentChars": 2300
  },
  {
   "slug": "inheritance-tax-strategy",
@@ -926,7 +926,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2612
+  "contentChars": 2598
  },
  {
   "slug": "individual-vs-corporate-tax",
@@ -944,7 +944,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2347
+  "contentChars": 2197
  },
  {
   "slug": "year-end-tax-13-tips-2026",
@@ -963,7 +963,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4945
+  "contentChars": 4936
  },
  {
   "slug": "salary-negotiation-script-2026",
