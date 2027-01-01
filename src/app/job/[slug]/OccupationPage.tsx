@@ -423,7 +423,7 @@ export default function OccupationPage({ page }: { page: Page }) {
           </div>
 
           {/* 이 중위 연봉이 전체 근로자 가운데 어디쯤인지 — 마지막 광고 아래 */}
-          <div data-msy-module="job-pay-rank" className="mt-8">
+          <div data-msy-module="occupation-pay-rank" className="mt-8">
             <PayRankHill manwon={middle.annual}>
               <PayRankLine label={`${name} ${word} 연봉`} manwon={middle.annual} basis="salary" />
             </PayRankHill>
