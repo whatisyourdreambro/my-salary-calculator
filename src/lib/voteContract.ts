@@ -7,7 +7,7 @@
 //
 // ★ 답의 뜻이나 개수를 바꾸면 묶음의 이름도 바꾼다(opi26 → opi27). 같은 이름이면 앞의 표와 섞여 세어진다.
 // ★ 답은 다섯 가지까지다 — 저장하는 칸(feedback_rate_limits.attempts)이 1~5 만 받는다(src/lib/server/voteSql.ts).
-import { isOpiVoteOpen, OPI_ANSWERS, OPI_GROUP_IDS } from "@/data/opiVote";
+import { isOpiVoteOpen, OPI_ANSWERS, OPI_GROUPS } from "@/data/opiVote";
 
 export const VOTE_PATH = "/api/participation/votes";
 
@@ -32,8 +32,8 @@ export function parsePoll(value: unknown): Poll | null {
   const [id, family, target] = (typeof value === "string" && POLL.exec(value)) || [];
   if (!id) return null;
   if (family === "pay") return NOT_COMPANIES.includes(target) ? null : { id, company: target, answers: PAY_ANSWERS.length, siblings: [] };
-  if (!(OPI_GROUP_IDS as readonly string[]).includes(target)) return null;
-  return { id, answers: OPI_ANSWERS.length, siblings: OPI_GROUP_IDS.filter((group) => group !== target).map((group) => `opi26.${group}`) };
+  const others = OPI_GROUPS.filter((group) => group.id !== target);
+  return others.length === OPI_GROUPS.length ? null : { id, answers: OPI_ANSWERS.length, siblings: others.map((group) => `opi26.${group.id}`) };
 }
 
 /** 지금 표를 받는 투표인가 */

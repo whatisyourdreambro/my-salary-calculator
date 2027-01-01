@@ -29,8 +29,14 @@ export const CALC_ARTICLES: Readonly<Record<string, ComponentType>> = {
   "/calc/weekend-pay-quick": dynamic(() => import("@/components/calc-articles/weekend-pay-quick")),
 };
 
+/** 글 바로 위의 투표 — 마지막 광고 아래에서 긴 글보다 먼저 보인다(2027-01-01 운영자 결정). 그 쪽에서만 받는다 */
+export const CALC_VOTES: Readonly<Record<string, ComponentType>> = {
+  "/calc/samsung-bonus": dynamic(() => import("@/components/vote/OpiVote")),
+};
+
 export default function CalcArticle() {
   const pathname = usePathname();
-  const Article = pathname ? CALC_ARTICLES[pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname] : undefined;
-  return Article ? <Article /> : null;
+  const path = pathname && pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname ?? "";
+  const Article = CALC_ARTICLES[path], Vote = CALC_VOTES[path];
+  return <>{Vote && <Vote />}{Article && <Article />}</>;
 }

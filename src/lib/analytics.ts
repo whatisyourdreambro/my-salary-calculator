@@ -306,6 +306,14 @@ export function trackShareOutcome(channel: string, contentType: string, outcome:
 }
 
 /**
+ * 한 번 누르는 투표 — 서버가 표를 받은 뒤에 한 번. 어느 투표인지만 보내고 고른 답과 사업부는 보내지 않는다.
+ * 값은 이미 등록된 맞춤 측정기준 position 으로 나간다(콘솔에 새로 등록할 것이 없다).
+ */
+export function trackVote(kind: "opi" | "pay"): void {
+  trackEvent("vote_cast", { position: `vote-${kind}`, page_path: typeof location !== "undefined" ? location.pathname : "" });
+}
+
+/**
  * 즐겨찾기/북마크 클릭 — 재방문률 향상 측정
  * 동작 구분(add·remove·toast_dashboard·header_badge)은 ui_source — 'source' 로 보내면 GA4 가
  * 세션 소스를 "add / (not set)" 등으로 덮어써 실제 유입 채널이 사라졌다(2026-09-25 수정).

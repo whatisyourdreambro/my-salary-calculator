@@ -46,8 +46,10 @@ import Slider from "@/components/calc/Slider";
 import { fill, SplitBar } from "@/components/motion/Meter";
 import NumberInput from "@/components/NumberInput";
 import { readBack, room } from "@/lib/moneyWords";
+import { opiGroup } from "@/lib/opiGroup";
 import { DX_GROUPS, OPI1_MAX_RATE, OPI_DX_OUTLOOK, OPI_LATEST, OPI_LATEST_BOTTOM, opiRateSummary } from "./opiData";
 import { initialProfitTrillion } from "./annualOp";
+import type { OpiGroupId } from "@/data/opiVote";
 import { parseShareHash, type SamsungShareState } from "./shareState";
 import { computePersonalBonus } from "./personalBonus";
 import SavedScenarios from "./SavedScenarios";
@@ -835,6 +837,7 @@ function MySalaryCalculator({
     setDxId(group && group.id);
     setOpi1Rate(group ? group.rate : FIXED_OPI1_RATE);
     if (group) setCompareAll(false);
+    opiGroup.set(group ? (group.id as OpiGroupId) : "ds"); // 쪽 아래의 OPI 투표가 같은 부문을 묻는다
   };
   const [compareAll, setCompareAll] = useState(false);
 

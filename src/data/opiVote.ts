@@ -10,9 +10,14 @@
 // 상한이 없고 3월에 따로 나오므로 이 투표에 넣지 않는다. 사업부 묶음은 지급률이 따로 정해지는 단위다 — 메모리·공통·파운드리·시스템LSI 는 한 지급률(DS부문)을 받는다.
 // 이 파일은 Cloudflare Worker 에도 실린다 — 다른 자료를 import 하지 말 것.
 
-/** 지급률이 따로 정해지는 사업부 묶음 — ds 밖의 id 는 계산기의 DX부문 묶음(opiData.ts DX_GROUPS)과 같다 */
-export const OPI_GROUP_IDS = ["ds", "mx", "vd-da-nw-med", "biz-support"] as const;
-export type OpiGroupId = (typeof OPI_GROUP_IDS)[number];
+/** 지급률이 따로 정해지는 사업부 묶음 — ds 밖의 id 와 이름은 계산기의 DX부문 묶음(opiData.ts DX_GROUPS)과 같다 */
+export const OPI_GROUPS = [
+  { id: "ds", label: "DS부문" },
+  { id: "mx", label: "MX" },
+  { id: "vd-da-nw-med", label: "VD·DA 등" },
+  { id: "biz-support", label: "경영지원 등" },
+] as const;
+export type OpiGroupId = (typeof OPI_GROUPS)[number]["id"];
 
 /** 고를 수 있는 답 — 연봉의 몇 %. from 은 그 답에 드는 가장 낮은 지급률. ★ 답을 바꾸면 투표의 이름(voteContract.ts 의 opi26)도 바꿀 것 */
 export const OPI_ANSWERS = [
