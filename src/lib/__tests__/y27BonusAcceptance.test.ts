@@ -3,9 +3,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { computeDivisionPool, defaultDivisionCounts, defaultDivisionRatios } from "@/app/calc/samsung-bonus/model";
-import { calcAfterAdsLinkFor } from "@/components/calc-after/all";
+import { CALC_AFTER_ADS_LINKS } from "@/components/calc-after/all";
 import { html as hdArticle } from "@/components/calc-articles/hd-hyundai-bonus";
 import { BONUS_PROFILES } from "@/data/bonusData";
+import { getTopicNextSteps, TOPIC_NEXT_STEPS } from "@/lib/topicNextSteps";
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 
@@ -16,9 +17,13 @@ describe("성과급 실지급률 리포트", () => {
   });
 
   it("리포트는 기준을 나눠 싣는다 — '같은 기준으로 맞춘' 표라고 소개하지 않는다", () => {
-    const lines = (calcAfterAdsLinkFor("/calc/sk-hynix-bonus") ?? []).map((x) => x.before).join(" ");
-    expect(lines).toContain("기준별로 나눠 모은");
-    expect(lines).not.toContain("같은 기준으로 맞춘");
+    const REPORT = "/insights/bonus-payout-history-2026";
+    // 삼성전자·SK하이닉스 계산기의 이 줄은 2027-01-01 에 '이어서 확인할 내용' 상자로 옮겼다 — 리포트를 소개하는 줄과 상자를 모두 본다
+    const lines = [...CALC_AFTER_ADS_LINKS.values()].flat().filter(({ href }) => href === REPORT).map(({ before, after }) => `${before}${after ?? ""}`);
+    const boxes = Object.keys(TOPIC_NEXT_STEPS).flatMap((path) => getTopicNextSteps(path)).filter(({ href }) => href === REPORT).map(({ title, description }) => `${title} ${description}`);
+    expect(lines.join(" ")).toContain("나눠 모은");
+    expect(boxes.length).toBeGreaterThanOrEqual(3);
+    for (const text of [...lines, ...boxes]) expect(text).not.toContain("같은 기준으로 맞춘");
   });
 });
 
