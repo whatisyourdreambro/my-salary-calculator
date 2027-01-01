@@ -1,0 +1,15 @@
+
+> my-salary-calculator@0.1.0 qa:run
+> node scripts/qa-run.mjs scripts/qa-motion.mjs
+
+{
+  "scannedExecutableFiles": 2645,
+  "retiredBrowserScripts": 0,
+  "guardedBrowserScripts": 9,
+  "guardedProductionHttpScripts": 5,
+  "violations": []
+}
+통과 390px /public-institutions: 움직인 것 76, 한꺼번에 최대 10, 요소 1018개 같음, 접힌 칸 3 {"scale":46,"opacity+scale+translate":30}
+통과 768px /public-institutions: 움직인 것 76, 한꺼번에 최대 10, 요소 1141개 같음, 접힌 칸 3 {"scale":46,"opacity+scale+translate":30}
+통과 1280px /public-institutions: 움직인 것 76, 한꺼번에 최대 10, 요소 2359개 같음, 접힌 칸 3 {"scale":46,"opacity+scale+translate":30}
+모두 통과

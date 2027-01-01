@@ -1,0 +1,20 @@
+
+> my-salary-calculator@0.1.0 qa:run
+> node scripts/qa-run.mjs scripts/qa-motion.mjs
+
+{
+  "scannedExecutableFiles": 2645,
+  "retiredBrowserScripts": 0,
+  "guardedBrowserScripts": 9,
+  "guardedProductionHttpScripts": 5,
+  "violations": []
+}
+통과 390px /: 움직인 것 84, 한꺼번에 최대 12, 요소 1362개 같음, 접힌 칸 3 {"opacity+scale+translate":50,"scale":34}
+통과 390px /calc/samsung-bonus: 움직인 것 135, 한꺼번에 최대 11, 요소 2093개 같음, 접힌 칸 3 {"scale":33,"opacity+scale+translate":102}
+통과 390px /calc/sk-hynix-bonus: 움직인 것 91, 한꺼번에 최대 12, 요소 992개 같음, 접힌 칸 3 {"opacity+scale+translate":76,"scale":14,"backgroundPositionX+backgroundPositionY":1}
+통과 390px /calc/hd-hyundai-bonus: 움직인 것 50, 한꺼번에 최대 11, 요소 636개 같음, 접힌 칸 3 {"opacity+scale+translate":33,"scale":17}
+통과 1280px /: 움직인 것 49, 한꺼번에 최대 12, 요소 2732개 같음, 접힌 칸 3 {"opacity+scale+translate":36,"scale":13}
+통과 1280px /calc/samsung-bonus: 움직인 것 124, 한꺼번에 최대 12, 요소 3436개 같음, 접힌 칸 3 {"scale":26,"opacity+scale+translate":98}
+통과 1280px /calc/sk-hynix-bonus: 움직인 것 78, 한꺼번에 최대 11, 요소 2351개 같음, 접힌 칸 3 {"scale":14,"opacity+scale+translate":63,"backgroundPositionX+backgroundPositionY":1}
+통과 1280px /calc/hd-hyundai-bonus: 움직인 것 41, 한꺼번에 최대 12, 요소 1977개 같음, 접힌 칸 3 {"opacity+scale+translate":29,"scale":12}
+모두 통과
