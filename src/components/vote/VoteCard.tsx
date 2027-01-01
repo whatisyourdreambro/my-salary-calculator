@@ -17,7 +17,7 @@ interface VoteCardProps {
   children: ReactNode;
 }
 
-export default function VoteCard({ id, title, lead, more, eyebrow = "한 번만 누르는 투표", className, children }: VoteCardProps) {
+export default function VoteCard({ id, title, lead, more, eyebrow = "한 번 누르는 투표", className, children }: VoteCardProps) {
   return (
     <aside data-msy-module="vote" aria-labelledby={id} className={`mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>
       <div className="ms-vote rounded-2xl border border-canvas-200 bg-white p-4 dark:border-canvas-800 dark:bg-canvas-900 sm:p-7">

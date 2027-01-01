@@ -40,7 +40,7 @@ export default function OpiVote() {
         ? <>
             내 사업부를 고르고, 연봉의 몇 %일지 하나만 눌러 주세요.
             {last !== undefined && <>{` ${label}의 ${OPI_LATEST.fiscalYear}년 실적분은 `}<span className="whitespace-nowrap">{last}%였습니다.</span></>}
-            {id === "ds" && " 3월에 따로 나오는 특별경영성과급(OPI2)은 빼고 생각해 주세요."}
+            {id === "ds" && " 따로 받는 특별경영성과급(OPI2)은 빼고 생각해 주세요."}
           </>
         : <>
             {rate !== undefined && <>2026년 실적분이며, 2027년 {day(OPI_VOTE_RESULT!.date)} <a href={OPI_VOTE_RESULT!.source} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">{OPI_VOTE_RESULT!.press} 보도</a>입니다.</>}

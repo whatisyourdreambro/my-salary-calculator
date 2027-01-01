@@ -14,8 +14,11 @@ export const VOTE_KEEP_SECONDS = 365 * 86400;
 export const VOTE_WINDOW_SECONDS = 3600;
 export const VOTE_WINDOW_LIMIT = 5;
 export const VOTE_SHARDS = 12;
-/** 센 값을 엣지에 두는 시간 — 3분. 표가 많으면 세는 데 드는 줄도 많아 더 오래 둔다(15분까지). 그동안의 새 표는 센 값에 더해 보인다 */
-export const voteCacheSeconds = (counts: readonly number[]) => Math.min(900, 180 + Math.floor(counts.reduce((sum, n) => sum + n, 0) / 5));
+/**
+ * 센 값을 엣지에 두는 시간 — 3분. 셀 때마다 그 투표의 줄을 모두 읽으므로 표가 많으면 더 오래 둔다(1,000표면 6분, 한 시간까지).
+ * 그래서 한 투표가 하루에 읽는 줄은 엣지 한 곳에서 43만 줄을 넘지 않는다. 그동안의 새 표는 둔 값에 더해 보인다
+ */
+export const voteCacheSeconds = (counts: readonly number[]) => Math.min(3600, 180 + Math.floor(counts.reduce((sum, n) => sum + n, 0) / 5));
 
 interface Tally {
   /** 센 때(초) */

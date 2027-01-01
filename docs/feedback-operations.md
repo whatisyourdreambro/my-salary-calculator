@@ -104,7 +104,7 @@ The owner chose votes only: no comments, no board, no free text. Two votes stand
 
 - **Never empty `feedback_rate_limits` as a whole.** Clean it by `expires_at` only, as the maintenance Worker does twice a day; that also removes votes after their year.
 - Limit: 60 votes an hour per connection (12 buckets of five), HMAC of the address as for the other forms. No log, no outbound request.
-- The count is kept in the edge cache for 3 minutes (up to 15 for very large polls, because counting reads every row of that poll). New votes are added to the kept count, so a visitor always sees their own vote at once.
+- The count is kept in the edge cache for 3 minutes (6 minutes at 1,000 votes, up to an hour for very large polls, because counting reads every row of that poll: one edge location reads at most about 430,000 rows a day for one poll). New votes are added to the kept count, so a visitor always sees their own vote at once.
 - Off switch: set the Pages variable `PARTICIPATION_VOTES_ENABLED` to `0` (any other value or none means on) and publish again. The page then says that the answer could not be taken.
 - Changing the meaning or number of answers needs a new poll name (`opi27.…`), otherwise old and new votes are counted together.
 - Closing the OPI vote: `OPI_VOTE_RESULT` in `src/data/opiVote.ts`, see [the announcement kit](bonus-announcement-kit.md). Without it the vote ends by itself on 1 February 2027.

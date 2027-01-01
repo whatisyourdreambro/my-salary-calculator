@@ -175,8 +175,10 @@ describe("엣지에 잠깐 두기", () => {
     expect(sent()).toHaveLength(3);
   });
 
-  it("표가 많을수록 오래 두되 15분을 넘지 않는다 — 셀 때마다 그 투표의 줄을 모두 읽기 때문이다", () => {
-    expect([voteCacheSeconds([0]), voteCacheSeconds([500, 500]), voteCacheSeconds([90_000])]).toEqual([180, 380, 900]);
+  it("표가 많을수록 오래 두되 한 시간을 넘지 않는다 — 셀 때마다 그 투표의 줄을 모두 읽기 때문이다", () => {
+    expect([voteCacheSeconds([0]), voteCacheSeconds([500, 500]), voteCacheSeconds([90_000])]).toEqual([180, 380, 3600]);
+    // 쉬지 않고 물어도 엣지 한 곳이 하루에 읽는 줄은 43만 2천 줄까지다(한 시간에 닿는 17,100표까지)
+    for (const votes of [1, 100, 1_000, 5_000, 17_100]) expect(votes * 86_400 / voteCacheSeconds([votes])).toBeLessThanOrEqual(432_000);
   });
 
   it("사업부를 옮긴 표는 앞 사업부에 둔 값을 버리게 하고, 둔 값이 깨졌거나 둘 수 없으면 그냥 센다", async () => {
