@@ -4,35 +4,34 @@
 //
 //  - 요율·최저임금·실업급여는 정본 상수에서, 실수령은 사이트 엔진(calculateSalary2026)에서 나온다. 글에 숫자로 적지 않는다.
 //    소득세는 두 해 모두 2026년 간이세액표로 셈한다(소득세법 제55조의 구간·세율이 2027년에도 같다).
-//  - DATED_CHANGES 에는 2026년 12월 29일까지 공포됐거나 국무회의 등에서 결정된 것만 넣는다. 줄마다 조문과 공포일(basis)을 단다.
-//    공포되지 않은 것은 OPEN_ITEMS 에만 둔다. 모두 그날 국가법령정보센터(시행일별 조문·부칙)와 부처 자료를 열어 확인했다.
+//  - DATED_CHANGES 에는 2027년 1월 2일까지 공포·고시됐거나 정부가 시행을 알린 것만 넣는다. 줄마다 조문과 공포일(basis)을 단다.
+//    법안·시행령안 단계는 OPEN_ITEMS 에만 둔다. 모두 그날 국가법령정보센터(시행일별 조문·부칙)와 부처 자료를 열어 확인했다.
+//  - 정부 책자 「2027년부터 이렇게 달라집니다」(재정경제부, 2026-12-31, 350건)와 한 줄씩 견주었다(2027-01-02). 원문은 BOOKLET 누리집에서
+//    항목마다 읽을 수 있다. 책자에 시행일이 적혀 있어도 법이 국회에 남은 것(아동기본수당, 기초연금)은 OPEN_ITEMS 에 둔다.
 //  - '올해'·'내년' 대신 연도와 날짜로 쓴다. 값은 y27Changes2027.test.ts 가 손으로 셈한 값과 견준다.
 //  서버 전용(쪽과 글 부품에서만 가져온다).
 //
-// ★ 공포되면 고칠 곳
-//  · 고용보험료율: taxConstants2027.ts 의 요율이 1.0% 가 되면 이 쪽의 숫자·문장이 따라 바뀌고, 대기 줄이 날짜순 표로 옮겨 간다
-//    (y27Changes2027Rate.test.ts 가 1.0% 판을 확인한다). 그날 employment-rate 줄의 basis 에 대통령령 번호와 공포일을 적는다.
-//    0.9% 로 해를 넘기면 요율의 상태가 confirmed 여도 대기 줄은 남는다 — 안이 없어지면 OPEN_ITEMS 에서 뺀다.
-//  · 실업급여 상한: 2026-12-29 국무회의가 하한의 103% 로 의결했다. 관보에 원 단위 금액이 나오면 하한 줄에 적는다.
-//  · 두루누리: 고용노동부 고시(공고 제2026-560호 안, 2026-12-28 까지 의견)와 보건복지부 고시가 나오면 날짜순 표의 국민연금 줄 다음으로.
-//  · 나머지(출산휴가 급여 상한, 연차 단위, 봉급표)는 OPEN_ITEMS 에서 빼고 DATED_CHANGES 에 넣는다.
-//  · ★ 날짜순 표는 둘째 광고 위에 있다. 이 쪽을 게시하기 전에는 두 줄까지만 더할 수 있다: 한 줄이 53px 이고 셋째 줄부터 761~1023px 에서
-//    둘째 광고가 내려간다(2026-12-27 실측, 여유 114px@804px). 게시한 뒤에는 넣는 만큼 뺀다. 뺄 줄은 아래 글(ReformMore)에 이미 있는
-//    중위소득(median-income), 생산적금융 ISA(isa), 아동수당(child-allowance)부터. 실업급여 상한은 새 줄이 아니라 하한 줄에 합친다.
+// ★ 공포되면 고칠 곳 (2027-01-02 에 정해진 것: 고용보험료율·가입 기준·실업급여 상한 = 대통령령 제37052·37053호, 두루누리 = 고시 두 건,
+//   출산휴가 급여 상한 = 고용노동부고시 제2026-118호)
+//  · 봉급표(공무원보수규정), 연차 단위(근로기준법 시행령), 아동기본수당(아동수당법), 기초연금(기초연금법): 공포되면 OPEN_ITEMS 에서 빼고
+//    DATED_CHANGES 에 넣는다.
+//  · ★ 날짜순 표는 둘째 광고 위에 있다. 넣는 만큼 뺀다: 한 줄이 53px 이고 날짜 줄이 30px 안팎이다. 2027-01-02 에는 아래 글(ReformMore)에
+//    이미 있는 세 줄(고용보험료를 그달 월급으로, 작업중지, 국민연금 상한 — 뒤의 둘은 날짜 줄도 함께)을 빼고 세 줄(두루누리, 출산휴가 급여,
+//    청년일자리도약장려금)을 넣었다. 다음에 뺄 줄은 아동수당(child-allowance)부터.
 
 import { rateLabels } from "@/config/currentRates";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
-import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { INSURANCE_RATES_2026, PENSION_BASE_2026, type InsuranceRates } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2026, type InsuranceRates } from "@/lib/taxConstants2026";
 import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
 export const num = (value: number) => Math.round(value).toLocaleString("ko-KR");
 export const won = (value: number) => `${num(value)}원`;
 
 /** 이 쪽의 법령·보도자료를 모두 다시 연 날 */
-export const CHECKED_ON = "2026-12-29";
-export const CHECKED_ON_KO = "2026년 12월 29일";
+export const CHECKED_ON = "2027-01-02";
+export const CHECKED_ON_KO = "2027년 1월 2일";
 
 const R26 = rateLabels(INSURANCE_RATES_2026);
 const R27 = rateLabels(INSURANCE_RATES_2027);
@@ -64,7 +63,8 @@ export function netPay(monthly: number) {
 export const EXAMPLE = netPay(EXAMPLE_PAY);
 export const NET_PAY_ROWS = [2_500_000, 3_000_000, 3_500_000, 4_000_000, 5_000_000, 6_000_000, 7_000_000].map(netPay);
 
-/** 고용보험료율 인상안 — 고용노동부공고 제2026-450호(2026-09-22): 실업급여 요율 1천분의 18 → 1천분의 20, 근로자와 회사가 절반씩 */
+/** 고용보험료율 인상 — 실업급여 요율 1천분의 18 → 1천분의 20, 근로자와 회사가 절반씩(고용산재보험료징수법 시행령 제12조, 대통령령 제37053호).
+ *  아래 '인상안' 이름은 공포 전(공고 제2026-450호)에 붙인 것이다 */
 const EMPLOYMENT_PLAN = 20 / 1000 / 2;
 /** 인상안이 정본 요율에 아직 들어오지 않았나 */
 export const EMPLOYMENT_OPEN = INSURANCE_RATES_2027.EMPLOYMENT_INSURANCE < EMPLOYMENT_PLAN;
@@ -75,11 +75,11 @@ export const EMPLOYMENT_PLAN_MORE = Math.round(EXAMPLE_PAY * (EMPLOYMENT_PLAN - 
 /** 육아휴직 급여 상한(만원) — 고용보험법 시행령 제95조 제1항: 처음 3개월, 4~6개월, 7개월부터. 2027년에 시행되는 개정은 없다 */
 export const LEAVE_PAY_CAPS = [250, 200, 160] as const;
 
-/** 두루누리: 월급 200만원인 사람이 지원을 받고 내는 국민연금 (지원율 80% → 60%, 국민연금공단 2026-12-21 안내) */
+/** 두루누리: 월급 200만원인 사람이 지원을 받고 내는 국민연금 (지원율 80% → 60%, 고용노동부고시 제2026-93호 제6조·보건복지부고시 제2026-314호) */
 const SUPPORTED_PAY = 2_000_000;
 const DURUNURI_2026 = SUPPORTED_PAY * INSURANCE_RATES_2026.NATIONAL_PENSION * (1 - 0.8);
 const DURUNURI_2027 = SUPPORTED_PAY * INSURANCE_RATES_2027.NATIONAL_PENSION * (1 - 0.6);
-/** '월급 200만원이면 국민연금 본인 몫이 …원에서 …원으로' — 대기 목록과 아래 글이 같은 값을 쓴다 */
+/** '월급 200만원이면 국민연금 본인 몫이 …원에서 …원으로' — 아래 글(ReformMore)이 쓴다 */
 export const DURUNURI_EXAMPLE = `월급 200만원이면 국민연금 본인 몫이 ${won(DURUNURI_2026)}에서 ${won(DURUNURI_2027)}으로 늘어납니다`;
 
 const FLOOR_2026 = unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2026.MAX_DAILY_HOURS, MINIMUM_WAGE_2026);
@@ -112,7 +112,10 @@ const SPECIAL_TAX = `${LAW}/조세특례제한법/(22152,20261222)`;
 const HOLDING_TAX = `${LAW}/종합부동산세법/(22153,20261222)`;
 const MOEL_NEWS = "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=";
 const MOEL_DRAFT = "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=";
-const MOHW_NEWS = "https://www.mohw.go.kr/board.es?act=view&bid=0027&mid=a10503010100&list_no=";
+/** 고용노동부 고시·예규 */
+const MOEL_NOTICE = "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=";
+/** 정부 책자 「2027년부터 이렇게 달라집니다」 누리집(재정경제부, whatsnew.mofe.go.kr 이 여기로 이어진다). 분야·부처·시기별로 350건을 읽는다 */
+export const BOOKLET = "https://www.econedu.go.kr/mec/ots/dif/main.do";
 /** 인구전략위원회 「2027년 꼭 챙겨야 할 인구정책 22선」(2026-12-22) — 혼인지원금, 아이맞이지원금, 아동기본수당의 금액 */
 const POPULATION_22 = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794927";
 
@@ -174,14 +177,24 @@ export const DATED_CHANGES: ChangeGroup[] = [
         source: `${LAW}/국민연금법/(20903,20250402)`,
       },
       {
+        id: "durunuri",
+        change: "두루누리 보험료 지원이 줄어듭니다",
+        before: "80%",
+        after: "60%",
+        who: "10명 미만 회사에 새로 가입한 월급 270만원 미만 직장인의 국민연금과 고용보험료",
+        href: "#insurance",
+        basis: "고용노동부고시 제2026-93호(2026-12-29), 보건복지부고시 제2026-314호(2026-12-31)",
+        source: "https://www.law.go.kr/행정규칙/고용보험료의지원대상및지원수준등에관한고시",
+      },
+      {
         id: "long-term-care",
         change: "장기요양보험료가 조금 오릅니다",
         before: `건강보험료의 ${care(INSURANCE_RATES_2026)}`,
         after: care(INSURANCE_RATES_2027),
         who: `건강보험료를 내는 사람. 건강보험료율 ${R27.healthTotal}는 그대로`,
         href: "/social-insurance-rates-2027",
-        basis: "노인장기요양보험법 시행령 제4조(2026-10-30 장기요양위원회 의결, 2026-12-22 국무회의 의결)",
-        source: `${MOHW_NEWS}1493144`,
+        basis: "노인장기요양보험법 시행령 제4조(대통령령 제37003호, 2026-12-29 공포)",
+        source: `${LAW}/노인장기요양보험법시행령/(37003,20261229)`,
       },
       ...(EMPLOYMENT_OPEN
         ? []
@@ -193,8 +206,8 @@ export const DATED_CHANGES: ChangeGroup[] = [
               after: R27.employment,
               who: "고용보험에 든 직장인. 회사도 같은 비율을 함께 냅니다",
               href: "/social-insurance-rates-2027",
-              basis: "고용산재보험료징수법 시행령 제12조 제1항 제2호(2026-12-29 국무회의 의결, 2027년 1월 1일 시행)",
-              source: `${LAW}/고용보험및산업재해보상보험의보험료징수등에관한법률시행령`,
+              basis: "고용산재보험료징수법 시행령 제12조 제1항 제2호(대통령령 제37053호, 2026-12-31 공포)",
+              source: `${LAW}/고용보험및산업재해보상보험의보험료징수등에관한법률시행령/(37053,20261231)`,
             },
           ]),
       {
@@ -202,40 +215,50 @@ export const DATED_CHANGES: ChangeGroup[] = [
         change: "고용보험에 드는 기준이 월급으로 바뀝니다",
         before: "월 60시간 이상",
         after: "월 80만원 이상",
-        who: "알바와 여러 곳에서 일하는 사람. 합쳐서 80만원이 넘으면 본인이 신청합니다. 이미 든 사람은 그대로",
+        who: "알바와 여러 곳에서 일하는 사람. 합쳐서 80만원 이상이면 본인이 신청합니다. 이미 든 사람은 그대로",
         href: "#insurance",
-        basis: "고용보험법 시행령 제3조(2026-12-29 국무회의 의결, 2027년 1월 1일 시행)",
-        source: `${LAW}/고용보험법시행령`,
-      },
-      {
-        id: "employment-monthly",
-        change: "고용보험료를 그달 월급으로 계산합니다",
-        before: "전년도 평균 월급",
-        after: "그달 월급",
-        who: "직장인. 회사가 매달 월급을 신고하지 않으면 2027년에는 종전처럼 평균으로 계산",
-        href: "#insurance",
-        basis: "고용산재보험료징수법 제13조 제2항·제16조의3·제16조의10, 부칙 제3조(법률 제21472호, 2026-03-17 공포)",
-        source: `${LAW}/고용보험및산업재해보상보험의보험료징수등에관한법률/(21472,20260317)`,
+        basis: "고용보험법 시행령 제3조 제1항(대통령령 제37052호, 2026-12-31 공포)",
+        source: `${LAW}/고용보험법시행령/(37052,20261231)`,
       },
       {
         id: "unemployment-floor",
         change: "실업급여 하한과 상한이 오릅니다",
         before: `하루 ${won(FLOOR_2026)}부터`,
         after: `${won(FLOOR_2027)}부터`,
-        who: "1월 1일부터 그만둔 사람, 하루 8시간 근무 기준. 상한은 하한의 103%",
+        who: `1월 1일부터 그만둔 사람, 하루 8시간 기준. 상한은 하루 ${won(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER)}`,
         href: "/unemployment-benefit",
-        basis: "고용보험법 제45조 제4항·제46조, 시행령 제68조(2026-12-29 국무회의 의결)",
-        source: `${LAW}/고용보험법`,
+        basis: "고용보험법 제45조·제46조, 시행령 제68조 제1항(대통령령 제37052호, 2026-12-31 공포)",
+        source: `${LAW}/고용보험법시행령/(37052,20261231)`,
+      },
+      {
+        id: "maternity-cap",
+        change: "출산휴가 급여 상한이 오릅니다",
+        before: "30일 220만원",
+        after: "225만원",
+        who: "출산휴가를 쓰는 직장인. 배우자 출산휴가 20일은 1,722,400원까지",
+        href: "/parental-leave",
+        basis: "고용노동부고시 제2026-118호(2026-12-30)",
+        source: `${MOEL_NOTICE}20261201811`,
       },
       {
         id: "job-seeker",
         change: "구직촉진수당이 월 5만원 오릅니다",
         before: "월 60만원",
         after: "65만원",
-        who: "국민취업지원제도에서 수당을 받는 구직자. 이미 받는 사람도 포함",
-        href: "#family",
-        basis: "고용정책심의회 의결(고용노동부, 2026-12-17)",
+        who: "국민취업지원제도 수당. 일한 적이 없는 저소득 청년도 받습니다",
+        href: "#support",
+        basis: "고용정책심의회 의결(고용노동부, 2026-12-17), 국민취업지원제도 운영규정(고용노동부고시 제89호, 2026-12-28)",
         source: `${MOEL_NEWS}20433`,
+      },
+      {
+        id: "youth-job",
+        change: "취업한 청년이 받는 돈이 늘어납니다",
+        before: "2년 720만원까지",
+        after: "1,800만원까지",
+        who: "청년일자리도약장려금. 수도권은 조건이 맞으면 480만원, 비수도권은 1,440만~1,800만원",
+        href: "#support",
+        basis: "재정경제부 「2027년부터 이렇게 달라집니다」 123쪽(고용노동부, 2026-12-31)",
+        source: BOOKLET,
       },
       {
         id: "smb",
@@ -336,22 +359,6 @@ export const DATED_CHANGES: ChangeGroup[] = [
     ],
   },
   {
-    from: "2027-04-28",
-    label: "4월 28일부터",
-    rows: [
-      {
-        id: "stop-work",
-        change: "위험이 우려될 때도 일을 멈출 수 있습니다",
-        before: "급박한 위험이 있을 때",
-        after: "우려될 때도",
-        who: "일하는 사람. 이 일로 해고되거나 불이익을 받으면 노동위원회에 구제를 신청",
-        href: "#leave",
-        basis: "산업안전보건법 제52조(법률 제22122호, 2026-10-27 공포)",
-        source: `${LAW}/산업안전보건법/(22122,20261027)`,
-      },
-    ],
-  },
-  {
     from: "2027-06-01",
     label: "6월 1일 기준",
     rows: [
@@ -376,26 +383,10 @@ export const DATED_CHANGES: ChangeGroup[] = [
         change: "연차를 나눠 쓸 권리가 생깁니다",
         before: "법에 없음",
         after: "청구하면 줘야 함",
-        who: "5명 이상 회사의 근로자. 나누는 단위는 시행령에서 정합니다",
+        who: "5명 이상 회사의 근로자. 시행령안은 반일 단위로 한 해 5일까지",
         href: "#leave",
         basis: "근로기준법 제60조 제5항·제9항(법률 제21784호, 2026-06-09 공포)",
         source: `${LAW}/근로기준법/(21784,20260609)`,
-      },
-    ],
-  },
-  {
-    from: "2027-07-01",
-    label: "7월부터",
-    rows: [
-      {
-        id: "pension-cap",
-        change: "국민연금 상한이 새로 정해집니다",
-        before: `월 ${num(PENSION_BASE_2026.MAX_MONTHLY / 10_000)}만원`,
-        after: "3월 31일까지 고시",
-        who: `월급이 ${num(PENSION_BASE_2026.MAX_MONTHLY / 10_000)}만원보다 많은 사람. 6월까지는 그대로`,
-        href: "/calc/pension-hike-2027",
-        basis: "국민연금법 시행령 제5조 제3항·제4항",
-        source: `${LAW}/국민연금법시행령`,
       },
     ],
   },
@@ -444,24 +435,6 @@ export const OPEN_ITEMS: OpenItem[] = [
       ]
     : []),
   {
-    id: "durunuri",
-    title: "두루누리 보험료 지원 80% → 60%",
-    text: `10명 미만 회사에 새로 가입한 월급 270만원 미만 직장인이 받는 지원을 1월부터 줄이는 고시안입니다. ${DURUNURI_EXAMPLE}.`,
-    href: "#insurance",
-    linkLabel: "더 보기",
-    sourceLabel: "행정예고",
-    source: `${MOEL_DRAFT}20261200412`,
-  },
-  {
-    id: "maternity-cap",
-    title: "출산휴가 급여 상한 월 220만원 → 225만원",
-    text: "배우자 출산휴가와 난임치료휴가 급여도 함께 올리는 고시안입니다. 의견은 2026년 12월 28일까지 받습니다.",
-    href: "/parental-leave",
-    linkLabel: "육아휴직 급여",
-    sourceLabel: "행정예고",
-    source: `${MOEL_DRAFT}20261200882`,
-  },
-  {
     id: "leave-unit",
     title: "연차를 나누는 단위",
     text: "시행령안은 반일 단위로 한 해 5일까지입니다.",
@@ -480,16 +453,25 @@ export const OPEN_ITEMS: OpenItem[] = [
   {
     id: "child-basic",
     title: "아이맞이지원금 첫째 1,000만원, 아동기본수당 월 20만원",
-    text: "2027년 7월에 시작하고 1월 1일 출생아부터 소급할 계획입니다. 예산은 통과했고 법은 공포되지 않았습니다.",
+    text: "2027년 7월에 시작하고 1월 1일 출생아부터 소급할 계획입니다. 예산은 통과했고 법안은 국회 본회의 의결을 기다립니다.",
     href: "/guides/newlywed-child-birth-benefit-2026",
     linkLabel: "출산 지원금",
     sourceLabel: "인구전략위원회",
     source: POPULATION_22,
   },
   {
+    id: "basic-pension",
+    title: "기초연금 소득 하위 30% 월 38만원",
+    text: "4월부터 소득에 따라 38만원, 35만 9천원, 35만원으로 나누는 법안입니다. 이것도 국회 본회의 의결 전입니다.",
+    href: "/basic-pension-2026",
+    linkLabel: "기초연금 계산기",
+    sourceLabel: "정부 책자 119쪽",
+    source: BOOKLET,
+  },
+  {
     id: "care-pay",
     title: "프리랜서 육아수당, 상병수당",
-    text: "육아휴직 급여가 없는 프리랜서 등에게 주는 육아수당(모두 150만원)은 2027년 6월, 아플 때 받는 상병수당은 하반기에 시작할 계획입니다. 받는 조건은 나오지 않았습니다.",
+    text: "아이가 태어난 지 12개월 안인 프리랜서와 1인 자영업자에게 주는 육아수당 150만원은 6월, 아플 때 받는 상병수당은 하반기에 시작할 계획입니다. 소득 조건은 나오지 않았습니다.",
     sourceLabel: "2027년 경제정책방향",
     source:
       "https://www.mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080312&menuNo=4010100",

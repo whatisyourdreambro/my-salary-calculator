@@ -1,7 +1,7 @@
 // YMYL 사실 정정 회귀 가드 (2026-09-26 R4 ymyl-fact-fixes)
 //
 // 1) /qna 출산휴가·육아휴직 답변 (src/data/qnaData.ts)
-//    - 출산전후휴가 급여 상한 2026년 월 220만원: korea.kr newsId=148957375(2025-12-31),
+//    - 출산전후휴가 급여 상한 2027년 월 225만원: 고용노동부고시 제2026-118호(2026-12-30). 2026년은 월 220만원: korea.kr newsId=148957375(2025-12-31),
 //      고용노동부 고시 제2025-124호(2025-12-30, moel.go.kr bbs_seq=20251201736).
 //    - 배우자 출산(전후)휴가 20일 유급, 출산예정일 50일 전~출산 후 120일, 3회 분할:
 //      남녀고용평등법 제18조의2(2026-09-18 시행, law.go.kr), korea.kr newsId=148970585,
@@ -48,7 +48,7 @@ const QNA_PAIRS: Pair[] = [
     name: "출산전후휴가 상한",
     before: "상한 월 210만원",
     beforeLen: 10,
-    after: "상한 월 220만원",
+    after: "상한 월 225만원",
     afterLen: 10,
   },
   {
@@ -139,7 +139,7 @@ describe("R4 YMYL — /qna 출산휴가·육아휴직 답변", () => {
     const leave = findQna("출산휴가와 육아휴직은 다른 건가요");
     expect(leave).toBeDefined();
     const leaveText = JSON.stringify(leave);
-    expect(leaveText).toContain("상한 월 220만원");
+    expect(leaveText).toContain("상한 월 225만원");
     expect(leaveText).toContain("출산예정일 50일 전부터 출산 후 120일 이내");
     expect(leave!.answer.conclusion).toContain("최대 1년 6개월");
     expect(leaveText).toContain("대규모기업은 출산전후휴가 최초 60일분을 회사가 지급");

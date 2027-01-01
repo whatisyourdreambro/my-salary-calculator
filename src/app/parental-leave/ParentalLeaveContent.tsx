@@ -36,6 +36,14 @@ function getGeneralBenefit(month: number) {
  return { rate: 0.8, limit: 1_600_000 };
 }
 
+/** 맨 아래 표 — 출산휴가와 관련 휴가의 급여 상한 (고용노동부고시 제2026-118호, 「2027년부터 이렇게 달라집니다」 126쪽) */
+const LEAVE_CAPS_2027 = [
+ ["출산휴가 30일", "220만원", "225만원"],
+ ["배우자 출산휴가 20일", "1,684,210원", "1,722,400원"],
+ ["난임치료휴가 4일", "336,840원", "344,480원"],
+ ["배우자 유산·사산휴가 3일", "252,630원", "258,360원"],
+] as const;
+
 // FAQ 는 faq.ts 단일 소스 — page.tsx 의 FAQPage JSON-LD 와 같은 배열 (B15 META-02)
 const FAQ = PARENTAL_LEAVE_FAQ;
 
@@ -268,7 +276,7 @@ export default function ParentalLeaveContent() {
        <tr className="border-t border-border">
         <td className="p-3">출산전후휴가</td>
         <td className="p-3 text-center">90일 (다태아 120일)</td>
-        <td className="p-3 text-right">통상임금 100%<br /><span className="text-xs text-muted-foreground">상한 월 220만원</span></td>
+        <td className="p-3 text-right">통상임금 100%<br /><span className="text-xs text-muted-foreground">상한 월 225만원</span></td>
        </tr>
        <tr className="border-t border-border">
         <td className="p-3">배우자 출산휴가</td>
@@ -414,13 +422,49 @@ export default function ParentalLeaveContent() {
    {/* 마지막 광고 아래 관련 계산기 — 본문 내 내부 링크 0건인 dead-end 해소 (2026-09-11) */}
    <RelatedCalculators currentPath="/parental-leave" />
 
-   {/* 2027년 상한 — 마지막 광고 아래. 고용보험법 시행령 연혁(lsId=002249) 최신본 대통령령 제36588호, 2027년 시행본 없음(2026-12-25 확인).
-     ★ 개정령이 공포되면 이 문단과 계산기 상한을 함께 고친다 */}
+   {/* 2027년 상한 — 마지막 광고 아래. 육아휴직: 고용보험법 시행령 제95조(대통령령 제37052호, 2026-12-31 공포, 2027-01-01 시행) 250/200/160만원 그대로.
+     출산휴가 등: 고용노동부고시 제2026-118호(2026-12-30) https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811 ,
+     금액은 재정경제부 「2027년부터 이렇게 달라집니다」 126쪽(econedu.go.kr, 2027-01-02 확인). 다음: 2027년 12월 말 고시 */}
    <div className="mt-8 bg-card rounded-2xl border border-border p-6">
-    <h2 className="text-lg font-bold mb-3">2027년에 상한이 바뀌나요?</h2>
+    <h2 className="text-lg font-bold mb-3">2027년 상한: 육아휴직은 그대로, 출산휴가는 225만원</h2>
     <p className="text-sm leading-7 text-muted-foreground">
-     2026년 12월 25일에 확인한 고용보험법 시행령 제95조의 상한은 월 250만원(1~3개월)·200만원(4~6개월)·160만원(7개월부터)이고,
-     그날까지 이 금액을 바꾸는 개정령은 공포되지 않았습니다. 신청하기 전에 고용24에서 한 번 더 확인하세요.
+     육아휴직 급여 상한은 2027년에도 월 250만원(1~3개월)·200만원(4~6개월)·160만원(7개월부터)입니다. 출산휴가와 관련 휴가의
+     급여 상한은 2027년 1월 1일부터 올랐습니다.
+    </p>
+    <table className="mt-4 w-full text-sm">
+     <caption className="sr-only">2026년과 2027년의 출산휴가, 배우자 출산휴가, 난임치료휴가 급여 상한</caption>
+     <thead>
+      <tr>
+       <th scope="col" className="px-2 text-left">휴가</th>
+       <th scope="col" className="px-2 text-right">2026년</th>
+       <th scope="col" className="px-2 text-right">2027년</th>
+      </tr>
+     </thead>
+     <tbody>
+      {LEAVE_CAPS_2027.map(([name, before, after]) => (
+       <tr key={name}>
+        <th scope="row" className="px-2 text-left">{name}</th>
+        <td className="px-2 text-right tabular-nums">{before}</td>
+        <td className="px-2 text-right font-bold tabular-nums">{after}</td>
+       </tr>
+      ))}
+     </tbody>
+    </table>
+    <p className="mt-4 text-sm leading-7 text-muted-foreground">
+     출산휴가 90일이면 고용보험이 주는 돈은 675만원까지입니다. 직원이 많은 회사는 첫 60일을 회사가 주고, 마지막 30일만 고용보험이
+     줍니다. 1인 자영업자와 프리랜서는 2027년 6월부터 육아수당 150만원을 받을 예정입니다. 아이가 태어난 지 12개월 안이고 소득이 일정
+     수준 이상이어야 합니다.
+    </p>
+    <p className="mt-3 text-xs leading-6 text-muted-foreground">
+     근거: 고용보험법 시행령 제95조(대통령령 제37052호),{" "}
+     <a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+      고용노동부고시 제2026-118호
+     </a>
+     ,{" "}
+     <a href="https://www.econedu.go.kr/mec/ots/dif/main.do" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+      정부 책자 「2027년부터 이렇게 달라집니다」
+     </a>{" "}
+     122·126쪽
     </p>
    </div>
 

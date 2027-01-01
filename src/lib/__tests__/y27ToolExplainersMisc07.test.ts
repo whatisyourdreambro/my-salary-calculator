@@ -33,9 +33,9 @@ describe("/tools/date/work-days 2027년 근무일수 글", () => {
 });
 
 describe("/company/simulator 중소기업 감면 기간", () => {
-  it("2027년 소득부터 달라지는 기간을 함께 적고, 정해지지 않은 지역 구분은 시행령 몫이라고 밝힌다", () => {
+  it("2027년 소득부터 달라지는 기간을 함께 적고, 지역은 행정안전부 권역이라고 밝힌다(고시 제2026-66호)", () => {
     const text = getToolExplainer("/company/simulator")!.paragraphs[1];
     expect(text).toContain("청년은 취업일부터 5년 동안 받을 수 있습니다. 2027년 소득부터는 사업장 지역에 따라 5~10년으로 달라지며");
-    expect(text).toContain("지역 구분은 시행령에서 정합니다");
+    expect(text).toContain("지역은 행정안전부가 나눈 권역입니다");
   });
 });

@@ -11,10 +11,9 @@
 //  - '올해'·'내년' 대신 연도와 날짜로 쓴다.
 //
 // ★ 다시 볼 날
-//  ① 2026년 12월 29일 국무회의와 관보: 고용보험법 시행령 등 고용노동부 소관 대통령령안(고용보험료율 1.0%, 가입 기준 월 80만원,
-//     실업급여 상한), 공무원보수규정, 장기요양보험법 시행령, 두루누리·출산휴가 급여 상한 고시. 공포되면 changes2027.ts 의 '공포되면 고칠 곳'을 따른다.
-//  ② 정부 책자 「2027년부터 이렇게 달라집니다」(재정경제부, 2026년 12월 31일 공개 예정): 나오면 날짜순 표의 모든 줄과 견준다(작은 변경으로 따로).
-//  ③ 2027년 3월 31일까지 국민연금 상한·하한 고시, 6월 10일 전 연차 분할 시행령, 7월 아동기본수당 법.
+//  ① 2027년 1월 4일부터: 공무원보수규정 공포, 1월 8일까지(임시국회) 아동수당법·기초연금법 개정안 본회의. 공포되면 changes2027.ts 의 '공포되면 고칠 곳'을 따른다.
+//  ② 정부 책자 「2027년부터 이렇게 달라집니다」(재정경제부, 2026-12-31)와는 2027-01-02 에 모든 줄을 견주었다.
+//  ③ 2027년 2월 세법 시행령 정기 개정(청년 나이, 공정시장가액비율), 3월 31일까지 국민연금 상한·하한 고시, 6월 10일 전 연차 분할 시행령.
 //  ④ /calc/freelancer-yearly-quick 이 3.3% 계산기로 바뀌면 프리랜서 줄의 링크(지금은 /income-tax-2026 의 2.2% 설명)를 그쪽으로 옮긴다.
 //  ⑤ 혼인지원금 신청 방법(성평등가족부, 2027년 하반기 예정)이 나오면 그 줄과 아래 글에 적는다.
 //
@@ -66,7 +65,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: PAGE_PATH,
   ogType: "article",
   publishedTime: "2026-07-16",
-  modifiedTime: "2026-12-29T00:00:00+09:00",
+  modifiedTime: "2027-01-02T00:00:00+09:00",
   keywords: [
     "2027년 달라지는 제도",
     "2027년 달라지는 것",
@@ -99,7 +98,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "2027년에 육아휴직 급여가 오르나요?",
-    answer: `오르지 않습니다. 상한은 처음 3개월 월 ${LEAVE_PAY_CAPS[0]}만원, 4~6개월 ${LEAVE_PAY_CAPS[1]}만원, 7개월부터 ${LEAVE_PAY_CAPS[2]}만원으로 2026년과 같습니다(고용보험법 시행령 제95조). 출산휴가 급여 상한은 월 220만원에서 225만원으로 올리는 고시안이 나와 있고, 확정되면 이미 휴가 중인 사람도 1월 1일부터 적용받습니다.`,
+    answer: `오르지 않습니다. 상한은 처음 3개월 월 ${LEAVE_PAY_CAPS[0]}만원, 4~6개월 ${LEAVE_PAY_CAPS[1]}만원, 7개월부터 ${LEAVE_PAY_CAPS[2]}만원으로 2026년과 같습니다(고용보험법 시행령 제95조). 출산휴가 급여 상한은 2027년 1월 1일부터 30일 220만원에서 225만원으로 올랐고, 배우자 출산휴가 20일은 1,722,400원까지입니다(고용노동부고시 제2026-118호).`,
   },
   {
     question: "2027년에 노동법은 무엇이 바뀌나요?",
@@ -148,7 +147,7 @@ export default function Changes2027Page() {
             slug: "tax-reform-2026",
             url: PAGE_PATH,
             publishedDate: "2026-07-16",
-            modifiedDate: "2026-12-29T00:00:00+09:00",
+            modifiedDate: "2027-01-02T00:00:00+09:00",
           }),
           speakableLd({
             url: PAGE_PATH,
@@ -167,7 +166,7 @@ export default function Changes2027Page() {
             <span className="inline-block">2027년 달라지는 제도:</span>{" "}
             <span className="inline-block text-electric">월급·세금·보험·휴가</span>
           </h1>
-          <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-12-29" className="mb-2" />
+          <PublishedMeta publishedDate="2026-07-16" updatedDate="2027-01-02" className="mb-2" />
           <p className="speakable-summary text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             2027년 1월 1일부터 최저임금은 오르고, 월급에서 떼는 {EMPLOYMENT_OPEN ? "국민연금과 장기요양보험료는" : "국민연금·장기요양·고용보험료는"}{" "}
             늘어납니다.{" "}
