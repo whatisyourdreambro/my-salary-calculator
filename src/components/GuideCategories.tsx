@@ -6,7 +6,7 @@
 import Link from "@/components/AppLink";
 import { ArrowRight } from "lucide-react";
 import Art from "@/components/art/Art";
-import { guideArt } from "@/lib/art/pick";
+import { guideLook } from "@/lib/guideLooks";
 // 카드 메타만 사용 — content 포함 guides 를 import 하면 이 (lazy) 청크에
 // 가이드 본문 전체가 딸려 들어간다 (2026-08-23 번들 절감)
 import { koGuideCards } from "@/lib/guidesData";
@@ -67,7 +67,7 @@ export default function GuideCategories() {
 
  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
  {categories.map((cat) => {
- const art = guideArt(cat.name);
+ const art = guideLook(cat.name)?.art;
  return (
  <Link
  key={cat.name}

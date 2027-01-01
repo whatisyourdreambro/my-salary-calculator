@@ -45,8 +45,8 @@ export default function CompanySalaryGroupNotice({
               href={`/salary-db/${peer.id}`}
               className="flex items-center gap-2 px-4 py-3 rounded-xl bg-canvas-50 dark:bg-canvas-800 border border-canvas-100 dark:border-canvas-700 hover:border-electric transition-colors text-sm group"
             >
-              {/* 종전 이모지보다 자리를 더 차지하지 않는다 — 아래에 광고가 있다 */}
-              <Art name={companyArt(peer)} lazy className="-mx-[5px] -my-0.5 h-8 w-8" />
+              {/* 이모지가 쓰던 자리(21×28px)만 차지한다 — 아래에 광고가 있다 */}
+              <Art name={companyArt(peer)} lazy className="-my-0.5 -ml-2 -mr-[3px] h-8 w-8" />
               <span className="flex-1 font-medium text-navy dark:text-canvas-100">
                 {peer.name.ko} 연봉·복지 보기
               </span>

@@ -135,7 +135,7 @@ function CategoryList({ id, label, note, rows }: { id: string; label: string; no
  <div className="w-8 text-center font-black text-electric text-sm">
  {idx + 1}
  </div>
- <Art name={companyArt(c)} lazy className="-my-1 h-9 w-9" />
+ <Art name={companyArt(c)} lazy className="-my-1 -ml-2 -mr-[5px] h-9 w-9" />
  <div className="flex-1 min-w-0">
  <p className="font-bold text-navy text-sm truncate">{c.name.ko}</p>
  <p className="text-[11px] text-faint-blue truncate">{c.industry}</p>

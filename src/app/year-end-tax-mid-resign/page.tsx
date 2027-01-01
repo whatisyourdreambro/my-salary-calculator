@@ -135,7 +135,7 @@ export default function YearEndTaxMidResignPage() {
       <div className="page-width">
         {/* 헤더 */}
         <div className="relative text-center mb-10">
-          <Art name="briefcase" big auto tap className="ms-art-badge max-sm:!hidden" />
+          <Art name="briefcase" big auto tap className="ms-art-badge !left-0 max-xl:!hidden" />
           <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
             <Briefcase className="w-4 h-4" />
             퇴사·이직자 전용 — 놓친 환급 되찾기

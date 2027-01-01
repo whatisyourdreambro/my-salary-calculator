@@ -88,8 +88,8 @@ export default function IndustryIndexPage() {
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    {/* 종전 이모지(32px 줄)의 높이와 폭만 차지한다 */}
-                    <Art name={industryHubArt(industry.id)} lazy className="-my-1 -ml-1 h-10 w-10" />
+                    {/* 40px 그림이 이모지가 쓰던 자리(28×32px)만 차지한다 — 넘치는 만큼은 왼쪽 여백에 기댄다 */}
+                    <Art name={industryHubArt(industry.id)} lazy className="-my-1 -ml-2.5 -mr-0.5 h-10 w-10" />
                     <h2 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {industry.name}
                     </h2>

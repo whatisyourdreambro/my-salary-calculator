@@ -64,8 +64,8 @@ export default function CompanyConnections({ company }: { company: CompanyProfil
                   href={`/salary-db/compare/${p.slug}`}
                   className="flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 hover:border-electric hover:bg-electric-5 transition-all text-sm"
                 >
-                  {/* 종전 이모지(폭 22px 남짓, 28px 줄)보다 자리를 더 차지하지 않는다 — 좁은 화면에서 글이 한 줄 늘면 아래 광고가 내려간다 */}
-                  <Art name={companyArt(other)} lazy className="-mx-[5px] -my-0.5 h-8 w-8" />
+                  {/* 32px 그림이 이모지가 쓰던 자리(21×28px)만 차지한다 — 좁은 화면에서 글이 한 줄 늘면 아래 광고가 내려간다 */}
+                  <Art name={companyArt(other)} lazy className="-my-0.5 -ml-2 -mr-[3px] h-8 w-8" />
                   <span className="flex-1 font-medium text-navy dark:text-canvas-100">
                     {company.name.ko} vs {other.name.ko} 연봉 비교
                   </span>

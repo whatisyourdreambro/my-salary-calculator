@@ -120,15 +120,12 @@ export function jobArt(slug: string, group?: string): ArtName {
   return JOB[slug] || OCCUPATION[slug] || (group ? jobGroupArt(group) : "briefcase");
 }
 
-/** 직업 쪽 머리 카드의 모서리 그림 — 제목 오른쪽이 비는 폭에 맞춘다(art.css). 이름이 다섯 글자부터는 제목 위 줄에만 서는 작은 크기 */
-export const cornerArt = (name: string) => (name.length > 4 ? "ms-art-corner ms-art-corner-s" : "ms-art-corner");
-
-/** 글 분류(guideCategories) → 그림. 영어 분류도 같은 그림을 쓴다 */
-const GUIDE: Record<string, ArtName> = {
-  연봉: "envelope", 세금: "receipt", 투자: "chart", 주식: "chip", 부동산: "house", 커리어: "rocket", 기초: "plant",
-  Salary: "envelope", Tax: "receipt", Investing: "chart", Stocks: "chip", RealEstate: "house", Career: "rocket", Basics: "plant",
+/** 지역(regionsData) → 그 지역을 떠올리게 하는 산업이나 풍경 */
+const REGION: Record<string, ArtName> = {
+  seoul: "company", gyeonggi: "house", incheon: "plane", busan: "ship", daegu: "crane", gwangju: "car", daejeon: "microscope", ulsan: "factory", sejong: "gov", gyeongnam: "gear",
+  gyeongbuk: "steel", jeonnam: "tractor", jeonbuk: "plant", chungnam: "battery", chungbuk: "capsule", gangwon: "bell", jeju: "suitcase", pangyo: "laptop", yeouido: "chart",
 };
-export const guideArt = (category: string): ArtName | undefined => GUIDE[category];
+export const regionArt = (id: string): ArtName => REGION[id] || "map";
 
 /** 성과급 계산기(bonusCalcHub 의 slug) → 그림. 삼성전자와 SK하이닉스는 동전이 얹힌 반도체, 나머지는 그 회사의 사업 */
 const BONUS: Record<string, ArtName> = {
@@ -140,6 +137,6 @@ const BONUS: Record<string, ArtName> = {
 export const bonusArt = (slug: string): ArtName => BONUS[slug] || "gift";
 
 /** 시험용 — 표에 적은 이름이 모두 있는 그림인지 */
-export const ART_TABLES = { INDUSTRY, DETAIL, COMPANY, INDUSTRY_HUB, JOB, OCCUPATION, GUIDE, BONUS, JOB_GROUP: Object.fromEntries(JOB_GROUP.map(([words, name]) => [words.source, name])) };
+export const ART_TABLES = { INDUSTRY, DETAIL, COMPANY, INDUSTRY_HUB, JOB, OCCUPATION, REGION, BONUS, JOB_GROUP: Object.fromEntries(JOB_GROUP.map(([words, name]) => [words.source, name])) };
 export const isArtName = (name: string): name is ArtName => (ART_NAMES as readonly string[]).includes(name);
 export const industryHubArt = (id: string): ArtName => INDUSTRY_HUB[id] || "company";

@@ -1,5 +1,6 @@
 import Art from "@/components/art/Art";
-import { companyArt, cornerArt, jobArt } from "@/lib/art/pick";
+import CornerArt from "@/components/art/CornerArt";
+import { companyArt, jobArt } from "@/lib/art/pick";
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { comparisonNeighbors } from "@/lib/salaryComparisonNeighbors";
@@ -230,8 +231,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
 
           {/* 헤더 카드 */}
           <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 relative p-6 mb-6 shadow-sm">
-            {/* 하는 일의 그림 — 카드의 빈 모서리에 떠 있어 높이와 줄바꿈은 그대로다. 이름이 길면 작게 둔다(2027-01-02) */}
-            <Art name={jobArt(job.id, job.category)} big auto tap className={cornerArt(job.name)} />
+            <CornerArt art={jobArt(job.id, job.category)} title={job.name} />
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div>
                 <span className="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 mb-2">
@@ -378,7 +378,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
                   >
                     <LinkBar value={entryWon(c) / Math.max(...relatedCompanies.map(entryWon))} />
                     <span className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 flex items-center gap-2">
-                      <Art name={companyArt(c)} lazy className="-my-1 h-7 w-7" />
+                      <Art name={companyArt(c)} lazy className="-my-1 -ml-2.5 -mr-0.5 h-7 w-7" />
                       <span>{c.name.ko}</span>
                     </span>
                     <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">

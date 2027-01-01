@@ -3,8 +3,7 @@ import Link from "@/components/AppLink";
 import { ArrowRight } from "lucide-react";
 import type { GuideCardMeta } from "@/lib/guidesData";
 import { formatGuideDate, getGuideModifiedDate } from "@/lib/guideDates";
-import { guideLook } from "@/lib/guideLooks";
-import "./cards.css";
+import GuidePicture from "./GuidePicture";
 
 export default function GuideListingCard({ guide, locale = "ko", featured = false, mark, lit }: {
   guide: GuideCardMeta; locale?: "ko" | "en"; featured?: boolean;
@@ -18,13 +17,12 @@ export default function GuideListingCard({ guide, locale = "ko", featured = fals
   const category = english && guide.category === "RealEstate" ? "Housing & Loans"
     : english && guide.category === "Tax" ? "Tax & Insurance" : guide.category;
   const Heading = featured ? "h2" : "h3";
-  const look = guideLook(guide.category);
   return <article data-lit={lit} className={featured ? "mb-10" : "h-full"}>
     <Link href={`${english ? "/en" : ""}/guides/${guide.slug}`} className={`ms-surface ms-interactive group flex h-full flex-col ${featured ? "p-6 sm:p-9" : "p-4 sm:p-5"}`}>
       {/* 여백을 줄여 한 화면에 카드가 더 보이게 한다. 640px 부터는 설명을 두 줄까지만 — 최신순 앞 카드의 설명이 길어져도
           여섯째 카드 뒤 광고가 종전보다 내려가지 않는다(1,123폭 비교, 2026-12-25) */}
       <div className={`mb-2 flex flex-wrap items-center gap-x-2 text-sm ${featured ? "sm:mb-4" : "sm:mb-3"}`}>
-        {look && <span aria-hidden="true" className="ms-cat" style={look.style}>{look.picture}</span>}
+        <GuidePicture category={guide.category} />
         {featured && <span className="font-semibold text-link">{english ? "Latest guide" : "최근 가이드"}</span>}
         <span className="text-muted-foreground">{category}</span>
         {/* 글 쪽 머리의 'N분 분량'과 같은 셈(본문 1,000자에 1분). 영어 글은 낱말 수로 세므로 여기서는 적지 않는다 */}

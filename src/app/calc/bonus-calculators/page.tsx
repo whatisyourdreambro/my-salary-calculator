@@ -225,8 +225,8 @@ export default function BonusCalculatorsHubPage() {
                       }`}
                     >
                       <div className="flex items-center gap-2 mb-1">
-                        {/* 종전 첫 글자 칸(28px)의 높이와 폭만 차지하고 그림은 36px 로 그린다 */}
-                        <Art name={bonusArt(c.slug)} lazy className="-m-1 h-9 w-9" />
+                        {/* 종전 첫 글자 칸(28px)만 차지한다. 아래 줄의 글을 덮지 않게 위로 올려 놓는다 */}
+                        <Art name={bonusArt(c.slug)} lazy className="-mx-0.5 -mt-1 h-8 w-8" />
                         <span className="font-black">
                           {c.company} 성과급 계산기
                         </span>

@@ -9,12 +9,14 @@ import { BONUS_CALCS } from "@/data/bonusCalcHub";
 import { industriesData } from "@/data/industriesData";
 import { allOccupationPages } from "@/data/occupations";
 import { CARD_STILLS } from "@/lib/art/cardStills";
+import { GUIDE_STILLS } from "@/lib/art/guideStills";
 import { ART_MOVES } from "@/lib/art/moves";
 import { ART_NAMES } from "@/lib/art/names";
 import { ART_TABLES, companyArt, industryArt, isArtName, jobArt } from "@/lib/art/pick";
 import { ART_STILLS } from "@/lib/art/stills";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { jobsData } from "@/data/jobsData";
+import { regionsData } from "@/data/regionsData";
 
 const read = (file: string) => readFileSync(path.resolve(process.cwd(), file), "utf8").replace(/\r\n/g, "\n");
 const sources = readdirSync("src", { recursive: true, encoding: "utf8" }).map((f) => `src/${f.replace(/\\/g, "/")}`).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__"));
@@ -64,7 +66,7 @@ describe("그림 부품", () => {
     }
     // 서버와 눌러서 바뀌는 부품이 함께 쓰는 추천 카드만 작은 표(cardStills)를 따로 갖는다 — 열여덟 개를 넘기지 않는다
     expect(Object.keys(CARD_STILLS).length).toBeLessThanOrEqual(18);
-    for (const [name, { avif, webp }] of Object.entries(CARD_STILLS)) {
+    for (const [name, { avif, webp }] of [...Object.entries(CARD_STILLS), ...Object.entries(GUIDE_STILLS)]) {
       expect(avif, name).toContain(`/${name}-s.avif`);
       expect(webp, name).toContain(`/${name}-s.webp`);
     }
@@ -98,6 +100,7 @@ describe("고르기", () => {
     expect(Object.keys(ART_TABLES.JOB).filter((id) => !jobs.has(id))).toEqual([]);
     expect(Object.keys(ART_TABLES.INDUSTRY_HUB).sort()).toEqual(industriesData.map((industry) => industry.id).sort());
     expect(Object.keys(ART_TABLES.BONUS).sort()).toEqual(BONUS_CALCS.map((calc) => calc.slug).sort());
+    expect(Object.keys(ART_TABLES.REGION).sort()).toEqual(regionsData.map((region) => region.id).sort());
     const occupations = new Set(allOccupationPages.map((page) => page.slug));
     expect(Object.keys(ART_TABLES.OCCUPATION).filter((slug) => !occupations.has(slug))).toEqual([]);
   });

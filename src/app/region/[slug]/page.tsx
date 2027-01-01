@@ -1,6 +1,8 @@
 // src/app/region/[slug]/page.tsx
 // 지역별 연봉 상세 페이지 — "{지역} 평균 연봉" 롱테일 검색어 커버
 
+import Art from "@/components/art/Art";
+import { regionArt } from "@/lib/art/pick";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { permanentRedirect } from "next/navigation";
@@ -115,7 +117,7 @@ function OtherRegions({ currentId }: { currentId: string }) {
             className={`${UNDER} group flex min-h-14 items-center gap-3 rounded-2xl border border-canvas-200 bg-white px-4 py-2 transition-colors hover:border-electric lg:flex-col lg:gap-1 lg:p-4 dark:border-canvas-700 dark:bg-canvas-900 dark:hover:border-electric`}
           >
             <BaseBar value={regionAverage(r).manwon / most} />
-            <span aria-hidden="true" className="text-2xl lg:text-3xl">{r.emoji}</span>
+            <Art name={regionArt(r.id)} lazy className="-my-1 -ml-2 -mr-1 h-10 w-10 lg:mx-0 lg:h-11 lg:w-11" />
             <p className="text-sm font-bold text-navy transition-colors group-hover:text-electric dark:text-canvas-50">
               {r.nameShort}{regionAverage(r).official ? "" : " (추정)"}
             </p>
@@ -240,7 +242,7 @@ export default async function RegionDetailPage({
         {/* 헤더 */}
         <header className="mb-10">
           <div className="flex items-center gap-4 mb-4">
-            <span aria-hidden="true" className="text-5xl">{region.emoji}</span>
+            <Art name={regionArt(region.id)} big auto tap className="-mx-1 -my-2 h-16 w-16" />
             <div>
               <p className="text-sm font-bold text-muted-blue dark:text-canvas-400 uppercase tracking-wider mb-1">
                 {region.name}
