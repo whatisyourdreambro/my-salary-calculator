@@ -6,6 +6,7 @@ import { computeDivisionPool, defaultDivisionCounts, defaultDivisionRatios } fro
 import { calcAfterAdsLinkFor } from "@/components/calc-after/all";
 import { html as hdArticle } from "@/components/calc-articles/hd-hyundai-bonus";
 import { BONUS_PROFILES } from "@/data/bonusData";
+import { getTopicNextSteps } from "@/lib/topicNextSteps";
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 
@@ -16,9 +17,13 @@ describe("성과급 실지급률 리포트", () => {
   });
 
   it("리포트는 기준을 나눠 싣는다 — '같은 기준으로 맞춘' 표라고 소개하지 않는다", () => {
-    const lines = (calcAfterAdsLinkFor("/calc/sk-hynix-bonus") ?? []).map((x) => x.before).join(" ");
-    expect(lines).toContain("기준별로 나눠 모은");
-    expect(lines).not.toContain("같은 기준으로 맞춘");
+    // 2027-01-01: 리포트로 가는 줄이 링크 줄에서 '이어서 확인할 내용' 상자로 옮겨 갔다 — 같은 약속을 상자의 글에서 본다(삼성·SK 두 쪽)
+    for (const path of ["/calc/samsung-bonus", "/calc/sk-hynix-bonus"]) {
+      const lines = [...(calcAfterAdsLinkFor(path) ?? []).map((x) => x.before), ...getTopicNextSteps(path).map((x) => x.description)].join(" ");
+      expect(getTopicNextSteps(path).some((x) => x.href === "/insights/bonus-payout-history-2026"), path).toBe(true);
+      expect(lines, path).toContain("연봉 기준과 기본급 기준을 나눠");
+      expect(lines, path).not.toContain("같은 기준으로 맞춘");
+    }
   });
 });
 
