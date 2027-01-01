@@ -39,10 +39,10 @@ describe("고용보험 회사 부담 1.15~1.75% (시행령 제12조①·법 제1
     expect(rates2026).not.toContain("약 2.1~2.7%");
   });
 
-  it("4대보험 절약 가이드 2026년 요율 상자 — 회사 1.15~1.75%, 정정일 칩은 만들지 않는다", () => {
+  it("4대보험 절약 가이드 2027년 요율 상자 — 회사 1.25~1.85%, 정정일 칩은 만들지 않는다", () => {
     const guide = koGuides.find((g) => g.slug === "social-insurance-reduction");
     expect(guide).toBeDefined();
-    expect(guide!.content).toContain("<li>고용보험 0.9% (회사 1.15~1.75%)</li>");
+    expect(guide!.content).toContain("<li>고용보험 1.0% (회사 1.25~1.85%)</li>");
     expect(guide!.content).not.toContain("1.05~1.65%");
     expect(guide!.modifiedDate).toBeUndefined();
     expect(getGuideContentDate(guide!)).toBe(guide!.publishedDate);
