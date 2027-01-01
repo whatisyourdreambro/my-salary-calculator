@@ -1,13 +1,14 @@
 // 계급·급수별 월급 쪽의 글(src/data/rankPay/*.ts)이 함께 쓰는 모양과 도구. 서버에서만 쓴다.
 //
 // 글을 쓰는 규칙
-//   - 법령 사실은 2026-12-26 에 시행 중인 조문을 열어 확인했고, 다른 사람이 한 번 더 대조했다. 문장마다 근거(law·table·rule)를 단다
+//   - 법령 사실은 2026-12-26 에 시행 중인 조문을 열어 확인했고, 다른 사람이 한 번 더 대조했다. 2027-01-01 에 시행 중인 판도 같은지 다시 봤다. 문장마다 근거(law·table·rule)를 단다
+//   - 봉급표가 공포되기 전에는 제목과 첫 화면의 칸만 2027년 예상이고(stepTitle·annualTitle·card), 글과 호봉표의 금액은 공포된 2026년 값이다
 //   - 봉급에서 나온 금액은 손으로 적지 않는다. pay·net 으로 셈해 2027년 봉급표가 들어오면 문장도 함께 바뀐다
 //   - 수당 금액은 확인한 해를 행마다 적는다(year). 2027년 수당규정이 공포되면 바뀌는 값만 엔진에서 읽는다
 //   - '보통 몇 년'은 공식 통계가 없어 쓰지 않는다. 법에 적힌 최저 기간과 근속승진 기간만 쓴다
 //   - 숫자만 갈아 끼운 문장을 두 쪽에 쓰지 않는다(y27RankPayPages.test.ts 가 막는다)
 import { ANNUAL_LIMITS, type AnnualGrade } from "@/lib/annualGradePay";
-import { overtimeHour, positionPay, rankYear, stepPay, tablePay, yearOfRank, type PayYear, type RankFamily, type SteppedRank } from "@/lib/rankPay";
+import { HEAD_YEAR, headConfirmed, overtimeHour, positionPay, rankConfirmed, stepPay, tablePay, yearOfRank, type PayYear, type RankFamily, type SteppedRank } from "@/lib/rankPay";
 import { ALLOWANCE_DRAFT_NOTICE_URL, PAY_DRAFT_NOTICE_URL } from "@/lib/payForecast2027";
 
 export interface Source {
@@ -32,6 +33,9 @@ export const ALLOWANCE_NOTICE = link("인사혁신처 공고 제2026-671호(수�
 
 /** 개정안은 2026년 12월 29일 국무회의에서 의결됐다 — 인사혁신처 보도자료(2026-12-29 원문 확인, payTablesFull2027.ts PAY_APPROVAL_2027) */
 export const APPROVED_RELEASE = link("인사혁신처 2026년 12월 29일 보도자료(국무회의 의결)", "https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&mode=view&cntId=4396");
+
+/** 국방부가 2026년 12월 31일에 낸 '2027년 국방부 이렇게 달라집니다' — 하사·중사와 소위·중위 기본급 5.9%, 하사 1호봉 월평균 보수 300만1,970원 */
+export const JUNIOR_ANNOUNCED = link("아주경제 2026년 12월 31일 보도(국방부 ‘2027년 국방부 이렇게 달라집니다’)", "https://www.ajunews.com/view/20261231143252824");
 
 /** 2027년 예산과 추가 인상 — 공포되기 전의 글(next.intro)에만 쓰는 발표와 보도. 2026-12-26 에 열어 확인했다 */
 export const JUNIOR_RAISE = link("정책브리핑 2027년 국방예산안(초급간부 기본급 5.9%)", "https://www.korea.kr/news/policyNewsView.do?newsId=148971153");
@@ -69,12 +73,12 @@ export interface NextItem {
 }
 
 export interface RankContent {
-  /** 제목(34자 이내)과 설명(126자 이내) */
+  /** 제목(37자 이내)과 설명(126자 이내). 공포 전의 설명에는 쪽이 2027년 예상 한 문장을 앞에 붙인다 */
   title: string;
   description: string;
   /** 첫 문단 — 처음 두 문장이 '얼마를 받나'의 답 */
   lead: readonly string[];
-  /** 위쪽 칸 [이름, 금액, 설명] */
+  /** 위쪽 칸 [이름, 금액, 설명] — 2027년 금액(공포 전에는 예상) */
   cards: readonly (readonly [string, string, string])[];
   /** 호봉표 아래, 이 계급에만 맞는 말 */
   tableNotes: readonly string[];
@@ -108,20 +112,26 @@ export const netGap = (a: readonly [SteppedRank, number], b: readonly [SteppedRa
 /** 약 265만원에서 494만원 */
 export const aboutRange = (low: number, high: number) => `${about(low)}에서 ${about(high).slice(2)}`;
 export const netRange = (name: SteppedRank, from: number, to: number) => aboutRange(stepPay(name, from).net, stepPay(name, to).net);
-/** 제목 — '대위 월급 실수령액 2026 — 1호봉 289만원, 호봉표' */
-export const stepTitle = (name: SteppedRank, step: number) =>
-  `${name} 월급 실수령액 ${yearOfRank(name)} — ${step}호봉 ${Math.round(stepPay(name, step).net / 10_000)}만원, 호봉표`;
-/** 연봉제인 계급의 제목 — 연봉 한계액이 화면의 해의 값일 때만 하한과 상한을 쓴다 */
+const man = (n: number) => (n / 10_000).toFixed(1);
+/** 제목과 첫 화면의 세후(만원) — 공포 전에는 '예상 298만원', 공포된 뒤에는 '298만원' */
+export const headNet = (name: SteppedRank, step: number) => `${headConfirmed(name) ? "" : "예상 "}${Math.round(stepPay(name, step, { year: HEAD_YEAR }).net / 10_000)}만원`;
+/** 제목 — '대위 월급 실수령액 2027 — 1호봉 예상 298만원, 호봉표' */
+export const stepTitle = (name: SteppedRank, step: number) => `${name} 월급 실수령액 ${HEAD_YEAR} — ${step}호봉 ${headNet(name, step)}, 호봉표`;
+/** 연봉제인 계급의 제목 — 연봉 한계액이 2027년 값일 때만 하한과 상한을 쓴다 */
 export const annualTitle = (word: string, name: SteppedRank, step: number, range: { year: PayYear; low: number; high: number }) =>
-  range.year === yearOfRank(name)
+  range.year === HEAD_YEAR
     ? `${word} ${range.year} — 세후 ${Math.round(range.low / 10_000)}만~${Math.round(range.high / 10_000)}만원, 연봉제`
-    : `${word} ${yearOfRank(name)} — ${step}호봉 세후 ${Math.round(stepPay(name, step).net / 10_000)}만원, 연봉제`;
+    : `${word} ${HEAD_YEAR} — ${step}호봉 세후 ${headNet(name, step)}, 연봉제`;
 
-export const card = (label: string, name: SteppedRank, step: number, sub = `봉급 ${payWon(name, step)}`): readonly [string, string, string] => [
-  label,
-  `${(stepPay(name, step).net / 10_000).toFixed(1)}만원`,
-  sub,
-];
+/** 첫 화면의 칸 — 2027년 세후. 공포 전에는 예상이라 아래에 2026년 금액을 적는다 */
+export const card = (
+  label: string,
+  name: SteppedRank,
+  step: number,
+  sub = headConfirmed(name) ? `봉급 ${payWon(name, step)}` : `2026년 ${man(stepPay(name, step).net)}만원`,
+): readonly [string, string, string] => [label, `${man(stepPay(name, step, { year: HEAD_YEAR }).net)}만원`, sub];
+/** 연봉제인 계급의 칸 — 아래에 그 호봉으로 정한 연봉 */
+export const annualCard = (name: SteppedRank, step: number) => card(`${step}호봉 세후`, name, step, `연봉 ${won(stepPay(name, step, { year: HEAD_YEAR }).salary!)}`);
 
 /** from 호봉에서 to 호봉까지 한 칸에 똑같이 오르면 그 금액, 아니면 null — 2027년 표에서는 고르지 않을 수 있다 */
 export function evenStep(name: SteppedRank, from: number, to: number): string | null {
@@ -184,4 +194,4 @@ export const performanceRow = (base: number, note = ""): FactRow => ({
   source: [BONUS_GUIDE, allowanceTable("2의4")],
   year: 2026,
 });
-export const isConfirmed = (family: RankFamily) => rankYear(family) === 2027;
+export const isConfirmed = rankConfirmed;

@@ -1,10 +1,11 @@
 // 계급·급수별 월급 29쪽(2026-12-26) — /military-pay·/police-pay·/firefighter-pay·/civil-servant-pay·/teacher-pay 의 [rank].
 //
 // 고정하는 것:
-//  (1) 29쪽이 모두 그려지고 제목이 겹치지 않으며, 찾는 말로 시작하고 34자·설명 126자를 넘지 않는다
+//  (1) 29쪽이 모두 그려지고 제목이 겹치지 않으며, 찾는 말로 시작하고 37자·설명 160자를 넘지 않는다. 제목과 첫 화면은 공포 전에도 2027년이다
 //  (2) 표의 숫자는 rankPay.ts 의 값이고, 열다섯 줄 뒤는 닫힌 상자 안에 남는다
 //  (3) 광고는 기관별 연봉 쪽(/public-institutions/[slug])과 같은 순서이고 새 링크 표는 마지막 광고 아래다
-//  (4) 공포 전·봉급표만 공포·모두 공포 어느 때에도 빈 값이 새지 않고, 공포 뒤에는 '예상'과 '개정안'이 남지 않는다
+//  (4) 공포 전에는 첫 화면이 2027년 예상, 호봉표와 글이 공포된 2026년 금액이고 어느 해인지 적는다
+//      공포 전·봉급표만 공포·모두 공포 어느 때에도 빈 값이 새지 않고, 공포 뒤에는 '예상'과 '개정안'이 남지 않는다
 //  (5) 사실마다 공식 출처가 있고, 숫자나 계급 이름만 바꾼 문장이 두 쪽에 없다
 // 2027년 자료는 늘 가짜 상태를 쓴다(pay2027States.fixture.ts).
 import { execFileSync } from "node:child_process";
@@ -58,7 +59,7 @@ interface Shot {
   description: string;
   ads: string[];
   content: RankContent;
-  /** 화면의 해 */
+  /** 글과 호봉표의 해 — 공포된 가장 새 해 */
   year: number;
 }
 interface StepRow { step: number; pay: number; net: number }
@@ -140,9 +141,9 @@ describe("주소", () => {
       const { rankPagesModified } = await import("@/lib/rankPay");
       return (Object.keys(ROUTES) as RankFamily[]).map(rankPagesModified);
     };
-    expect(new Set(await modified({}))).toEqual(new Set(["2026-12-26"]));
+    expect(new Set(await modified({}))).toEqual(new Set(["2027-01-02"]));
     expect(new Set(await modified({ pay: true, military: true }))).toEqual(new Set(["2027-01-05"]));
-    expect(await modified({ pay: true })).toEqual(["2026-12-26", "2027-01-05", "2027-01-05", "2027-01-05", "2027-01-05"]);
+    expect(await modified({ pay: true })).toEqual(["2027-01-02", "2027-01-05", "2027-01-05", "2027-01-05", "2027-01-05"]);
   }, 90_000);
 
   it("사이트 검색에서 계급 이름과 '월급'으로 찾으면 그 쪽이 맨 앞이다", async () => {
@@ -159,7 +160,7 @@ describe.each(NAMES)("%s", (name) => {
   it("쪽마다 h1 하나, 광고 다섯, 빈 값 없음", () => {
     for (const shot of shots[name]) {
       expect(shot.body.match(/<h1/g), shot.path).toHaveLength(1);
-      // 기관별 연봉 쪽과 같은 차례(PageFooterAds 가 본문 끝의 셋)
+      // 기관별 연봉 쪽과 같은 차례. 둘이 맞닿지 않게 사이마다 글이 있다
       expect(shot.ads, shot.path).toEqual(["calc-result", "guide-mid", "home-top", "in-article", "coupang"]);
       const all = `${shot.text}\n${shot.title}\n${shot.description}\n${JSON.stringify(shot.content)}`;
       expect(all, shot.path).not.toMatch(/⟦|⟧|NaN|undefined|Infinity|\[object|null/);
@@ -179,7 +180,7 @@ describe.each(NAMES)("%s", (name) => {
     }
   });
 
-  it("제목은 찾는 말로 시작하고 겹치지 않으며, 제목·설명·첫 문단에 화면의 해가 있다", () => {
+  it("제목은 찾는 말로 시작하고 겹치지 않으며, 제목·설명에는 2027년이, 첫 문단에는 그 금액의 해가 있다", () => {
     expect(new Set(shots[name].map((shot) => shot.title)).size).toBe(29);
     expect(new Set(shots[name].map((shot) => shot.description)).size).toBe(29);
     for (const shot of shots[name]) {
@@ -187,9 +188,13 @@ describe.each(NAMES)("%s", (name) => {
       const { title } = shot.content;
       expect(shot.title.startsWith(title), shot.title).toBe(true);
       expect(title.startsWith(`${shot.name.split("·")[0]} 월급`), title).toBe(true);
-      expect(title.length, title).toBeLessThanOrEqual(34);
-      expect(shot.description.length, shot.description).toBeLessThanOrEqual(126);
-      for (const text of [shot.title, shot.description, shot.content.lead.join(" ")]) expect(text, shot.path).toContain(String(shot.year));
+      expect(title.length, title).toBeLessThanOrEqual(37);
+      // 공포 전의 설명은 2027년 예상 한 문장을 앞에 붙인다
+      expect(shot.content.description.length, shot.content.description).toBeLessThanOrEqual(126);
+      expect(shot.description.length, shot.description).toBeLessThanOrEqual(shot.year === 2027 ? 126 : 160);
+      for (const text of [shot.title, shot.description]) expect(text, shot.path).toContain("2027");
+      expect(shot.content.lead.join(" "), shot.path).toContain(String(shot.year));
+      expect(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(shot.body)![1], shot.path).toContain("2027년");
       // 처음 두 문장이 '얼마를 받나'에 답한다
       expect(shot.content.lead.slice(0, 2).join(" "), shot.path).toMatch(/\d[\d,]*(만)?원/);
       expect(shot.text, shot.path).toContain(shot.content.lead[0]);
@@ -261,17 +266,74 @@ describe.each(NAMES)("%s", (name) => {
 describe("2027년 봉급표의 상태", () => {
   const of = (name: StateName) => shots[name];
 
-  it("공포 전에는 2026년 쪽이고, 2027년은 3.9%를 넣은 예상이라고 적는다", () => {
+  it("공포 전에는 첫 화면이 2027년 예상이고, 호봉표와 글은 공포된 2026년 금액이다 — 무엇을 넣어 셈했는지 적는다", () => {
     for (const shot of of("예상")) {
       expect(shot.year, shot.path).toBe(2026);
+      const step = shot.body.slice(shot.body.indexOf('id="step-heading"'));
       expect(shot.text, shot.path).toContain("2026년 12월 29일 국무회의에서 의결된 개정안(공포되어야 확정)");
       if (shot.path.endsWith("/enlisted")) {
         // 병 봉급은 공고에 금액이 없고 2026년에 동결이라 예상을 적지 않는다
-        expect(shot.text).not.toContain("2027년 예상");
+        expect(shot.text).not.toContain("2027년 예상 세후");
+        expect(shot.text).toContain("2027년 병 봉급은 새 봉급표가 공포되어야 확정됩니다.");
         continue;
       }
-      expect(shot.text, shot.path).toContain("2027년 예상");
+      expect(shot.title, shot.path).toMatch(/예상|^교장 월급 2027/);
+      expect(shot.text, shot.path).toMatch(/2027년 [^.]*세후 월급 예상/);
+      expect(shot.text, shot.path).toMatch(/2026년 봉급에 [35]\.9% 인상을 넣고 2027년 보험료율로 셈했습니다|새 봉급표가 공포되면 달라질 수 있습니다/);
+      expect(plain(step), shot.path).toContain("공포된 2026년 봉급표 2027년 봉급표는 2026년 12월 29일 국무회의에서 의결됐고 아직 공포되지 않았습니다.");
       expect(`${shot.content.next.intro}`, shot.path).toMatch(/3\.9%/);
+    }
+  });
+
+  it("호봉을 미는 막대: 첫 호봉부터 끝 호봉까지 있고, 처음 자리의 금액이 첫 화면과 같고, 공포 전에는 2026년 금액을 함께 보인다", () => {
+    let slides = 0;
+    for (const name of ["예상", "모두 공포"] as const) {
+      for (const shot of of(name)) {
+        const at = shot.body.indexOf('aria-labelledby="rank-slide"');
+        if (shot.path.endsWith("/enlisted")) { expect(at).toBe(-1); continue; }
+        const box = shot.body.slice(at, shot.body.indexOf("</section>", at));
+        expect(box, shot.path).toContain('type="range"');
+        // 첫 화면(큰 금액) 아래, 호봉표와 첫 광고 위
+        expect(at, shot.path).toBeGreaterThan(shot.body.indexOf("</h1>"));
+        expect(at, shot.path).toBeLessThan(shot.body.indexOf('id="step-heading"'));
+        const last = Number(/max="(\d+)"/.exec(box)![1]);
+        const rank = shot.path.endsWith("/principal") ? "교장" : shot.path.endsWith("/general") ? "준장" : [...tables[name].keys()].find((key) => key === shot.name || `${key} 공무원` === shot.name)!;
+        const rows = tables[name].get(rank)!;
+        expect(last + 1, shot.path).toBe(rank === "교장" ? 21 : rows.length);
+        const text = plain(box);
+        expect(text, shot.path).toMatch(/\d+호봉/);
+        expect(text.includes("예상"), shot.path).toBe(name === "예상");
+        expect(text, shot.path).toMatch(/2026년 세후 [\d,]+만원, (?:봉급|연봉) [\d,]+원/);
+        expect(box, shot.path).not.toMatch(/<a |<button/);
+        slides += 1;
+      }
+    }
+    expect(slides).toBe(28 * 2);
+  });
+
+  it("더 오른다고 발표된 칸만 5.9%로 셈하고, 그 위의 호봉이 1호봉보다 적게 나오지 않는다", async () => {
+    vi.doUnmock("@/lib/payTablesFull2027"); vi.doUnmock("@/lib/militaryPayFull"); vi.doUnmock("@/lib/civilServantAllowances2027");
+    vi.resetModules();
+    const { PAY_FULL_2027 } = await import("@/lib/payTablesFull2027");
+    const { MILITARY_PAY_FULL } = await import("@/lib/militaryPayFull");
+    const { draftFloor, draftRaise, lastStep, tablePay } = await import("@/lib/rankPay");
+    const pay = (rank: string, step: number) => tablePay(rank as SteppedRank, step, 2027);
+    if (!PAY_FULL_2027) {
+      // 2026년 봉급 × 1.059 를 백원에서 반올림 — 인사혁신처 2026-12-29 발표(7~9급 상당 1호봉). 9급과 8급, 7급의 값은 발표 뒤의 보도와도 같다
+      for (const [rank, want] of [["9급", 2_258_800], ["8급", 2_289_700], ["7급", 2_453_800], ["순경", 2_258_800], ["경장", 2_346_000], ["경사", 2_618_000], ["경위", 2_655_700], ["소방사", 2_258_800], ["소방위", 2_655_700]] as const) {
+        expect(pay(rank, 1), rank).toBe(want);
+        expect(draftRaise(rank, 1), rank).toBe("5.9");
+        expect(draftRaise(rank, 2), rank).toBe("3.9");
+        for (let step = 2; step <= lastStep(rank); step += 1) expect(pay(rank, step), `${rank} ${step}호봉`).toBeGreaterThanOrEqual(pay(rank, step - 1));
+      }
+      // 공통 인상률로 셈한 2호봉(224만원)이 1호봉보다 적은 칸은 1호봉 금액에서 멈추고 '이상'이라고 적는다
+      expect([pay("순경", 2), draftFloor("순경", 2), draftFloor("순경", 3)]).toEqual([2_258_800, true, false]);
+      for (const [rank, step, want] of [["6급", 1, 2_483_000], ["경감", 1, 2_804_000], ["순경", 5, 2_370_000], ["교장", 40, 6_448_000]] as const) expect(pay(rank, step), `${rank} ${step}`).toBe(want);
+    }
+    if (!MILITARY_PAY_FULL[2027]) {
+      // 국방부 2026-12-31 발표(하사·중사, 소위·중위 기본급 5.9%)
+      for (const [rank, step, want] of [["하사", 1, 2_258_800], ["하사", 10, 2_512_700], ["소위", 1, 2_277_300], ["소위", 3, 2_467_900], ["중사", 1, 2_310_200], ["중사", 2, 2_340_000], ["중위", 1, 2_442_800], ["중위", 7, 2_974_000], ["대위", 1, 2_914_000], ["상사", 3, 2_792_000]] as const)
+        expect(pay(rank, step), `${rank} ${step}`).toBe(want);
     }
   });
 

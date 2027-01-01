@@ -3,7 +3,7 @@
 import { CIVIL_PAY_YEAR as Y } from "@/lib/civilServantNetPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { PAY_FULL_2027 } from "@/lib/payTablesFull2027";
-import { allowancesConfirmed, lastStep, principalManagement, stepPay, viceOvertime } from "@/lib/rankPay";
+import { HEAD_YEAR, allowancesConfirmed, lastStep, principalManagement, stepPay, viceOvertime } from "@/lib/rankPay";
 import {
   allowance, allowanceTable, bonusRows, card, isConfirmed, law, net, netGap, payTable, payWon, raised, rule, table, won,
   type RankContent,
@@ -19,7 +19,8 @@ export function principal(): RankContent {
   const over = steps.find((step) => stepPay("교장", step).annual >= 100_000_000)!;
   const yearly = (step: number) => won(stepPay("교장", step).annual);
   return {
-    title: `교장 월급 ${Y} — 교감과 세후 차이, 호봉별 실수령액`,
+    // '교장 연봉'을 찾는 사람도 이 쪽으로 온다(직업 쪽 '교장'은 만들지 않는다 — ANSWERED_ELSEWHERE)
+    title: `교장 월급 ${HEAD_YEAR} — 교감과 차이, 연봉 1억원 넘는 호봉`,
     description: `${Y}년 40호봉 교장은 세후 ${net("교장", 40)}, 같은 호봉 교감은 ${net("교감", 40)}입니다. 봉급표는 교사와 같고 수당이 다릅니다. 관리업무수당 7.8%, 교장 임기 4년, 연봉 1억원이 넘는 호봉을 확인하세요.`,
     lead: [
       `교장은 ${Y}년 40호봉에서 봉급 ${payWon("교장", 40)}에 수당을 더해 세후 ${net("교장", 40)}을 받습니다. 같은 호봉의 교감은 세후 ${net("교감", 40)}입니다.`,
@@ -88,7 +89,7 @@ export function principal(): RankContent {
       ],
     },
     faq: [
-      { question: "교장은 몇 년 동안, 몇 번 할 수 있나요?", answer: "한 번에 4년이고 한 번 더 할 수 있어 모두 8년까지입니다. 공모 교장으로 일한 기간은 여기에 넣지 않습니다. 교감에게는 임기가 없습니다(2026년 기준)." },
+      { question: "교장은 몇 년 동안, 몇 번 할 수 있나요?", answer: "한 번에 4년이고 한 번 더 할 수 있어 모두 8년까지입니다. 공모 교장으로 일한 기간은 여기에 넣지 않습니다. 교감에게는 임기가 없습니다(2027년 기준)." },
       { question: "교장이 되면 연봉 1억원을 받나요?", answer: `호봉에 따라 다릅니다. ${Y}년 봉급과 매달 나오는 수당, 정근수당, 명절휴가비를 더하면 ${over}호봉부터 1억원을 넘고, 40호봉은 ${yearly(40)}입니다. 35호봉은 ${formatManwonKorean(Math.round(stepPay("교장", 35).annual / 10_000))}입니다. 성과상여금과 가족수당은 뺀 값입니다.` },
       { question: "교장이나 교감도 시간외근무수당을 받나요?", answer: `교감은 1시간에 ${won(viceOvertime(Y))}을 받습니다(${Y}년). 교장은 시간외근무수당 대신 봉급의 7.8%를 관리업무수당으로 받습니다.` },
     ],

@@ -3,7 +3,7 @@ import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
 import { ENLISTED_PAY, MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
 import { allowancesConfirmed, overtimeHour, stepPay, tablePay } from "@/lib/rankPay";
 import {
-  APPROVED_RELEASE, BUDGET_PASSED, JUNIOR_RAISE, about, afterTop, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netRange, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  APPROVED_RELEASE, BUDGET_PASSED, JUNIOR_ANNOUNCED, JUNIOR_RAISE, about, afterTop, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netRange, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -26,7 +26,9 @@ export function enlisted(): RankContent {
   const same = CONFIRMED && before.병장 === top && before.상등병 === third && before.일등병 === second && before.이등병 === first;
   return {
     // 만원으로 떨어지지 않는 금액이면 글자가 늘어 끝의 '봉급'을 뺀다(34자)
-    title: `병장 월급 ${Y} — 월 ${(top / 10_000).toLocaleString("ko-KR")}만원, 상병·일병·이병${top % 10_000 ? "" : " 봉급"}`,
+    title: CONFIRMED
+      ? `병장 월급 ${Y} — 월 ${(top / 10_000).toLocaleString("ko-KR")}만원, 상병·일병·이병${top % 10_000 ? "" : " 봉급"}`
+      : `병장 월급 2027 — 2026년은 ${top / 10_000}만원, 상병·일병·이병`,
     description: `${Y}년 병장 월급은 ${won(top)}이고 세금을 떼지 않습니다. 상병 ${won(third)}, 일병 ${won(second)}, 이병 ${won(first)}. 계급별 기간과 전역까지의 합계, 적금 뒤 남는 돈을 정리했습니다.`,
     lead: [
       `${Y}년 병장 월급은 ${won(top)}입니다. 상병은 ${won(third)}, 일병은 ${won(second)}, 이병은 ${won(first)}입니다.`,
@@ -159,8 +161,8 @@ export function hasa(): RankContent {
     next: {
       intro: CONFIRMED
         ? `하사 1호봉 봉급은 2026년보다 ${raised("하사", 1)} 많은 ${payWon("하사", 1)}으로 정해졌습니다. 10호봉은 ${raised("하사", 10)} 올랐습니다.`
-        : "표의 예상은 공무원 전체 인상률 3.9%만 넣은 값입니다. 하사는 이보다 더 오를 수 있습니다. 국방부가 하사·중사와 소위·중위의 기본급을 5.9% 올리는 예산을 잡았고, 의결된 개정안에도 초급간부를 더 올린다는 내용이 있기 때문입니다. 호봉마다 얼마인지는 봉급표가 공포되어야 나옵니다.",
-      sources: [JUNIOR_RAISE, APPROVED_RELEASE],
+        : "하사 봉급은 공무원 공통 인상률 3.9%보다 많은 5.9%가 오릅니다. 국방부가 2026년 12월 31일에 초급간부 네 계급의 인상률로 밝힌 숫자입니다. 아래 예상은 열 칸 모두에 이 비율을 넣었고, 호봉마다의 확정 금액은 봉급표가 공포되어야 나옵니다.",
+      sources: [JUNIOR_ANNOUNCED, APPROVED_RELEASE],
       steps: [["하사", 1], ["하사", 3], ["하사", 5], ["하사", 10]],
       items: [
         {
@@ -173,9 +175,9 @@ export function hasa(): RankContent {
       ],
     },
     faq: [
-      { question: "2027년에 하사 월급이 300만원이 되나요?", answer: `국방부가 밝힌 300만원은 봉급에 수당을 더한 2027년 하사 1호봉의 한 달 보수입니다. 봉급표의 금액이 300만원이 되는 것은 아닙니다. 봉급만 보면 하사 1호봉은 ${Y}년에 ${payWon("하사", 1)}입니다.` },
-      { question: "병으로 복무한 기간도 하사 호봉에 들어가나요?", answer: "들어갑니다. 2026년 기준 100% 인정합니다. 18개월을 복무했다면 2호봉에서 시작하고 6개월 뒤 3호봉이 됩니다." },
-      { question: "하사는 몇 살에 정년이 되나요?", answer: "2026년 기준 40세입니다. 정년이 되는 달의 다음 달 말일에 전역합니다. 중사로 진급하면 45세로 늘어납니다." },
+      { question: "2027년에 하사 월급이 300만원이 되나요?", answer: `수당까지 더하면 그렇습니다. 국방부는 하사 1호봉의 월평균 보수가 2026년 282만5,680원에서 2027년 300만1,970원이 된다고 밝혔습니다. 봉급표의 금액이 300만원이 되는 것은 아닙니다. 봉급만 보면 하사 1호봉은 ${Y}년에 ${payWon("하사", 1)}입니다.` },
+      { question: "병으로 복무한 기간도 하사 호봉에 들어가나요?", answer: "들어갑니다. 2027년 기준 100% 인정합니다. 18개월을 복무했다면 2호봉에서 시작하고 6개월 뒤 3호봉이 됩니다." },
+      { question: "하사는 몇 살에 정년이 되나요?", answer: "2027년 기준 40세입니다. 정년이 되는 달의 다음 달 말일에 전역합니다. 중사로 진급하면 45세로 늘어납니다." },
     ],
   };
 }
@@ -235,8 +237,8 @@ export function jungsa(): RankContent {
     next: {
       intro: CONFIRMED
         ? `2027년 봉급표에서 중사는 1호봉이 ${raised("중사", 1)}, 22호봉이 ${raised("중사", 22)} 올랐습니다.`
-        : "예산에는 중사 기본급을 최대 5.9% 올리는 돈이 들어 있습니다. 다만 2026년에도 가장 많이 오른 것은 1호봉이었고 7호봉부터는 공통 인상률과 같은 3.5%였습니다. 아래는 공통 인상률 3.9%만 넣은 예상입니다.",
-      sources: [JUNIOR_RAISE, BUDGET_PASSED],
+        : "국방부는 2027년에 중사 기본급이 5.9% 오른다고 발표했습니다. 다만 2026년에 가장 많이 오른 것은 1호봉이었고 7호봉부터는 공통 인상률과 같은 3.5%였습니다. 그래서 1호봉에만 5.9%를, 그 뒤로는 3.9%를 넣었습니다.",
+      sources: [JUNIOR_ANNOUNCED, APPROVED_RELEASE],
       steps: [["중사", 1], ["중사", 4], ["중사", 10], ["중사", 22]],
       items: [
         {
@@ -248,9 +250,9 @@ export function jungsa(): RankContent {
       ],
     },
     faq: [
-      { question: "하사에서 중사까지 몇 년 걸리나요?", answer: "2026년 기준 가장 빠르면 하사 2년입니다. 일반 진급에서 뽑히지 못해도 하사로 5년을 재직하면 근속진급 대상이 됩니다. 실제 진급 시기는 해마다 뽑는 인원에 따라 다릅니다." },
+      { question: "하사에서 중사까지 몇 년 걸리나요?", answer: "2027년 기준 가장 빠르면 하사 2년입니다. 일반 진급에서 뽑히지 못해도 하사로 5년을 재직하면 근속진급 대상이 됩니다. 실제 진급 시기는 해마다 뽑는 인원에 따라 다릅니다." },
       { question: "중사로 진급하면 몇 호봉이 되나요?", answer: `새 계급의 표에서 복무기간에 맞는 호봉을 받습니다. 복무 2년이면 중사 1호봉(${Y}년 ${payWon("중사", 1)}), 복무 5년이면 4호봉(${payWon("중사", 4)})입니다. 봉급이 줄어드는 일은 없습니다.` },
-      { question: "중사는 몇 살까지 일할 수 있나요?", answer: "2026년 기준 45세입니다. 계급정년과 근속정년은 없습니다. 상사가 되면 8년 늘어난 53세입니다." },
+      { question: "중사는 몇 살까지 일할 수 있나요?", answer: "2027년 기준 45세입니다. 계급정년과 근속정년은 없습니다. 상사가 되면 8년 늘어난 53세입니다." },
     ],
   };
 }
@@ -324,9 +326,9 @@ export function sangsa(): RankContent {
       ],
     },
     faq: [
-      { question: "상사가 되려면 몇 년을 복무해야 하나요?", answer: "2026년 기준 일반 진급은 중사 5년부터, 근속진급은 중사 11년부터 대상입니다. 하사 2년까지 더하면 가장 빨라도 복무 7년입니다." },
+      { question: "상사가 되려면 몇 년을 복무해야 하나요?", answer: "2027년 기준 일반 진급은 중사 5년부터, 근속진급은 중사 11년부터 대상입니다. 하사 2년까지 더하면 가장 빨라도 복무 7년입니다." },
       { question: "상사 20호봉은 왜 봉급표에 없나요?", answer: `상사 봉급표는 19호봉(${Y}년 ${payWon("상사", 19)})에서 끝납니다. 19호봉은 복무 23년부터입니다. 그 뒤에는 1년마다 ${afterTop("상사", 19)}의 근속가봉이 붙을 수 있습니다.` },
-      { question: "상사가 준위가 될 수 있나요?", answer: "될 수 있습니다. 진급이 아니라 시험입니다. 2026년 기준 상사로 2년 이상 복무 중이면 준사관 임용시험에 지원할 수 있고, 합격해 교육을 마치면 준위로 임용됩니다." },
+      { question: "상사가 준위가 될 수 있나요?", answer: "될 수 있습니다. 진급이 아니라 시험입니다. 2027년 기준 상사로 2년 이상 복무 중이면 준사관 임용시험에 지원할 수 있고, 합격해 교육을 마치면 준위로 임용됩니다." },
     ],
   };
 }
@@ -391,9 +393,9 @@ export function wonsa(): RankContent {
       ],
     },
     faq: [
-      { question: "원사로 진급하려면 무엇이 필요한가요?", answer: "상사로 7년 이상 복무하고 진급 심사에서 뽑혀야 합니다. 2026년 기준 근속진급은 상사까지만 있어 오래 복무했다고 원사가 되지는 않습니다." },
+      { question: "원사로 진급하려면 무엇이 필요한가요?", answer: "상사로 7년 이상 복무하고 진급 심사에서 뽑혀야 합니다. 2027년 기준 근속진급은 상사까지만 있어 오래 복무했다고 원사가 되지는 않습니다." },
       { question: "원사 30호봉이 있나요?", answer: `없습니다. 원사는 15호봉이 마지막이고 ${Y}년 봉급은 ${payWon("원사", 15)}입니다. 복무 27년부터 15호봉이며, 그 뒤로는 해마다 근속가봉 ${afterTop("원사", 15)}을 더할 수 있습니다.` },
-      { question: "원사는 몇 살까지 복무하나요?", answer: "2026년 기준 55세입니다. 상사보다 2년 길고 부사관 가운데 가장 늦습니다. 복무한 햇수로 전역시키는 근속정년은 부사관에게 없습니다." },
+      { question: "원사는 몇 살까지 복무하나요?", answer: "2027년 기준 55세입니다. 상사보다 2년 길고 부사관 가운데 가장 늦습니다. 복무한 햇수로 전역시키는 근속정년은 부사관에게 없습니다." },
     ],
   };
 }
@@ -463,7 +465,7 @@ export function junwi(): RankContent {
     faq: [
       { question: "원사나 상사가 준위가 되면 봉급은 어떻게 되나요?", answer: `부사관 복무 기간이 100% 들어가므로 1호봉부터 다시 시작하지 않습니다. 복무 14년이면 ${Y}년 준위 15호봉 ${payWon("준위", 15)}으로, 같은 14년의 원사 ${payWon("원사", 2)}보다 많습니다.` },
       { question: "준위 봉급표는 몇 호봉까지 있나요?", answer: `27호봉까지라 30호봉은 없습니다. ${Y}년 27호봉 봉급은 ${payWon("준위", 27)}이고 복무 26년 이상이면 받습니다.` },
-      { question: "준위 정년은 원사와 다른가요?", answer: "같습니다. 2026년 기준 둘 다 55세입니다. 군인사법에 준위 근속정년 32년도 적혀 있지만, 부칙에 정한 적용 기한은 1999년 12월 31일까지였습니다." },
+      { question: "준위 정년은 원사와 다른가요?", answer: "같습니다. 2027년 기준 둘 다 55세입니다. 군인사법에 준위 근속정년 32년도 적혀 있지만, 부칙에 정한 적용 기한은 1999년 12월 31일까지였습니다." },
     ],
   };
 }
