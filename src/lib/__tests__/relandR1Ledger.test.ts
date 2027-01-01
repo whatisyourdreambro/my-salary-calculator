@@ -21,6 +21,7 @@ import { GUIDE_CONTENT_REVISED, getGuideContentDate } from "@/lib/guideContentRe
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 import { GUIDE_RATE_SWITCH_DAY, GUIDE_RATE_SWITCH_SLUGS } from "@/lib/guideReview20270101";
+import { GUIDE_FACTS_DAY, GUIDE_FACTS_SLUGS } from "@/lib/guideReview20270102";
 import { koGuides } from "@/lib/guidesContent";
 
 const readSrc = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
@@ -57,7 +58,7 @@ const LATER_BATCH_SITEMAP_DAY: Readonly<Record<string, string>> = {
 };
 
 /** 2026-12-25 전체 점검과 2027-01-01 요율 전환에서 다시 고친 글은 사이트맵·RSS 날짜가 그날이다(guideReview20261225.ts·guideReview20270101.ts). 화면 날짜는 바뀌지 않는다. */
-const sitemapDayOf = (slug: string, day: string) => (GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
+const sitemapDayOf = (slug: string, day: string) => (GUIDE_FACTS_SLUGS.has(slug) ? GUIDE_FACTS_DAY : GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 
 describe("R1 재착지 가이드 정정일 — 화면 날짜까지 올리는 글은 쿠팡 야간 가이드 1편", () => {
   it("표는 1편, 값은 R1 원장 기준일이고 미래가 아니다", () => {

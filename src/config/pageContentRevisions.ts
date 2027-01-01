@@ -4,6 +4,7 @@ import { ENGLISH_TOOL_READING } from '@/lib/englishContentLinks';
 import { isRevisedOn20261225 } from './revisedPages20261225';
 import { isRevisedOn20261226 } from './revisedPages20261226';
 import { isRevisedOn20270101 } from './revisedPages20270101';
+import { isRevisedOn20270102 } from './revisedPages20270102';
 import { isRevisedOn20261227 } from './revisedPages20261227';
 import { isRevisedOn20261229 } from './revisedPages20261229';
 
@@ -73,7 +74,11 @@ export const COMPANY_FACTS_CALC_PATHS: ReadonlySet<string> = new Set([
 /** 2026-12-29 국무회의 의결(고용보험료율·공무원 보수)로 글이나 금액이 달라진 쪽(revisedPages20261229.ts) */
 export const CABINET_DECISION_DATE = new Date('2026-12-29T00:00:00+09:00');
 
+/** 2027-01-02 — 2026년 12월 말에 공포·고시된 2027년 기준과 성과급 보도로 글이나 금액을 고친 쪽(revisedPages20270102.ts) */
+export const NEW_YEAR_FACTS_DATE = new Date('2027-01-02T00:00:00+09:00');
+
 export function pageContentRevision(path: string): Date | undefined {
+  if (isRevisedOn20270102(path)) return NEW_YEAR_FACTS_DATE;
   if (isRevisedOn20270101(path)) return RATE_SWITCH_DATE;
   if (isRevisedOn20261229(path)) return CABINET_DECISION_DATE;
   if (COMPANY_FACTS_CALC_PATHS.has(path)) return COMPANY_FACTS_CALC_DATE;

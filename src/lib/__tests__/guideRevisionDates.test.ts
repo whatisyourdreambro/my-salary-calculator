@@ -23,6 +23,7 @@ import { GUIDE_CONTENT_REVISED } from "@/lib/guideContentRevisions";
 import { getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 import { GUIDE_RATE_SWITCH_DAY, GUIDE_RATE_SWITCH_SLUGS } from "@/lib/guideReview20270101";
+import { GUIDE_FACTS_DAY, GUIDE_FACTS_SLUGS } from "@/lib/guideReview20270102";
 
 // 대상: 본문 정정일 표 전체(guideContentRevisions.ts 가 합친 표 — 일시적 2주택 4편 + 2026-11-01 사실 정정 묶음 +
 // R1 재착지 1편(쿠팡 야간 가이드)).
@@ -54,7 +55,7 @@ const R1_LEDGER_DAY = "2026-11-03";
 const R1_LATER_SITEMAP_DAY: Readonly<Record<string, string>> = { "first-home-2026-strategy": "2026-11-15", "performance-pay-complete-2026": "2026-11-18" };
 
 /** 2026-12-25 전체 점검과 2027-01-01 요율 전환에서 다시 고친 글은 사이트맵·RSS 날짜가 그날이다(guideReview20261225.ts·guideReview20270101.ts). 화면 날짜는 바뀌지 않는다. */
-const sitemapDayOf = (slug: string, day: string) => (GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
+const sitemapDayOf = (slug: string, day: string) => (GUIDE_FACTS_SLUGS.has(slug) ? GUIDE_FACTS_DAY : GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 
 describe("검증된 가이드 보강일의 상세 화면·검색 메타 정합성", () => {
   it("실제 sitemap 함수도 정정일 표의 글마다 같은 내용 수정일(전체 점검에서 다시 고친 글은 그날)을 출력한다", () => {

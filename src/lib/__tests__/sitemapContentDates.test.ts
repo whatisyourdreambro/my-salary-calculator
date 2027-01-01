@@ -7,6 +7,7 @@ import { COMPANY_FACTS_CALC_DATE, COMPANY_FACTS_CALC_PATHS, PAGE_VISIBLE_REVISIO
 import { isRevisedOn20261225 } from '@/config/revisedPages20261225';
 import { isRevisedOn20261226 } from '@/config/revisedPages20261226';
 import { isRevisedOn20270101 } from '@/config/revisedPages20270101';
+import { isRevisedOn20270102, REVISED_ON_20270102_PATHS } from '@/config/revisedPages20270102';
 import { isRevisedOn20261227 } from '@/config/revisedPages20261227';
 import { isRevisedOn20261229 } from '@/config/revisedPages20261229';
 import { koreanDay, pageRevisionFields } from '../../../scripts/lib/sitemap-freshness.mjs';
@@ -15,15 +16,27 @@ import { koreanDay, pageRevisionFields } from '../../../scripts/lib/sitemap-fres
 const FULL_REVIEW = '2026-12-24T15:00:00.000Z';
 // 2026-12-26 판에서 다시 고친 쪽(revisedPages20261226.ts)은 그 이튿날, 통계로 새로 쓴 쪽(revisedPages20261227.ts)과 회사 쪽의 사실에 맞춰 문장을 바로잡은 성과급 계산기 네 쪽은 12-27 이다.
 const reviewDay = (path: string) =>
-  isRevisedOn20270101(path) ? '2027-01-01' : isRevisedOn20261229(path) ? '2026-12-29' : COMPANY_FACTS_CALC_PATHS.has(path) ? koreanDay(COMPANY_FACTS_CALC_DATE) : isRevisedOn20261227(path) ? '2026-12-27' : isRevisedOn20261226(path) ? '2026-12-26' : isRevisedOn20261225(path) ? '2026-12-25' : '';
+  isRevisedOn20270102(path) ? '2027-01-02' : isRevisedOn20270101(path) ? '2027-01-01' : isRevisedOn20261229(path) ? '2026-12-29' : COMPANY_FACTS_CALC_PATHS.has(path) ? koreanDay(COMPANY_FACTS_CALC_DATE) : isRevisedOn20261227(path) ? '2026-12-27' : isRevisedOn20261226(path) ? '2026-12-26' : isRevisedOn20261225(path) ? '2026-12-25' : '';
 const reviewed = (path: string, date: string) => {
   const day = reviewDay(path);
-  const time = day === '2027-01-01' ? '2026-12-31T15:00:00.000Z' : day === '2026-12-29' ? '2026-12-28T15:00:00.000Z' : COMPANY_FACTS_CALC_PATHS.has(path) ? COMPANY_FACTS_CALC_DATE.toISOString() : day === '2026-12-27' ? '2026-12-26T15:00:00.000Z' : day === '2026-12-26' ? '2026-12-25T15:00:00.000Z' : day ? FULL_REVIEW : '';
+  const time = day === '2027-01-02' ? '2027-01-01T15:00:00.000Z' : day === '2027-01-01' ? '2026-12-31T15:00:00.000Z' : day === '2026-12-29' ? '2026-12-28T15:00:00.000Z' : COMPANY_FACTS_CALC_PATHS.has(path) ? COMPANY_FACTS_CALC_DATE.toISOString() : day === '2026-12-27' ? '2026-12-26T15:00:00.000Z' : day === '2026-12-26' ? '2026-12-25T15:00:00.000Z' : day ? FULL_REVIEW : '';
   return date < time ? time : date;
 };
 const reviewedDay = (path: string, day: string) => (day < reviewDay(path) ? reviewDay(path) : day);
 
 describe('sitemap editorial date integrity', () => {
+  it('every page revised on 2 January 2027 is in the sitemap with that day', () => {
+    const fixture = `globalThis.fetch=()=>{throw new Error('Network forbidden')};
+      const rows=require('./src/app/sitemap.ts').default();
+      const {REVISED_ON_20270102_PATHS:paths}=require('./src/config/revisedPages20270102.ts');
+      console.log(JSON.stringify(rows.map(row=>[decodeURIComponent(new URL(row.url).pathname),new Date(row.lastModified).toISOString()]).filter(([path])=>paths.has(path))));`;
+    const rows = JSON.parse(execFileSync(process.execPath, ['--import', 'tsx', '-e', fixture], {
+      cwd: process.cwd(), encoding: 'utf8', timeout: 30_000, maxBuffer: 1024 * 1024,
+    })) as Array<[string, string]>;
+    expect(rows.map(([path]) => path).sort()).toEqual([...REVISED_ON_20270102_PATHS].sort());
+    for (const [path, date] of rows) expect(koreanDay(date), path).toBe('2027-01-02');
+  }, 35_000);
+
   it('dates the pension, IRP and civil-pay factual corrections without refreshing the insurance article; the home carries the 2027 rate switch', () => {
     const fixture = `globalThis.fetch=()=>{throw new Error('Network forbidden')};
       const rows=require('./src/app/sitemap.ts').default();

@@ -18,6 +18,7 @@ import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 import { GUIDE_RATE_SWITCH_DAY, GUIDE_RATE_SWITCH_SLUGS } from "@/lib/guideReview20270101";
+import { GUIDE_FACTS_DAY, GUIDE_FACTS_SLUGS } from "@/lib/guideReview20270102";
 
 const TODAY_KST = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const bySlug = new Map(koGuides.map((g) => [g.slug, g]));
@@ -25,7 +26,7 @@ const bySlug = new Map(koGuides.map((g) => [g.slug, g]));
 const SCREEN_RAISED = { ...GUIDE_CONTENT_REVISED_REVIEW_1225, ...GUIDE_CONTENT_REVISED_SEASON_2027, ...GUIDE_CONTENT_REVISED_PAY_STATS };
 const screenRaised = (slug: string) => slug in SCREEN_RAISED;
 /** 2026-12-25 전체 점검에서 고친 글은 사이트맵 날짜가 그날보다 이르지 않다 */
-const withReview = (slug: string, day: string) => (GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
+const withReview = (slug: string, day: string) => (GUIDE_FACTS_SLUGS.has(slug) ? GUIDE_FACTS_DAY : GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 // 링크 한 줄만 받은 보강 — 날짜를 올리지 않는다(lens-meta-F01 검증).
 const LINK_ONLY = new Set([
   "etf-beginner", "basic-pension-65-2026", "health-insurance-2026-guide", "retirement-planning", "public-company-salary-ranking-2026",
@@ -149,6 +150,19 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     expect(GUIDE_RATE_SWITCH_SLUGS.has("nurse-salary")).toBe(false);
   });
 
+  it("2027-01-02 공포·고시 반영 목록 — 실제 글이고, 1월 1일 목록과 겹치지 않으며, 사이트맵 날짜만 그날이다", () => {
+    expect(GUIDE_FACTS_DAY).toBe("2027-01-02");
+    expect(GUIDE_FACTS_DAY <= TODAY_KST).toBe(true);
+    expect(GUIDE_FACTS_SLUGS.size).toBe(11);
+    for (const slug of GUIDE_FACTS_SLUGS) {
+      const guide = bySlug.get(slug);
+      expect(guide, slug).toBeDefined();
+      expect(GUIDE_RATE_SWITCH_SLUGS.has(slug), slug).toBe(false);
+      expect(getGuideContentDate(guide!) < GUIDE_FACTS_DAY, slug).toBe(true);
+      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_FACTS_DAY);
+    }
+  });
+
   it("보강이 있는 칩 없는 글은 모두 행이 있거나 링크 한 줄 보강이다 — 보강을 더하고 날짜를 잊지 않게", () => {
     const missing = Object.keys(guideSupplements).filter((slug) => {
       const guide = bySlug.get(slug);
@@ -190,7 +204,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
 const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: string]>> = {
   "basic-pension-65-2026": ["806dc8c96575dc39", "2026-12-25"],
   "career-break-financial-plan": ["10b01da9f9811251", "2026-11-03"],
-  "child-support-100-2026": ["9e5585d41ac0a239", "2027-01-01"],
+  "child-support-100-2026": ["ff58be0661ec4081", "2027-01-02"],
   "comprehensive-income-tax-2026": ["1dda248c2f5e156b", "2027-01-01"],
   "coupang-fulfillment-night-pay-2026": ["c5a0167288538c1c", "2026-11-03"],
   "crypto-tax-2026": ["f37f0fcbde4e25eb", "2026-11-03"],
@@ -203,7 +217,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "gap-investment-risk": ["d65abbf98c3a3bfc", "2026-11-03"],
   "health-insurance-2026-guide": ["4e29f8373682e474", "2026-12-25"],
   "hl-mando-salary-2026": ["9b6fc0e1fe90c437", "2026-12-25"],
-  "isa-account-guide": ["46c76eb9a444966a", "2026-12-25"], // 2026-12-27 출처의 발표일 숫자만 바로잡음 — 날짜는 그대로
+  "isa-account-guide": ["54f445fe843fc87e", "2027-01-02"],
   "kai-salary-2026": ["691e4ded995b694d", "2026-11-03"],
   "minimum-wage-impact-2026": ["a1f526db18643197", "2027-01-01"],
   "n-job-tax-2026": ["2546c08b4dc0201d", "2026-11-03"],
@@ -237,8 +251,8 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "social-insurance-reduction": ["9ce77d844bd5c044", "2027-01-01"],
   "tax-refund-mistakes-2026": ["eb2599545c0354ed", "2026-12-27"],
   "temp-two-home-3year-rule-2026": ["a9bf9822802e740a", "2026-11-01"],
-  "unemployment-benefits-complete": ["c190afcfa2816f40", "2027-01-01"],
-  "unemployment-insurance-2026": ["8c97bf0cc9cb523e", "2026-11-03"],
+  "unemployment-benefits-complete": ["0be55c4aeb2a40f5", "2027-01-02"],
+  "unemployment-insurance-2026": ["ad126c66e88d49e9", "2027-01-02"],
   "vat-filing-2026": ["b88455d06fb69eff", "2026-11-03"],
   "year-end-tax-2026": ["d9312d4904ce1fcc", "2026-12-26"],
   "multi-home-heavy-tax-2026": ["39f17af8a50dba60", "2026-12-25"],
@@ -254,7 +268,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "domestic-vs-overseas-etf-tax-2026": ["077200232b67d036", "2026-12-25"],
   "fund-sell-timing-tax-2026": ["7350f0e47a4caeb6", "2026-12-25"],
   "fx-gain-tax-2026": ["e9618abc7e1e2e0e", "2026-12-25"],
-  "isa-maturity-tax-saving-2026": ["6ec858d8cf53e430", "2026-12-25"],
+  "isa-maturity-tax-saving-2026": ["3b0857e64b9d7a5c", "2027-01-02"],
   "p2p-investment-tax-2026": ["b41f3c0e750e9858", "2026-12-25"],
   "reits-tax-vs-direct-real-estate-2026": ["cdf0f6197afe439d", "2026-12-25"],
   "us-dividend-withholding-15-2026": ["faccc97eb5dd4f02", "2026-12-25"],
@@ -296,14 +310,14 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "elder-care-insurance-2026": ["3b833a1f700467cf", "2026-12-25"],
   "industrial-accident-benefit-2026": ["0daa6e3d9e8459b2", "2026-12-25"],
   "low-income-support-4benefits-2026": ["7763e7c346826719", "2026-12-25"],
-  "newlywed-child-birth-benefit-2026": ["d830a817e3e1aa4f", "2026-12-25"],
+  "newlywed-child-birth-benefit-2026": ["b435f53b8ffcdc77", "2027-01-02"],
   "real-life-insurance-combo-2026": ["660f64a10f0bfc29", "2026-12-25"],
   "tax-reduction-disabled-2026": ["610640184a3191e2", "2026-12-25"],
   "veteran-benefit-2026": ["029f71e99acc2bc7", "2026-12-25"],
   "youth-k-pass-mass-transit-2026": ["c5be237906e48863", "2026-12-25"],
-  "annual-leave-refund-2026": ["633f5881cee56988", "2026-12-27"],
+  "annual-leave-refund-2026": ["adee397bdb4c0449", "2027-01-02"],
   "business-trip-expense-tax-2026": ["95ed9086e9ba1c34", "2026-12-25"],
-  "career-gap-rehire-benefit-2026": ["bc6f7768570279b8", "2026-12-25"],
+  "career-gap-rehire-benefit-2026": ["c8802e5fede4def2", "2027-01-02"],
   "child-tuition-tax-free-2026": ["662d309e29c49a2d", "2026-12-25"],
   "december-vs-january-bonus-2026": ["ce830f06d1c4b27d", "2026-12-29"],
   "dismissal-procedure-2026": ["aee882ea99e3a074", "2026-12-25"],
@@ -341,7 +355,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "newlywed-asset-tax-saving-2026": ["bcaab5697d4254f8", "2026-12-25"],
   "newlywed-didimdol-bomgijari-2026": ["72b8533564823ff1", "2026-12-25"],
   "newlywed-loan-limit-2x-2026": ["56194ee4dac9db8e", "2026-12-25"],
-  "youth-3account-combination-2026": ["e93610600a3f6a7a", "2026-12-27"],
+  "youth-3account-combination-2026": ["56f7fe66d5c47f35", "2027-01-02"],
   "youth-housing-dream-1eok-2026": ["0fb126974cfb611b", "2026-12-25"],
   "youth-housing-dream-account-detail-2026": ["842c868d597e73f4", "2026-12-25"],
   "youth-investment-savings-tax-free-2026": ["a0d2da83cbdc697e", "2026-12-25"],
@@ -360,6 +374,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "salary-negotiation-script-2026": ["6ff81b8788e98bb3", "2026-12-27"],
   "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-26"],
   "youth-jump-account-2026": ["9840a019cbf352a1", "2026-12-27"],
+  "four-insurance-ceiling-summary-2026": ["4a1b07773e85c732", "2027-01-02"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

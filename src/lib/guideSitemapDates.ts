@@ -35,6 +35,7 @@ import { RELAND_R1_PUSH } from "@/config/relandR1Push";
 import { getGuideContentDate } from "./guideContentRevisions";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "./guideReview20261225";
 import { GUIDE_RATE_SWITCH_DAY, GUIDE_RATE_SWITCH_SLUGS } from "./guideReview20270101";
+import { GUIDE_FACTS_DAY, GUIDE_FACTS_SLUGS } from "./guideReview20270102";
 
 /** RL-08 재착지(부동산 세금·복지 가이드 사실 정정) 가이드 문장·보강을 실제로 고친 날(KST) — 게시일이 아니다. */
 export const RL08_EDIT_DAY = "2026-11-15";
@@ -140,10 +141,10 @@ export const GUIDE_SITEMAP_ONLY_REVISED: Readonly<Record<string, string>> = {
   "tax-amnesty-self-report-2026": "2026-11-20", // ① N2-lib-12 표(11/18)·설명, R4 수리 2026-11-20 설명을 N 처럼 ' / ' 로 다시 씀, 칩 2026.10.03 그대로
 };
 
-/** 사이트맵 lastmod·rss.xml pubDate 용 가이드 날짜 = max(getGuideContentDate, 사이트맵 전용 행, 2026-12-25 전체 점검, 2027-01-01 요율 전환). 화면·OG·Article 에는 쓰지 않는다. */
+/** 사이트맵 lastmod·rss.xml pubDate 용 가이드 날짜 = max(getGuideContentDate, 사이트맵 전용 행, 2026-12-25 전체 점검, 2027-01-01 요율 전환, 2027-01-02 공포·고시 반영). 화면·OG·Article 에는 쓰지 않는다. */
 export function getGuideSitemapDate(guide: { slug: string; publishedDate: string; modifiedDate?: string }): string {
   const content = getGuideContentDate(guide);
   const row = GUIDE_SITEMAP_ONLY_REVISED[guide.slug];
-  const review = GUIDE_RATE_SWITCH_SLUGS.has(guide.slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(guide.slug) ? GUIDE_FULL_REVIEW_DAY : "";
+  const review = GUIDE_FACTS_SLUGS.has(guide.slug) ? GUIDE_FACTS_DAY : GUIDE_RATE_SWITCH_SLUGS.has(guide.slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(guide.slug) ? GUIDE_FULL_REVIEW_DAY : "";
   return [content, row ?? "", review].sort().at(-1)!;
 }

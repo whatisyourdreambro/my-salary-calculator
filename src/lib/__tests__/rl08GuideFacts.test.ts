@@ -16,6 +16,7 @@ import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_SITEMAP_ONLY_REVISED, RL08_EDIT_DAY, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 import { GUIDE_RATE_SWITCH_DAY, GUIDE_RATE_SWITCH_SLUGS } from "@/lib/guideReview20270101";
+import { GUIDE_FACTS_DAY, GUIDE_FACTS_SLUGS } from "@/lib/guideReview20270102";
 
 const guide = (slug: string) => {
   const g = koGuides.find((x) => x.slug === slug);
@@ -24,7 +25,7 @@ const guide = (slug: string) => {
 };
 
 /** 2026-12-25 전체 점검과 2027-01-01 요율 전환에서 다시 고친 글은 사이트맵·RSS 날짜가 그날이다(guideReview20261225.ts·guideReview20270101.ts). 화면 날짜는 바뀌지 않는다. */
-const sitemapDayOf = (slug: string, day: string) => (GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
+const sitemapDayOf = (slug: string, day: string) => (GUIDE_FACTS_SLUGS.has(slug) ? GUIDE_FACTS_DAY : GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 
 describe("상가·오피스텔 양도세 — 장기보유공제 20%, 약 1.46억 (522f2fab2·cb6845365·170f75eeb)", () => {
   const g = guide("commercial-office-capital-gains-2026");

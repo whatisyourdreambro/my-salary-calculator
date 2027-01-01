@@ -22,6 +22,6 @@ describe("child-support-100-2026 부모급여 문단", () => {
   it("화면 '수정' 칩은 생기지 않고(수정일 없음), 사이트맵·RSS 날짜만 실제 수정일이다", () => {
     expect(guide.modifiedDate).toBeUndefined();
     expect(getGuideContentDate(guide)).toBe(guide.publishedDate);
-    expect(getGuideSitemapDate(guide)).toBe("2027-01-01"); // 아동수당 만 10세 미만 확대(2027년)로 다시 고친 날
+    expect(getGuideSitemapDate(guide)).toBe("2027-01-02"); // 아동기본수당 법안이 2026-12-31 까지 국회를 통과하지 못한 것을 적은 날
   });
 });
