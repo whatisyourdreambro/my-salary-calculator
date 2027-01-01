@@ -25,14 +25,11 @@ const people = (count: number) => `${Math.round(count).toLocaleString("ko-KR")}�
 export const plainName = (item: PublicInstitution) => item.name.replace(/\(.*\)/, "");
 
 const shortNames = new Map(PUBLIC_PAY_ALL.map((row) => [row[1], row[8]]));
-/** 주소가 영문 머리글자가 아니라 뜻이 있는 낱말인 곳 — 검색어로 싣지 않는다 */
-const WORD_SLUGS: readonly string[] = ["sisul", "bohun", "redcross", "drugsafe", "foodinfo"];
-/** 검색에서 함께 찾는 이름 — 줄임말·옛 이름·괄호 속 이름·영문 머리글자(주소가 곧 머리글자다: koti → KOTI) */
+/** 검색에서 함께 찾는 이름 — 줄임말·옛 이름·괄호 속 이름. 영문 머리글자는 주소와 같아(koti → KOTI) 검색이 주소에서 읽는다(searchEngine.ts) */
 export function publicInstitutionAliases(item: PublicInstitution): string[] {
   const nick = INSTITUTION_NICKNAMES[item.slug];
-  const initials = /^[a-z]{2,7}$/.test(item.slug) && !WORD_SLUGS.includes(item.slug) ? item.slug.toUpperCase() : null;
-  const all = [nick?.called, ...(nick?.search?.split("|") ?? []), ...(/\((.+)\)/.exec(item.name)?.[1].split(",") ?? []), ...(shortNames.get(item.name)?.split(" ") ?? []), initials];
-  const seen = new Set([plainName(item).toUpperCase()]);
+  const all = [nick?.called, ...(nick?.search?.split("|") ?? []), ...(/\((.+)\)/.exec(item.name)?.[1].split(",") ?? []), ...(shortNames.get(item.name)?.split(" ") ?? [])];
+  const seen = new Set([plainName(item).toUpperCase(), item.slug.toUpperCase()]);
   return all.flatMap((text) => { const name = text?.trim(); if (!name || seen.has(name.toUpperCase())) return []; seen.add(name.toUpperCase()); return [name]; });
 }
 

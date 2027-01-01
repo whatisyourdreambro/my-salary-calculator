@@ -1,7 +1,7 @@
 // 기관별 연봉 쪽 164곳을 사람들이 부르는 다른 이름 (2027-01-02). 서버에서만 쓴다(검색 목록은 searchIndex.generated.json 으로 나간다).
 //   called  널리 쓰는 줄임말 — 제목(60자 안일 때)과 첫 문장에 괄호로 한 번 적고 검색에도 싣는다("경북대병원"·"산단공")
 //   search  검색에만 쓰는 말 — 옛 이름과 그 기관을 떠올리고 치는 말. 화면에는 적지 않는다
-// 영문 머리글자(KOTI·KISTEP)는 주소(slug)와 같아 여기에 적지 않는다(publicInstitutionAliases 가 더한다).
+// 영문 머리글자(KOTI·KISTEP)는 주소(slug)와 같아 여기에 적지 않는다 — 검색이 주소에서 읽는다(searchEngine.ts).
 export interface InstitutionNickname {
   called?: string;
   search?: string;

@@ -319,7 +319,7 @@ const listedEntries: SearchEntry[] = listedCohort.filter((c) => !companyNames.ha
 // 기관별 연봉 쪽이 있는 공공기관·지방공기업 (2027-01-01) — 금액은 그 쪽의 신입 초봉(알리오·클린아이 공시)과 같다
 const institutionEntries: SearchEntry[] = PUBLIC_INSTITUTIONS.map((item) => {
  const name = plainName(item);
- // 줄임말·옛 이름·영문 머리글자로도 찾는다("경북대병원"·"감정원"·"KOTI")
+ // 줄임말·옛 이름으로도 찾는다("경북대병원"·"감정원"). 영문 머리글자("KOTI")는 주소에서 읽는다(searchEngine.ts)
  const others = publicInstitutionAliases(item);
  return {
   title: name,

@@ -54,14 +54,17 @@ const decode = (path: string) => {
 };
 const words = (text: string) => text.toLowerCase().split(/[\s·,()/&—–-]+/).filter(Boolean);
 
+/** 공공기관 쪽의 주소는 영문 머리글자다(koti → KOTI) — 자료에 두 번 싣지 않고 주소에서 읽는다(2027-01-02) */
+const INITIALS_IN_PATH = /^\/public-institutions\/([a-z]{2,7})$/;
+
 function prepare(entry: SearchEntry): Doc {
-  const hidden = (entry.keywords ?? "").split("|").filter(Boolean);
+  const hidden = (entry.keywords ?? "").split("|").concat(INITIALS_IN_PATH.exec(entry.href)?.[1] ?? "").filter(Boolean);
   const names = [entry.title, ...(entry.name ? [entry.name] : []), ...hidden];
   const compact = names.map(normalizeSearch);
   const apart = `|${names.flatMap(words).join("|")}`;
   return {
     entry,
-    plain: [entry.title, entry.description, entry.keywords].join("|").toLowerCase(),
+    plain: [entry.title, entry.description, hidden.join("|")].join("|").toLowerCase(),
     titleWords: keystrokes(`|${words(entry.title).join("|")}`),
     title: compact[0],
     description: normalizeSearch(entry.description ?? ""),
