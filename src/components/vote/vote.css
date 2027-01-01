@@ -30,10 +30,10 @@
 .ms-vote-label > b { margin-left: 0.25rem; padding: 0.125rem 0.5rem; border-radius: 999px; background: hsl(var(--success)); color: hsl(var(--success-foreground)); font-size: 0.75rem; }
 .ms-vote-count { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; animation: ms-vote-figure 420ms var(--motion-ease) 160ms backwards; }
 .ms-vote-count > span { margin-left: 0.25rem; font-size: 0.8125rem; font-weight: 500; }
-.ms-vote-row[data-waiting] > .ms-vote-bar { animation: ms-vote-wait 900ms var(--motion-ease) 200ms infinite alternate backwards; }
+/* On its way: the bar creeps forward, and goes on from there to its real length (or back to nothing). */
+.ms-vote-row[data-waiting="first"] > .ms-vote-bar { transform: scaleX(0.28); transition: transform 4s var(--motion-ease); }
 @keyframes ms-vote-tick { from { scale: 0.4; } to { scale: none; } }
 @keyframes ms-vote-figure { from { opacity: 0; translate: 8px 0; } to { opacity: 1; translate: none; } }
-@keyframes ms-vote-wait { from { transform: scaleX(0.02); } to { transform: scaleX(0.28); } }
 /* The line under the answers keeps the room of a usual result, so what follows does not move when it comes. */
 .ms-vote-foot { min-height: 4.5rem; margin-top: 0.75rem; color: hsl(var(--muted-foreground)); font-size: 0.875rem; line-height: 1.5rem; }
 .ms-vote-foot > [data-problem] { color: hsl(var(--destructive)); font-weight: 600; }

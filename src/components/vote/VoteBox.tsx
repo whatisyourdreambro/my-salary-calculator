@@ -89,7 +89,7 @@ export default function VoteBox({ poll, siblings, heading, headingId, children, 
                   {count !== undefined && <span className="ms-vote-count">{" "}<b>{people(count)}</b>{total >= SHARE_FROM && <span>{" "}{Math.round((count / total) * 100)}%</span>}</span>}
                 </>
               );
-              const shared = { className: "ms-vote-row", "data-mine": chosen ? "" : undefined, "data-waiting": waiting === answer ? "" : undefined };
+              const shared = { className: "ms-vote-row", "data-mine": chosen ? "" : undefined, "data-waiting": waiting === answer ? (counts ? "" : "first") : undefined };
               return over
                 ? <div {...shared} key={label}>{body}{chosen && <span className="sr-only"> 내가 고른 답</span>}</div>
                 : <button {...shared} key={label} type="button" aria-pressed={chosen} aria-busy={waiting === answer || undefined} onClick={() => void vote.cast(answer)}>{body}</button>;
