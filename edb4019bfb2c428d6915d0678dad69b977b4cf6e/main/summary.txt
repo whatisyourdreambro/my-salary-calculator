@@ -1,0 +1,7 @@
+SHOT home-390-light http 200
+SHOT home-390-dark http 200
+SHOT home-1280-light http 200
+SHOT home-1280-dark http 200
+SHOT calc_samsung_bonus-390-light http 200
+SHOT salary_db_samsung_electronics-390-light http 200
+SWEEP 8 rows, 0 failed
