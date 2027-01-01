@@ -1,0 +1,1 @@
+SWEEP 668 rows, 0 failed
