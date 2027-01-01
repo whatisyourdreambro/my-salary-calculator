@@ -1,7 +1,7 @@
 // src/components/OccupationRanking.tsx
 //
 // 직업 461개 연봉 순위 — /job 의 마지막 광고(MultiplexAd) 아래에만 둔다. 광고 위로 옮기지 말 것 (2026-12-26).
-// 분야별 전체 표(접어 둠)와 짧은 순위 셋(문과 · 자격증이 있는 전문직 · 학력을 덜 보는 직업). 새 직업 쪽 112개로 가는 링크가 여기서 나간다.
+// 분야별 전체 표(접어 둠)와 짧은 순위 셋(문과 · 자격증이 있는 전문직 · 학력을 덜 보는 직업). 새 직업 쪽 111개로 가는 링크가 여기서 나간다.
 // 순서와 고른 규칙은 src/lib/occupationRanking.ts. 표가 길어 칸마다 클래스를 달지 않고 표에서 한 번에 꾸민다. 서버 컴포넌트.
 import Link from "@/components/AppLink";
 import RowBar, { BARS } from "@/components/stats/RowBar";

@@ -155,6 +155,13 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  { path: "/calc/holiday-bonus", title: "명절 상여금 계산기", description: "설과 추석 상여금 — 세금과 실수령액", icon: "Gift" },
  { path: "/tools/finance/bonus", title: "성과급 세금 계산기", description: "회사 무관 일반 성과급 세후", icon: "Gift" },
  ],
+ // 성과급 퇴직연금(DC) 계산기(2026-12-26 신설) 전용 — 회사별 성과급 → 퇴직연금 비교 → 퇴직금 → IRP 순. 다른 쪽은 쓰지 않는다.
+ bonusPension: [
+ { path: "/calc/bonus-calculators", title: "대기업별 성과급 계산기", description: "OPI·TAI 등 회사별 실수령", icon: "Gift" },
+ { path: "/calc/severance-vs-pension", title: "퇴직금 vs 퇴직연금", description: "DB·DC·IRP 세후 비교", icon: "Scale" },
+ { path: "/tools/finance/severance", title: "퇴직금 계산기", description: "환산급여 방식 정확 계산", icon: "Briefcase" },
+ { path: "/tools/finance/irp", title: "IRP·연금저축 절세", description: "최대 900만원 공제", icon: "PiggyBank" },
+ ],
  family: [
  { path: "/hub/daily-life", title: "생활·건강·가족 허브", description: "결혼·육아 비용 계산 모음", icon: "Users" },
  { path: "/calc/baby-yearly-cost", title: "자녀 양육비 1년차", description: "출산·기저귀·분유 합산", icon: "Heart" },
@@ -285,6 +292,7 @@ const PATH_RECOMMENDATIONS: Record<string, string[]> = {
  "/calc/pension-hike-2027": ["tax", "investment"],
  // 2026-09-27 — 성과급 내 집 마련 계산기(신설): 성과급 클러스터 → 부동산(취득세·주담대·DSR) 순
  "/calc/bonus-home-plan": ["bonus", "realEstate"],
+ "/calc/bonus-dc-pension": ["bonusPension"],
  // 2026-11-18 R5 CALC2 RL-27 (10월 SE-05) — 시즌 성과급 세금 계산기 4쪽은 같은 주제(bonusTax) 순환 우선, 부족분 bonus(limit 4 라 도달 안 함).
  // /calc/january-bonus·/year-end-tax-checklist·/year-end-tax-mid-resign 을 yearEnd 로 돌리는 안은
  // yearEnd 카드 문구가 폴백 4장과 줄 수가 달라 광고 위 높이가 바뀌어 싣지 않는다(10월 판정서: 움직이는 쪽은 매핑만 뺀다).

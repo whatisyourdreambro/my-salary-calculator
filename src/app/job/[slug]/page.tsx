@@ -15,6 +15,7 @@ import CareerSteps from "@/components/stats/CareerSteps";
 import PayRankHill from "@/components/stats/PayRankHill";
 import PaySlide from "@/components/stats/PaySlide";
 import { LinkBar, UNDER } from "@/components/stats/RowBar";
+import JobStepPay from "@/components/JobStepPay";
 import { CalcResultAd, InArticleAd, HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
@@ -71,7 +72,7 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-// 2026-12-26 — 주소가 정부 조사로 만든 직업(src/data/occupations 의 112개)이면 화면과 제목을 OccupationPage.tsx 가 맡는다.
+// 2026-12-26 — 주소가 정부 조사로 만든 직업(src/data/occupations 의 111개)이면 화면과 제목을 OccupationPage.tsx 가 맡는다.
 export async function generateStaticParams() {
   return [...jobsData.map((job) => ({ slug: job.id })), ...occupationPages.map((page) => ({ slug: page.slug }))];
 }
@@ -452,6 +453,9 @@ export default async function JobPage({ params: pendingParams }: Props) {
           <div className="mt-8">
             <MultiplexAd />
           </div>
+
+          {/* 9급·7급·5급 공무원 — 호봉별 봉급과 세후 표. 마지막 광고(MultiplexAd) 아래에만 (2026-12-26) */}
+          <JobStepPay jobId={job.id} />
 
           {/* 2026-12-25 에 공식 통계가 새로 생긴 직업 — 광고 위에 새 상자를 두지 않고 마지막 광고(MultiplexAd) 아래에만 그린다 */}
           {job.officialStats && job.officialStatsAfterAds && (

@@ -29,6 +29,7 @@ const withReview = (slug: string, day: string) => (GUIDE_RATE_SWITCH_SLUGS.has(s
 // 링크 한 줄만 받은 보강 — 날짜를 올리지 않는다(lens-meta-F01 검증).
 const LINK_ONLY = new Set([
   "etf-beginner", "basic-pension-65-2026", "health-insurance-2026-guide", "retirement-planning", "public-company-salary-ranking-2026",
+  "bonus-tax-rate", // 2026-12-26 성과급 퇴직연금(DC) 계산기 한 줄
 ]);
 // 광고 아래 보강이 없는 행 — 이름과 이유를 적은 예외만 허용한다 (2026-11-15, ads-01).
 // 이 표의 행은 원래 '마지막 광고 아래 보강을 고친 날'이다. 보강 없이 행을 둘 수 있는 경우는 하나뿐이다: 광고 위 같은 폭 사실 정정을
@@ -189,6 +190,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
 //   표의 숫자는 y27PayStats.test.ts 가 지킨다. 글이나 표의 제목을 고치면 다른 글과 똑같이 여기서 걸린다.
 const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: string]>> = {
   "basic-pension-65-2026": ["806dc8c96575dc39", "2026-12-25"],
+  "bonus-tax-rate": ["324bbc5ba3e8915a", "2026-12-25"],
   "career-break-financial-plan": ["10b01da9f9811251", "2026-11-03"],
   "child-support-100-2026": ["9e5585d41ac0a239", "2027-01-01"],
   "comprehensive-income-tax-2026": ["1dda248c2f5e156b", "2027-01-01"],

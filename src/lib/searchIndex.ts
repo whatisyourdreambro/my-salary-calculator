@@ -13,9 +13,14 @@ import { koGuideCards } from "@/lib/guidesData";
 import { glossaryData, toGlossarySlug } from "@/data/glossaryData";
 import { qnaData, toQnaSlug } from "@/data/qnaData";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { listedCohort } from "@/lib/salary-data/dartLite";
+import { listedCohort, type DartLiteCompany } from "@/lib/salary-data/dartLite";
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { getPublicPay } from "@/data/publicPay";
+import { PUBLIC_INSTITUTIONS } from "@/data/publicInstitutions";
+import { PUBLIC_PAY_ALL } from "@/data/publicPayAll";
+import { occupationPages } from "@/data/occupations";
+import { middleWord } from "@/lib/occupationText";
+import { plainName, publicInstitutionPath } from "@/lib/publicInstitutionPages";
 import { jobsData } from "@/data/jobsData";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
@@ -24,7 +29,8 @@ import { bonusCalcCountKo, companyCountKo } from "@/config/site";
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
 import { createSearch, type SearchEntry } from "@/lib/searchEngine";
 import { SEARCH_INDUSTRIES, SEARCH_JOBS, SEARCH_OCCUPATIONS, SEARCH_REGIONS, type SearchTopic } from "@/lib/searchTopics";
-import { OCCUPATION_PAGES_LIVE } from "@/config/newPages";
+// 계급·급수별 월급 29쪽의 이름표(순수 데이터, 봉급표와 계산 엔진은 싣지 않는다)
+import { RANK_NAV, rankPath } from "@/data/rankPay/nav";
 import { popularCompanies } from "@/config/popularCompanies";
 
 export type { SearchCategory, SearchEntry } from "@/lib/searchEngine";
@@ -213,10 +219,12 @@ const bonusCalcEntries: SearchEntry[] = BONUS_CALCS.filter((c) => !explicitBonus
 // 헤더 검색에만 싣는 전용 계산기 — getDedicatedCalculatorEntries(/calc 디렉터리 카드)에는 넣지 않는다.
 // /calc 디렉터리에 카드를 더하면 MultiplexAd·레이아웃 쿠팡 위 높이가 늘어난다(광고 위 UI 규칙) — 등재는 운영자 결정.
 // 2026-09-27 공무원 월급 실수령액 계산기 (운영자 승인 동결 예외) · 성과급 내 집 마련 계산기 (2026-09-27 신설)
+// 2026-12-26 성과급 퇴직연금(DC) 계산기
 const searchOnlyCalcPages: SearchEntry[] = [
  { title: "연봉 실수령액 계산기", href: "/", category: "계산기", description: "연봉·월급을 넣으면 4대보험과 세금을 뺀 세후 월급", priority: 1, keywords: "연봉 계산기|월급 계산기|급여 계산기|실수령액 계산기|세후 계산기|4대보험 계산기|월급 실수령액" },
  { title: "공무원 월급 실수령액 계산기", href: "/calc/civil-servant-net-pay", category: "계산기", description: "공무원 실수령액 — 9급·교사·경찰·소방 호봉별 세후 월급, 기여금 9% 반영", priority: 1 },
  { title: "성과급 내 집 마련 계산기", href: "/calc/bonus-home-plan", category: "계산기", description: "삼성·SK 성과급 5년 누적 + 동탄·평택·이천 집값·DSR", priority: 1 },
+ { title: "성과급 퇴직연금(DC) 계산기", href: "/calc/bonus-dc-pension", category: "계산기", description: "경영성과급 DC형 적립과 현금 수령, 남는 돈과 세금 비교", priority: 1 },
 ];
 
 /** Dedicated calculator discovery reuses the same labels as header search. */
@@ -244,13 +252,14 @@ const calculatorEntries: SearchEntry[] = allCalculators.map((c) => ({
 /** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26), 메일 예시·연차수당 세금 글(2026-12-27), 청년미래적금·청년도약계좌 글, 근로장려금 신청 글(2026-12-27) */
 const GUIDE_KEYWORDS: Readonly<Record<string, string>> = {
  "big-corp-vs-mid-2026": "중소기업 연봉|중견기업 연봉|중소기업 평균 연봉|중견기업 평균 연봉|대기업 평균 연봉|연차별 연봉|중소기업 3년차 연봉|중소기업 5년차 연봉|중소기업 10년차 연봉",
- "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|"),
+ "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|") + "|사원 연봉|사원급 연봉",
  "salary-negotiation-script-2026": "처우협의 메일 답장|희망연봉 답장|오퍼레터 답장|오퍼레터 수락 메일|오퍼레터 거절 메일|입사 포기 메일|입사 포기 문자|연봉 인상 요청 메일|연봉협상 거절 멘트|연봉 재협상",
  "annual-leave-refund-2026": "퇴사 연차수당|미사용 연차수당|연차수당 실수령액|연차수당 지급 시기|연차수당 미지급|연차촉진제도",
  "youth-jump-account-2026": "청년미래적금 2027|청년미래적금 우대형|청년미래적금 갈아타기|청년미래적금 대학생|청년미래적금 중도해지|청년미래적금 금리|청년 적금|중소기업 청년 적금|청년도약계좌 갈아타기",
  // 도약계좌를 가진 사람의 해지·만기는 이 글이 답한다 — 새 청년미래적금 글이 '해지'로 앞서지 않게
  "youth-leap-account-2026": "청년도약계좌 해지|청년도약계좌 중도해지|청년도약계좌 부분 인출",
  "earned-income-credit-2026": "근로장려금 신청방법|근로장려금 반기 신청|근로장려금 정기신청|근로장려금 기한 후 신청|근로장려금 놓치면|근로장려금 서류|근로장려금 재산 기준|근로장려금 전세금|근로장려금 적게|근로장려금 탈락|근로장려금 환수|근로장려금 자동신청|근로장려금 전화번호|근로장려금 3월 5월 차이|근로장려금 자격|근로장려금 나이|근로장려금 대학생|자녀장려금 신청|자녀장려금 조건",
+  "industry-best-jobs-2026": "생산직 연봉|사무직 연봉|고졸 생산직 연봉|생산직 평균 연봉", // 자동차 조립원 같은 직업 쪽보다 먼저
 };
 const guideEntries: SearchEntry[] = koGuideCards.map((g) => ({
  // 제목 끝의 그림 글자(💼·📊)는 떼고 보여 준다 — 글 제목 자체는 그대로다
@@ -297,14 +306,33 @@ const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => ({
 }));
 // 상세 쪽이 없는 상장사 200여 곳 — 공시 평균연봉 쪽으로 잇는다. 종전에는 이름을 쳐도 0건이었다(회사 목록의 찾기 칸과 같은 곳, 2026-12-27)
 const companyNames = new Set(companyRepository.getAll().map((c) => c.name.ko));
-const listedEntries: SearchEntry[] = listedCohort.filter((c) => !companyNames.has(c.nameKo)).map((c) => ({
+export const listedSearchEntry = (c: DartLiteCompany): SearchEntry => ({
  title: c.nameKo,
  href: `/salary-db/listed/${c.stockCode}`,
- category: "회사" as const,
+ category: "회사",
  description: "사업보고서로 본 평균 급여",
  name: c.nameKo,
  pay: `평균 ${formatManwonKorean(c.avgSalaryManwon)}`,
-}));
+ priority: 100, // 이름이 같은 직업이나 계산기가 있으면 그쪽이 먼저다(상장사 '성우' ↔ 직업 성우)
+});
+const listedEntries: SearchEntry[] = listedCohort.filter((c) => !companyNames.has(c.nameKo)).map(listedSearchEntry);
+
+// 기관별 연봉 쪽이 있는 공공기관·지방공기업 (2027-01-01) — 금액은 그 쪽의 신입 초봉(알리오·클린아이 공시)과 같다
+const institutionShort = new Map(PUBLIC_PAY_ALL.map((row) => [row[1], row[8]]));
+const institutionEntries: SearchEntry[] = PUBLIC_INSTITUTIONS.map((item) => {
+ const name = plainName(item);
+ // 괄호 안의 정식 이름·약칭과 줄임말로도 찾는다
+ const others = [...(/\((.+)\)/.exec(item.name)?.[1].split(",") ?? []), ...(institutionShort.get(item.name)?.split(" ") ?? [])].map((text) => text.trim()).filter((text) => text && text !== name);
+ return {
+  title: name,
+  href: publicInstitutionPath(item),
+  category: "회사" as const,
+  description: "공시로 본 신입 초봉과 평균연봉",
+  ...(others.length ? { keywords: others.join("|") } : {}),
+  name,
+  pay: `초임 ${formatManwonKorean(Math.round(item.entry![0] / 10))}`,
+ };
+});
 
 // 회사 별칭을 그 회사의 성과급 계산기에도 붙인다 — "삼전 성과급"·"하닉 성과급"이 계산기로 간다
 const companyKeywordsById = new Map(companyRepository.getAll().map((c) => [c.id, `${c.name.ko}|${companyKeywords(c)}`]));
@@ -334,7 +362,11 @@ const payTopicEntries: SearchEntry[] = [
  { title: "지역별 연봉", href: "/region", category: "연봉", description: "시·도별 평균 연봉" },
  // 금액은 직업 쪽 제목 아래의 평균과 같다
  ...topicEntries(SEARCH_JOBS, "/job", (name) => `${name} 연봉`, "신입·경력 연봉과 세후 월급").map((entry, i) => ({ ...entry, pay: `평균 ${formatManwonKorean(jobsData[i].salary.overall)}` })),
- ...(OCCUPATION_PAGES_LIVE ? topicEntries(SEARCH_OCCUPATIONS, "/job", (name) => `${name} 연봉`, "하위·중위·상위 연봉과 세후 월급") : []),
+ // 정부 조사로 만든 직업 — 금액은 그 쪽 첫 문장의 중위 연봉
+ ...topicEntries(SEARCH_OCCUPATIONS, "/job", (name) => `${name} 연봉`, "하위·중위·상위 연봉과 세후 월급").flatMap((entry) => {
+  const page = occupationPages.find((item) => entry.href === `/job/${item.slug}`);
+  return page ? [{ ...entry, pay: `${middleWord(page.slug).short} ${formatManwonKorean(page.pay[1])}` }] : [];
+ }),
  ...topicEntries(SEARCH_INDUSTRIES, "/industry", (name) => (/(기업|스타트업|기관)$/.test(name) ? `${name} 연봉` : `${name} 업계 연봉`), "회사별 연봉 순위와 초봉"),
  ...topicEntries(SEARCH_REGIONS, "/region", (name) => `${name} 평균 연봉`, "지역 평균 연봉과 주요 회사"),
 ];
@@ -348,6 +380,17 @@ const POPULAR: readonly string[] = [
  "/earned-income-credit", "/work-clock", "/money-check", "/calc/vacation-pay", "/home-loan", "/income-tax-2026", "/health-insurance-fee-2026",
 ];
 const popularAt = new Map([...new Set(POPULAR)].map((href, i) => [href, i + 1]));
+// 계급·급수별 월급 (2026-12-26) — "대위 월급"·"순경 실수령액"·"8급 공무원 월급"이 그 계급의 쪽으로 간다
+// '중위 연봉' 은 계급이 아니라 한가운데 값을 찾는 말이라, 계급 이름으로 먼저 잡히지 않게 이름표를 뺀다('중위 월급' 은 제목으로 찾는다)
+const rankPayEntries: SearchEntry[] = RANK_NAV.map((rank) => ({
+ title: `${rank.name} 월급`,
+ href: rankPath(rank),
+ category: "연봉" as const,
+ description: "세후 실수령액·수당·승진 기간",
+ priority: 1,
+ ...(rank.aliases ? { keywords: rank.aliases.join("|") } : {}),
+ ...(rank.name === "중위" ? {} : { name: rank.name }),
+}));
 
 export const searchIndex: SearchEntry[] = [
  ...toolPages,
@@ -359,8 +402,10 @@ export const searchIndex: SearchEntry[] = [
  ...qnaEntries,
  ...companyEntries,
  ...listedEntries,
+ ...institutionEntries,
  ...bonusCalcEntries.map(withBonusKeywords),
  ...payTopicEntries,
+ ...rankPayEntries,
 ].map((entry) => (popularAt.has(entry.href) ? { ...entry, popular: popularAt.get(entry.href)! } : entry));
 
 /** 친 글로 찾는다 — 규칙은 searchEngine.ts */

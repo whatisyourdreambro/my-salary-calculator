@@ -67,6 +67,7 @@ import { PAY_APPROVAL_2027, PAY_FULL_2027, generalRaiseRange, pay2027SourceLabel
 import { ALLOWANCE_2027_CONFIRMED, GENERAL_ENTRY, RULES_DRAFT_2027, manInt, risePctInt, unitPrices } from "@/lib/publicPay2027";
 import AllowanceChanges from "./AllowanceChanges";
 import PaySections from "./PaySections";
+import RankPayLinks from "@/components/RankPayLinks";
 
 const fmt = (n: number) => n.toLocaleString("ko-KR");
 const pctMin = (RAISE_2027_RECOMMENDED.min * 100).toFixed(1);
@@ -743,6 +744,9 @@ export default function CivilServantPay2027Page() {
           </Link>
           에서 호봉별로 바로 계산할 수 있습니다.
         </p>
+
+        {/* 급수별 월급 쪽으로 가는 표 (2026-12-26) — 모든 광고 아래 맨 끝 */}
+        <RankPayLinks family="general" className="mx-auto mt-12 max-w-3xl" />
       </div>
       <TopicNextSteps path="/civil-servant-pay-2027" />
     </main>

@@ -47,6 +47,7 @@ describe("성과급 계산기 → 전망·비교 가이드·리포트 링크 (RL
       "/calc/sk-hynix-bonus": [
         "/guides/sk-hynix-ps-forecast-2027",
         "/guides/sk-hynix-ps-history-2026-prospect",
+        "/calc/bonus-dc-pension", // 2026-12-26 성과급 퇴직연금(DC) 계산기
         "/guides/samsung-vs-sk-hynix-stock-bonus-2026",
       ],
       "/calc/hyundai-bonus": ["/guides/lg-hyundai-posco-bonus-2026"],

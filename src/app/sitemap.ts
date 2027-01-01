@@ -14,6 +14,8 @@ import { regionsData } from '@/data/regionsData';
 import { reportsRegistry } from '@/data/reportsRegistry';
 import { STATIC_LAST_MODIFIED, latestContentDate } from '@/config/siteDates';
 import { PAY_2027_PAGES_MODIFIED } from '@/lib/payTablesFull2027';
+import { RANK_NAV, rankPath } from '@/data/rankPay/nav';
+import { rankPagesModified } from '@/lib/rankPay';
 import { companyPageModified } from '@/lib/pageModified';
 import { getGuideModifiedDate } from '@/lib/guideDates';
 import { getGuideSitemapDate } from '@/lib/guideSitemapDates';
@@ -84,6 +86,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  // 2026-11-15: SK하이닉스 2025년분 PS 이연 20% 이중 합산 정정(9/16 가결)·접힌 FAQ, 시세 스냅숏 R-ONE·ECOS 2026년 9월 갱신(N2-calc-14)
  // 2026-11-18: 시나리오 기준을 2026년 1~3분기 누적으로(DART 3분기보고서 11/16, 삼성 DS부문 기준) — 운영자 승인 N2-calc-21(CALCMISC)
  '/calc/bonus-home-plan': { lastModified: new Date('2026-11-18T00:00:00+09:00'), changeFrequency: 'monthly' },
+ '/calc/bonus-dc-pension': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 2026-12-26 신설. 글의 숫자는 bonusDcPension.ts 가 셈한다 — 요율·비율 보도로 글이 바뀐 날에만 올린다
  // priority 0.85 는 sitemap() 내 성과급 클러스터 루프와 같은 값 — override 가 있으면
  // 루프가 건너뛰므로 명시 (누락 시 기본 0.8 로 강등됨).
  '/calc/hyundai-bonus': { lastModified: new Date('2026-09-25'), priority: 0.85 },
@@ -228,7 +231,7 @@ const SALARY_METHOD_REVIEW_DATE = new Date('2027-01-01T00:00:00+09:00');
 // 같은 A17 엔진 교체로 FAQ 실수령 수치가 바뀐 직업 상세 (jobsData 의 nurse·care-worker FAQ).
 // 다른 직업 상세는 엔진을 쓰지 않아 STATIC_LAST_MODIFIED 그대로.
 const JOB_NET_PAY_FAQ_IDS = new Set(['nurse', 'care-worker']);
-// 정부 조사(워크피디아)로 만든 직업 쪽 112개를 낸 날. 조사 값이나 급여 사실을 다시 실은 날에만 올린다.
+// 정부 조사(워크피디아)로 만든 직업 쪽 111개를 낸 날. 조사 값이나 급여 사실을 다시 실은 날에만 올린다.
 const OCCUPATION_PAGES_DATE = new Date('2026-12-26T00:00:00+09:00');
 // 2026-09-25 A18: 성과급 소득세를 연간 결정세액 차이로 바꾸고 세액공제 30% 기본 가정을 없애
 // 결과·기본값이 바뀐 계산기. ROUTE_OVERRIDES 에 있는 5곳도 같은 날짜로 맞춰 두었다.
@@ -326,6 +329,8 @@ const STATIC_ROUTES: readonly string[] = [
  '/calc/civil-servant-net-pay',
  // 성과급 내 집 마련 계산기 (2026-09-27 신설) — 삼성·SK 성과급 5년 누적 + 한국부동산원 시·구 중위가격
  '/calc/bonus-home-plan',
+ // 성과급 퇴직연금(DC) 계산기 (2026-12-26 신설) — 현금으로 받을 때와 DC 계좌에 넣을 때 남는 돈 비교
+ '/calc/bonus-dc-pension',
  // R2 신규 계산기 5종 (2026-08-31 승인 배치) — 연말정산 시즌·뉴스 트리거·이직
  '/calc/dual-income-year-end',
  '/calc/voluntary-retirement',
@@ -802,6 +807,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
  });
  }
 
+ // 공공기관·지방공기업별 연봉 쪽 (2026-12-26) — 알리오·클린아이 공시 원문, generateStaticParams 와 같은 목록(밖은 404).
+ // eslint-disable-next-line @typescript-eslint/no-require-imports -- 대용량 데이터(공시) 지연 로드
+ const { PUBLIC_INSTITUTIONS, PUBLIC_INSTITUTIONS_READ_ON } = require('@/data/publicInstitutions');
+ (PUBLIC_INSTITUTIONS as Array<{ slug: string }>).forEach((item) => {
+ companyUrls.push({
+ url: `${baseUrl}/public-institutions/${item.slug}`,
+ lastModified: new Date(PUBLIC_INSTITUTIONS_READ_ON),
+ changeFrequency: 'monthly',
+ priority: 0.7,
+ });
+ });
+
  // [2026-08-10 제거] 회사 비교 413페이지(/salary-db/compare/[slug]) 사이트맵 등재 중단.
  // 전체 사이트맵 1,865 URL의 22%를 차지하면서 GSC "발견됨-색인 안 됨" 상태의
  // priority 0.6 템플릿 페이지 — 재크롤 수요만 유발해 CF Workers 일 요청 한도를
@@ -918,7 +935,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
  priority: 0.7,
  }));
 
- return [...staticUrls, ...guideUrls, ...enGuideUrls, ...salaryUrls, ...companyUrls, ...glossaryUrls, ...qnaUrls, ...jobUrls, ...industryUrls, ...regionUrls, ...reportUrls, ...tableUrls].map(entry => {
+ // 계급·급수별 월급 29쪽 (2026-12-26) — 수정일은 처음 낸 날, 그 묶음의 2027년 봉급표가 들어오면 표를 확인한 날
+ const rankPayUrls: MetadataRoute.Sitemap = RANK_NAV.map((rank) => ({
+ url: `${baseUrl}${rankPath(rank)}`,
+ lastModified: new Date(`${rankPagesModified(rank.family)}T00:00:00+09:00`),
+ changeFrequency: 'monthly' as ChangeFrequency,
+ priority: 0.7,
+ }));
+
+ return [...staticUrls, ...guideUrls, ...enGuideUrls, ...salaryUrls, ...companyUrls, ...glossaryUrls, ...qnaUrls, ...jobUrls, ...industryUrls, ...regionUrls, ...reportUrls, ...tableUrls, ...rankPayUrls].map(entry => {
    const revised = pageContentRevision(new URL(entry.url).pathname);
    return revised ? { ...entry, lastModified: latestContentDate(new Date(entry.lastModified!), revised) } : entry;
  });

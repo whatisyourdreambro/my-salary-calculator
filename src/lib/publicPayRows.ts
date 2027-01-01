@@ -1,6 +1,7 @@
 // 공공기관·지방공기업 521곳의 순위 자료 — 공시 원문(천원)을 화면용 만원으로 바꾸고 신입 초봉의 세후 월급을 붙인다. 서버에서만 쓴다.
 import { officialEntryPayById } from "@/data/publicEntryPay";
 import { tenureYears } from "@/data/publicPay";
+import { PUBLIC_INSTITUTIONS } from "@/data/publicInstitutions";
 import { PUBLIC_PAY_ALL, PUBLIC_PAY_ALL_YEAR } from "@/data/publicPayAll";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { formatManwonKorean } from "./manwonFormat";
@@ -8,6 +9,7 @@ import { calculatePublicInstitutionSalary } from "./publicInstitutionSalary";
 import { PUBLIC_PAY_KINDS, type PublicPayRow } from "./publicPayRanking";
 
 /** 알리오 기관 코드 → 회사 연봉 쪽. 기업은행 쪽의 평균은 은행연합회 보고서(무기계약직·임원 포함)라 이 표와 범위가 달라 잇지 않는다 */
+const pageByName = new Map(PUBLIC_INSTITUTIONS.map((item) => [item.name, `/public-institutions/${item.slug}`]));
 const pageByApba = new Map([...officialEntryPayById].filter(([id]) => id !== "ibk").map(([id, entry]) => [entry.apbaId, `/salary-db/${id}`]));
 
 /** 세전 연봉(천원) → 세후 월급(만원). 계산기 처음 화면과 같은 조건: 본인 1명, 비과세 월 20만원 */
@@ -18,7 +20,7 @@ export function netMonthlyManwon(thousandWon: number): number | null {
 
 /** 신입 초봉이 높은 순(값이 없는 곳은 맨 뒤) — 첫 화면의 순서와 같다 */
 export const publicPayRows: readonly PublicPayRow[] = PUBLIC_PAY_ALL.map(([apbaId, name, kind, place, entry, average, tenure, bonus, short]): PublicPayRow => {
-  const row = [name, kind, place, entry && Math.round(entry / 10), entry && netMonthlyManwon(entry), Math.round(average / 10), tenure && tenureYears(tenure), pageByApba.get(apbaId) ?? null, bonus] as const;
+  const row = [name, kind, place, entry && Math.round(entry / 10), entry && netMonthlyManwon(entry), Math.round(average / 10), tenure && tenureYears(tenure), pageByName.get(name) ?? pageByApba.get(apbaId) ?? null, bonus] as const;
   return short ? [...row, short] : row;
 }).sort((a, b) => (b[3] ?? 0) - (a[3] ?? 0) || a[0].localeCompare(b[0], "ko"));
 

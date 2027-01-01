@@ -186,7 +186,8 @@ describe("SK하이닉스 incentive — 최대 150 (연봉 대비), 운영자 202
 });
 
 describe("비교 페이지 '인센티브 구조' 문단 — SK하이닉스 3쪽만 바뀐다", () => {
-  const pairs = getComparePairs();
+  // 업종 짝만 — 2026-12-26 에 더한 많이 찾는 짝(SK하이닉스가 든 다섯 쪽 포함)은 y27DemandPairs.test.ts 가 본다
+  const pairs = getComparePairs().filter((p) => !p.demand);
   const rendered = new Map<string, string>();
 
   beforeAll(async () => {

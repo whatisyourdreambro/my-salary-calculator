@@ -1,7 +1,7 @@
-// 정부 조사(워크피디아)로 만든 직업 쪽 112개와 461개 직업 연봉 순위 (2026-12-26)
+// 정부 조사(워크피디아)로 만든 직업 쪽 111개와 461개 직업 연봉 순위 (2026-12-26)
 // - 모든 주소가 그려지고, 화면·구조화 데이터의 숫자가 자료(src/data/occupations)와 세후 셈법에서 나온다.
 // - 광고는 종전 직업 쪽과 같은 차례이고 한 쪽에 한 번씩만 나온다. 종전 62쪽에서 새 쪽으로 가는 링크는 마지막 광고 아래에만 있다.
-// - 급여 사실(facts/*.ts)은 112쪽 모두에 있고 출처·링크·되풀이(이름과 숫자만 갈아 끼운 문장)·새해에 틀려지는 말을 같은 규칙으로 본다.
+// - 급여 사실(facts/*.ts)은 111쪽 모두에 있고 출처·링크·되풀이(이름과 숫자만 갈아 끼운 문장)·새해에 틀려지는 말을 같은 규칙으로 본다.
 // 요율 연도 2027 은 y27OccupationsRates2027.test.ts 와 currentRatesSurfaces.ts 가 본다.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
@@ -32,6 +32,9 @@ import { jobsData } from "@/data/jobsData";
 import { qnaData, toQnaSlug } from "@/data/qnaData";
 import { regionsData } from "@/data/regionsData";
 import { OCCUPATION_FIELDS, OCCUPATION_PAY_GROUPS, occupationPages, occupations } from "@/data/occupations";
+import { ANSWERED_ELSEWHERE } from "@/data/occupations/existingJobs";
+import { findRank, RANK_FAMILIES } from "@/data/rankPay/nav";
+import type { RankFamily } from "@/lib/rankPay";
 import { EXISTING_JOB_CODES, EXISTING_JOB_NEAR, EXISTING_JOB_ROW_LINKS } from "@/data/occupations/existingJobs";
 import { occupationFacts } from "@/data/occupations/facts";
 import { guideCards } from "@/lib/guidesMeta.generated";
@@ -67,8 +70,8 @@ import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { cleanLicences, parseOccupation, parseOutlook, type RawDetail } from "../../../scripts/gen-occupations";
 import { BANNED_SOURCES, BANNED_WORDS, factTexts, isHandEdited, maskedSentences, readFact, renderFact, renderIndex } from "../../../scripts/import-occupation-facts";
 
-// 문(src/config/newPages.ts)이 닫혀 있어도 112쪽은 열린 상태로 늘 시험한다. 닫힌 상태는 y27OccupationPagesClosed.test.ts
-vi.mock("@/config/newPages", () => ({ OCCUPATION_PAGES_LIVE: true }));
+// 문(src/config/newPages.ts)이 닫혀 있어도 111쪽은 열린 상태로 늘 시험한다. 닫힌 상태는 y27OccupationPagesClosed.test.ts
+vi.mock("@/config/newPages", async (original) => ({ ...(await original<typeof import("@/config/newPages")>()), OCCUPATION_PAGES_LIVE: true }));
 
 const decode = (html: string) => html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const textOf = (html: string) => decode(html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
@@ -92,15 +95,15 @@ beforeAll(async () => {
 }, 60_000);
 
 describe("자료", () => {
-  it("직업 461개, 쪽 112개, 분야 10개 — 코드·이름·주소가 겹치지 않고 종전 직업 쪽과도 겹치지 않는다", () => {
+  it("직업 461개, 쪽 111개, 분야 10개 — 코드·이름·주소가 겹치지 않고 종전 직업 쪽과도 겹치지 않는다", () => {
     expect(occupations).toHaveLength(461);
-    expect(occupationPages).toHaveLength(112);
+    expect(occupationPages).toHaveLength(111);
     expect(OCCUPATION_FIELDS).toHaveLength(10);
     expect(new Set(occupations.map((o) => o.code)).size).toBe(461);
     expect(new Set(occupations.map((o) => o.name)).size).toBe(461);
     const slugs = [...jobsData.map((job) => job.id), ...occupationPages.map((page) => page.slug)];
-    expect(new Set(slugs).size).toBe(62 + 112);
-    expect(new Set([...jobsData.map((job) => job.name), ...occupationPages.map((page) => page.searchName)]).size).toBe(62 + 112);
+    expect(new Set(slugs).size).toBe(62 + 111);
+    expect(new Set([...jobsData.map((job) => job.name), ...occupationPages.map((page) => page.searchName)]).size).toBe(62 + 111);
     for (const { slug } of occupationPages) expect(slug).toMatch(/^[a-z]+(-[a-z]+)*$/);
   });
 
@@ -157,11 +160,12 @@ describe("자료", () => {
       "src/components/OccupationRanking.tsx",
       "src/lib/occupationRanking.ts",
       "src/lib/occupationText.ts",
+      "src/lib/searchIndex.ts", // 검색 줄에 보이는 중위 연봉 — 화면은 이 파일 대신 searchIndex.generated.json 을 받는다(searchTyping.test.ts)
     ]);
   });
 });
 
-describe("새 직업 쪽 112개", () => {
+describe("새 직업 쪽 111개", () => {
   it("모두 그려지고 빈 값이 새지 않는다", () => {
     for (const { slug, searchName } of occupationPages) {
       const html = htmlOf.get(slug)!;
@@ -184,7 +188,7 @@ describe("새 직업 쪽 112개", () => {
 
   it("제목은 찾는 이름으로 시작하고 40자 안이며 사이트 안에서 겹치지 않는다", () => {
     const titles = [...metaOf].map(([, meta]) => titleOf(meta));
-    expect(new Set(titles).size).toBe(62 + 112);
+    expect(new Set(titles).size).toBe(62 + 111);
     const descriptions = new Set<string>();
     for (const page of occupationPages) {
       const meta = metaOf.get(page.slug)!;
@@ -192,16 +196,18 @@ describe("새 직업 쪽 112개", () => {
       expect(title.length, title).toBeLessThanOrEqual(OCCUPATION_TITLE_MAX);
       expect(title.startsWith(`${page.searchName} 연봉 20`), title).toBe(true);
       const pay = formatManwonKorean(page.pay[1]);
-      expect([pay, pay.replace(/원$/, "")].some((p) => title.includes(`중위 ${p}`)), title).toBe(true);
+      // 장교 쪽에서는 '중위'가 계급으로 읽혀 한가운데 값을 '가운데'라고 부른다
+      const middle = page.slug === "army-officer" ? "가운데" : "중위";
+      expect([pay, pay.replace(/원$/, "")].some((p) => title.includes(`${middle} ${p}`)), title).toBe(true);
       expect(title, title).toMatch(/세후 월 [\d,]+만원$/);
       expect(meta.description!.length, page.slug).toBeLessThanOrEqual(OCCUPATION_DESCRIPTION_MAX);
       // 답(중위와 세후) 뒤에 이 직업의 급여를 정하는 것 한 문장 — 쪽마다 다르다
-      expect(meta.description, page.slug).toContain(`${page.searchName} 연봉은 2025년 재직자 조사에서 중위 ${pay}`);
+      expect(meta.description, page.slug).toContain(`${page.searchName} 연봉은 2025년 재직자 조사에서 ${middle} ${pay}`);
       expect(meta.description!.endsWith(occupationFacts[page.slug].lead.split(/(?<=[.?!])\s+/)[0]), page.slug).toBe(true);
       descriptions.add(meta.description!);
       expect(meta.alternates?.canonical, page.slug).toBe(`https://www.moneysalary.com/job/${page.slug}`);
     }
-    expect(descriptions.size).toBe(112);
+    expect(descriptions.size).toBe(111);
   });
 
   it("사분위 표의 연봉·세후 월급·시급이 자료와 셈법 그대로다", () => {
@@ -215,12 +221,12 @@ describe("새 직업 쪽 112개", () => {
           const employee = Math.round(calculateSalary2026(annual * 10_000, 200_000, 1, 0).netPay / 10_000);
           expect(netMonthlyManwon(annual)).toBe(employee);
           const net = pension ? jobPayMonthlyNet(annual, { fund: pension === "military" ? "military" : "civil", mealIncluded: true }, pension === "military" ? MILITARY_MEAL[CURRENT_RATES_YEAR] : 160_000) : employee;
-          return [["하위 25%", "가운데(중위)", "상위 25%"][i], formatManwonShort(annual), `${count(net)}만원`, `${count(Math.round((annual * 10_000) / 12 / 209))}원`];
+          return [["하위 25%", page.slug === "army-officer" ? "가운데" : "가운데(중위)", "상위 25%"][i], formatManwonShort(annual), `${count(net)}만원`, `${count(Math.round((annual * 10_000) / 12 / 209))}원`];
         }),
       );
       const [first, second] = occupationLead(occupationView(page));
       expect(textOf(html), page.slug).toContain(`${first} ${second}`);
-      expect(first).toContain(`중위 연봉은 ${formatManwonKorean(page.pay[1])}`);
+      expect(first).toContain(page.slug === "army-officer" ? `연봉의 한가운데 값은 ${formatManwonKorean(page.pay[1])}` : `중위 연봉은 ${formatManwonKorean(page.pay[1])}`);
     }
   });
 
@@ -440,14 +446,16 @@ describe("/job 직업별 연봉 순위", () => {
         seen.add(occupation.code);
         if (href) {
           expect(row).toContain(`href="${href}"`);
-          expect(htmlOf.has(href.replace("/job/", "")), href).toBe(true);
+          // 교장·교감은 같은 물음에 답하는 봉급 쪽으로 잇는다(ANSWERED_ELSEWHERE)
+          if (occupation.code in ANSWERED_ELSEWHERE) expect(href).toBe("/teacher-pay/principal");
+          else expect(htmlOf.has(href.replace("/job/", "")), href).toBe(true);
           linked.add(href);
         } else expect(row).not.toContain("href=");
       });
     }
     expect(seen.size).toBe(461);
     for (const page of occupationPages) expect(linked.has(`/job/${page.slug}`), page.slug).toBe(true);
-    expect(linked.size).toBeGreaterThanOrEqual(112 + 45);
+    expect(linked.size).toBeGreaterThanOrEqual(111 + 45);
     expect(occupationRanking.map((row) => row.occupation.code)).toEqual(expected.map((o) => o.code));
   });
 
@@ -485,9 +493,10 @@ describe("검색과 사이트맵", () => {
 
   it.each([
     ["부사관 연봉", "/job/non-commissioned-officer"],
-    ["하사 월급", "/job/non-commissioned-officer"],
+    ["하사 월급", "/military-pay/hasa"],
     ["직업군인 연봉", "/job/soldier"],
-    ["대위 월급", "/job/army-officer"],
+    ["대위 월급", "/military-pay/daewi"],
+    ["중위 월급", "/military-pay/jungwi"],
     ["육군 중위 월급", "/job/army-officer"],
     ["중위 연봉", "/job"],
     ["데이터 분석가 연봉", "/job/data-analyst"],
@@ -518,6 +527,7 @@ function routeExists(href: string): boolean {
     "salary-db": () => companyRepository.getAll().some((company) => company.id === second),
     industry: () => industriesData.some((industry) => industry.id === second),
     region: () => regionsData.some((region) => region.id === second),
+    ...Object.fromEntries(Object.entries(RANK_FAMILIES).map(([family, { base }]) => [base.slice(1), () => Boolean(findRank(family as RankFamily, second))])),
     glossary: () => glossaryData.some((item) => toGlossarySlug(item.title) === second),
     qna: () => qnaData.some((item) => toQnaSlug(item.question) === second),
   };
@@ -527,7 +537,7 @@ function routeExists(href: string): boolean {
 describe("급여 사실(facts)", () => {
   const facts = Object.entries(occupationFacts);
 
-  it("112쪽 모두에 급여가 정해지는 방식, 되는 길, 질문 셋, 출처가 있다", () => {
+  it("111쪽 모두에 급여가 정해지는 방식, 되는 길, 질문 셋, 출처가 있다", () => {
     expect(facts.map(([slug]) => slug).sort()).toEqual(occupationPages.map((page) => page.slug).sort());
     for (const [slug, fact] of facts) {
       expect(fact.blocks.length, slug).toBeGreaterThan(0);

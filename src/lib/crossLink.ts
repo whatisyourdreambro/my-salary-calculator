@@ -251,6 +251,12 @@ export const STATIC_CALC_CARDS: Record<
     title: "성과급 내 집 마련 계산기",
     description: "삼성·SK 성과급 5년 누적(시나리오 가정) + 동탄·평택·이천 집값·DSR 한도",
   },
+  // 2026-12-26 신설 — 위와 같이 카드만 둔다(가이드의 관련 계산기 자리는 광고 위라 CALC_TO_GUIDES 에 넣지 않는다)
+  "bonus-dc-pension": {
+    slug: "bonus-dc-pension",
+    title: "성과급 퇴직연금(DC) 계산기",
+    description: "성과급을 현금으로 받을 때와 DC 계좌에 넣을 때 남는 돈 비교",
+  },
   // 2026-09-06 전수검사 보강: CALC_TO_GUIDES 가 참조하지만 simpleCalculators(101종)
   // 에도 STATIC_CALC_CARDS 에도 없던 실존 정적 라우트 9종. 등재 전에는
   // getGuideRelatedCalcs 결과가 렌더 단계에서 전량 탈락해 '관련 계산기' 블록이

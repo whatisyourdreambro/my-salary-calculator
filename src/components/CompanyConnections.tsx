@@ -7,7 +7,7 @@ import Link from "@/components/AppLink";
 import { ArrowRight, BarChart3, GitCompare } from "lucide-react";
 import type { CompanyProfile } from "@/types/company";
 import { industriesData } from "@/data/industriesData";
-import { getComparePairs } from "@/lib/salary-data/companyComparePairs";
+import { getComparePairsOf } from "@/lib/salary-data/companyComparePairs";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 
 export default function CompanyConnections({ company }: { company: CompanyProfile }) {
@@ -20,8 +20,10 @@ export default function CompanyConnections({ company }: { company: CompanyProfil
       : undefined) ??
     industriesData.find((p) => p.aggregateTier === company.tier);
 
-  const comparePairs = getComparePairs()
-    .filter((p) => p.aId === company.id || p.bId === company.id)
+  // 처음부터 있던 업종 짝만 둔다. 이 칸은 광고 사이라, 이름이 긴 짝으로 바꾸기만 해도 줄이 늘어 아래 광고가 12~24px 내려간다(2027-01-01 에 재어 봄).
+  // 많이 찾는 짝은 마지막 광고 아래 CompanyNextSteps 가 잇는다.
+  const comparePairs = getComparePairsOf(company.id)
+    .filter((p) => !p.demand)
     .slice(0, 6);
 
   if (!industryHub && comparePairs.length === 0) return null;

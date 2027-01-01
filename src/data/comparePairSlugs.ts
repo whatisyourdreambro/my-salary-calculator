@@ -5,7 +5,7 @@
 // 종전에는 신입 연봉 순서로 그때그때 짝을 만들어, 연봉 숫자 하나만 고쳐도 공개된 주소가 A-vs-B 에서 B-vs-A 로 바뀌거나 사라졌다.
 // 이제 주소는 이 목록이 정하고, 어느 쪽이 높은지는 화면이 숫자를 견주어 말한다.
 // 처음 만든 규칙: 같은 업종의 상위 3개사끼리와 신입 연봉이 이웃한 회사끼리. 새 비교를 열 때는 여기에 직접 넣는다(이미 있는 주소는 지우지 않는다).
-export const COMPARE_PAIR_SLUGS: readonly string[] = `
+const INDUSTRY_PAIR_SLUGS: readonly string[] = `
 nvidia-vs-samsung-display nvidia-vs-sk-hynix samsung-display-vs-sk-hynix sk-hynix-vs-semes semes-vs-lx-semicon
 lx-semicon-vs-wonik-ips wonik-ips-vs-korea-sfa korea-sfa-vs-sk-siltron sk-siltron-vs-lg-display lg-display-vs-jusung-engineering
 jusung-engineering-vs-samsung-electronics samsung-electronics-vs-db-hitek db-hitek-vs-hanmi-semiconductor
@@ -99,3 +99,56 @@ hanyang-university-hospital-vs-hira mckinsey-korea-vs-bcg-korea mckinsey-korea-v
 bain-korea-vs-pwc-korea pwc-korea-vs-kpmg-korea kpmg-korea-vs-deloitte-anjin deloitte-anjin-vs-ey-hanyoung
 bae-kim-lee-vs-lee-international bae-kim-lee-vs-shin-kim lee-international-vs-shin-kim shin-kim-vs-yulchon
 `.trim().split(/\s+/);
+
+/**
+ * 사람들이 실제로 견주는 짝 (2026-12-26) — 구글 검색 제안에 'A vs B'로 나오는 짝 가운데 직장으로 견줄 만한 곳만 골랐다.
+ * 스포츠 구단, 카드·증권 앱, 주식 종목을 견주는 말은 뺐다. 업종이 다른 짝도 있다(삼성전자와 현대자동차 등).
+ * 회사 쪽의 비교 링크는 이 짝을 먼저 보인다.
+ */
+export const COMPARE_DEMAND_SLUGS: readonly string[] = `
+samsung-electronics-vs-sk-hynix samsung-electronics-vs-lgelectronics samsung-electronics-vs-hyundai
+samsung-electronics-vs-samsung-electro-mechanics samsung-display-vs-samsung-electronics
+samsung-cnt-vs-samsung-electronics sk-hynix-vs-hyundai samsung-sdi-vs-samsung-electronics
+samsung-sds-vs-samsung-electronics samsung-biologics-vs-samsung-electronics hyundai-mobis-vs-samsung-electronics
+hanwha-aerospace-vs-samsung-electronics
+hana-bank-vs-woori-bank hana-bank-vs-shinhan-bank hana-bank-vs-ibk shinhan-bank-vs-ibk shinhan-bank-vs-woori-bank
+woori-bank-vs-kb-bank credit-guarantee-vs-ibk credit-guarantee-vs-kibo toss-bank-vs-kb-bank
+samsung-electro-mechanics-vs-lgelectronics lgelectronics-vs-lgensol lgelectronics-vs-hyundai-autoever
+lg-cns-vs-lgelectronics hyundai-mobis-vs-lgelectronics lg-cns-vs-lg-uplus kt-vs-lg-cns sk-cc-vs-lg-cns
+lg-cns-vs-hyundai-autoever samsung-sds-vs-lg-cns hyundai-autoever-vs-samsung-sds hanwha-systems-vs-hyundai-autoever
+samsung-sds-vs-naver
+hyundai-vs-hyundai-autoever hyundai-mobis-vs-kia hyundai-mobis-vs-hyundai-autoever hyundai-mobis-vs-hyundai-glovis
+hyundai-wia-vs-hyundai posco-vs-hyundai hanwha-aerospace-vs-hyundai hanwha-aerospace-vs-hyundai-mobis
+hl-mando-vs-hyundai-mobis hyundai-wia-vs-hyundai-mobis
+samsung-electro-mechanics-vs-sk-hynix samsung-electro-mechanics-vs-samsung-display
+samsung-electro-mechanics-vs-samsung-sdi samsung-sdi-vs-samsung-display lg-display-vs-samsung-display
+wonik-ips-vs-jusung-engineering sk-hynix-vs-sk-square skt-vs-sk-hynix sk-on-vs-lgensol ecopro-vs-ecopro-bm
+nps-vs-nhis kogas-vs-kepco kepco-kps-vs-kepco kepco-vs-kepco-engineering kepco-kdn-vs-kepco
+hyundai-enc-vs-samsung-cnt hyundai-enc-vs-gs-enc hyundai-enc-vs-daewoo-enc daewoo-enc-vs-gs-enc
+samsung-fire-vs-hyundai-marine samsung-fire-vs-samsung-life hyundai-marine-vs-kb-insurance samsung-life-vs-hanwha-life
+samsung-fire-vs-kb-insurance meritz-fire-vs-samsung-fire db-insurance-vs-samsung-fire kb-insurance-vs-db-insurance
+samsung-life-vs-samsung-securities samsung-asset-vs-samsung-securities
+nh-securities-vs-samsung-securities korea-investment-vs-nh-securities korea-investment-vs-samsung-securities
+mirae-asset-vs-samsung-securities samsung-securities-vs-kb-securities mirae-asset-vs-korea-investment
+shinhan-securities-vs-samsung-securities mirae-asset-vs-kb-securities
+hd-hyundai-heavy-vs-hd-ksoe samsung-heavy-vs-hd-hyundai-heavy hanwha-ocean-vs-samsung-heavy
+hd-hyundai-vs-hd-hyundai-heavy hyosung-heavy-vs-hd-hyundai-electric hyosung-heavy-vs-ls-electric
+hd-hyundai-electric-vs-ls-electric hanwha-aerospace-vs-kai doosan-enerbility-vs-hanwha-aerospace
+hanwha-ocean-vs-hanwha-systems hanwha-ocean-vs-hanwha-aerospace hanwha-aerospace-vs-hyundai-rotem
+posco-vs-posco-future-m
+emart-vs-lotte-mart bgf-retail-vs-gs-retail emart-vs-coupang shinsegae-vs-emart musinsa-vs-cj-oliveyoung
+musinsa-vs-coupang musinsa-vs-29cm coupang-vs-kurly cj-logistics-vs-coupang coupang-vs-woowabros ohou-vs-coupang
+naver-vs-coupang amazon-vs-coupang
+naver-vs-naver-cloud naver-vs-toss samsung-research-vs-naver nexon-vs-naver naver-vs-google kakao-vs-toss
+kakaopay-vs-toss toss-bank-vs-toss toss-bank-vs-toss-securities toss-vs-kakaobank kakaobank-vs-toss-bank
+kbank-vs-toss-bank kakaobank-vs-kbank toss-vs-dunamu bespin-global-vs-megazone-cloud
+nexon-vs-ncsoft nexon-vs-netmarble
+amorepacific-vs-lg-hnh sk-biopharm-vs-sk-bioscience samsung-bioepis-vs-samsung-biologics samsung-biologics-vs-celltrion
+celltrion-vs-celltrion-pharm
+samyang-foods-vs-nongshim nongshim-vs-ottogi maeil-dairy-vs-namyang-dairy
+jeju-air-vs-korean-air korean-air-vs-asiana jtbc-vs-kbs mbc-vs-kbs sbs-vs-kbs jtbc-vs-mbc innocean-vs-cheil-worldwide
+asan-medical-center-vs-seoul-national-university-hospital apple-vs-microsoft google-vs-apple nvidia-vs-tesla
+yeogi-vs-yanolja
+`.trim().split(/\s+/);
+
+export const COMPARE_PAIR_SLUGS: readonly string[] = [...INDUSTRY_PAIR_SLUGS, ...COMPARE_DEMAND_SLUGS];

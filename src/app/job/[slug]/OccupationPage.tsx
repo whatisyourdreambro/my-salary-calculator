@@ -1,7 +1,8 @@
 // src/app/job/[slug]/OccupationPage.tsx
 //
-// 정부 조사(워크피디아)로 만든 직업 쪽 112개의 화면 — 같은 폴더의 page.tsx 가 주소를 보고 고른다 (2026-12-26).
-// 차례: 답(중위·사분위·세후) → 사분위 표 → 세 가지 자료 → 급여가 정해지는 방식(자료가 있는 직업만) → 되는 길과 전망 → 질문 → 비슷한 직업.
+// 정부 조사(워크피디아)로 만든 직업 쪽 111개의 화면 — 같은 폴더의 page.tsx 가 주소를 보고 고른다 (2026-12-26).
+// 차례: 답(중위와 세후를 크게) → 사분위 깃발과 표 → 세 가지 자료 → 세후 막대 → 급여가 정해지는 방식(자료가 있는 직업만) → 질문 → 되는 길과 전망 → 비슷한 직업.
+// 2027-01-01 — 종전 직업 쪽의 새 화면(12월 28일)과 같은 그림을 쓴다. 누르는 질문은 GuideMidAd 아래에 둔다(광고 바로 위에는 글만 온다).
 // 광고는 종전 직업 쪽(page.tsx)과 같은 컴포넌트를 같은 차례로 쓴다: HomeTop → CalcResult → InArticle → GuideMid → 쿠팡 → 공유 → Multiplex.
 // 두 화면은 주소로 갈려 함께 그려지지 않는다(scripts/ad-audit-allow.json 의 /job/[slug] 항목).
 // 글과 숫자는 src/lib/occupationText.ts, 링크는 src/lib/occupationRanking.ts 에서 온다. 서버 컴포넌트.
@@ -12,6 +13,12 @@ import Link from "@/components/AppLink";
 import JsonLd from "@/components/JsonLd";
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
+import Reels from "@/components/motion/Reels";
+import PayRankHill from "@/components/stats/PayRankHill";
+import PaySlide from "@/components/stats/PaySlide";
+import Quartiles from "@/components/stats/Quartiles";
+import { LinkBar, UNDER } from "@/components/stats/RowBar";
+import PayRankLine from "@/components/wage/PayRankLine";
 import { CalcResultAd, GuideMidAd, HomeTopAd, InArticleAd, MultiplexAd } from "@/components/AdPlacement";
 import { OCCUPATION_FIELDS, occupations, OCCUPATIONS_CHECKED_ON, type OccupationFacts, type OccupationPage as Page } from "@/data/occupations";
 import { formatManwonShort } from "@/lib/manwonFormat";
@@ -19,6 +26,7 @@ import { occupationNeighbors, type OccupationLink } from "@/lib/occupationRankin
 import {
   educationRows,
   majorText,
+  middleWord,
   OCCUPATION_PENSIONS,
   occupationDescription,
   occupationFaq,
@@ -34,6 +42,7 @@ import {
   type OccupationView,
 } from "@/lib/occupationText";
 import { salaryReportHref } from "@/lib/salaryRedirect";
+import { jobSalaryHref } from "@/lib/salaryStaticParams";
 import { buildPageMetadata } from "@/lib/seo";
 import { autoBreadcrumbLd, faqLd, itemListLd, occupationLd } from "@/lib/structuredData";
 import "../../../components/stats/looks.css";
@@ -124,7 +133,7 @@ function SourceTableView({ view }: { view: OccupationView }) {
               <small className="block text-xs font-normal text-gray-500 dark:text-gray-400">{row.who}</small>
             </th>
             {row.values.map((value, i) => (
-              <td key={years[i]} className="text-gray-900 dark:text-white">{value === null ? <span className="text-gray-400" aria-label="자료 없음">–</span> : value.toLocaleString("ko-KR")}</td>
+              <td key={years[i]} className="text-gray-900 dark:text-white">{value === null ? <span className="text-gray-500 dark:text-gray-400" aria-label="자료 없음">–</span> : value.toLocaleString("ko-KR")}</td>
             ))}
           </tr>
         ))}
@@ -251,10 +260,12 @@ function PathAndOutlook({ view }: { view: OccupationView }) {
 }
 
 function LinkGrid({ links }: { links: readonly OccupationLink[] }) {
+  const most = Math.max(...links.map((link) => link.median));
   return (
     <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
       {links.map((link) => (
-        <Link key={link.href} href={link.href} className="group flex items-center justify-between gap-3 rounded-xl bg-gray-50 px-4 py-3 transition-colors hover:bg-blue-50 dark:bg-gray-700/50 dark:hover:bg-blue-900/20">
+        <Link key={link.href} href={link.href} className={`${UNDER} group flex items-center justify-between gap-3 rounded-xl bg-gray-50 px-4 py-3 transition-colors hover:bg-blue-50 dark:bg-gray-700/50 dark:hover:bg-blue-900/20`}>
+          <LinkBar value={link.median / most} />
           <span className="text-sm font-medium text-gray-800 group-hover:text-blue-700 dark:text-gray-200 dark:group-hover:text-blue-300">{link.name}</span>
           <span className="shrink-0 text-sm font-semibold text-blue-600 dark:text-blue-400">중위 {formatManwonShort(link.median)}</span>
         </Link>
@@ -271,6 +282,10 @@ export default function OccupationPage({ page }: { page: Page }) {
   const lead = occupationLead(view);
   const faq = occupationFaq(view);
   const { sameField, similarPay } = occupationNeighbors(page);
+  // 장교 쪽에서는 '중위'가 계급으로 읽힌다(occupationText.ts)
+  const word = middleWord(page.slug).short;
+  const net = `세후 월 약 ${middle.net.toLocaleString("ko-KR")}만원`;
+  const netHref = page.slug in OCCUPATION_PENSIONS ? null : jobSalaryHref(middle.annual);
 
   const schemas = [
     autoBreadcrumbLd(`/job/${page.slug}`, { overrides: { job: "직업별 연봉" }, leafName: name }),
@@ -308,19 +323,30 @@ export default function OccupationPage({ page }: { page: Page }) {
               <div>
                 <span className="mb-2 inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">{field}</span>
                 <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl dark:text-white">{`${name} 연봉`}</h1>
-                <p className="mt-2 max-w-xl text-[15px] leading-7 text-gray-700 dark:text-gray-200">{lead.join(" ")}</p>
               </div>
-              {/* 휴대폰에서는 바로 위 문장과 아래 표에 같은 값이 있어 뺀다 — 표가 첫 화면에 들어온다 */}
-              <div className="hidden shrink-0 text-right sm:block">
-                <div className="text-sm text-gray-500 dark:text-gray-400">중위 연봉</div>
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">{formatManwonShort(middle.annual)}</div>
-                <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">{`세후 월 약 ${middle.net.toLocaleString("ko-KR")}만원`}</div>
+              {/* 중위 연봉과 세후 월급 — 종전 직업 쪽과 같은 자리와 크기 */}
+              <div className="mt-3 shrink-0 sm:mt-0 sm:text-right">
+                <div className="text-sm text-gray-500 dark:text-gray-400">{`${word} 연봉`}</div>
+                <div className="flex items-center justify-between gap-2 sm:block">
+                  <div className="whitespace-nowrap text-2xl font-bold leading-9 text-blue-600 wage-min-360px-text-3xl dark:text-blue-400"><Reels text={formatManwonShort(middle.annual)} /></div>
+                  {netHref ? (
+                    <Link href={netHref} className="-my-1 inline-flex min-h-11 items-center whitespace-nowrap rounded-lg bg-blue-600 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 min-[360px]:px-3 sm:mb-0 sm:mt-2 sm:min-h-0 wage-py-1-5">
+                      {net}<span className="max-[359px]:hidden">&nbsp;→</span>
+                    </Link>
+                  ) : (
+                    <p className="whitespace-nowrap rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 sm:mt-2 sm:inline-block dark:bg-blue-900/30 dark:text-blue-200">{net}</p>
+                  )}
+                </div>
               </div>
             </div>
+            <p className="mt-3 max-w-2xl break-keep text-[15px] leading-7 text-gray-700 dark:text-gray-200">{lead.join(" ")}</p>
             <p className={`mt-3 ${small}`}>{surveyNote(view)}</p>
           </header>
 
-          <Card id="quartiles" title="하위·중위·상위 연봉과 세후 월급">
+          <Card id="quartiles" title={`하위·${word}·상위 연봉과 세후 월급`}>
+            <div className="mt-4">
+              <Quartiles marks={[["하위 25%", formatManwonShort(low.annual)], [word === "가운데" ? "가운데 사람" : `${word} (상위 50%)`, formatManwonShort(middle.annual)], ["상위 25%", formatManwonShort(high.annual)]]} />
+            </div>
             <QuartileTable view={view} />
             <p className={`mt-3 ${small}`}>{quartileNote(view)}</p>
           </Card>
@@ -336,11 +362,28 @@ export default function OccupationPage({ page }: { page: Page }) {
             </div>
           </Card>
 
+          {/* 금액 쪽(/salary)은 직장인의 세후라, 공무원연금·군인연금으로 셈한 직업에는 막대를 두지 않는다 */}
+          {netHref && high.annual > low.annual && (
+            <PaySlide
+              title="세후 실수령액 바로 계산"
+              name={name}
+              from={low.annual}
+              to={high.annual}
+              start={middle.annual}
+              marks={[["하위 25%", low.annual], [word, middle.annual], ["상위 25%", high.annual]]}
+              money={formatManwonShort}
+              href={jobSalaryHref}
+              span="하위 25%부터 상위 25%까지"
+            />
+          )}
+
           {facts && facts.blocks.length > 0 && <PayFacts name={name} facts={facts} />}
 
           <InArticleAd />
 
           <PathAndOutlook view={view} />
+
+          <GuideMidAd />
 
           <Card id="faq" title="자주 묻는 질문">
             <div className="mt-2 divide-y wage-divide-gray-100 dark:divide-gray-700">
@@ -352,8 +395,6 @@ export default function OccupationPage({ page }: { page: Page }) {
               ))}
             </div>
           </Card>
-
-          <GuideMidAd />
 
           <Card id="neighbors" title="다른 직업 연봉">
             <div data-msy-module="occupation-links">
@@ -379,6 +420,13 @@ export default function OccupationPage({ page }: { page: Page }) {
 
           <div className="mt-8">
             <MultiplexAd />
+          </div>
+
+          {/* 이 중위 연봉이 전체 근로자 가운데 어디쯤인지 — 마지막 광고 아래 */}
+          <div data-msy-module="occupation-pay-rank" className="mt-8">
+            <PayRankHill manwon={middle.annual}>
+              <PayRankLine label={`${name} ${word} 연봉`} manwon={middle.annual} basis="salary" />
+            </PayRankHill>
           </div>
 
           {/* 조사 원문 — 마지막 광고 아래 */}

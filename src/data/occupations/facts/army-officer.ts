@@ -1,4 +1,4 @@
-// 육군 장교 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 b8274ec650d0
+// 육군 장교 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 a1591aa06237
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -75,10 +75,18 @@ export const facts: OccupationFacts = {
     },
     {
       "q": "육군 장교 월급은 2027년에 오르나요?",
-      "a": "2027년 국방예산은 소위와 중위의 기본급 처우개선율을 5.9%로 반영했습니다. 호봉별 봉급은 공무원보수규정 별표 13이 새로 공포돼야 확정되며, 2026년 12월 26일까지는 공포되지 않았습니다."
+      "a": "2027년 국방예산은 소위와 중위의 기본급 처우개선율을 5.9%로 반영했습니다. 봉급표를 고치는 공무원보수규정 개정안은 2026년 12월 29일 국무회의에서 의결됐고, 소위와 중위의 호봉별 금액은 관보에 실려야 확정됩니다."
     }
   ],
   "links": [
+    {
+      "href": "/military-pay/sowi",
+      "label": "소위 월급과 세후 금액 보기"
+    },
+    {
+      "href": "/military-pay/daewi",
+      "label": "대위 월급을 호봉마다 보기"
+    },
     {
       "href": "/military-pay-2026",
       "label": "2026년 장교·부사관 봉급표 보기"
@@ -112,6 +120,10 @@ export const facts: OccupationFacts = {
     {
       "label": "국방부 — 2027년 국방예산 확정 보도자료(2026년 12월 3일)",
       "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792063"
+    },
+    {
+      "label": "인사혁신처 — 2027년 공무원 보수·수당 개정안 국무회의 의결(2026년 12월 29일)",
+      "url": "https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&mode=view&cntId=4396"
     },
     {
       "label": "한국고용정보원 워크피디아 — 위관급 장교 임금(2025년 재직자 조사)",

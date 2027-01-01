@@ -59,6 +59,14 @@ export const EXISTING_JOB_ROW_LINKS: Readonly<Record<string, string>> = {
   K000000995: "civil-servant-9", // 일반행정공무원(조세, 관세, 병무 제외)
 };
 
+/**
+ * 같은 물음에 더 정확히 답하는 쪽이 따로 있는 직업 — 쪽을 만들지 않고, 순위표의 줄은 그 쪽으로 잇는다 (2027-01-01).
+ * 교장·교감은 봉급표와 수당규정으로 셈하는 /teacher-pay/principal 이 '교장 연봉'과 '교장 월급'을 함께 답한다(조사는 30명에게 물은 값이다).
+ */
+export const ANSWERED_ELSEWHERE: Readonly<Record<string, string>> = {
+  K000000838: "/teacher-pay/principal", // 초·중·고등학교 교장 및 교감
+};
+
 /** 같은 이름의 직업이 조사에 없거나 새 쪽이 따로 있는 종전 쪽 — 가까운 새 쪽을 고를 때만 쓰는 이웃 직업 */
 export const EXISTING_JOB_NEAR: Readonly<Record<string, string>> = {
   "civil-servant-9": "K000000995",

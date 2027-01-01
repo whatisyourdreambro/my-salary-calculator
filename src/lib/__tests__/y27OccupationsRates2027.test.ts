@@ -1,4 +1,4 @@
-// 1/1 요율 전환 리허설 — 요율 연도를 2027 로 바꾸면 새 직업 쪽 112개와 /job 의 연도·세후 금액·문장이 함께 넘어간다 (2026-12-26).
+// 1/1 요율 전환 리허설 — 요율 연도를 2027 로 바꾸면 새 직업 쪽 111개와 /job 의 연도·세후 금액·문장이 함께 넘어간다 (2026-12-26).
 // 오늘(2026) 값은 y27Occupations.test.ts 가 본다. 실제로 전환한 뒤에도 그대로 통과한다.
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -25,20 +25,20 @@ import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
-// 문(src/config/newPages.ts)이 닫혀 있어도 112쪽은 열린 상태로 늘 시험한다. 닫힌 상태는 y27OccupationPagesClosed.test.ts
-vi.mock("@/config/newPages", () => ({ OCCUPATION_PAGES_LIVE: true }));
+// 문(src/config/newPages.ts)이 닫혀 있어도 111쪽은 열린 상태로 늘 시험한다. 닫힌 상태는 y27OccupationPagesClosed.test.ts
+vi.mock("@/config/newPages", async (original) => ({ ...(await original<typeof import("@/config/newPages")>()), OCCUPATION_PAGES_LIVE: true }));
 
 const net = (manwon: number, rates: typeof INSURANCE_RATES_2027) => Math.round(calculateSalary2026(manwon * 10_000, 200_000, 1, 0, rates).netPay / 10_000);
 const textOf = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
 describe("요율 연도 2027", () => {
-  it("112쪽의 제목·표·설명이 2027년 요율로 바뀌고 제목은 40자 안에 머문다", async () => {
+  it("111쪽의 제목·표·설명이 2027년 요율로 바뀌고 제목은 40자 안에 머문다", async () => {
     expect(CURRENT_RATES_YEAR).toBe(2027);
     let changed = 0;
     for (const page of occupationPages) {
       const params = Promise.resolve({ slug: page.slug });
       const title = ((await generateMetadata({ params })).title as { absolute: string }).absolute.replace(/ \| 머니샐러리$/, "");
-      expect(title, title).toContain(`${page.searchName} 연봉 2027 — 중위 `);
+      expect(title, title).toContain(`${page.searchName} 연봉 2027 — ${page.slug === "army-officer" ? "가운데" : "중위"} `);
       expect(title.length, title).toBeLessThanOrEqual(OCCUPATION_TITLE_MAX);
       const text = textOf(renderToStaticMarkup(await JobPage({ params })));
       expect(text, page.slug).not.toMatch(/NaN|undefined|Infinity/);

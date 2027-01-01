@@ -83,10 +83,14 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`증권사 연봉 순위 ${y}</h1>`, `${y}년 요율로 셈한 세후 월급입니다.`],
   },
   {
-    // 2026-12-26 — 직업별 연봉 순위. 문이 열려야 생기는 직업 쪽 112개의 요율은 y27OccupationsRates2027.test.ts 가 본다
-    id: "/job 직업별 연봉 순위 제목의 해",
-    load: async () => render((await import("@/app/job/page")).default),
-    expected: (y) => [`직업별 연봉 순위 ${y}</h1>`],
+    // 2026-12-26 — 정부 조사로 만든 직업 쪽 111개의 세후 기준(직장인·공무원)과 직업별 연봉 순위. 111쪽 전부는 y27OccupationsRates2027.test.ts
+    id: "/job 순위와 /job/bus-driver·/job/correctional-officer",
+    load: async () => {
+      const { default: JobPage } = await import("@/app/job/[slug]/page");
+      const pages = await Promise.all(["bus-driver", "correctional-officer"].map((slug) => JobPage({ params: Promise.resolve({ slug }) })));
+      return render((await import("@/app/job/page")).default) + pages.map((page) => strip(renderToStaticMarkup(page))).join("");
+    },
+    expected: (y) => [`직업별 연봉 순위 ${y}</h1>`, `직장인으로 보고 ${y}년 요율로 셈했습니다`, `공무원연금 기여금 9%, ${y}년 건강보험료와 소득세를 뺀 값입니다`],
   },
   {
     id: "/widget/bonus",

@@ -10,6 +10,7 @@ import * as medicalExpenseCoverage from "../data/medical-expense-coverage";
 import * as parentalLeaveHouseholdGap from "../data/parental-leave-household-gap";
 import * as pensionHike2027 from "../data/pension-hike-2027";
 import * as registrationTaxQuick from "../data/registration-tax-quick";
+import * as severanceVsPension from "../data/severance-vs-pension";
 import * as smbIncomeTaxBreak from "../data/smb-income-tax-break";
 import type { AfterTexts } from "../texts";
 
@@ -24,6 +25,7 @@ const texts: Readonly<Record<string, AfterTexts>> = {
   "parental-leave-household-gap": parentalLeaveHouseholdGap,
   "pension-hike-2027": pensionHike2027,
   "registration-tax-quick": registrationTaxQuick,
+  "severance-vs-pension": severanceVsPension,
   "smb-income-tax-break": smbIncomeTaxBreak,
 };
 

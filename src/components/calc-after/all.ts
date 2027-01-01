@@ -24,6 +24,7 @@ import * as hourlyToYearly from "./data/hourly-to-yearly";
 import * as parentalLeaveHouseholdGap from "./data/parental-leave-household-gap";
 import * as medicalExpenseCoverage from "./data/medical-expense-coverage";
 import * as electricityBill from "./data/electricity-bill";
+import * as severanceVsPension from "./data/severance-vs-pension";
 import * as smbIncomeTaxBreak from "./data/smb-income-tax-break";
 import * as bmiQuick from "./data/bmi-quick";
 import type { CalcAfterAdsFacts, CalcAfterAdsLinkItem } from "./LinksView";
@@ -57,6 +58,7 @@ export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLink
   ["/calc/registration-tax-quick", registrationTaxQuick.links],
   ["/calc/employee-cost-quick", employeeCostQuick.links],
   ["/calc/hourly-to-yearly", hourlyToYearly.links],
+  ["/calc/severance-vs-pension", severanceVsPension.links],
   ["/calc/parental-leave-household-gap", parentalLeaveHouseholdGap.links],
   ["/calc/medical-expense-coverage", medicalExpenseCoverage.links],
 ]);

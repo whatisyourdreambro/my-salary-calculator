@@ -49,7 +49,7 @@ node scripts/pay-official-parse.mjs $NEW --prev $PREV --emit-ts > $OUT/pay-2027-
 
 # 5단계 — src/lib/payTablesFull2027.ts 에 조각을 붙이고, 군인·공안직 표를 읽고, /civil-servant-pay-2027 수정일 네 줄을 고친 뒤
 python scripts/law_pay_tables.py 2027; echo "exit=$?"      # 국가법령정보센터의 별표 13·4 (pypdf 필요)
-npx vitest run payTablesFull2027 pay2027ConfirmedSlot pay2027Rehearsal payForecast2027 payTableSnippets y27CivilExtraPay y27MilitaryPayFull militaryBudget2027 militaryNetPay civilServantAllowances2027 civilServantNetPay civilNetPayClient calcArticles sitemapContentDates; echo "exit=$?"
+npx vitest run payTablesFull2027 pay2027ConfirmedSlot pay2027Rehearsal y27RankPay payForecast2027 payTableSnippets y27CivilExtraPay y27MilitaryPayFull militaryBudget2027 militaryNetPay civilServantAllowances2027 civilServantNetPay civilNetPayClient calcArticles sitemapContentDates; echo "exit=$?"
 
 # 7단계 — 게이트
 npx tsc --noEmit -p .; echo "exit=$?"
@@ -198,6 +198,19 @@ export const PAY_FULL_2027 = {
 2. 장병내일준비적금 매칭 한도(월 55만원, `civilServantPay.ts` `MILITARY_SAVINGS_2026`)가 2027년에도 같은지 국방부 자료로 봅니다. 바뀌었으면 군인 쪽의 '55만원' 문장을 함께 고칩니다. 확인한 날은 같은 쪽 첫 광고 위 '장병내일준비적금 안내 (기준일 …)'에 적습니다.
 3. `militaryBudget2027.ts` 의 네 항목 배지는 '정부안' 그대로입니다. 의결 원문을 확인했을 때만 '확정'으로 바꿉니다.
 
+### 5-4. 계급·급수별 월급 29쪽과 9급·7급·5급 직업 쪽의 호봉표 (2026-12-26 만듦)
+
+`/military-pay/*`·`/police-pay/*`·`/firefighter-pay/*`·`/civil-servant-pay/*`·`/teacher-pay/principal` 은 5-1 과 5-3 의 자료만으로 제목·설명·첫 문단·호봉표·이웃 계급 비교·'2027년' 구역과 사이트맵 날짜가 함께 바뀝니다. 새 주소라 운영자 허락을 받은 뒤에만 main 에 있습니다. main 에 없으면 이 절은 건너뜁니다.
+
+손으로 채우는 칸은 연봉제 세 쪽(경정·총경·4급)에만 있습니다. 같은 날 공포되는 공무원보수규정에서 봅니다.
+
+| 어디 | 원문 | 비워 두면 |
+|---|---|---|
+| `src/lib/annualGradePay.ts` `ANNUAL_LIMITS` 의 `2027` 칸 | 별표 33 — 5급·4급·경정·총경의 하한액과 상한액 | 세 쪽이 '2027년 봉급표 10호봉으로 정한 연봉'을 앞에 두고, 한계액은 2026년 값이라고 적습니다. 낮은 호봉에는 2026년 하한액을 쓰고 그렇게 썼다고 적습니다. 실제 2027년 하한액보다 적을 수 있으므로 그날 채우는 편이 좋습니다 |
+| 같은 파일 `PROMOTION_RAISE_2026` | 제37조 제2항 — 승진할 때 더하는 금액(개정안 9,257,000원·10,153,000원) | '2026년에 승진하면'이라고 해를 밝힌 문장이라 틀리지 않습니다 |
+
+확인: `npx vitest run y27RankPay` (계산과 29쪽, 다섯 상태). 6단계의 `git grep` 에는 걸리지 않습니다.
+
 ## 6. 나머지 표면 (같은 커밋이면 좋고, 늦으면 다음 게시)
 
 데이터만으로 바뀌지 않는 곳입니다. '당일 명령'의 `git grep` 으로 찾습니다.
@@ -253,6 +266,7 @@ export const PAY_FULL_2027 = {
    | `sergeantPosition` | 별표 15 | 하사 165,000 → 175,000원 |
 
    글에만 있는 값도 함께 봅니다: 책임수사관 가산금 월 50,000원, 범죄수사수당 대상과 월 60,000원 이하, 업무대행수당 월 200,000 → 300,000원, 비무장지대 수색·매복(월 4회 이상)의 위험근무수당 갑종 편입, 6~9급 직급보조비는 그대로. 정액급식비·교직수당·담임수당·가족수당도 그대로인지 봅니다(바뀌었으면 `civilServantAllowances2026.ts` 와 해당 글을 먼저 고칩니다).
+   계급별 월급 쪽(5-4)의 글에만 있는 값: 조종사 장려수당(의무복무 만료 뒤 1~6년차, 월 1,500,000원까지), 특수장비 조작·운용 요원의 장려수당 월 40,000원까지, 중요직무급 대상 정원의 30%, 초과근무보전수당 60%. 공포된 값이 개정안과 다르면 `src/data/rankPay/*.ts` 에서 그 항목의 `done` 문장을 고칩니다.
 2. **다른 값이 있으면** `CIVIL_RULES_2027` 과 그 값을 말하는 문장(네 쪽의 '수당은 봉급과 따로 정해진다' 목록, `PaySections.tsx`, 군인 쪽 `OfficerPaySections.tsx` 의 `Allowances`)을 고칩니다.
 3. **칸 채우기** — `ALLOWANCE_DECREE_2027 = { basis: "대통령령 제○○○○○호, 2027년 1월 ○일 공포", checked: "2027-01-○○" } as AllowanceDecree2027 | null;`
 4. 5단계 vitest 와 7단계 게이트·스윕. 새로 나오는 확정 문장(목록의 위험근무수당·화재진화수당 줄, '개정된 수당규정에 따라 …', 직급보조비가 들어가지 않았다는 문장)을 한 번 읽습니다.

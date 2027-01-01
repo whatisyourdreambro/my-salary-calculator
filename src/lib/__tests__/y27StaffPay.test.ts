@@ -5,22 +5,27 @@ import { corpCodeMap } from "@/data/dart/corpCodeMap";
 import { dartDisclosed } from "@/data/dart/dartDisclosed";
 import { DART_STAFF_FISCAL_YEAR, dartStaff } from "@/data/dart/dartStaff";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { LISTED_STOCK_CODES } from "@/data/dart/listedStockCodes";
-import { listedCohort } from "@/lib/salary-data/dartLite";
+import { LISTED_MORE_CODES, LISTED_STOCK_CODES } from "@/data/dart/listedStockCodes";
+import { LISTED_MORE_PAGES_LIVE } from "@/config/newPages";
+import { allListedCompanies, listedCohort } from "@/lib/salary-data/dartLite";
 import { getStaffPayByCompany, getStaffPayByCorp, staffPaySentences } from "@/lib/salary-data/staffPay";
 import { buildStaff, tenureYears } from "../../../scripts/gen-dart-staff";
 
 const disclosed = new Map(dartDisclosed.filter((d) => d.fiscalYear === DART_STAFF_FISCAL_YEAR).map((d) => [d.corpCode, d]));
 
 describe("상장사 공시 연봉 쪽 주소", () => {
-  it("고정한 219곳이 모두 열리고, 회사 상세 쪽이 있는 법인과 겹치지 않는다", () => {
+  it("고정한 219곳이 모두 열리고, 더할 522곳도 자료가 있으며, 회사 상세 쪽이 있는 법인과 겹치지 않는다", () => {
     expect(LISTED_STOCK_CODES).toHaveLength(219);
-    expect(listedCohort.map((c) => c.stockCode).sort()).toEqual([...LISTED_STOCK_CODES].sort());
+    expect(LISTED_MORE_CODES).toHaveLength(522);
+    const all = [...LISTED_STOCK_CODES, ...LISTED_MORE_CODES].sort();
+    expect(allListedCompanies.map((c) => c.stockCode).sort()).toEqual(all);
+    // 522곳은 문(newPages.ts)이 열려야 쪽이 된다
+    expect(listedCohort.map((c) => c.stockCode).sort()).toEqual(LISTED_MORE_PAGES_LIVE ? all : [...LISTED_STOCK_CODES].sort());
     const detailed = new Set(Object.values(corpCodeMap).map((e) => e.corpCode));
-    expect(listedCohort.filter((c) => detailed.has(c.corpCode)).map((c) => c.nameKo)).toEqual([]);
+    expect(allListedCompanies.filter((c) => detailed.has(c.corpCode)).map((c) => c.nameKo)).toEqual([]);
     const plain = (name: string) => name.replace(/㈜|주식회사|\(주\)/g, "").replace(/[\s·.,'"&()-]/g, "").toLowerCase();
     const names = new Set(companyRepository.getAll().map((c) => plain(c.name.ko)));
-    expect(listedCohort.filter((c) => names.has(plain(c.nameKo))).map((c) => c.nameKo)).toEqual([]);
+    expect(allListedCompanies.filter((c) => names.has(plain(c.nameKo))).map((c) => c.nameKo)).toEqual([]);
   });
 });
 
@@ -28,7 +33,7 @@ const filingTotals: Record<string, { rceptNo: string }> = JSON.parse(readFileSyn
 
 describe("부문·성별 직원 자료", () => {
   it("400곳이 넘는 쪽에 실리고, 모두 회사 쪽이나 상장사 쪽에 연결된 법인이다", () => {
-    const linked = new Set([...Object.values(corpCodeMap).map((e) => e.corpCode), ...listedCohort.map((c) => c.corpCode)]);
+    const linked = new Set([...Object.values(corpCodeMap).map((e) => e.corpCode), ...allListedCompanies.map((c) => c.corpCode)]);
     expect(Object.keys(dartStaff).length).toBeGreaterThan(400);
     for (const corp of Object.keys(dartStaff)) expect(linked.has(corp), corp).toBe(true);
   });

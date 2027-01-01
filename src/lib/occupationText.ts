@@ -1,4 +1,4 @@
-// 정부 조사로 만든 직업 쪽(/job/[slug] 112쪽)의 제목·설명·첫 문단·표의 값·질문답 (2026-12-26).
+// 정부 조사로 만든 직업 쪽(/job/[slug] 111쪽)의 제목·설명·첫 문단·표의 값·질문답 (2026-12-26).
 // 값은 모두 워크피디아 자료(src/data/occupations)와 사이트의 세후 셈법에서 나온다. 화면(OccupationPage.tsx)과 구조화 데이터가 같은 함수를 쓴다.
 // 말의 규칙: '평균'과 '중위'를 섞지 않는다. 재직자 조사는 그 직업의 값, 고용보험·채용공고는 소분류 묶음의 값이라 묶음 이름을 함께 적는다.
 // 모든 쪽에 똑같이 나오는 글은 셈한 법과 자료의 뜻뿐이다. 숫자만 다른 정보(보수의 변화·전망·순위)는 문장으로 되풀이하지 않고 표와 짧은 이름표로 적는다.
@@ -34,7 +34,6 @@ export const OCCUPATION_PENSIONS: Readonly<Record<string, "civil" | "teacher" | 
   "correctional-officer": "civil",
   "coast-guard": "civil",
   "tax-officer": "civil",
-  "school-principal": "teacher",
   "special-education-teacher": "teacher",
   "kindergarten-director": "teacher",
   "non-commissioned-officer": "military",
@@ -83,6 +82,14 @@ export interface OccupationView {
   rows: readonly [QuartileRow, QuartileRow, QuartileRow];
 }
 
+/**
+ * 한가운데 값을 부르는 말. 장교 쪽에서는 '중위'가 계급으로 읽힌다("육군 장교 연봉 — 중위 4,350만원") → 거기서만 '가운데'라고 적는다.
+ * short 는 금액 앞에, pay 는 이름 뒤에("… 중위 연봉은"), value 는 홀로 쓴다.
+ */
+export function middleWord(slug: string): { short: string; pay: string; value: string } {
+  return slug === "army-officer" ? { short: "가운데", pay: "연봉의 한가운데 값", value: "한가운데 값" } : { short: "중위", pay: "중위 연봉", value: "중위 연봉" };
+}
+
 export function occupationView(page: OccupationPage): OccupationView {
   const row = (label: string, annual: number): QuartileRow => ({ label, annual, net: occupationNet(page.slug, annual), hourly: occupationHourly(annual) });
   const [lower, median, upper] = page.pay;
@@ -91,7 +98,7 @@ export function occupationView(page: OccupationPage): OccupationView {
     facts: getOccupationFacts(page.slug),
     group: OCCUPATION_PAY_GROUPS[page.payGroup],
     rank: rankedOccupation(page.code)!.rank,
-    rows: [row("하위 25%", lower), row("가운데(중위)", median), row("상위 25%", upper)],
+    rows: [row("하위 25%", lower), row(middleWord(page.slug).short === "중위" ? "가운데(중위)" : "가운데", median), row("상위 25%", upper)],
   };
 }
 
@@ -101,7 +108,7 @@ export const OCCUPATION_TITLE_MAX = 40;
 export const OCCUPATION_DESCRIPTION_MAX = 155;
 
 export function occupationTitle({ page, rows: [, middle] }: OccupationView): string {
-  const head = `${page.searchName} 연봉 ${CURRENT_RATES_YEAR} — 중위 `;
+  const head = `${page.searchName} 연봉 ${CURRENT_RATES_YEAR} — ${middleWord(page.slug).short} `;
   const pay = won(middle.annual);
   const net = `세후 월 ${count(middle.net)}만원`;
   const shorter = pay.replace(/원$/, "");
@@ -111,8 +118,8 @@ export function occupationTitle({ page, rows: [, middle] }: OccupationView): str
 
 /** 검색 결과의 설명 — 답(중위·사분위·세후) 뒤에 이 직업의 급여를 정하는 것 한 문장. 길면 사분위를 뺀다 */
 export function occupationDescription({ page, facts, rows: [low, middle, high] }: OccupationView): string {
-  const survey = `${page.searchName} 연봉은 ${page.surveyYear}년 재직자 조사에서 중위 ${won(middle.annual)}`;
-  const net = `이고, 중위 연봉의 세후 월급은 약 ${count(middle.net)}만원입니다.`;
+  const survey = `${page.searchName} 연봉은 ${page.surveyYear}년 재직자 조사에서 ${middleWord(page.slug).short} ${won(middle.annual)}`;
+  const net = `이고, ${middleWord(page.slug).value}의 세후 월급은 약 ${count(middle.net)}만원입니다.`;
   const full = `${survey}, 하위 25% ${won(low.annual)}, 상위 25% ${won(high.annual)}${net}`;
   const short = `${survey}${net}`;
   const own = facts?.blocks.length ? facts.lead.split(/(?<=[.?!])\s+/)[0] : "되는 길과 학력, 전망도 정리했습니다.";
@@ -122,7 +129,7 @@ export function occupationDescription({ page, facts, rows: [low, middle, high] }
 /** 첫 두 문장 — 물음의 답 */
 export function occupationLead({ page, rows: [low, middle, high] }: OccupationView): [string, string] {
   return [
-    `${page.searchName} 중위 연봉은 ${won(middle.annual)}이고, 세후로는 한 달에 약 ${count(middle.net)}만원입니다.`,
+    `${page.searchName} ${middleWord(page.slug).pay}은 ${won(middle.annual)}이고, 세후로는 한 달에 약 ${count(middle.net)}만원입니다.`,
     `네 명 가운데 한 명은 ${won(low.annual)} 이하, 한 명은 ${won(high.annual)} 이상을 받습니다.`,
   ];
 }
@@ -183,7 +190,7 @@ export function sourceTable({ page, group }: OccupationView): SourceTable {
   return {
     years,
     rows: [
-      { label: "재직자 조사", who: "중위 연봉 ÷ 12", values: years.map((year) => (year === page.surveyYear ? Math.round(page.pay[1] / 12) : null)) },
+      { label: "재직자 조사", who: `${middleWord(page.slug).value} ÷ 12`, values: years.map((year) => (year === page.surveyYear ? Math.round(page.pay[1] / 12) : null)) },
       { label: "고용보험", who: `‘${group.name}’ 월평균 보수${changeText(group.insured)}`, values: at(group.insured) },
       { label: "채용 공고", who: `‘${group.name}’ 제시임금`, values: at(group.offered) },
     ],
@@ -277,16 +284,16 @@ export const OCCUPATION_MIDDLE: number = (() => {
 /** 다른 직업과 견준 자리 — 위쪽 절반은 몇 번째인지, 나머지는 한가운데 값과의 차이로 말한다 */
 export function rankText({ page, rank }: OccupationView): string {
   const total = occupations.length;
-  if (rank <= total / 2) return `같은 조사에 든 직업 ${total}개 가운데 중위 연봉이 ${rank}번째로 높습니다. 한가운데 값은 ${won(OCCUPATION_MIDDLE)}입니다.`;
+  if (rank <= total / 2) return `같은 조사에 든 직업 ${total}개 가운데 ${middleWord(page.slug).value}이 ${rank}번째로 높습니다. 한가운데 값은 ${won(OCCUPATION_MIDDLE)}입니다.`;
   const gap = OCCUPATION_MIDDLE - page.pay[1];
-  return `같은 조사에 든 직업 ${total}개의 한가운데 값은 ${won(OCCUPATION_MIDDLE)}입니다. ${page.searchName} 중위 연봉은 ${gap === 0 ? "그와 같습니다" : `그보다 ${won(gap)} 적습니다`}.`;
+  return `같은 조사에 든 직업 ${total}개의 한가운데 값은 ${won(OCCUPATION_MIDDLE)}입니다. ${page.searchName} ${middleWord(page.slug).pay}은 ${gap === 0 ? "그와 같습니다" : `그보다 ${won(gap)} 적습니다`}.`;
 }
 
 /** 다른 직업과 견준 자리를 이름표로 — 문장으로는 rankText */
 export function rankLine({ page, rank }: OccupationView): string {
   const total = occupations.length;
   return rank <= total / 2
-    ? `직업 ${total}개 가운데 중위 연봉 ${rank}번째, 한가운데 값 ${won(OCCUPATION_MIDDLE)}`
+    ? `직업 ${total}개 가운데 ${middleWord(page.slug).value} ${rank}번째, 한가운데 값 ${won(OCCUPATION_MIDDLE)}`
     : `직업 ${total}개의 한가운데 값 ${won(OCCUPATION_MIDDLE)}, 이 직업 ${won(page.pay[1])}`;
 }
 
@@ -300,11 +307,11 @@ export function occupationFaq(view: OccupationView): Faq[] {
   return [
     {
       question: `${name} 연봉 실수령액은 얼마인가요?`,
-      answer: `중위 연봉 ${won(middle.annual)}이면 한 달에 약 ${count(middle.net)}만원, 상위 25%인 ${won(high.annual)}이면 약 ${count(high.net)}만원입니다. 부양가족과 비과세 항목에 따라 달라집니다.`,
+      answer: `${middleWord(page.slug).value} ${won(middle.annual)}이면 한 달에 약 ${count(middle.net)}만원, 상위 25%인 ${won(high.annual)}이면 약 ${count(high.net)}만원입니다. 부양가족과 비과세 항목에 따라 달라집니다.`,
     },
     {
       question: `${name} 월급은 얼마인가요?`,
-      answer: `중위 연봉을 열두 달로 나누면 세전 ${count(Math.round(middle.annual / 12))}만원, 세후 약 ${count(middle.net)}만원입니다.${
+      answer: `${middleWord(page.slug).value}을 열두 달로 나누면 세전 ${count(Math.round(middle.annual / 12))}만원, 세후 약 ${count(middle.net)}만원입니다.${
         offer ? ` 새로 뽑는 사람에게 적어 낸 월급은 ${offer[0]}년 고용24 채용 공고에서 ‘${group.name}’ 전체 ${count(offer[1])}만원이었습니다.` : ""
       }`,
     },

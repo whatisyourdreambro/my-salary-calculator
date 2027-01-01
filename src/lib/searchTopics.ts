@@ -71,10 +71,9 @@ export const SEARCH_JOBS: readonly SearchTopic[] = [
   ["logistics-manager", "물류/SCM 담당자", "물류"],
 ];
 
-/** 정부 조사로 만든 직업 쪽 112개 — src/data/occupations 의 주소와 찾는 이름. 장교의 '중위'는 '중위 연봉'(가운데 값)과 헷갈려 적지 않는다 */
+/** 정부 조사로 만든 직업 쪽 111개 — src/data/occupations 의 주소와 찾는 이름. 장교의 '중위'는 '중위 연봉'(가운데 값)과 헷갈려 적지 않는다 */
 export const SEARCH_OCCUPATIONS: readonly SearchTopic[] = [
   ["correctional-officer", "교도관", "교정직", "교정직 공무원"],
-  ["school-principal", "교장", "교감"],
   ["non-commissioned-officer", "부사관", "하사", "중사", "상사"],
   ["army-officer", "육군 장교", "장교", "소위", "대위"],
   ["ship-officer", "항해사", "선장", "도선사"],

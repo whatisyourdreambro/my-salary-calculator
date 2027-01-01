@@ -15,12 +15,13 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { ANSWERED_ELSEWHERE } from "../src/data/occupations/existingJobs";
 import { OCCUPATION_PAY_GROUPS, occupations } from "../src/data/occupations/occupations.generated";
 import type { OccupationFactBlock, OccupationFacts } from "../src/data/occupations/types";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "src/data/occupations/facts");
-const pages = new Map(occupations.filter((o) => o.slug).map((o) => [o.slug!, o]));
+const pages = new Map(occupations.filter((o) => o.slug && !(o.code in ANSWERED_ELSEWHERE)).map((o) => [o.slug!, o]));
 
 /** 새해에 틀려지는 말과 부풀린 말 — 직업별 급여 안내(src/data/jobPay)의 시험과 같은 목록 */
 export const BANNED_WORDS = /올해|내년|작년|지난해|이번 달|다음 달|조만간|완벽|꿀팁|최고의|무조건|추정/;
