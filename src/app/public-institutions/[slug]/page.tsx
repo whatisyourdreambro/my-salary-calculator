@@ -26,6 +26,7 @@ import {
 import { josa } from "@/lib/josa";
 import { formatManwonShort } from "@/lib/manwonFormat";
 import { payParts } from "@/lib/payParts";
+import { schoolPension } from "@/lib/publicPayRows";
 import { jobSalaryHref } from "@/lib/salaryStaticParams";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, faqLd } from "@/lib/structuredData";
@@ -96,6 +97,8 @@ export default async function PublicInstitutionPage({ params }: Props) {
   const entry = item.entry!;
   const manwon = Math.round(entry[0] / 10);
   const place = publicInstitutionPlace(item);
+  // 사학연금에 드는 기관은 직장인의 세후로 셈하는 금액 쪽(/salary)과 막대로 잇지 않는다 — 직업 쪽의 공무원·교원과 같은 규칙
+  const school = schoolPension(item.name);
   const cards = [
     ["정규직 평균연봉", money(item.average[0]), item.tenure ? `근속 ${tenureYears(item.tenure)}년` : "클린아이 공시"],
     item.contract && ["공무직 평균연봉", money(item.contract[0]), item.contract[1] ? `근속 ${tenureYears(item.contract[1])}년` : "무기계약직"],
@@ -137,7 +140,9 @@ export default async function PublicInstitutionPage({ params }: Props) {
           <PayHero
             label={`신입 초봉 (${YEAR}년 결산)`}
             amount={formatManwonShort(manwon)}
-            aside={<Link href={jobSalaryHref(manwon)} className={`${ASIDE} bg-electric text-white transition-colors hover:bg-electric/90`}><span>세후 월 약<br /> {text.net}만원 →</span></Link>}
+            aside={school
+              ? <p className={`${ASIDE} border border-electric/30 bg-white text-electric dark:bg-canvas-900`}><span>세후 월 약<br /> {text.net}만원</span></p>
+              : <Link href={jobSalaryHref(manwon)} className={`${ASIDE} bg-electric text-white transition-colors hover:bg-electric/90`}><span>세후 월 약<br /> {text.net}만원 →</span></Link>}
             place={{ name: "여기", value: manwon, others: place.others }}
             note={`신입 초봉이 공시된 ${text.kindText} ${place.total}곳 가운데 ${place.rank}위입니다. 1년치 세전 금액이고, 줄의 숫자는 만원입니다.`}
           />
@@ -181,7 +186,12 @@ export default async function PublicInstitutionPage({ params }: Props) {
             </>
           ) : <Payslip item={item} name={text.name} />}
           {text.entryNotes.map((sentence) => <p key={sentence} className={note}>{sentence}</p>)}
-          <p className={note}>{item.apbaId ? "대졸 사무직, 군 미필, 무경력 신입이 대졸 최하위 직급에서 받는 금액이 기준입니다. " : ""}세후 월급은 초봉을 12로 나누고 {CURRENT_RATES_YEAR}년 요율로 계산했습니다(본인 1명, 비과세 월 20만원).</p>
+          <p className={note}>
+            {item.apbaId ? "대졸 사무직, 군 미필, 무경력 신입이 대졸 최하위 직급에서 받는 금액이 기준입니다. " : ""}
+            {school
+              ? `세후 월급은 초봉을 12로 나눠 사학연금 9%와 ${CURRENT_RATES_YEAR}년 건강보험료, 소득세를 뺀 값입니다(본인 1명, 비과세 월 20만원). ${school}`
+              : `세후 월급은 초봉을 12로 나누고 ${CURRENT_RATES_YEAR}년 요율로 계산했습니다(본인 1명, 비과세 월 20만원).`}
+          </p>
         </section>
       </main>
 
@@ -202,19 +212,21 @@ export default async function PublicInstitutionPage({ params }: Props) {
           </div>
         </section>
 
-        <div className="mt-8">
-          <PaySlide
-            title={`${text.name}에서 연봉이 오르면`}
-            name={text.name}
-            from={manwon}
-            to={averageManwon}
-            start={manwon}
-            marks={marks}
-            money={formatManwonShort}
-            href={jobSalaryHref}
-            span="신입 초봉부터 정규직 평균까지"
-          />
-        </div>
+        {!school && (
+          <div className="mt-8">
+            <PaySlide
+              title={`${text.name}에서 연봉이 오르면`}
+              name={text.name}
+              from={manwon}
+              to={averageManwon}
+              start={manwon}
+              marks={marks}
+              money={formatManwonShort}
+              href={jobSalaryHref}
+              span="신입 초봉부터 정규직 평균까지"
+            />
+          </div>
+        )}
 
         {groups.length > 1 && (
           <section aria-labelledby="group-heading" className={card}>

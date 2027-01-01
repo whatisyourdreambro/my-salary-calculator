@@ -103,7 +103,7 @@ export function publicInstitutionText(item: PublicInstitution) {
   // 널리 쓰는 줄임말은 첫 문장에 한 번만 — "경북대학교병원(경북대병원)의 신입 초봉은 …"
   const called = INSTITUTION_NICKNAMES[item.slug]?.called ?? null;
   const entry = item.entry?.[0] ?? null;
-  const net = entry ? netMonthlyManwon(entry) : null;
+  const net = entry ? netMonthlyManwon(entry, item.name) : null;
   const [average] = item.average;
   const bonusInEntry = item.entryParts ? item.entryParts[4] >= 10 : false;
   const bonus = item.averageBonus?.[0] ?? 0;
@@ -199,28 +199,38 @@ export function publicInstitutionText(item: PublicInstitution) {
 // ── 이 기관만의 숫자 (2027-01-02) ─────────────────────────────────────
 // 기관마다 눈에 띄는 것이 다르다: 공무직이 정규직만큼 받는 곳, 초봉이 많이 오른 곳, 성과급 비중이 큰 곳. 여러 비율을 모두 셈해 놓고
 // 다른 곳과 견줘 끝에 가까운 것부터 셋을 고른다 → 쪽마다 다른 사실과 다른 순위가 나온다. 모두 공시 값의 나눗셈이고 추정은 없다.
+// 자동으로 만드는 문장이라 드문 값(내린 초봉, 여성이 더 받는 곳, 남성 0명, 공무직 1명)에서 말이 틀리기 쉽다 — y27PublicInstitutionPages.test.ts 가 164곳을 모두 본다.
 interface Measure {
   id: string;
   value: (item: PublicInstitution) => number | null;
   /** 큰 글씨로 적는 숫자 */
   figure: (value: number, item: PublicInstitution) => string;
   text: (value: number, item: PublicInstitution) => string;
-  /** 값이 큰 쪽·작은 쪽을 부르는 말 — "높습니다"·"많이 올랐습니다". 비우면 그쪽은 고르지 않는다 */
+  /** 값이 큰 쪽·작은 쪽을 부르는 말 — "비중이 큽니다"·"많이 올랐습니다". 앞에 '130곳 가운데 3번째로'가 붙는다 */
   most: string;
   least: string;
+  /** 순위로 말하면 틀리는 값의 문장 — 오르지 않은 곳을 '적게 올랐습니다'라고 하지 않게 한다 */
+  place?: (value: number, all: readonly number[], rank: number) => string | null;
 }
 const ratio = (a: number | null | undefined, b: number | null | undefined) => (a && b ? a / b : null);
 const pct = (value: number) => `${Math.round(value * 100)}%`;
 const pct1 = (value: number) => `${Math.abs(Math.round(value * 1000) / 10)}%`;
+/** 오름폭 — 소수 첫째 자리까지 반올림한 값으로 오름·그대로·내림을 가른다 */
+const moved = (value: number) => Math.sign(Math.round(value * 1000));
+const growthFigure = (value: number) => `${moved(value) < 0 ? "−" : ""}${pct1(value)}`;
+const growthText = (what: string, before: string, value: number) =>
+  moved(value) === 0 ? `${what} ${five}년과 같은 ${before}입니다.` : `${what} ${five}년 ${before}에서 ${pct1(value)} ${moved(value) > 0 ? "올랐습니다" : "내렸습니다"}.`;
+const growthPlace: Measure["place"] = (value, all, rank) =>
+  moved(value) > 0 ? null : moved(value) === 0 ? `${all.length}곳 가운데 ${all.filter((other) => moved(other) > 0).length}곳은 올랐습니다.` : `${all.length}곳 가운데 ${rank === 1 ? "가장" : `${rank}번째로`} 많이 내렸습니다.`;
 const five = PUBLIC_INSTITUTION_YEAR - 4;
 
 const MEASURES: readonly Measure[] = [
   {
     id: "growth",
     value: (item) => (item.entry && item.entry[4] > 0 ? item.entry[0] / item.entry[4] - 1 : null),
-    figure: (v) => pct1(v),
-    text: (v, item) => `신입 초봉이 ${five}년 ${money(item.entry![4])}에서 ${pct1(v)} ${v >= 0 ? "올랐습니다" : "내렸습니다"}.`,
-    most: "많이 올랐습니다", least: "적게 올랐습니다",
+    figure: growthFigure,
+    text: (v, item) => growthText("신입 초봉이", money(item.entry![4]), v),
+    most: "많이 올랐습니다", least: "적게 올랐습니다", place: growthPlace,
   },
   {
     id: "contract",
@@ -255,7 +265,8 @@ const MEASURES: readonly Measure[] = [
     value: (item) => ratio(item.women?.[0], item.men?.[0]),
     figure: pct,
     text: (v, item) => `여성 정규직의 평균연봉은 남성의 ${pct(v)}입니다(여성 ${money(item.women![0]!)}).`,
-    most: "남녀 차이가 작습니다", least: "남녀 차이가 큽니다",
+    // 여성이 더 받는 곳(108%)도 있어 위쪽을 '차이가 작다'고 부르지 않는다
+    most: "높은 비율입니다", least: "남녀 차이가 큽니다",
   },
   {
     id: "hiring",
@@ -267,16 +278,17 @@ const MEASURES: readonly Measure[] = [
   {
     id: "fathers",
     value: (item) => (item.leave && item.leave[0] + item.leave[1] >= 10 ? item.leave[0] / (item.leave[0] + item.leave[1]) : null),
-    figure: pct,
-    text: (v, item) => `${PUBLIC_INSTITUTION_YEAR}년에 육아휴직을 쓴 ${people(item.leave![0] + item.leave![1])} 가운데 남성이 ${pct(v)}입니다.`,
+    figure: (v) => (v === 0 ? "없음" : pct(v)),
+    text: (v, item) => `${PUBLIC_INSTITUTION_YEAR}년에 육아휴직을 쓴 ${people(item.leave![0] + item.leave![1])} 가운데 ${v === 0 ? "남성은 없습니다" : `남성이 ${pct(v)}입니다`}.`,
     most: "남성의 비율이 높습니다", least: "남성의 비율이 낮습니다",
   },
   {
     id: "mix",
     value: (item) => (item.staff?.[1] ? item.staff[1] / (item.staff[0] + item.staff[1]) : null),
-    figure: pct,
-    text: (v, item) => `직원의 ${pct(v)}가 공무직입니다(${people(item.staff![1]!)}).`,
-    most: "공무직이 많습니다", least: "공무직이 적습니다",
+    // 수천 명 가운데 몇 명뿐이면 0%로 반올림된다 — 사람 수로 말한다
+    figure: (v, item) => (Math.round(v * 100) ? pct(v) : people(item.staff![1]!)),
+    text: (v, item) => (Math.round(v * 100) ? `직원의 ${pct(v)}가 공무직입니다(${people(item.staff![1]!)}).` : `공무직은 ${people(item.staff![1]!)}이고 정규직은 ${people(item.staff![0])}입니다.`),
+    most: "공무직 비율이 높습니다", least: "공무직 비율이 낮습니다",
   },
   {
     id: "size",
@@ -289,9 +301,9 @@ const MEASURES: readonly Measure[] = [
   {
     id: "average-growth",
     value: (item) => (item.kind === 3 && item.average[4] > 0 ? item.average[0] / item.average[4] - 1 : null),
-    figure: (v) => pct1(v),
-    text: (v, item) => `정규직 평균연봉이 ${five}년 ${money(item.average[4])}에서 ${pct1(v)} ${v >= 0 ? "올랐습니다" : "내렸습니다"}.`,
-    most: "많이 올랐습니다", least: "적게 올랐습니다",
+    figure: growthFigure,
+    text: (v, item) => growthText("정규직 평균연봉이", money(item.average[4]), v),
+    most: "많이 올랐습니다", least: "적게 올랐습니다", place: growthPlace,
   },
 ];
 
@@ -324,7 +336,7 @@ export function publicInstitutionNotable(item: PublicInstitution, count = 3): No
     const rank = high ? top : bottom;
     const edge = rank / all.length;
     const place = edge <= EDGE
-      ? `${all.length}곳 가운데 ${rank === 1 ? "가장" : `${rank}번째로`} ${high ? measure.most : measure.least}.`
+      ? measure.place?.(value, all, rank) ?? `${all.length}곳 가운데 ${rank === 1 ? "가장" : `${rank}번째로`} ${high ? measure.most : measure.least}.`
       : `${all.length}곳의 가운데 값은 ${measure.figure(all[Math.floor(all.length / 2)], item)}입니다.`;
     return [{ id: measure.id, order, edge, figure: measure.figure(value, item), text: measure.text(value, item), rank: place }];
   })
