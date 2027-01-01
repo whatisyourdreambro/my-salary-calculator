@@ -133,7 +133,7 @@ function SourceTableView({ view }: { view: OccupationView }) {
               <small className="block text-xs font-normal text-gray-500 dark:text-gray-400">{row.who}</small>
             </th>
             {row.values.map((value, i) => (
-              <td key={years[i]} className="text-gray-900 dark:text-white">{value === null ? <span className="text-gray-400" aria-label="자료 없음">–</span> : value.toLocaleString("ko-KR")}</td>
+              <td key={years[i]} className="text-gray-900 dark:text-white">{value === null ? <span className="text-gray-500 dark:text-gray-400" aria-label="자료 없음">–</span> : value.toLocaleString("ko-KR")}</td>
             ))}
           </tr>
         ))}

@@ -78,6 +78,15 @@ describe("화면", () => {
     expect(html.match(/<h1/g)).toHaveLength(1);
   });
 
+  it("세운 지 얼마 안 된 곳은 값이 있는 해까지만 적는다", async () => {
+    const [sports, cheonan] = [await render("kospole"), await render("cheonan-uc")];
+    expect(sports).toContain("2025년에 세워져 그 전 해의 값은 없습니다.");
+    expect(sports).not.toMatch(/>2024<|[^\d,]0만원|5년 동안/);
+    expect(cheonan).toContain("3년 동안 얼마나 달라졌나요?");
+    expect(cheonan).toContain("신입 초봉은 2023년 3,647만원에서");
+    expect(cheonan).not.toContain(">2022<");
+  });
+
   it("순위표의 이름이 기관별 쪽으로 이어진다", () => {
     const linked = publicPayRows.filter((row) => row[7]?.startsWith("/public-institutions/"));
     expect(linked).toHaveLength(164);

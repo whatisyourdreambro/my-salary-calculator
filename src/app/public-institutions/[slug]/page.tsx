@@ -168,13 +168,13 @@ export default async function PublicInstitutionPage({ params }: Props) {
 
       <div className="mx-auto max-w-4xl px-4 pb-10 sm:px-6">
         <section aria-labelledby="trend-heading" className={card.replace("mt-8 ", "")}>
-          <h2 id="trend-heading" className={heading}>5년 동안 얼마나 달라졌나요?</h2>
+          <h2 id="trend-heading" className={heading}>{text.years > 1 ? `${text.years}년 동안 얼마나 달라졌나요?` : `${YEAR}년 신입 초봉과 정규직 평균`}</h2>
           <p className={note}>{text.trend}</p>
           <div className={BARS}>
           <table className={table}>
             <caption className="sr-only">{text.name} 연도별 신입 초봉과 정규직 평균</caption>
             <thead><tr><th scope="col">연도</th><th scope="col">신입 초봉</th><th scope="col">정규직 평균</th>{item.averageBonus && <th scope="col">그중 성과급</th>}</tr></thead>
-            <tbody>{item.average.map((value, index) => (
+            <tbody>{item.average.slice(0, text.years).map((value, index) => (
               <tr key={index} data-ms-quiet=""><th scope="row"><RowBar value={value / most} />{YEAR - index}</th><td>{entry[index] ? money(entry[index]) : "-"}</td><td>{value ? money(value) : "-"}</td>{item.averageBonus && <td>{money(item.averageBonus[index])}</td>}</tr>
             ))}</tbody>
           </table>
@@ -224,7 +224,7 @@ export default async function PublicInstitutionPage({ params }: Props) {
               <caption className="sr-only">{text.name} 연도별 정규직 신규채용 인원</caption>
               <thead><tr><th scope="col">연도</th><th scope="col">정규직 신규채용</th></tr></thead>
               <tbody>
-                {[item.hires[1], ...item.hires[0]].map((count, index, all) => (
+                {[item.hires[1], ...item.hires[0].slice(0, text.years)].map((count, index, all) => (
                   <tr key={index} data-ms-quiet=""><th scope="row"><RowBar value={(count ?? 0) / Math.max(1, ...all.map((value) => value ?? 0))} />{index ? YEAR + 1 - index : `${YEAR + 1} (9월까지)`}</th><td>{people(count)}</td></tr>
                 ))}
               </tbody>

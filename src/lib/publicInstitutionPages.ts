@@ -96,6 +96,8 @@ export function publicInstitutionText(item: PublicInstitution) {
   const bonusInEntry = item.entryParts ? item.entryParts[4] >= 10 : false;
   const bonus = item.averageBonus?.[0] ?? 0;
   const [contract, contractTenure] = item.contract ?? [null, null];
+  // 세운 지 얼마 안 된 곳은 그 전 해의 칸이 0으로 공시된다 — 값이 있는 해까지만 보인다
+  const years = item.average.findLastIndex((value) => value > 0) + 1;
 
   const title = entry
     ? `${name} 연봉 — 신입 초봉 ${money(entry)}·평균 ${money(average)}`
@@ -104,7 +106,7 @@ export function publicInstitutionText(item: PublicInstitution) {
     entry && `${name}의 신입 초봉은 ${money(entry)}, 세후로 월 ${net}만원쯤입니다.`,
     `정규직 평균연봉은 ${money(average)}${item.tenure ? `(평균 근속 ${tenureYears(item.tenure)}년)` : ""}${contract ? `이고 공무직은 평균 ${money(contract)}입니다.` : "입니다."}`,
   ].filter(Boolean).join(" ");
-  const description = `${lead} ${item.kind === 3 ? "남녀 평균과 5년 추이까지 클린아이" : "성과급, 신규채용 인원, 5년 추이까지 알리오"} 공시 그대로 정리했습니다.`;
+  const description = `${lead} ${item.kind === 3 ? `남녀 평균과 ${years}년 추이까지 클린아이` : years > 1 ? `성과급, 신규채용 인원, ${years}년 추이까지 알리오` : "성과급과 신규채용 인원까지 알리오"} 공시 그대로 정리했습니다.`;
 
   const entryNotes = [
     entry && bonusInEntry && item.entryParts && `신입 초봉에는 성과상여금 ${money(item.entryParts[4])}이 들어 있습니다.`,
@@ -113,9 +115,9 @@ export function publicInstitutionText(item: PublicInstitution) {
     item.entryBudget && entry && `${PUBLIC_INSTITUTION_YEAR + 1}년 예산으로 잡은 신입 초봉은 ${money(item.entryBudget)}입니다.`,
   ].filter((text): text is string => Boolean(text));
 
-  const first = item.average.length - 1;
-  const trend = [
-    item.entry && item.entry[first] > 0 && `신입 초봉은 ${PUBLIC_INSTITUTION_YEAR - 4}년 ${money(item.entry[first])}에서 ${PUBLIC_INSTITUTION_YEAR}년 ${money(item.entry[0])}으로 ${change(item.entry[0], item.entry[first])}.`,
+  const first = years - 1;
+  const trend = years === 1 ? `${item.founded === PUBLIC_INSTITUTION_YEAR ? `${item.founded}년에 세워져 ` : ""}그 전 해의 값은 없습니다.` : [
+    item.entry && item.entry[first] > 0 && `신입 초봉은 ${PUBLIC_INSTITUTION_YEAR - first}년 ${money(item.entry[first])}에서 ${PUBLIC_INSTITUTION_YEAR}년 ${money(item.entry[0])}으로 ${change(item.entry[0], item.entry[first])}.`,
     item.average[first] > 0 && `같은 기간 정규직 평균은 ${change(average, item.average[first])}.`,
   ].filter((text): text is string => Boolean(text)).join(" ");
 
@@ -177,5 +179,5 @@ export function publicInstitutionText(item: PublicInstitution) {
   ].filter((entryItem): entryItem is { question: string; answer: string } => Boolean(entryItem));
 
   const kindText = PUBLIC_PAY_KINDS[item.kind];
-  return { name, kindText, title, lead, description, net, entryNotes, trend, gender, hiring, rank, faq };
+  return { name, kindText, title, lead, description, net, entryNotes, years, trend, gender, hiring, rank, faq };
 }
