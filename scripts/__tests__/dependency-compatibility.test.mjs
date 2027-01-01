@@ -43,7 +43,7 @@ test('glob uses the patched external matcher in its default and raw entry points
   const glob = require('glob');
   const esm = await import('glob');
   const fromGlob = createRequire(require.resolve('glob'));
-  assert.equal(fromGlob('minimatch/package.json').version, '11.0.10');
+  assert.equal(fromGlob('minimatch/package.json').version, '11.0.33');
   assert.equal(glob.escape, fromGlob('minimatch').escape);
   assert.equal(glob, require('glob/raw'));
   assert.equal(esm, await import('glob/raw'));
