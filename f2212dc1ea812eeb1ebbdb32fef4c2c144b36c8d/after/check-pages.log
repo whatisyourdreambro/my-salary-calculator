@@ -1,0 +1,61 @@
+├ ○ /tools/life/subscription                            5.74 kB         119 kB
+├ ○ /tools/life/unit-converter                            181 B         119 kB
+├ ○ /tools/loan                                         8.14 kB         125 kB
+├ ○ /tools/math                                         1.77 kB         120 kB
+├ ○ /tools/math/number-gen                                179 B         120 kB
+├ ○ /tools/math/percent                                   180 B         120 kB
+├ ○ /tools/real-estate                                    315 B         123 kB
+├ ○ /tools/real-estate/acquisition-tax                   6.7 kB         123 kB
+├ ○ /tools/real-estate/dsr                              4.82 kB         125 kB
+├ ○ /tools/real-estate/gift-tax                         6.83 kB         123 kB
+├ ○ /tools/real-estate/ltv                               4.7 kB         125 kB
+├ ○ /unemployment-benefit                               8.27 kB         150 kB
+├ ○ /weekly-holiday-allowance-2026                       7.7 kB         138 kB
+├ ○ /widget/bonus                                         261 B         106 kB
+├ ○ /widget/dsr                                           261 B         106 kB
+├ ○ /widget/military-pay                                  261 B         106 kB
+├ ○ /widget/minimum-wage                                  261 B         106 kB
+├ ○ /widget/salary                                        261 B         106 kB
+├ ○ /widget/severance                                     261 B         106 kB
+├ ○ /widget/year-end-tax                                  261 B         106 kB
+├ ○ /work-clock                                         28.5 kB         155 kB
+├ ○ /year-end-tax                                       11.1 kB         160 kB
+├ ○ /year-end-tax-2026                                   3.3 kB         133 kB
+├ ○ /year-end-tax-2027                                  3.31 kB         133 kB
+├ ○ /year-end-tax-checklist                             3.31 kB         133 kB
+├ ○ /year-end-tax-mid-resign                            2.69 kB         133 kB
+├ ○ /year-end-tax-preview                               3.31 kB         133 kB
+└ ○ /year-end-tax-settlement-2026                       3.27 kB         138 kB
++ First Load JS shared by all                            105 kB
+  ├ chunks/1255-495cc883c9eb902f.js                     46.4 kB
+  ├ chunks/4bd1b696-100b9d70ed4e49c1.js                 54.2 kB
+  └ other shared chunks (total)                         4.88 kB
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+{"root":"/home/runner/work/my-salary-calculator/my-salary-calculator/site/.pages-qa/out/_msy/data/v1","tableRows":{"annual":2401,"monthly":2001,"weekly":57,"hourly":63},"companyCards":283,"pageSize":100}
+{"version":3,"root":"/_msy/og/v1","runtimeRender":false,"workerModules":0,"rawBytes":52207323,"preRenderedImages":2663,"shareCardKeys":10,"pngBytes":30544240,"fontSha256":"194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252"}
+{"mode":"qa","buildId":"qyYDH_F9TMW8PsMiQ-rkA","assetCount":8857,"documentCount":2613,"verified":true}
+
+> my-salary-calculator@0.1.0 qa:pages:verify
+> node scripts/pages-build.mjs verify --mode qa
+
+{"mode":"qa","buildId":"qyYDH_F9TMW8PsMiQ-rkA","assetCount":8857,"verified":true}
+  - /calc/invoice-early-payment (calc)
+  - /calc/irregular-income-baseline (calc)
+  - /calc/leftover-currency-roundtrip (calc)
+  - /calc/loan-balance-after-payments (calc)
+  - /calc/loan-cashflow-effective-rate (calc)
+  - … 201 more
+
+결과: 통과 — 루트 셸 유지, 모든 페이지 소실 20.0% 이하
+503 {"ok":false,"error":"UNAVAILABLE"} <- http://127.0.0.1:3200/api/participation/votes?poll=pay.naver
+503 {"ok":false,"error":"UNAVAILABLE"} <- http://127.0.0.1:3200/api/participation/votes?poll=opi26.ds
+400 {"ok":false,"error":"INVALID_REQUEST"} <- http://127.0.0.1:3200/api/participation/votes?poll=pay.no-such-company
+400 {"ok":false,"error":"INVALID_REQUEST"} <- http://127.0.0.1:3200/api/participation/votes?poll=pay.listed
+400 {"ok":false,"error":"INVALID_REQUEST"} <- http://127.0.0.1:3200/api/participation/votes?poll=pay.ranking
+405 {"error":"METHOD_NOT_ALLOWED"} <- -X DELETE http://127.0.0.1:3200/api/participation/votes
+503 {"ok":false,"error":"UNAVAILABLE"} <- -X POST -H content-type: application/json --data {"poll":"pay.naver","answer":1,"voter":"21926472-c435-4fe1-87c2-67d735a302bf"} http://127.0.0.1:3200/api/participation/votes
+413 {"ok":false,"error":"PAYLOAD_TOO_LARGE"} <- -X POST -H content-type: application/json --data xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx http://127.0.0.1:3200/api/participation/votes

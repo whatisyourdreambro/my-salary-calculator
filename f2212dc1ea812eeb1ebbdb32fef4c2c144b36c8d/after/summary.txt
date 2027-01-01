@@ -1,0 +1,6 @@
+SHOT opi-mx-320-light http 200
+SHOT opi-mx-390-light http 200
+SHOT opi-mx-1280-light http 200
+SWEEP 110 rows, 0 failed
+PASS votes
+PASS pages
