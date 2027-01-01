@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const text = publicInstitutionText(item);
   return buildPageMetadata({
     title: text.title, description: text.description, path: publicInstitutionPath(item),
-    keywords: [`${text.name} 연봉`, `${text.name} 초봉`, `${text.name} 신입 연봉`, `${text.name} 공무직 연봉`, `${text.name} 성과급`],
+    keywords: [`${text.name} 연봉`, `${text.name} 초봉`, `${text.name} 신입 연봉`, `${text.name} 공무직 연봉`, `${text.name} 성과급`, ...(text.called ? [`${text.called} 연봉`, `${text.called} 초봉`] : [])],
   });
 }
 

@@ -15,7 +15,9 @@ import PublicInstitutionPage, { generateStaticParams } from "@/app/public-instit
 import { allCompanies } from "@/data/companies";
 import { PUBLIC_INSTITUTIONS } from "@/data/publicInstitutions";
 import { PUBLIC_PAY_ALL } from "@/data/publicPayAll";
-import { money, notableGroup, publicInstitutionNotable, publicInstitutionPeers, publicInstitutionText } from "@/lib/publicInstitutionPages";
+import { money, notableGroup, publicInstitutionAliases, publicInstitutionNotable, publicInstitutionPath, publicInstitutionPeers, publicInstitutionText } from "@/lib/publicInstitutionPages";
+import { INSTITUTION_NICKNAMES } from "@/data/publicInstitutionNicknames";
+import { searchEntries } from "@/lib/searchIndex";
 import { publicPayRows } from "@/lib/publicPayRows";
 
 const texts = PUBLIC_INSTITUTIONS.map((item) => ({ item, text: publicInstitutionText(item) }));
@@ -51,7 +53,8 @@ describe("문장", () => {
   it("제목과 설명이 겹치지 않고 길지 않으며 빈 값이 새지 않는다", () => {
     expect(new Set(texts.map(({ text }) => text.title)).size).toBe(164);
     for (const { item, text } of texts) {
-      expect(text.title.length, text.title).toBeLessThanOrEqual(45);
+      expect(`${text.title} | 머니샐러리`.length, text.title).toBeLessThanOrEqual(60);
+      expect(text.title.startsWith(text.name), text.title).toBe(true);
       expect(text.description.length, text.description).toBeLessThanOrEqual(150);
       expect(JSON.stringify(text), item.name).not.toMatch(/undefined|NaN|null만|-만원|, 입니다|\(\)|(?<![\d,])0(?:명|만원)/);
     }
@@ -63,6 +66,23 @@ describe("문장", () => {
       expect(peers).toHaveLength(6);
       expect(peers).not.toContain(item);
     }
+  });
+});
+
+describe("사람들이 부르는 이름", () => {
+  it("줄임말은 첫 문장에 한 번 적고, 줄임말·옛 이름·영문 머리글자로 찾으면 그 기관이 맨 앞이다", () => {
+    const slugs = new Set(PUBLIC_INSTITUTIONS.map((item) => item.slug));
+    for (const slug of Object.keys(INSTITUTION_NICKNAMES)) expect(slugs.has(slug), slug).toBe(true);
+    for (const { item, text } of texts) {
+      const { called, search } = INSTITUTION_NICKNAMES[item.slug] ?? {};
+      expect(text.lead.includes("("), item.name).toBe(Boolean(called) || Boolean(item.tenure));
+      if (called) { expect(text.lead.split(`(${called})`), item.name).toHaveLength(2); expect(text.title, item.name).toContain(`${text.name}(${called}) 연봉`); }
+      // 이름이 같은 말을 먼저 가진 회사가 있으면 그 회사가 앞일 수 있다 — 여기 적은 줄임말과 옛 이름에는 그런 것이 없다
+      for (const word of [called, ...(search?.split("|") ?? [])]) if (word) expect(searchEntries(word, 3)[0]?.href, `${item.name} ← ${word}`).toBe(publicInstitutionPath(item));
+    }
+    const used = new Map<string, string>();
+    for (const item of PUBLIC_INSTITUTIONS) for (const name of publicInstitutionAliases(item)) { expect(used.get(name), `${name}: ${item.name}`).toBeUndefined(); used.set(name, item.name); }
+    for (const [query, slug] of [["경북대병원 연봉", "knuh"], ["감정원 초봉", "reb"], ["KOTI", "koti"], ["kistep 연봉", "kistep"], ["SRT", "srail"], ["서울지하철 연봉", "seoul-metro"]]) expect(searchEntries(query, 3)[0]?.href, query).toBe(`/public-institutions/${slug}`);
   });
 });
 

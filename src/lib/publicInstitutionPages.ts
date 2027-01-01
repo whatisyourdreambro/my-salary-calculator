@@ -1,6 +1,7 @@
 // 기관별 연봉 쪽(/public-institutions/[slug])의 값과 문장 — 모든 숫자는 src/data/publicInstitutions.ts(공시 원문)와 순위 자료에서 나온다.
 // 추정은 없다. 공시에 없는 칸은 문장째 빠진다. 서버에서만 쓴다.
 import { PUBLIC_INSTITUTIONS, type PublicInstitution } from "@/data/publicInstitutions";
+import { INSTITUTION_NICKNAMES } from "@/data/publicInstitutionNicknames";
 import { PUBLIC_PAY_ALL } from "@/data/publicPayAll";
 import { tenureYears } from "@/data/publicPay";
 import { formatManwonKorean } from "./manwonFormat";
@@ -22,6 +23,18 @@ const percent = (now: number, before: number) => Math.round((now / before - 1) *
 const people = (count: number) => `${Math.round(count).toLocaleString("ko-KR")}명`;
 /** 괄호 안의 정식 이름·약칭을 뺀 이름 */
 export const plainName = (item: PublicInstitution) => item.name.replace(/\(.*\)/, "");
+
+const shortNames = new Map(PUBLIC_PAY_ALL.map((row) => [row[1], row[8]]));
+/** 주소가 영문 머리글자가 아니라 뜻이 있는 낱말인 곳 — 검색어로 싣지 않는다 */
+const WORD_SLUGS: readonly string[] = ["sisul", "bohun", "redcross", "drugsafe", "foodinfo"];
+/** 검색에서 함께 찾는 이름 — 줄임말·옛 이름·괄호 속 이름·영문 머리글자(주소가 곧 머리글자다: koti → KOTI) */
+export function publicInstitutionAliases(item: PublicInstitution): string[] {
+  const nick = INSTITUTION_NICKNAMES[item.slug];
+  const initials = /^[a-z]{2,7}$/.test(item.slug) && !WORD_SLUGS.includes(item.slug) ? item.slug.toUpperCase() : null;
+  const all = [nick?.called, ...(nick?.search?.split("|") ?? []), ...(/\((.+)\)/.exec(item.name)?.[1].split(",") ?? []), ...(shortNames.get(item.name)?.split(" ") ?? []), initials];
+  const seen = new Set([plainName(item).toUpperCase()]);
+  return all.flatMap((text) => { const name = text?.trim(); if (!name || seen.has(name.toUpperCase())) return []; seen.add(name.toUpperCase()); return [name]; });
+}
 
 const byEntry = PUBLIC_PAY_ALL.filter((row) => row[4] !== null).sort((a, b) => b[4]! - a[4]!);
 const byAverage = [...PUBLIC_PAY_ALL].sort((a, b) => b[5] - a[5]);
@@ -90,6 +103,8 @@ const change = (now: number, before: number) => {
 
 export function publicInstitutionText(item: PublicInstitution) {
   const name = plainName(item);
+  // 널리 쓰는 줄임말은 첫 문장에 한 번만 — "경북대학교병원(경북대병원)의 신입 초봉은 …"
+  const called = INSTITUTION_NICKNAMES[item.slug]?.called ?? null;
   const entry = item.entry?.[0] ?? null;
   const net = entry ? netMonthlyManwon(entry) : null;
   const [average] = item.average;
@@ -99,11 +114,12 @@ export function publicInstitutionText(item: PublicInstitution) {
   // 세운 지 얼마 안 된 곳은 그 전 해의 칸이 0으로 공시된다 — 값이 있는 해까지만 보인다
   const years = item.average.findLastIndex((value) => value > 0) + 1;
 
-  const title = entry
-    ? `${name} 연봉 — 신입 초봉 ${money(entry)}·평균 ${money(average)}`
-    : `${name} 연봉 — 정규직 평균 ${money(average)}`;
+  // "경북대병원 연봉"처럼 줄임말로 찾는 사람이 많다 → 사이트 이름까지 60자 안이면 제목에도 적는다
+  const figures = entry ? `신입 초봉 ${money(entry)}·평균 ${money(average)}` : `정규직 평균 ${money(average)}`;
+  const long = `${name}(${called}) 연봉 — ${figures}`;
+  const title = called && `${long} | 머니샐러리`.length <= 60 ? long : `${name} 연봉 — ${figures}`;
   const lead = [
-    entry && `${name}의 신입 초봉은 ${money(entry)}, 세후로 월 ${net}만원쯤입니다.`,
+    entry && `${name}${called ? `(${called})` : ""}의 신입 초봉은 ${money(entry)}, 세후로 월 ${net}만원쯤입니다.`,
     `정규직 평균연봉은 ${money(average)}${item.tenure ? `(평균 근속 ${tenureYears(item.tenure)}년)` : ""}${contract ? `이고 공무직은 평균 ${money(contract)}입니다.` : "입니다."}`,
   ].filter(Boolean).join(" ");
   const description = `${lead} ${item.kind === 3 ? `남녀 평균과 ${years}년 추이까지 클린아이` : years > 1 ? `성과급, 신규채용 인원, ${years}년 추이까지 알리오` : "성과급과 신규채용 인원까지 알리오"} 공시 그대로 정리했습니다.`;
@@ -180,7 +196,7 @@ export function publicInstitutionText(item: PublicInstitution) {
   ].filter((entryItem): entryItem is { question: string; answer: string } => Boolean(entryItem));
 
   const kindText = PUBLIC_PAY_KINDS[item.kind];
-  return { name, kindText, title, lead, description, net, entryNotes, years, trend, gender, hiring, rank, faq };
+  return { name, called, kindText, title, lead, description, net, entryNotes, years, trend, gender, hiring, rank, faq };
 }
 
 // ── 이 기관만의 숫자 (2027-01-02) ─────────────────────────────────────
