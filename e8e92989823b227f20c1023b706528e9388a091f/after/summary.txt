@@ -1,0 +1,17 @@
+SHOT kt-320-light http 200
+SHOT kt-320-dark http 200
+SHOT kt-360-light http 200
+SHOT kt-360-dark http 200
+SHOT kt-390-light http 200
+SHOT kt-390-dark http 200
+SHOT kt-768-light http 200
+SHOT kt-768-dark http 200
+SHOT kt-1024-light http 200
+SHOT kt-1024-dark http 200
+SHOT kt-1280-light http 200
+SHOT kt-1280-dark http 200
+SHOT samsung-390-light http 200
+SHOT samsung-1280-light http 200
+SHOT hyundai-tap-390-light http 200
+SHOT nongshim-390-dark http 200
+SWEEP 88 rows, 0 failed
