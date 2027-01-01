@@ -18,6 +18,15 @@ async function open(route, o) {
     deviceScaleFactor: o.scale ?? 1, colorScheme: o.theme === 'dark' ? 'dark' : 'light', reducedMotion: o.motion ? 'no-preference' : 'reduce',
     javaScriptEnabled: o.js !== false, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
   if (o.js !== false) await ctx.addInitScript(t => { try { localStorage.setItem('theme', t); } catch {} }, o.theme ?? 'light');
+  // optional "mock": {"POST /api/x": {"status":200,"body":{...},"headers":{...}}} answers a request of our own pages inside the page (the guard lets no POST out)
+  if (o.mock && o.js !== false) await ctx.addInitScript(mock => {
+    const real = window.fetch.bind(window);
+    window.fetch = async (input, options = {}) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+      const answer = url.origin === location.origin && mock[`${options.method ?? 'GET'} ${url.pathname}`];
+      return answer ? new Response(JSON.stringify(answer.body), { status: answer.status ?? 200, headers: { 'Content-Type': 'application/json', ...answer.headers } }) : real(input, options);
+    };
+  }, o.mock);
   const page = await ctx.newPage(); const errors = [];
   page.on('pageerror', e => errors.push(String(e.message).slice(0, 300)));
   page.on('console', m => { if (m.type() === 'error' && !/ERR_BLOCKED_BY_CLIENT|Failed to load resource/.test(m.text())) errors.push('console: ' + m.text().slice(0, 300)); });
@@ -31,7 +40,7 @@ for (const s of req.shots ?? []) {
     const name = `${(s.name ?? (s.route.replace(/\W+/g, '_').replace(/^_|_$/g, '') || 'home'))}-${width}-${theme}`;
     let h;
     try {
-      h = await open(s.route, { width, theme, scale: s.scale, height: s.height, motion: s.motion });
+      h = await open(s.route, { width, theme, scale: s.scale, height: s.height, motion: s.motion, mock: s.mock });
       await h.page.waitForTimeout(s.wait ?? 700);
       for (const a of s.actions ?? []) {
         if (a.click) await h.page.locator(a.click).first().click({ timeout: 8000 });
