@@ -34,7 +34,8 @@ export const publicPayByKind = PUBLIC_PAY_KINDS.map((label, kind) => {
 const topByAverage = [...publicPayRows].sort((a, b) => b[5] - a[5])[0];
 const shortName = (row: PublicPayRow) => row[0].replace(/\(.*\)/, "");
 const entryText = (row: PublicPayRow) => `${shortName(row)} ${formatManwonKorean(row[3]!)}`;
-const publicCorporations = publicPayRows.filter((row) => row[1] === 0);
+/** 공기업만 — 신입 초봉이 높은 순 */
+export const publicCorporations = publicPayRows.filter((row) => row[1] === 0);
 const [corporation] = publicPayByKind;
 
 export const PUBLIC_PAY_TITLE = `공기업 연봉 순위 ${CURRENT_RATES_YEAR} — 공공기관 ${publicPayRows.length}곳 신입 초봉`;

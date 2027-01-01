@@ -1,6 +1,6 @@
 import type { CalcAfterAdsFacts, CalcAfterAdsLinkItem } from "../LinksView";
-import { PAYOUT_REPORT } from "./shared";
 
+// 대기업 지급일·지급률 표로 가는 줄은 2027-01-01 에 '이어서 확인할 내용' 상자로 옮겼다(src/lib/topicNextSteps.ts) — 같은 곳을 두 번 잇지 않는다
 export const links: readonly CalcAfterAdsLinkItem[] = [
   {
     before: "2026년 실적분 PS를 영업이익으로 가늠해 보려면 ",
@@ -16,11 +16,6 @@ export const links: readonly CalcAfterAdsLinkItem[] = [
     href: "/guides/sk-hynix-ps-history-2026-prospect",
     label: "SK하이닉스 PS 연도별 지급률과 2026 지급 방식",
     after: "에서 볼 수 있습니다.",
-  },
-  {
-    before: "SK하이닉스 PS처럼 기본급 대비 %로 주는 회사와 연봉 대비 %로 주는 회사를 기준별로 나눠 모은 대기업별 실지급률은 ",
-    ...PAYOUT_REPORT,
-    after: "에서 확인하세요.",
   },
   // RL-38(10월 c40f74d43 SK③, 7604b9581 이 보류) — 대상 가이드의 증권거래세 0.20% 정정(GUIDESB)과 같은 묶음에서만 싣는다.
   // 파이낸셜뉴스 2026-10-07(삼성 세후 자사주)·SBS Biz 2026-09-16(SK PS 현금 50%·자사주 30%·이연 자사주)

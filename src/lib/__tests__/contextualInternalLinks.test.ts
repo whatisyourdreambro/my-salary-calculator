@@ -8,6 +8,7 @@ import { regionsData } from '@/data/regionsData';
 import { regionAverage } from '@/lib/regionAverage';
 import { jobsData } from '@/data/jobsData';
 import { getTopicNextSteps, TOPIC_NEXT_STEPS } from '@/lib/topicNextSteps';
+import { companyRepository } from '@/lib/salary-data/CompanyRepository';
 
 describe('contextual internal links', () => {
   it('keeps curated calculator tasks distinct, valid, and reachable from two peer pages', () => {
@@ -62,6 +63,9 @@ describe('contextual internal links', () => {
       for (const card of cards) {
         expect(card.title?.length).toBeGreaterThan(3);
         expect(card.description?.length).toBeGreaterThan(20);
+        // 회사 쪽과 두 회사를 골라 둔 비교 화면(2027-01-01)은 한 파일이 여러 주소를 그린다 — 회사가 자료에 있어야 한다
+        const firms = card.href.match(/^\/(?:salary-db\/|company\/compare#)([a-z0-9-]+)$/)?.[1].split('-vs-');
+        if (firms) { for (const id of firms) expect(companyRepository.getById(id), card.href).toBeDefined(); continue; }
         expect(card.href).toMatch(/^\/[a-z0-9/-]+$/);
         const guide = card.href.match(/^\/guides\/([a-z0-9-]+)$/)?.[1]; // 가이드는 [slug] 한 파일이 그린다 — 실제로 있는 한국어 글이어야 한다
         expect(existsSync(`src/app${card.href}/page.tsx`) || /^\/hub\/(career|fire|real-estate)$/.test(card.href) || guideCards.some((g) => g.lang === 'ko' && g.slug === guide), card.href).toBe(true);

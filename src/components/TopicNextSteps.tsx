@@ -1,20 +1,14 @@
-'use client';
+// '이어서 확인할 내용' 상자 (서버 컴포넌트) — 글은 src/lib/topicNextSteps.ts, 그림은 TopicNextStepsView.tsx
+//
+// 두 회사 비교 링크는 그 짝의 비교 쪽이 있으면 그 쪽으로, 없으면 두 회사를 골라 둔 화면으로 간다. 어느 쪽이 있는지는 여기 서버에서 보고
+// 이름만 넘긴다(src/lib/pairHref.ts 는 서버 전용). ★ "use client" 파일에서 이 파일을 가져오지 않는다(topicNextSteps1115.test.ts).
+import TopicNextStepsView from '@/components/TopicNextStepsView';
+import { hasPairPage } from '@/lib/pairHref';
+import { LINKED_PAIRS } from '@/lib/topicNextSteps';
 
-import { usePathname } from 'next/navigation';
-import Link from '@/components/AppLink';
-import { getTopicNextSteps } from '@/lib/topicNextSteps';
+/** 상자가 잇는 짝 가운데 비교 쪽이 있는 것 */
+export const PAIR_PAGES: readonly string[] = LINKED_PAIRS.filter(hasPairPage);
 
 export default function TopicNextSteps({ path }: { path?: string }) {
-  const pathname = usePathname();
-  const items = getTopicNextSteps(path ?? pathname ?? '');
-  if (!items.length) return null;
-  return <section data-msy-module="topic-next-steps" className="mx-auto my-10 w-[calc(100%-2rem)] max-w-5xl rounded-2xl border border-border bg-background p-5 sm:p-7" aria-label="주제에 이어서 확인할 내용">
-    <h2 className="text-xl font-bold text-foreground">이어서 확인할 내용</h2>
-    <ul className="ms-rise-list mt-5 grid gap-5 sm:grid-cols-2">
-      {items.map(item => <li key={item.href}>
-        <h3 className="font-bold"><Link href={item.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{item.title} →</Link></h3>
-        <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.description}</p>
-      </li>)}
-    </ul>
-  </section>;
+  return <TopicNextStepsView path={path} pairPages={PAIR_PAGES} />;
 }

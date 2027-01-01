@@ -55,12 +55,20 @@ export function toKstIsoDateTime(date: Date): string {
 export const COMPANY_FAQ_REVIEW_DATE = new Date("2026-12-26");
 
 /**
- * 회사 84곳의 마지막 광고 아래에 급여 사실(src/data/companyPay/below.ts)을 싣고, 회사 23곳의 제목에 '성과급'을 넣은 날(KST).
- * 이 쪽들만의 수정일이다 — companyPageModified 가 belowIds.ts·companyBonusTitles.ts 에 있는 회사에만 쓴다(사이트맵 lastmod·RSS pubDate).
+ * 회사 84곳의 마지막 광고 아래에 급여 사실(src/data/companyPay/below.ts)을 실은 날(KST).
+ * 이 쪽들만의 수정일이다 — companyPageModified 가 belowIds.ts 에 있는 회사에만 쓴다(사이트맵 lastmod·RSS pubDate).
  * ★ 게시일이 다르면 게시 커밋에서 이 한 줄만 그날로 고친다. 그 뒤에는 글이나 제목을 실제로 고친 커밋에서만 올린다.
  * Dataset·배지의 lastUpdated(직급별 연봉 자료의 날짜)는 그대로다.
  */
 export const COMPANY_PAY_FACTS_DATE = new Date("2026-12-27T00:00:00+09:00");
+
+/**
+ * 회사 23곳의 제목에 '성과급'을 넣은 날(KST, 운영자 허락 2027-01-01 — src/config/companyBonusTitles.ts). 그 23쪽만의 수정일이다.
+ * 정오로 적은 까닭: 같은 날 먼저 게시한 새해 판의 회사 날짜(TAX_TABLE_EFFECTIVE_DATE, 09:00 KST)보다 늦어야 게시 뒤 IndexNow 와
+ * 회사 RSS 가 제목이 바뀐 쪽만 새로 알린다(같은 시각이면 바뀐 것이 없는 것으로 본다). 사이트맵은 미래 시각을 받지 않는다.
+ * ★ 게시일이 1월 1일이 아니면 게시 커밋에서 이 한 줄만 그날 0시(T00:00:00+09:00)로 고친다. 그 뒤에는 제목을 실제로 고친 커밋에서만 올린다.
+ */
+export const COMPANY_BONUS_TITLE_DATE = new Date("2027-01-01T12:00:00+09:00");
 
 /**
  * L10'(승인⑧) 회사 meta description 개편 적용일 — KST 날짜(YYYY-MM-DD). 같은 값이 두 가지로 쓰인다.

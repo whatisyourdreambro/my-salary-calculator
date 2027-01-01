@@ -1,16 +1,36 @@
-// 회사 쪽 제목은 운영자 허락 뒤에만 바꾼다 — 허락 전에는 어느 회사 제목에도 '성과급'이 새로 들어가지 않는다(src/config/companyBonusTitles.ts)
-import { describe, expect, it } from "vitest";
-import { COMPANY_BONUS_TITLE_CANDIDATES, COMPANY_BONUS_TITLE_IDS, COMPANY_BONUS_TITLES_APPROVED } from "@/config/companyBonusTitles";
-import { companyPageTitleAndDescription } from "@/lib/companyPageMetadata";
-import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+// 회사 제목의 '성과급'은 한 낱말(COMPANY_BONUS_TITLES_APPROVED)로 되돌아간다 (src/config/companyBonusTitles.ts)
+// 운영자 허락(2027-01-01) 전에는 닫힌 설정을 그대로 시험했다. 이제는 문이 열려 있어 닫은 설정을 흉내 내어, 되돌리면 23곳의 제목과
+// 수정일이 종전과 같아지는지 본다 — 검색에서 손해가 나면 이 길로 되돌린다.
+import { describe, expect, it, vi } from "vitest";
 
-describe.skipIf(COMPANY_BONUS_TITLES_APPROVED)("회사 제목의 성과급 — 허락 전", () => {
-  it("후보 23곳의 제목이 종전 '{회사} 연봉 …' 그대로다", () => {
+vi.mock("@/config/companyBonusTitles", async (original) => {
+  const actual = await original<typeof import("@/config/companyBonusTitles")>();
+  return { ...actual, COMPANY_BONUS_TITLES_APPROVED: false, COMPANY_BONUS_TITLE_IDS: new Set<string>() };
+});
+
+import { COMPANY_BONUS_TITLE_CANDIDATES, COMPANY_BONUS_TITLE_IDS } from "@/config/companyBonusTitles";
+import { COMPANY_BONUS_TITLE_DATE } from "@/config/siteDates";
+import { companyMetadataInput, companyPageTitleAndDescription } from "@/lib/companyPageMetadata";
+import { companyPageModified } from "@/lib/pageModified";
+import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { formatSalaryKorean } from "@/lib/seo";
+
+describe("회사 제목의 성과급 — 되돌린 상태", () => {
+  it("23곳의 제목이 종전 '{회사} 연봉 2026 — … 직급별 연봉표' 그대로다", () => {
     expect(COMPANY_BONUS_TITLE_IDS.size).toBe(0);
     expect(COMPANY_BONUS_TITLE_CANDIDATES).toHaveLength(23);
     for (const id of COMPANY_BONUS_TITLE_CANDIDATES) {
-      const { title } = companyPageTitleAndDescription(companyRepository.getById(id)!);
-      expect(title, id).not.toContain("연봉·성과급");
+      const company = companyRepository.getById(id)!;
+      const input = companyMetadataInput(company);
+      expect(companyPageTitleAndDescription(company).title, id).toBe(
+        `${company.name.ko} 연봉 2026 — 신입 ${formatSalaryKorean(input.averageSalary!)}~시니어 ${formatSalaryKorean(input.seniorSalary!)} 직급별 연봉표 | 머니샐러리`,
+      );
+    }
+  });
+
+  it("제목 때문에 오른 수정일도 함께 내려간다", () => {
+    for (const company of companyRepository.getAll()) {
+      expect(companyPageModified(company).getTime(), company.id).toBeLessThan(COMPANY_BONUS_TITLE_DATE.getTime());
     }
   });
 });

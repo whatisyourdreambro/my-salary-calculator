@@ -60,3 +60,12 @@
 .wage-border-primary { @apply focus-within:border-primary; }
 .wage-a-text-link { @apply [&_a]:text-link [&_a]:underline-offset-4 [&_td]:tabular-nums; }
 .wage-max-389px-break-all { @apply max-[389px]:!break-all; }
+/* /public-institutions: the first answer (five public corporations). It stands right above the first ad, so it does not move with the rest of the header
+   (data-ms-enter). From 1024 px it is beside the title; the third row takes the height that is left, so title and text keep together. */
+.wage-top { animation: none; }
+.wage-top :is(th, td) { padding-block: 0.5625rem; }
+@media (min-width: 1024px) {
+  .wage-head { display: grid; grid-template-columns: minmax(0, 1fr) 26rem; grid-template-rows: auto auto 1fr; column-gap: 3rem; }
+  .wage-head > :first-child { justify-self: start; }
+  .wage-head > .wage-top { grid-area: 1 / 2 / 4 / 3; margin-top: 0; }
+}
