@@ -57,7 +57,8 @@ function slideRow(name: SteppedRank, step: number): RankSlideRow {
     net: comma(Math.round(manwon(now.net))),
     pay: `${comma(now.salary ?? now.pay)}원${draftFloor(name, step) ? " 이상" : floor ? " (2026년 하한액)" : ""}`,
     year: `${comma(Math.round(manwon(now.annual)))}만원`,
-    before: `세후 ${comma(Math.round(manwon(before.net)))}만원, ${before.salary ? "연봉" : "봉급"} ${comma(before.salary ?? before.pay)}원`,
+    beforePay: `${comma(before.salary ?? before.pay)}원`,
+    beforeNet: `${comma(Math.round(manwon(before.net)))}만원`,
   };
 }
 

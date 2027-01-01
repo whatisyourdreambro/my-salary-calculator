@@ -22,8 +22,9 @@ export interface RankSlideRow {
   pay: string;
   /** 한 해 세전 "5,812만원" */
   year: string;
-  /** 2026년의 같은 호봉 "세후 338만원, 봉급 3,474,600원" */
-  before: string;
+  /** 2026년의 같은 호봉 — 봉급 "3,474,600원"과 세후 "338만원" */
+  beforePay: string;
+  beforeNet: string;
 }
 
 interface RankSlideProps {
@@ -46,7 +47,7 @@ export default function RankSlide({ name, rows, at, year, estimate, annual, basi
   // 처음 자리는 양 끝과 멀 때만 적는다(글이 겹치지 않게)
   const middle = (at / (steps.length - 1) > 0.2 && at / (steps.length - 1) < 0.8) ? [steps[at]] : [];
   const scale: PayScale = { amounts: steps, ticks: [first, ...middle, last].map((step) => [step, `${step}호봉`]) };
-  const pick = (key: "when" | "net" | "pay" | "year" | "before") => rows.map((row) => row[key]);
+  const pick = (key: "when" | "net" | "pay" | "year" | "beforePay" | "beforeNet") => rows.map((row) => row[key]);
   const label = rows.map((row) => `${row.step}호봉`);
   const now = rows[at];
   const word = annual ? "연봉" : "봉급";
@@ -55,7 +56,7 @@ export default function RankSlide({ name, rows, at, year, estimate, annual, basi
       style={{ "--foreground": "0 0% 100%", "--border": "0 0% 100% / 0.32", "--card": "223 90% 47%", "--content-muted": "220 100% 94%" } as CSSProperties}>
       <h2 id="rank-slide" className="text-lg font-bold">{`${name} 호봉을 골라 보세요`}</h2>
       <p className="mt-1 break-keep text-sm leading-5 wage-blue-100">막대를 밀면 한 달에 들어오는 돈이 바뀌어요.</p>
-      <SlideBox label="호봉으로 세후 월급 보기" texts={{ label, when: pick("when"), net: pick("net"), pay: pick("pay"), year: pick("year"), before: pick("before") }}
+      <SlideBox label="호봉으로 세후 월급 보기" texts={{ label, when: pick("when"), net: pick("net"), pay: pick("pay"), year: pick("year"), beforePay: pick("beforePay"), beforeNet: pick("beforeNet") }}
         say={["label", ", 세후 월 약 ", "net", "만원"]} className="mt-3">
         <div className="sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-end sm:gap-6">
           <div>
@@ -66,10 +67,14 @@ export default function RankSlide({ name, rows, at, year, estimate, annual, basi
             </p>
           </div>
           <dl className="mt-1 space-y-0.5 text-sm leading-6 tabular-nums">
-            {([[word, "pay", now.pay], ...(annual ? [] : [["한 해 세전", "year", now.year]])] as [string, string, string][]).map(([text, key, value]) => (
-              <div key={key} className="flex justify-between gap-3"><dt className="wage-blue-100">{text}</dt><dd data-q={key} className="font-semibold">{value}</dd></div>
+            {([
+              [word, "pay", now.pay, true],
+              ...(annual ? [] : [["한 해 세전", "year", now.year, true]]),
+              [`2026년 ${word}`, "beforePay", now.beforePay, false],
+              ["2026년 세후", "beforeNet", now.beforeNet, false],
+            ] as [string, string, string, boolean][]).map(([text, key, value, strong]) => (
+              <div key={key} className="flex justify-between gap-3"><dt className="shrink-0 wage-blue-100">{text}</dt><dd data-q={key} className={`whitespace-nowrap text-right ${strong ? "font-semibold" : ""}`}>{value}</dd></div>
             ))}
-            <div className="flex justify-between gap-3"><dt className="shrink-0 wage-blue-100">2026년</dt><dd data-q="before" className="whitespace-nowrap text-right">{now.before}</dd></div>
           </dl>
         </div>
         <div className="mt-2"><MoneySlider scale={scale} index={at} label={`${name} 호봉 막대`} valueText={`${label[at]}, 세후 월 약 ${now.net}만원`} hint /></div>

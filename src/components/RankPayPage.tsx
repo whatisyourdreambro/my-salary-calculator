@@ -293,7 +293,7 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
         <Breadcrumbs items={crumbs} className="mb-5" />
         <header>
           <p className="mb-3 inline-flex flex-wrap items-center gap-x-2 rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accent-foreground">
-            {confirmed ? `${year}년 봉급표 · 공무원보수규정 별표 ${PAY_TABLE_NO[family]}` : `2027년 예상 · ${year}년 봉급표(별표 ${PAY_TABLE_NO[family]})`}
+            {confirmed || !picture.slide ? `${year}년 봉급표 · 공무원보수규정 별표 ${PAY_TABLE_NO[family]}` : `2027년 예상 · ${year}년 봉급표(별표 ${PAY_TABLE_NO[family]})`}
           </p>
           <h1 className="break-keep text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
             {nav.name} 월급 {HEAD_YEAR}년{"\u00a0"}— {annual ? "연봉과 세후" : entry.ranks.length ? "호봉별 봉급과 세후" : "계급별 봉급"}

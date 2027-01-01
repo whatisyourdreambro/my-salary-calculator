@@ -303,7 +303,7 @@ describe("2027년 봉급표의 상태", () => {
         const text = plain(box);
         expect(text, shot.path).toMatch(/\d+호봉/);
         expect(text.includes("예상"), shot.path).toBe(name === "예상");
-        expect(text, shot.path).toMatch(/2026년 세후 [\d,]+만원, (?:봉급|연봉) [\d,]+원/);
+        expect(text, shot.path).toMatch(/2026년 (?:봉급|연봉) [\d,]+원 2026년 세후 [\d,]+만원/);
         expect(box, shot.path).not.toMatch(/<a |<button/);
         slides += 1;
       }
