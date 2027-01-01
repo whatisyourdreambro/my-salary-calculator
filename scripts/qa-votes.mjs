@@ -1,5 +1,7 @@
-// 한 번 누르는 투표를 실제 브라우저로 써 본다(2027-01-02). 광고 없는 로컬 QA 서버에만 붙고, 광고 자리는 빈 상자다.
-//   qa:build 뒤 qa:start(개발 서버에는 광고 자리가 없다), 그다음  BASE_URL=http://127.0.0.1:3100 npm run qa:run -- scripts/qa-votes.mjs
+// 한 번 누르는 투표를 실제 브라우저로 써 본다(2027-01-02). 광고 없는 로컬 QA 서버에만 붙는다.
+//   qa:build 뒤 qa:start, 그다음  BASE_URL=http://127.0.0.1:3100 npm run qa:run -- scripts/qa-votes.mjs
+//   광고 자리(빈 상자)는 qa:build 로 만든 화면에만 있다. CI 가 쓰는 포장한 Pages 빌드와 개발 서버에는 없어 1)의 광고 거리는 재지 못한다 —
+//   거기서는 늦게 나타난 상자를 흉내 내 재고(광고 묶음과의 사이), 차례는 votePlacement.test.ts 가 본다.
 //   QA_COMPANIES=naver,kepco 회사 바꾸기 · QA_WIDTHS=320,390 폭 바꾸기
 // 서버의 답은 쪽 안에서 만든다 — POST 는 안전장치가 막고, QA 서버에는 데이터베이스가 없다.
 // 한 쪽마다
@@ -131,6 +133,9 @@ async function press(page, n, mobile) {
   await (mobile ? button.tap() : button.click());
 }
 
+/** 거리를 재 본 광고 자리의 수 */
+let measured = 0;
+
 async function check(browser, route, width) {
   const kind = route.startsWith('/salary-db/') ? 'pay' : 'opi', start = START[kind], total = start.reduce((a, b) => a + b), mobile = width < 768;
   const [first, second] = kind === 'pay' ? [1, 3] : [5, 2], name = `${kind}-${route.split('/').pop()}-${width}`;
@@ -138,15 +143,14 @@ async function check(browser, route, width) {
   // 1) 스크립트가 돌기 전
   const plain = await open(browser, route, width, { javaScriptEnabled: false });
   const before = await distance(plain.page);
-  assert.ok(before.ads > 0, '광고 자리가 하나도 없다 — 개발 서버가 아니라 qa:build 로 확인할 것');
   assert.equal(before.below, 0, '투표 아래에 광고가 있다');
-  assert.ok(before.above >= 120, `스크립트 전 광고까지 ${before.above}px`);
+  if (before.ads) assert.ok(before.above >= 120, `스크립트 전 광고까지 ${before.above}px`);
   await close(plain);
 
   const { ctx, page, errors, network } = await open(browser, route, width);
   const after = await distance(page);
   assert.equal(after.below, 0, '투표 아래에 광고가 있다');
-  assert.ok(after.above >= 120, `광고까지 ${after.above}px`);
+  if (after.ads) assert.ok(after.above >= 120, `광고까지 ${after.above}px`);
 
   // 2) 훑는 동안 묻지 않는다
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 30)); } });
@@ -224,7 +228,8 @@ async function check(browser, route, width) {
   assert.deepEqual(errors, [], '화면 오류');
   assert.deepEqual(network, [], '흉내 낸 서버 밖으로 요청이 나갔다');
   await close({ ctx, page });
-  return { before: Math.round(before.above), after: Math.round(after.above), most, contrast: contrast[0] };
+  measured += before.ads;
+  return { ...(before.ads ? { before: Math.round(before.above), after: Math.round(after.above) } : {}), most, contrast: contrast[0] };
 }
 
 /** 키보드와 낭독, 동작 줄이기, 어두운 화면 */
@@ -259,11 +264,12 @@ async function keyboard(browser, route) {
 async function keepsAway(browser) {
   const { ctx, page } = await open(browser, '/calc/samsung-bonus', 390);
   const room = () => page.evaluate(VOTE => {
-    const vote = document.querySelector(VOTE), box = vote.previousElementSibling;
-    return { empty: box.getBoundingClientRect().height === 0, main: Math.round(vote.firstElementChild.getBoundingClientRect().top - document.querySelector('main').getBoundingClientRect().bottom), box: Math.round(vote.firstElementChild.getBoundingClientRect().top - box.getBoundingClientRect().bottom) };
+    const vote = document.querySelector(VOTE), box = vote.previousElementSibling, page = box.previousElementSibling, top = vote.firstElementChild.getBoundingClientRect().top;
+    return { empty: box.getBoundingClientRect().height === 0, page: page.tagName === 'MAIN' && Math.round(top - page.getBoundingClientRect().bottom), box: Math.round(top - box.getBoundingClientRect().bottom) };
   }, VOTE);
   const first = await room();
-  assert.ok(!first.empty || first.main <= 48, `광고 묶음이 비었는데 ${first.main}px 을 비워 두었다`);
+  // 이 쪽의 광고 묶음은 같은 광고가 위에 이미 있어 비어 있다(없는 빌드도 같다). 쪽의 본문 바로 아래에 온다
+  assert.ok(first.empty && first.page > 0 && first.page <= 48, `본문과의 사이 ${JSON.stringify(first)}`);
   await page.evaluate(VOTE => {
     const late = document.createElement('div');
     late.className = 'qa-late';
@@ -330,5 +336,6 @@ try {
   await run('계산기에서 고른 부문', () => follows(browser));
   await run('데이터베이스가 없는 서버', () => bare(browser));
 } finally { await browser.close(); }
+if (!measured) console.log('이 빌드에는 광고 자리가 없어 광고와의 거리는 재지 않았다');
 console.log(failed ? `실패 ${failed}` : '모두 통과');
 process.exitCode = failed ? 1 : 0;
