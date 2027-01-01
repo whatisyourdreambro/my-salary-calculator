@@ -15,7 +15,7 @@ import PublicInstitutionPage, { generateStaticParams } from "@/app/public-instit
 import { allCompanies } from "@/data/companies";
 import { PUBLIC_INSTITUTIONS } from "@/data/publicInstitutions";
 import { PUBLIC_PAY_ALL } from "@/data/publicPayAll";
-import { money, publicInstitutionPeers, publicInstitutionText } from "@/lib/publicInstitutionPages";
+import { money, notableGroup, publicInstitutionNotable, publicInstitutionPeers, publicInstitutionText } from "@/lib/publicInstitutionPages";
 import { publicPayRows } from "@/lib/publicPayRows";
 
 const texts = PUBLIC_INSTITUTIONS.map((item) => ({ item, text: publicInstitutionText(item) }));
@@ -66,6 +66,40 @@ describe("문장", () => {
   });
 });
 
+describe("이 기관만의 숫자", () => {
+  const notable = PUBLIC_INSTITUTIONS.map((item) => ({ item, facts: publicInstitutionNotable(item) }));
+
+  it("쪽마다 셋이고, 빈 값이 없고, 164쪽의 문장이 서로 다르다", () => {
+    const seen = new Map<string, string>();
+    for (const { item, facts } of notable) {
+      expect(facts, item.name).toHaveLength(3);
+      expect(new Set(facts.map((fact) => fact.id)).size, item.name).toBe(3);
+      const all = facts.map((fact) => `${fact.figure} ${fact.text} ${fact.rank}`).join(" ");
+      expect(all, item.name).not.toMatch(/undefined|NaN|Infinity|null|-만원|\(\)/);
+      expect(seen.get(all), item.name).toBeUndefined();
+      seen.set(all, item.name);
+    }
+    // 고른 항목의 짝도 쪽마다 다르다 — 한 짝이 열다섯 쪽을 넘지 않는다
+    const sets = new Map<string, number>();
+    for (const { facts } of notable) { const key = facts.map((fact) => fact.id).sort().join("+"); sets.set(key, (sets.get(key) ?? 0) + 1); }
+    expect(sets.size).toBeGreaterThan(50);
+    expect(Math.max(...sets.values())).toBeLessThanOrEqual(15);
+  });
+
+  it("비율과 순위는 공시 값에서 그대로 나온다", () => {
+    const of = (slug: string) => notable.find((row) => row.item.slug === slug)!;
+    const reb = of("reb");
+    // 공무직 8,686만원 ÷ 정규직 9,360만원 = 92.8%, 값이 있는 117곳 가운데 두 번째로 높다
+    const shares = PUBLIC_INSTITUTIONS.filter((item) => item.kind !== 3 && item.contract).map((item) => item.contract![0] / item.average[0]).sort((a, b) => b - a);
+    expect(shares).toHaveLength(117);
+    expect(shares.indexOf(reb.item.contract![0] / reb.item.average[0])).toBe(1);
+    expect(reb.facts[0]).toMatchObject({ id: "contract", figure: "93%", rank: "117곳 가운데 2번째로 정규직에 가깝습니다." });
+    // 지방공기업은 지방공기업끼리 견준다
+    expect(of("seoul-metro").facts[0]).toMatchObject({ id: "size", figure: "16,882명", rank: "34곳 가운데 가장 큽니다." });
+    expect([notableGroup(reb.item), notableGroup(of("seoul-metro").item)]).toEqual(["공공기관 130곳", "지방공기업 34곳"]);
+  });
+});
+
 describe("화면", () => {
   it.each(["kr", "ncc", "seoul-metro", "reb"])("%s: 공시 금액, 출처, 광고 자리가 상장사 쪽과 같은 순서", async (slug) => {
     const { item, text } = texts.find((entry) => entry.item.slug === slug)!;
@@ -73,6 +107,9 @@ describe("화면", () => {
     expect(html).toContain(`<h1`);
     expect(html).toContain(money(item.entry![0]));
     expect(html).toContain(text.lead);
+    for (const fact of publicInstitutionNotable(item)) expect(html).toContain(fact.text);
+    // 이어서 보기는 마지막 광고 아래에 있다
+    expect(html.indexOf('data-msy-module="institution-more"')).toBeGreaterThan(html.lastIndexOf("data-test-ad="));
     expect(html).toContain(item.apbaId ? `apbaId=${item.apbaId}` : "cleaneye.go.kr");
     expect([...html.matchAll(/data-test-ad="([^"]+)"/g)].map((match) => match[1])).toEqual(["calc-result", "guide-mid", "home-top", "in-article", "coupang"]);
     expect(html.match(/<h1/g)).toHaveLength(1);
@@ -86,6 +123,12 @@ describe("화면", () => {
     expect(cheonan).toContain("신입 초봉은 2023년 3,647만원에서");
     expect(cheonan).not.toContain(">2022<");
   });
+
+  it("성과상여금이 없는 곳에는 '그중 성과급' 칸을 그리지 않고, 어느 쪽에도 0만원이 없다", async () => {
+    expect(await render("knuh")).not.toContain("그중 성과급");
+    expect(await render("reb")).toContain("그중 성과급");
+    for (const { slug } of PUBLIC_INSTITUTIONS) expect((await render(slug)).replace(/<script[\s\S]*?<\/script>/g, ""), slug).not.toMatch(/(?<![\d,.])0만원/);
+  }, 60_000);
 
   it("순위표의 이름이 기관별 쪽으로 이어진다", () => {
     const linked = publicPayRows.filter((row) => row[7]?.startsWith("/public-institutions/"));

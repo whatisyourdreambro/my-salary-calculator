@@ -21,6 +21,7 @@ import {
   overtimePricesOf,
   type CivilNetPayResult,
 } from "./civilServantNetPay";
+import { NEW_PAGES_PUBLISHED } from "@/config/siteDates";
 import { MILITARY_PAY_FULL, MILITARY_RANKS, type MilitaryRank } from "./militaryPayFull";
 import { MILITARY_YEAR, hasOvertime, militaryPayOf, officerPay, officerPosition, officerUnitPrices } from "./militaryNetPay";
 import { GENERAL_GRADES_FULL, GENERAL_PAY_FULL_2026, POLICE_FIRE_PAY_FULL_2026, POLICE_FIRE_RANKS_FULL } from "./payTablesFull2026";
@@ -58,9 +59,8 @@ export const allowancesConfirmed = (family: RankFamily): boolean => rankYear(fam
 const rulesOf = (year: PayYear): CivilAllowanceRules => (year === 2027 ? RULES_IN_FORCE_2027 : CIVIL_RULES_2026);
 
 /** 쪽의 수정일 — 처음 낸 날, 2027년 봉급표가 들어오면 그 표를 확인한 날 */
-export const RANK_PAGES_PUBLISHED = "2027-01-02";
 export function rankPagesModified(family: RankFamily): string {
-  if (rankYear(family) === 2026) return RANK_PAGES_PUBLISHED;
+  if (rankYear(family) === 2026) return NEW_PAGES_PUBLISHED;
   return family === "military" ? MILITARY_PAY_FULL[2027]!.amended : PAY_2027_PAGES_MODIFIED;
 }
 

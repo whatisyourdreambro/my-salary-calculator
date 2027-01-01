@@ -11,6 +11,7 @@ import { ROUTE_OVERRIDES, staticRouteLastModified } from "@/app/sitemap";
 import { CALC_AFTER_ADS_GROUPS } from "@/components/CalcAfterAdsLink";
 import LinksView from "@/components/calc-after/LinksView";
 import { CALC_AFTER_ADS_LINKS, calcAfterAdsLinkFor } from "@/components/calc-after/all";
+import { NEW_PAGES_PUBLISHED } from "@/config/siteDates";
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
 import { CALC_TO_GUIDES, STATIC_CALC_CARDS } from "@/lib/crossLink";
 import { guideSupplements } from "@/lib/guides/supplements";
@@ -51,13 +52,13 @@ describe("헤더 검색", () => {
 });
 
 describe("사이트맵과 URL 원장", () => {
-  it("정적 목록에 한 번, 만든 날 2026-12-26, 콘텐츠 검토 원장과 URL 원장에 기록", () => {
+  it("정적 목록에 한 번, 처음 낸 날, 콘텐츠 검토 원장과 URL 원장에 기록", () => {
     expect(read("src/app/sitemap.ts").match(/^ '\/calc\/bonus-dc-pension',$/gm)).toHaveLength(1);
     // 한국 자정. '이어서 확인할 내용' 상자 때문에 걸리는 링크 검토일(10/19)보다 늦어야 그날로 나간다
-    expect(ROUTE_OVERRIDES[HREF].lastModified!.toISOString()).toBe("2026-12-25T15:00:00.000Z");
+    expect(ROUTE_OVERRIDES[HREF].lastModified).toEqual(new Date(`${NEW_PAGES_PUBLISHED}T00:00:00+09:00`));
     expect(staticRouteLastModified(HREF)).toEqual(ROUTE_OVERRIDES[HREF].lastModified);
     const reviews = JSON.parse(read("scripts/sitemap-content-reviews.json")) as { routes: Record<string, { contentDate: string; files: string[] }> };
-    expect(reviews.routes[HREF].contentDate).toBe("2026-12-26");
+    expect(reviews.routes[HREF].contentDate).toBe(NEW_PAGES_PUBLISHED);
     for (const file of ["article.ts", "Client.tsx", "page.tsx"]) expect(reviews.routes[HREF].files).toContain(`src/app${HREF}/${file}`);
     expect(reviews.routes[HREF].files).toContain("src/lib/bonusDcPension.ts");
     expect(ledger.sitemap.filter((path) => path === HREF)).toHaveLength(1);

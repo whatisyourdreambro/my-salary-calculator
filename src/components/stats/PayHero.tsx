@@ -25,7 +25,8 @@ interface PayHeroProps {
 export default function PayHero({ label, amount, aside, place, note }: PayHeroProps) {
   const [, figure, unit] = /^(.*?)(만?원)$/.exec(amount)!;
   return (
-    <div className="ms-big-one flex flex-wrap items-end justify-between gap-x-2 gap-y-2 rounded-2xl border border-electric/20 bg-gradient-to-r wage-electric-10 p-4 min-[375px]:p-5 sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-7 dark:from-electric/20 dark:to-primary/20">
+    // 넘치는 것을 자른다 — 줄 위의 사람(RankStrip)은 줄만큼 넓은 칸째 옆으로 옮겨져, 자르지 않으면 쪽이 화면보다 넓게 잡힌다
+    <div className="ms-big-one overflow-hidden flex flex-wrap items-end justify-between gap-x-2 gap-y-2 rounded-2xl border border-electric/20 bg-gradient-to-r wage-electric-10 p-4 min-[375px]:p-5 sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-7 dark:from-electric/20 dark:to-primary/20">
       <div className="max-w-full">
         <p className="break-keep text-sm leading-5 text-muted-blue dark:text-canvas-300">{label}</p>
         <p className="whitespace-nowrap text-[2.5rem] font-black leading-[3rem] text-electric min-[375px]:text-5xl min-[375px]:leading-[3rem]">

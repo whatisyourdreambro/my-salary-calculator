@@ -107,3 +107,10 @@ export const TAX_TABLE_EFFECTIVE_DATE = "2027-01-01";
  * ★ 실제 게시일이 다르면 게시 커밋에서 이 한 줄만 그날로 고친다(docs/pay-2027-dday-runbook.md 0단계).
  */
 export const PAY_2027_PAGES_PUBLISHED = "2026-12-26";
+
+/**
+ * 12월 말에 만들어 2027년 1월에 처음 내는 새 쪽들의 첫 공개일(KST) — 기관별 연봉 164쪽, 정부 조사로 만든 직업 111쪽, 계급별 월급 29쪽,
+ * 성과급 퇴직연금(DC) 계산기. 사이트맵 날짜가 이 값을 쓴다.
+ * ★ 실제 게시일이 다르면 게시 커밋에서 이 한 줄만 그날로 고친다.
+ */
+export const NEW_PAGES_PUBLISHED = "2027-01-02";

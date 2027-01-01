@@ -12,7 +12,7 @@ import { getStaticMonthlyAmounts } from '@/lib/monthlyStaticParams';
 import { industriesData } from '@/data/industriesData';
 import { regionsData } from '@/data/regionsData';
 import { reportsRegistry } from '@/data/reportsRegistry';
-import { STATIC_LAST_MODIFIED, latestContentDate } from '@/config/siteDates';
+import { NEW_PAGES_PUBLISHED, STATIC_LAST_MODIFIED, latestContentDate } from '@/config/siteDates';
 import { PAY_2027_PAGES_MODIFIED } from '@/lib/payTablesFull2027';
 import { RANK_NAV, rankPath } from '@/data/rankPay/nav';
 import { rankPagesModified } from '@/lib/rankPay';
@@ -86,7 +86,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  // 2026-11-15: SK하이닉스 2025년분 PS 이연 20% 이중 합산 정정(9/16 가결)·접힌 FAQ, 시세 스냅숏 R-ONE·ECOS 2026년 9월 갱신(N2-calc-14)
  // 2026-11-18: 시나리오 기준을 2026년 1~3분기 누적으로(DART 3분기보고서 11/16, 삼성 DS부문 기준) — 운영자 승인 N2-calc-21(CALCMISC)
  '/calc/bonus-home-plan': { lastModified: new Date('2026-11-18T00:00:00+09:00'), changeFrequency: 'monthly' },
- '/calc/bonus-dc-pension': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 2026-12-26 신설. 글의 숫자는 bonusDcPension.ts 가 셈한다 — 요율·비율 보도로 글이 바뀐 날에만 올린다
+ '/calc/bonus-dc-pension': { lastModified: new Date(`${NEW_PAGES_PUBLISHED}T00:00:00+09:00`) }, // 2026-12-26 에 만들어 2027년 1월에 처음 냄. 글의 숫자는 bonusDcPension.ts 가 셈한다 — 요율·비율 보도로 글이 바뀐 날에만 올린다
  // priority 0.85 는 sitemap() 내 성과급 클러스터 루프와 같은 값 — override 가 있으면
  // 루프가 건너뛰므로 명시 (누락 시 기본 0.8 로 강등됨).
  '/calc/hyundai-bonus': { lastModified: new Date('2026-09-25'), priority: 0.85 },
@@ -232,7 +232,7 @@ const SALARY_METHOD_REVIEW_DATE = new Date('2027-01-01T00:00:00+09:00');
 // 다른 직업 상세는 엔진을 쓰지 않아 STATIC_LAST_MODIFIED 그대로.
 const JOB_NET_PAY_FAQ_IDS = new Set(['nurse', 'care-worker']);
 // 정부 조사(워크피디아)로 만든 직업 쪽 111개를 낸 날. 조사 값이나 급여 사실을 다시 실은 날에만 올린다.
-const OCCUPATION_PAGES_DATE = new Date('2026-12-26T00:00:00+09:00');
+const OCCUPATION_PAGES_DATE = new Date(`${NEW_PAGES_PUBLISHED}T00:00:00+09:00`);
 // 2026-09-25 A18: 성과급 소득세를 연간 결정세액 차이로 바꾸고 세액공제 30% 기본 가정을 없애
 // 결과·기본값이 바뀐 계산기. ROUTE_OVERRIDES 에 있는 5곳도 같은 날짜로 맞춰 두었다.
 const BONUS_ENGINE_REVIEW_DATE = new Date('2027-01-01T00:00:00+09:00');
@@ -809,11 +809,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
  // 공공기관·지방공기업별 연봉 쪽 (2026-12-26) — 알리오·클린아이 공시 원문, generateStaticParams 와 같은 목록(밖은 404).
  // eslint-disable-next-line @typescript-eslint/no-require-imports -- 대용량 데이터(공시) 지연 로드
- const { PUBLIC_INSTITUTIONS, PUBLIC_INSTITUTIONS_READ_ON } = require('@/data/publicInstitutions');
+ const { PUBLIC_INSTITUTIONS } = require('@/data/publicInstitutions');
  (PUBLIC_INSTITUTIONS as Array<{ slug: string }>).forEach((item) => {
  companyUrls.push({
  url: `${baseUrl}/public-institutions/${item.slug}`,
- lastModified: new Date(PUBLIC_INSTITUTIONS_READ_ON),
+ lastModified: new Date(`${NEW_PAGES_PUBLISHED}T00:00:00+09:00`),
  changeFrequency: 'monthly',
  priority: 0.7,
  });
