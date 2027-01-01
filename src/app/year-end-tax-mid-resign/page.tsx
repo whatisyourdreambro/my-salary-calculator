@@ -3,6 +3,7 @@
 // 대상 쿼리: "중도퇴사 연말정산", "퇴사 후 연말정산", "이직 연말정산"
 // 수치·기한은 국세청·법제처·국민건강보험공단·국민연금공단 공식 안내 확인분만 사용 (2026-08-15 검증)
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import {
@@ -133,7 +134,8 @@ export default function YearEndTaxMidResignPage() {
 
       <div className="page-width">
         {/* 헤더 */}
-        <div className="text-center mb-10">
+        <div className="relative text-center mb-10">
+          <Art name="briefcase" big auto tap className="ms-art-badge max-sm:!hidden" />
           <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
             <Briefcase className="w-4 h-4" />
             퇴사·이직자 전용 — 놓친 환급 되찾기

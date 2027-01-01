@@ -1,6 +1,7 @@
 // src/app/year-end-tax-2026/page.tsx
 // 5월 종합소득세 시즌 페이지 — 프리랜서·N잡러 대상
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { Calendar, AlertCircle, CheckCircle2, FileText, Calculator, ArrowRight } from "lucide-react";
@@ -149,7 +150,8 @@ export default function YearEndTax2026Page() {
 
  <div className="page-width">
  {/* Hero */}
- <div className="text-center mb-12">
+ <div className="relative text-center mb-12">
+ <Art name="receipt" big auto tap className="ms-art-badge" />
  <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
  <Calendar className="w-4 h-4" />
  5월 1일 ~ 6월 1일 신고

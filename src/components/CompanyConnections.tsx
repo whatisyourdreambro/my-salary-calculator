@@ -4,6 +4,8 @@
 // 허브-스포크 구조를 완성해 크롤 자산을 집중시킨다.
 
 import Link from "@/components/AppLink";
+import Art from "@/components/art/Art";
+import { companyArt } from "@/lib/art/pick";
 import { ArrowRight, BarChart3, GitCompare } from "lucide-react";
 import type { CompanyProfile } from "@/types/company";
 import { industriesData } from "@/data/industriesData";
@@ -62,7 +64,8 @@ export default function CompanyConnections({ company }: { company: CompanyProfil
                   href={`/salary-db/compare/${p.slug}`}
                   className="flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 hover:border-electric hover:bg-electric-5 transition-all text-sm"
                 >
-                  <span className="text-lg">{other.logo}</span>
+                  {/* 종전 이모지(폭 22px 남짓, 28px 줄)보다 자리를 더 차지하지 않는다 — 좁은 화면에서 글이 한 줄 늘면 아래 광고가 내려간다 */}
+                  <Art name={companyArt(other)} lazy className="-mx-[5px] -my-0.5 h-8 w-8" />
                   <span className="flex-1 font-medium text-navy dark:text-canvas-100">
                     {company.name.ko} vs {other.name.ko} 연봉 비교
                   </span>

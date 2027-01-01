@@ -1,3 +1,5 @@
+import Art from "@/components/art/Art";
+import { jobGroupArt } from "@/lib/art/pick";
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { jobsData, jobsByCategory, JobCategory } from "@/data/jobsData";
@@ -64,19 +66,6 @@ const CATEGORY_ORDER: JobCategory[] = [
   "바이오/연구",
 ];
 
-const CATEGORY_EMOJI: Record<JobCategory, string> = {
-  "IT/개발": "💻",
-  "의료": "🏥",
-  "공무원/공공": "🏛️",
-  "금융": "💰",
-  "법률": "⚖️",
-  "교육": "📚",
-  "공학/제조": "⚙️",
-  "경영/서비스": "🏢",
-  "미디어/창작": "🎬",
-  "바이오/연구": "🔬",
-};
-
 export default function JobIndexPage() {
   const breadcrumb = autoBreadcrumbLd("/job", {
     overrides: { job: "직업별 연봉" },
@@ -119,7 +108,8 @@ export default function JobIndexPage() {
             <Fragment key={category}>
             <section id={category} className="mb-10 scroll-mt-20">
               <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
-                <span aria-hidden>{CATEGORY_EMOJI[category]}</span>
+                {/* 종전 이모지의 줄 높이(28px) 안에 선다 */}
+                <Art name={jobGroupArt(category)} lazy className="-my-1 h-9 w-9" />
                 <span>{category}</span>
                 <span className="text-sm font-normal text-gray-500">
                   ({jobsByCategory[category].length}개 직업)

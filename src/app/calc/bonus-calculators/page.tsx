@@ -7,6 +7,8 @@
 // GuideMid(카드 그리드 직후)·Multiplex(FAQ 직후 목록 하단) — 상속 슬롯과
 // 무충돌 확인, 운영자 일괄 승인 2026-08-23.
 
+import Art from "@/components/art/Art";
+import { bonusArt } from "@/lib/art/pick";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -148,7 +150,7 @@ export default function BonusCalculatorsHubPage() {
           />
 
           {/* Hero */}
-          <header data-ms-enter="each" className="mb-10">
+          <header data-ms-enter="each" className="relative mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               대기업 성과급 계산기 {bonusCalcCountKo} · 최신 지급률 반영
@@ -167,6 +169,8 @@ export default function BonusCalculatorsHubPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="gift" big auto tap className="ms-art-head" />
           </header>
 
           {/* 인트로 — 성과급 종류·세금 구조 */}
@@ -221,12 +225,8 @@ export default function BonusCalculatorsHubPage() {
                       }`}
                     >
                       <div className="flex items-center gap-2 mb-1">
-                        <span
-                          className="inline-flex w-7 h-7 rounded-lg bg-primary/10 text-primary items-center justify-center text-xs font-black"
-                          aria-hidden
-                        >
-                          {c.company.slice(0, 1)}
-                        </span>
+                        {/* 종전 첫 글자 칸(28px)의 높이와 폭만 차지하고 그림은 36px 로 그린다 */}
+                        <Art name={bonusArt(c.slug)} lazy className="-m-1 h-9 w-9" />
                         <span className="font-black">
                           {c.company} 성과급 계산기
                         </span>

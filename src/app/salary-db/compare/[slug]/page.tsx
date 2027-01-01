@@ -1,3 +1,5 @@
+import Art from "@/components/art/Art";
+import { companyArt } from "@/lib/art/pick";
 import type { CSSProperties } from "react";
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -889,8 +891,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   key={c.id}
                   className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700"
                 >
-                  <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-2">
-                    {c.logo} {c.name.ko}
+                  <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-navy dark:text-canvas-50">
+                    <Art name={companyArt(c)} lazy className="-my-1 h-7 w-7" />{c.name.ko}
                   </p>
                   <p className="text-xs text-muted-blue dark:text-canvas-300 leading-6 mb-2">
                     문화 점수: <strong className="text-electric">{c.culture.score}/10</strong>{" "}
@@ -933,7 +935,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                 href={`/salary-db/${c.id}`}
                 className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors"
               >
-                <span className="text-2xl">{c.logo}</span>
+                <Art name={companyArt(c)} lazy className="-my-1 h-10 w-10" />
                 <span>
                   <span className="block text-sm font-bold text-navy dark:text-canvas-50">
                     {c.name.ko} 연봉 상세

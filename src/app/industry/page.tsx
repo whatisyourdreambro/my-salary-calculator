@@ -1,3 +1,5 @@
+import Art from "@/components/art/Art";
+import { industryHubArt } from "@/lib/art/pick";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -86,7 +88,8 @@ export default function IndustryIndexPage() {
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <span aria-hidden="true" className="text-2xl">{industry.emoji}</span>
+                    {/* 종전 이모지(32px 줄)의 높이와 폭만 차지한다 */}
+                    <Art name={industryHubArt(industry.id)} lazy className="-my-1 -ml-1 h-10 w-10" />
                     <h2 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {industry.name}
                     </h2>

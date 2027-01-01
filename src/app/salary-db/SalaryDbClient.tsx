@@ -7,10 +7,14 @@
 import { Fragment, memo, useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import Link from "@/components/AppLink";
-import { Search, Building2, CalendarDays, TrendingUp, Users, ArrowRight, Database, Briefcase, MapPin, Factory, Trophy, Calculator, X } from "lucide-react";
+import { Search, Building2, CalendarDays, TrendingUp, Users, ArrowRight, Database, X } from "lucide-react";
+import ArtPicture from "@/components/art/ArtPicture";
+import type { ArtName } from "@/lib/art/names";
+import type { ArtStill, ArtUrls } from "@/lib/art/urls";
 import { HomeTopAd, InArticleAd, CalcResultAd, Display2Ad } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import CompanySearch, { type CompanyHit } from "./CompanySearch";
+import { SIBLING_HUBS } from "./siblingHubs";
 import { flip } from "@/lib/motion/flip";
 import { matchesSearch } from "@/lib/searchMatch";
 import { formatManwonKorean, formatManwonShortRange } from "@/lib/manwonFormat";
@@ -31,7 +35,8 @@ export interface CompanyIndexItem {
  tier: "conglomerate" | "unicorn" | "startup" | "foreign" | "public";
  /** 분류 배지 보정(src/lib/companyDisplayTier.ts) — 없으면 tier 라벨 */
  badge?: string;
- logo: string;
+ /** 하는 일의 그림 이름(src/lib/art/pick.ts) — 주소는 pictures 에 한 번씩만 있다 */
+ art: ArtName;
  /** 원 단위 — 신입 영끌(기본급+평균 인센티브). 정렬 기준 — 상세 페이지와 통일 */
  entryTotal: number;
  /** 글로벌 본사 기업 — 영끌 정렬 시 국내 기업 뒤로 배치 */
@@ -78,22 +83,6 @@ function CardIconSprite() {
 function CardIcon({ name, className }: { name: "users" | "trend" | "days" | "arrow"; className: string }) {
  return <svg aria-hidden="true" className={className}><use href={`#sdb-${name}`} /></svg>;
 }
-
-// 회사 DB 인덱스의 형제 허브 — 회사 검색 후 다른 차원(직업/산업/지역)으로
-// 한 번 더 분기해 트래픽 엔진 간 PageRank를 양방향으로 흘려보낸다.
-// 아래 글은 360px 휴대폰의 반 폭 칸(65px)에 다 들어가는 길이로 — 종전에는 "공시 평균 TOP 1…"처럼 잘렸다(2026-12-28)
-const SIBLING_HUBS: Array<{ href: string; label: string; sub: string; icon: React.ElementType }> = [
- { href: "/salary-db/ranking", label: "대기업 연봉 순위", sub: "평균 1~100위", icon: Trophy },
- // 상장사 공시 lite 허브 (2026-08-23 신설) — DB 미등재 상장사 공시 연봉 진입로
- { href: "/salary-db/listed", label: "공시기업 공시 연봉", sub: "DART 공시", icon: Factory },
- { href: "/public-institutions", label: "공기업·공공기관 연봉", sub: "521곳 초봉", icon: Building2 },
- { href: "/job", label: "직업별 연봉", sub: "평균과 초봉", icon: Briefcase },
- { href: "/industry", label: "산업별 연봉", sub: "업종 순위", icon: Factory },
- { href: "/region", label: "지역별 연봉", sub: "17개 시도", icon: MapPin },
- { href: "/salary-db/compare/naver-vs-kakao", label: "회사 비교", sub: "네이버·카카오", icon: TrendingUp },
- // 유입 #2(회사 검색) → 수익 #3(홈 계산기)로 가는 유일한 상단 동선
- { href: "/", label: "연봉 실수령액 계산기", sub: "세후 월급", icon: Calculator },
-];
 
 // 검색 0건 dead-end 방지 — 인기 회사 바로가기 (id는 companyRepository 실존 확인)
 const POPULAR_COMPANIES: Array<{ id: string; name: string }> = [
@@ -162,16 +151,15 @@ export function suggestCompanies(found: readonly CompanyIndexItem[], listed: rea
 const RANGE_TOP = 20_000;
 
 /** 카드 한 장 — 찾거나 정렬할 때 그대로인 카드는 다시 그리지 않는다(430장) */
-const CompanyCard = memo(function CompanyCard({ company, industry }: { company: CompanyIndexItem; industry: string }) {
+const CompanyCard = memo(function CompanyCard({ company, industry, picture }: { company: CompanyIndexItem; industry: string; picture: ArtStill }) {
  const entry = (company.official?.entry ?? company.entryTotal / 10_000) / RANGE_TOP;
  const senior = company.seniorTotal / 10_000 / RANGE_TOP;
  return (
  <Link href={`/salary-db/${company.id}`} data-msy-module="salary-db-hub" className="block h-full">
  <div className="group ms-co-card h-full duotone-card p-6 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-200 relative overflow-hidden">
  <div className="flex justify-between items-start mb-4">
- <div className="w-12 h-12 text-4xl flex items-center justify-center bg-secondary rounded-xl group-hover:scale-110 transition-transform">
- {company.logo}
- </div>
+ {/* 카드가 430장이라 가까워진 카드의 그림만 받는다 */}
+ <ArtPicture name={company.art} {...picture} lazy className="h-12 w-12 group-hover:scale-110 transition-transform" />
  <span className={`px-2 py-1 rounded text-xs font-bold ${TIER_BADGE_CLASS[company.tier]}`}>
  {company.badge ?? TIER_LABEL[company.tier]}
  </span>
@@ -231,10 +219,13 @@ export default function SalaryDbClient({
  industryKo,
  listed = [],
  related,
+ pictures,
 }: {
  companies: CompanyIndexItem[];
  /** 업종 원문 → 한국어 라벨 (카드 표시·검색용, 서버에서 생성) */
  industryKo: Record<string, string>;
+ /** 카드와 형제 허브에 나오는 그림의 주소(서버가 한 번씩만 넘긴다) */
+ pictures: ArtUrls;
  /** 상세 쪽이 없는 상장사 */
  listed?: readonly ListedIndexItem[];
  /** 관련 계산기 — 서버에서 그려 넘긴다(목록 자료를 이 스크립트에 싣지 않는다, 2026-12-27) */
@@ -313,16 +304,13 @@ export default function SalaryDbClient({
  className="max-w-5xl mx-auto mb-8 grid grid-cols-2 md:grid-cols-3 gap-3"
  >
  {SIBLING_HUBS.map((h) => {
- const Icon = h.icon;
  return (
  <Link
  key={h.href}
  href={h.href}
  className="group flex items-center gap-3 p-4 bg-white border border-canvas-200 rounded-2xl hover:border-electric hover:shadow-md transition-all"
  >
- <div className="w-10 h-10 rounded-xl bg-electric-10 flex items-center justify-center shrink-0">
- <Icon className="w-5 h-5 text-electric" />
- </div>
+ <ArtPicture name={h.art} {...pictures[h.art]!} lazy className="h-10 w-10" />
  <div className="min-w-0">
  <p className="font-bold text-navy text-sm group-hover:text-electric transition-colors">
  {h.label}
@@ -430,7 +418,7 @@ export default function SalaryDbClient({
  <Fragment key={company.id}>
  {/* 카드 430장이 처음부터 보인다. 스크롤로 들어올 때의 움직임은 사이트 공통 엔진(src/lib/motion/reveal.ts)이 맡는다 */}
  <div>
- <CompanyCard company={company} industry={industryKo[company.industry] ?? company.industry} />
+ <CompanyCard company={company} industry={industryKo[company.industry] ?? company.industry} picture={pictures[company.art]!} />
  </div>
  {/* 6번째 카드 직후 중간 광고 — 회사 비교 스크롤 정점 */}
  {idx === 5 && filteredCompanies.length > 6 && (

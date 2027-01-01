@@ -7,6 +7,7 @@
 // 2025년 실적분 75%, 삼성SDI·SK온 미지급: SBS Biz 2026-02-22 https://biz.sbs.co.kr/amp/article/20000292681
 // ★갱신: 2026년 실적분 지급률은 2027년 초 보도(2025년 실적분은 2026-02-04) 뒤 표·배지·FAQ·data.ts·bonusData.ts 를 함께 고친다.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -114,7 +115,7 @@ export default function LgEnergyBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Zap className="w-3.5 h-3.5" />
               2022 870% · 2023 340% · 2024 50% · 2025 75% 실 지급 이력
@@ -130,6 +131,8 @@ export default function LgEnergyBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="battery" big auto tap className="ms-art-head" />
           </header>
 
           <LgEnergyBonusClient />

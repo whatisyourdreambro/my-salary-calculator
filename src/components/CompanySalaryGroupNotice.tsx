@@ -11,6 +11,8 @@
 // 동일하다는 사실만 말한다.
 
 import Link from "@/components/AppLink";
+import Art from "@/components/art/Art";
+import { companyArt } from "@/lib/art/pick";
 import { ArrowRight, Copy } from "lucide-react";
 import type { CompanyProfile } from "@/types/company";
 import { getSalaryGroupPeers } from "@/lib/companyContentBuilder";
@@ -43,9 +45,8 @@ export default function CompanySalaryGroupNotice({
               href={`/salary-db/${peer.id}`}
               className="flex items-center gap-2 px-4 py-3 rounded-xl bg-canvas-50 dark:bg-canvas-800 border border-canvas-100 dark:border-canvas-700 hover:border-electric transition-colors text-sm group"
             >
-              <span className="text-lg" aria-hidden="true">
-                {peer.logo}
-              </span>
+              {/* 종전 이모지보다 자리를 더 차지하지 않는다 — 아래에 광고가 있다 */}
+              <Art name={companyArt(peer)} lazy className="-mx-[5px] -my-0.5 h-8 w-8" />
               <span className="flex-1 font-medium text-navy dark:text-canvas-100">
                 {peer.name.ko} 연봉·복지 보기
               </span>

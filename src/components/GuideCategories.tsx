@@ -4,15 +4,9 @@
 // 50+ 가이드를 카테고리로 한눈에 보여주고 빠른 진입 유도.
 
 import Link from "@/components/AppLink";
-import {
- Wallet,
- Receipt,
- TrendingUp,
- Home,
- Briefcase,
- Sparkles,
- ArrowRight,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Art from "@/components/art/Art";
+import { guideArt } from "@/lib/art/pick";
 // 카드 메타만 사용 — content 포함 guides 를 import 하면 이 (lazy) 청크에
 // 가이드 본문 전체가 딸려 들어간다 (2026-08-23 번들 절감)
 import { koGuideCards } from "@/lib/guidesData";
@@ -21,37 +15,25 @@ import { guideSearchHref } from "@/lib/guideDiscovery";
 
 const CATEGORY_META: Record<
  string,
- { icon: React.ElementType; description: string; color: string }
+ { description: string }
 > = {
  연봉: {
- icon: Wallet,
  description: "실수령액·협상·티어",
- color: "bg-secondary text-link",
  },
  세금: {
- icon: Receipt,
  description: "연말정산·종소세·절세",
- color: "bg-secondary text-link",
  },
  투자: {
- icon: TrendingUp,
  description: "ETF·ISA·주식·채권",
- color: "bg-secondary text-link",
  },
  부동산: {
- icon: Home,
  description: "내집 마련·전세·대출",
- color: "bg-secondary text-link",
  },
  커리어: {
- icon: Briefcase,
  description: "이직·연봉협상·승진",
- color: "bg-secondary text-link",
  },
  기초: {
- icon: Sparkles,
  description: "신용점수·노후·보험",
- color: "bg-secondary text-link",
  },
 };
 
@@ -85,7 +67,7 @@ export default function GuideCategories() {
 
  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
  {categories.map((cat) => {
- const Icon = cat.icon;
+ const art = guideArt(cat.name);
  return (
  <Link
  key={cat.name}
@@ -97,9 +79,8 @@ export default function GuideCategories() {
  rel={hubSlugByCategoryId[cat.name] ? undefined : "nofollow"}
  className="ms-surface ms-interactive group flex flex-col items-start p-5"
  >
- <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${cat.color}`}>
- <Icon className="w-5 h-5" aria-hidden="true" />
- </div>
+ {/* 종전 아이콘 칸과 같은 40px */}
+ {art && <Art name={art} lazy className="mb-3 h-10 w-10" />}
  <p className="font-semibold text-foreground text-base mb-1">{cat.name}</p>
  <p className="text-sm leading-6 text-muted-foreground mb-3">{cat.description}</p>
  {/* 처음 보일 때 한 번 올라간다 — 마지막 글은 HTML 에 있다 */}

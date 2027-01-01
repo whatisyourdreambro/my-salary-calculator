@@ -2,6 +2,7 @@
 // 연말정산 체크리스트 — 회사 제출 전 점검 항목
 // 2026-12-25: 공포된 세법(2026-12-22) 문구로 교체, 광고 위 문장은 모두 종전보다 좁다. 출산·혼인 공제 종료 안내는 마지막 광고 아래.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { CheckCircle2, AlertCircle, ArrowRight, Calculator } from "lucide-react";
@@ -170,7 +171,8 @@ export default function YearEndTaxChecklistPage() {
  />
 
  <div className="page-width">
- <div className="text-center mb-12">
+ <div className="relative text-center mb-12">
+ <Art name="clipboard" big auto tap className="ms-art-badge" />
  <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
  <CheckCircle2 className="w-4 h-4" />
  회사 제출 전 점검

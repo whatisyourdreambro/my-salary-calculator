@@ -8,6 +8,7 @@
 // 2025년도 결과는 재정경제부가 2026-06-19 의결: https://eiec.kdi.re.kr/policy/materialView.do?num=282972
 // 갱신 체크포인트: 매년 6월 재정경제부 경영평가 발표 시 시나리오·배지 갱신.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -132,7 +133,7 @@ export default function KepcoBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Zap className="w-3.5 h-3.5" />
               2025년도 경영평가 A등급 · 2년 연속 A (2026-06 발표)
@@ -148,6 +149,8 @@ export default function KepcoBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="pylon" big auto tap className="ms-art-head" />
           </header>
 
           <KepcoBonusClient />

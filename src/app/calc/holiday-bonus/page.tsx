@@ -1,5 +1,6 @@
 // /calc/holiday-bonus — 명절 상여금 세금 계산기 (시즌: 1~2월 설/9월 추석)
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildToolMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -122,6 +123,7 @@ export default function HolidayBonusPage() {
                 <Sparkles size={12} /> 설·추석 시즌
               </div>
               <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
+              <Art name="pouch" big auto tap className="ms-art-badge ms-art-wide" />
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               명절 상여금 세금 계산기

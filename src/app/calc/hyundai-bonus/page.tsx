@@ -7,6 +7,7 @@
 // 2025 합의(전년): 기본급 +10만 / 성과금 450%+1,580만 / 무상주 30주 / 상품권 20만.
 // ★갱신 슬롯: 매년 8~9월 임협 타결 보도 → Client.tsx SCENARIOS·본문·FAQ·bonusData·허브 hook 동기화.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import Link from "@/components/AppLink";
@@ -125,7 +126,7 @@ export default function HyundaiBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Car className="w-3.5 h-3.5" />
               2026 임협 타결안(8/31 가결) + 2025 합의 비교 시나리오
@@ -143,6 +144,8 @@ export default function HyundaiBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="car" big auto tap className="ms-art-head" />
           </header>
 
           <HyundaiBonusClient />

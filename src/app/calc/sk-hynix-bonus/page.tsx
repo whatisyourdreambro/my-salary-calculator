@@ -11,6 +11,7 @@
 // 수치·합의 조항은 ./psData.ts 단일 소스 — 총투표 결과는 psData 의
 // AGREEMENT_2026.status 만 바꾸면 배너·FAQ 문구가 일괄 전환된다.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -245,7 +246,7 @@ export default function SkHynixBonusPage() {
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Hero */}
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               {STATUS_BADGE}
@@ -267,6 +268,8 @@ export default function SkHynixBonusPage() {
               />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="memcoin" big auto tap className="ms-art-head" />
           </header>
 
           {/* 시즌 노티스 — CalcResultAd 위라 종전보다 짧게만 바꾼다. 2026-12-25: 투표율 대신 지급일(뉴시스 NISX20260204_0003502924).

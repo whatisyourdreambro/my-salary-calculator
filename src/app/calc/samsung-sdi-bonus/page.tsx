@@ -10,6 +10,7 @@
 // 2026 하반기 TAI: 소형전지 75%, 나머지 사업부 100% (딜사이트경제TV 2026-12-22 https://news.dealsitetv.com/articles/180394)
 // 계산기 TAI = 월 기본급 × (상반기 75% + 하반기 100%) — data.ts TAI_H1·TAI_H2. 소형전지 차이는 접힌 FAQ 에서 안내한다.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR, CURRENT_RATE_LABELS } from "@/config/currentRates";
@@ -119,7 +120,7 @@ export default function SamsungSdiBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Battery className="w-3.5 h-3.5" />
               2024 배터리 32% / 2026 캐즘 0% (전자재료 포함 0%)
@@ -135,6 +136,8 @@ export default function SamsungSdiBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="battery" big auto tap className="ms-art-head" />
           </header>
 
           <SamsungSdiBonusClient />

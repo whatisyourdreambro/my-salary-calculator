@@ -7,6 +7,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import Link from "@/components/AppLink";
+import ArtPicture from "@/components/art/ArtPicture";
+import type { ArtName } from "@/lib/art/names";
+import type { ArtUrls } from "@/lib/art/urls";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { glide, warmGlide } from "@/lib/motion/glide";
 import styles from "./stats.module.css";
@@ -14,11 +17,11 @@ import "@/components/motion/rows.css";
 import "./looks.css";
 
 /** 금액은 만원 */
-export interface RaceRow { id: string; name: string; logo: string; entry: number; senior: number }
+export interface RaceRow { id: string; name: string; art: ArtName; entry: number; senior: number }
 
 const KINDS = [["entry", "신입 순"], ["senior", "시니어 순"]] as const;
 
-export default function CompanyRace({ rows, className = "" }: { rows: RaceRow[]; className?: string }) {
+export default function CompanyRace({ rows, pictures, className = "" }: { rows: RaceRow[]; /** 줄에 나오는 그림의 주소 — 서버가 넘긴다(artUrls) */ pictures: ArtUrls; className?: string }) {
   const [by, setBy] = useState<"entry" | "senior">("entry");
   const list = useRef<HTMLOListElement>(null);
   useEffect(warmGlide, []);
@@ -44,7 +47,7 @@ export default function CompanyRace({ rows, className = "" }: { rows: RaceRow[];
             <Link href={`/salary-db/${row.id}`} className="flex items-center gap-2 px-3 py-3 transition-colors min-[360px]:gap-3 wage-blue-50-60 sm:px-4 dark:hover:bg-blue-900/20">
               {/* min-w: 세 자리 순위(대기업 265곳)가 24px 칸에서 두 줄로 꺾여 줄이 높아졌다 */}
               <span className="min-w-6 flex-shrink-0 whitespace-nowrap text-center text-sm font-bold tabular-nums text-gray-500 dark:text-gray-400">{i + 1}</span>
-              <span aria-hidden="true" className="flex-shrink-0 text-xl max-[359px]:hidden">{row.logo}</span>
+              <ArtPicture name={row.art} {...pictures[row.art]!} lazy className="-my-1 h-8 w-8 max-[359px]:!hidden" />
               <span className="flex-1 truncate text-sm font-medium text-gray-800 dark:text-gray-200">{row.name}</span>
               <span className="flex-shrink-0 text-right">
                 <span className="block text-sm font-bold text-blue-600 dark:text-blue-400">{by === "entry" ? `신입 ${formatManwonKorean(row.entry)}` : `시니어 ${formatManwonKorean(row.senior)}`}</span>

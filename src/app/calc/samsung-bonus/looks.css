@@ -27,3 +27,8 @@
 .sim-focus-inset-color-curr { @apply [--focus-inset-color:currentColor]; }
 .sim-grid-cols-1fr-320px { @apply lg:grid-cols-[1fr_320px]; }
 .sim-translate-y-40 { @apply translate-y-[-40%]; }
+/* The chip with its coins in the free place at the left of the badge (about half of what the badge leaves); beside the title on wide screens. */
+.sim-art { position: absolute; top: -0.625rem; left: 0; width: min(calc((100vw - 250px) / 2), 4rem); aspect-ratio: 1; }
+@media (max-width: 347.98px) { .sim-art { display: none; } }
+@media (min-width: 640px) { .sim-art { top: -0.5rem; width: 4.75rem; } }
+@media (min-width: 1100px) { .sim-art { top: -0.25rem; left: -6.5rem; width: 8rem; } }
