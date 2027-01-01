@@ -294,7 +294,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                 >
                   <LinkBar value={ind.salary.overall / Math.max(industry.salary.overall, ...relatedIndustries.map((other) => other.salary.overall))} />
                   <span className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 flex items-center gap-1.5">
-                    <Art name={industryHubArt(ind.id)} lazy className="-my-1 -ml-2 -mr-1 h-7 w-7" />
+                    <Art name={industryHubArt(ind.id)} lazy className="-my-1 -ml-2.5 -mr-0.5 h-7 w-7" />
                     <span>{ind.name}</span>
                   </span>
                   <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">

@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Art from "@/components/art/Art";
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
+import { allCompanies } from "@/data/companies";
 import { industriesData } from "@/data/industriesData";
 import { allOccupationPages } from "@/data/occupations";
 import { CARD_STILLS } from "@/lib/art/cardStills";
@@ -108,6 +109,10 @@ describe("고르기", () => {
   it("모든 회사와 주요 직업에 뜻이 맞는 그림이 있다 — 건물 그림(company)이나 가방으로 떨어지지 않는다", () => {
     expect(companyRepository.getAll().filter((c) => companyArt(c) === "company").map((c) => c.id)).toEqual([]);
     expect(jobsData.filter((job) => !(job.id in ART_TABLES.JOB)).map((job) => job.id)).toEqual([]);
+    // 추천 목록은 업종 id 가 없는 자료를 쓴다 — 거기서도 같은 그림이 나온다
+    const byId = new Map(companyRepository.getAll().map((c) => [c.id, companyArt(c)]));
+    for (const c of allCompanies) expect(companyArt({ id: c.id, industry: c.industry }), c.id).toBe(byId.get(c.id) ?? companyArt(c));
+    expect(allCompanies.filter((c) => companyArt(c) === "company").map((c) => c.id)).toEqual([]);
     expect(companyArt({ id: "sk-hynix", industryId: "semiconductor" })).toBe("hbm");
     expect(industryArt("bank")).toBe("bank");
     expect(industryArt(undefined)).toBe("company");

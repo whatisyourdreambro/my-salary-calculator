@@ -2,6 +2,7 @@
 // 여기에는 이름만 있다. 그림 주소는 stills.ts(서버)와 moves.ts(나중에 받는 조각)가 안다.
 import type { ArtName } from "./names";
 import { ART_NAMES } from "./names";
+import { normalizeIndustry } from "@/lib/salary-data/industryTaxonomy";
 
 /** 표준 업종(industryTaxonomy) → 그림 */
 const INDUSTRY: Record<string, ArtName> = {
@@ -56,7 +57,8 @@ const COMPANY: Record<string, ArtName> = {
 type CompanyLike = { id?: string; industry?: string; industryId?: string };
 
 export function companyArt({ id, industry, industryId }: CompanyLike): ArtName {
-  return (id && COMPANY[id]) || (industry && DETAIL[industry]) || (industryId && INDUSTRY[industryId]) || "company";
+  // 추천 목록(allCompanies)의 회사에는 표준 업종 id 가 없다 — 업종 원문에서 찾는다
+  return (id && COMPANY[id]) || (industry && DETAIL[industry]) || INDUSTRY[industryId || normalizeIndustry(industry || "")] || "company";
 }
 
 export const industryArt = (industryId: string | undefined): ArtName => (industryId && INDUSTRY[industryId]) || "company";

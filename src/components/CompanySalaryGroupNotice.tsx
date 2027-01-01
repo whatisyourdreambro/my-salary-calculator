@@ -46,7 +46,7 @@ export default function CompanySalaryGroupNotice({
               className="flex items-center gap-2 px-4 py-3 rounded-xl bg-canvas-50 dark:bg-canvas-800 border border-canvas-100 dark:border-canvas-700 hover:border-electric transition-colors text-sm group"
             >
               {/* 이모지가 쓰던 자리(21×28px)만 차지한다 — 아래에 광고가 있다 */}
-              <Art name={companyArt(peer)} lazy className="-my-0.5 -ml-2 -mr-[3px] h-8 w-8" />
+              <Art name={companyArt(peer)} lazy className="-ml-1.5 -mr-px h-7 w-7" />
               <span className="flex-1 font-medium text-navy dark:text-canvas-100">
                 {peer.name.ko} 연봉·복지 보기
               </span>
