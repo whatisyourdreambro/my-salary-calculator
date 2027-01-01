@@ -33,7 +33,7 @@ interface Say {
 export function voteSentence(counts: readonly number[], { labels, mine, over, decided }: Say): [string, number, string] {
   const total = sum(counts), top = topOf(counts);
   if (!total) return ["", 0, over ? "참여한 분이 없습니다." : "아직 아무도 답하지 않았습니다. 첫 번째로 골라 주세요."];
-  if (total === 1 && mine && !over) return ["", 0, "첫 번째로 답해 주셨어요. 고맙습니다!"];
+  if (total === 1 && mine && !over) return ["", 0, "첫 번째로 답해 주셨어요. 감사합니다!"];
   if (decided) return ["", total, `이 참여했고, ${people(counts[decided - 1])}이 맞혔습니다.`];
   const more = mine ? ` 나와 같은 답은 ${people(counts[mine - 1])}입니다.` : top >= 0 ? ` 1위는 ‘${labels[top]}’입니다.` : "";
   return [total < ENOUGH && !over ? "아직 " : "", total, `이 참여했습니다.${more}`];

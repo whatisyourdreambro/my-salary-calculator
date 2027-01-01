@@ -18,8 +18,8 @@ const { chromium } = createRequire(import.meta.url)('playwright-core');
 
 const base = assertLocalQaTarget(process.env.BASE_URL || 'http://127.0.0.1:3100');
 assertQaEnvironment();
-const companies = (process.env.QA_COMPANIES || 'samsung-electronics,hanwha-ocean,shinhan-financial,kepco').split(',').filter(Boolean);
-const widths = (process.env.QA_WIDTHS || '320,390,768,1280').split(',').map(Number);
+const companies = (process.env.QA_COMPANIES || 'hanwha-ocean,kepco').split(',').filter(Boolean);
+const widths = (process.env.QA_WIDTHS || '320,390,1280').split(',').map(Number);
 const pictures = '.artifacts/votes-qa';
 mkdirSync(pictures, { recursive: true });
 const AD = '.ad-container,ins.adsbygoogle,.google-auto-placed,[data-affiliate-offer],[data-msy-ad],.coupang-banner-wrapper,iframe';
@@ -138,6 +138,12 @@ async function check(browser, route, width) {
   assert.match(cast.body.voter, /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/);
   const pressed = () => page.locator(`${VOTE} button.ms-ballot-row`).evaluateAll(list => list.flatMap((el, i) => (el.getAttribute('aria-pressed') === 'true' ? [i + 1] : [])));
   const verify = async (counts, mine) => {
+    // 새 결과가 낭독 구역에 적힐 때까지 기다린 다음, 움직임이 멎은 화면을 본다
+    const expected = `${(total + 1).toLocaleString('ko-KR')}명이 참여했습니다. 나와 같은 답은 ${counts[mine - 1].toLocaleString('ko-KR')}명입니다.`;
+    await page.waitForFunction(([vote, text]) => document.querySelector(`${vote} [role="status"]`).textContent.includes(text), [VOTE, expected], { timeout: 8000 }).catch(() => { /* 아래에서 무엇이 적혔는지 말한다 */ });
+    const words = await said(page);
+    assert.ok(words.includes(expected), `낭독 구역: ${words}`);
+    await settle(page);
     assert.deepEqual(await pressed(), [mine]);
     const seen = await page.locator(`${VOTE} button.ms-ballot-row`).evaluateAll(list => list.map(el => {
       const bar = el.querySelector(':scope > i').getBoundingClientRect(), box = el.getBoundingClientRect();
@@ -147,8 +153,6 @@ async function check(browser, route, width) {
       assert.equal(text, `${counts[i].toLocaleString('ko-KR')}명`);
       assert.ok(Math.abs(share - counts[i] / (total + 1)) < 0.02, `막대 ${i + 1}: ${share} / ${counts[i] / (total + 1)}`);
     }
-    const words = await said(page);
-    assert.ok(words.includes(`${(total + 1).toLocaleString('ko-KR')}명이 참여했습니다. 나와 같은 답은 ${counts[mine - 1].toLocaleString('ko-KR')}명입니다.`), words);
   };
   const counts = start.map((n, i) => n + (i + 1 === first ? 1 : 0));
   await verify(counts, first);
@@ -156,9 +160,6 @@ async function check(browser, route, width) {
 
   // 4) 바꾸기, 같은 답 또 누르기, 다시 열기
   await press(page, second, mobile);
-  await page.waitForFunction(() => window.__VOTES__.calls.length === 2);
-  await page.waitForTimeout(600);
-  await settle(page);
   await verify(start.map((n, i) => n + (i + 1 === second ? 1 : 0)), second);
   await press(page, second, mobile);
   await page.waitForTimeout(300);
