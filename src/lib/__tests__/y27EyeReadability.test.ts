@@ -40,6 +40,7 @@ describe("눈으로 본 화면 수리 (y27)", () => {
   });
 
   it("'이어서 확인할 내용' 상자는 휴대폰에서 좌우 여백을 둔다", () => {
-    expect(read("src/components/TopicNextSteps.tsx")).toContain("w-[calc(100%-2rem)]");
+    // 그리는 부분은 2027-01-01 에 TopicNextStepsView.tsx 로 나뉘었다(비교 쪽이 있는지는 서버가 본다)
+    expect(read("src/components/TopicNextStepsView.tsx")).toContain("w-[calc(100%-2rem)]");
   });
 });

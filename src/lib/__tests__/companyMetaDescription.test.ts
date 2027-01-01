@@ -679,7 +679,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
     at(BEFORE);
     for (const c of historicalCompanies) {
       const changed = companyPayBelowNotes.has(c.id) || COMPANY_AVERAGE_CORRECTED_IDS.has(c.id);
-      // 제목에 성과급이 들어간 23곳은 제목을 바꾼 날(2027-01-01)이 따로 있다
+      // 제목에 성과급이 들어간 23곳은 제목을 바꾼 날(COMPANY_BONUS_TITLE_DATE)이 따로 있다
       const retitled = COMPANY_BONUS_TITLE_IDS.has(c.id) ? COMPANY_BONUS_TITLE_DATE.getTime() : 0;
       const expected = Math.max(new Date(c.lastUpdated).getTime(), COMPANY_FAQ_REVIEW_DATE.getTime(), changed ? COMPANY_PAY_FACTS_DATE.getTime() : 0, retitled);
       expect(companyPageModified(c).getTime(), c.id).toBe(expected);
