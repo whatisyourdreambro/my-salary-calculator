@@ -62,7 +62,7 @@ export default function CompanyNextSteps({ content }: { content: CompanyNextStep
                 href={link.href}
                 className="group flex min-h-11 items-center gap-2 rounded-xl border border-canvas-200 bg-white px-4 py-3 text-sm transition-colors hover:border-electric dark:border-canvas-800 dark:bg-canvas-900"
               >
-                <span className="flex-1 font-medium text-navy dark:text-canvas-100">{link.label}</span>
+                <span className="flex-1 break-keep font-medium text-navy dark:text-canvas-100">{link.label}</span>
                 <ArrowRight
                   aria-hidden="true"
                   className="h-3.5 w-3.5 flex-shrink-0 text-electric transition-transform group-hover:translate-x-0.5"
@@ -94,7 +94,8 @@ function DisclosedTable({ companies }: { companies: [NextStepsCompany, NextSteps
             <tr className="bg-canvas-50 text-left text-xs text-muted-blue dark:bg-canvas-800 dark:text-canvas-300">
               <th scope="col" className="px-3 py-3 font-bold">회사</th>
               <th scope="col" className="px-3 py-3 font-bold">평균연봉</th>
-              {hasTenure && <th scope="col" className="px-3 py-3 font-bold">평균 근속</th>}
+              {/* 휴대폰에서는 두 줄로 — 한 줄이면 이 칸이 회사 이름의 자리를 가져가 "한화에어로스페이스"의 끝 글자가 떨어진다 */}
+              {hasTenure && <th scope="col" className="px-3 py-3 font-bold">평균 <br className="sm:hidden" />근속</th>}
               {/* 휴대폰에서는 출처를 회사 이름 아래에 적는다 — 네 칸이면 360px 에서도 마지막 칸이 잘렸다(2027-01-02) */}
               <th scope="col" className="hidden px-3 py-3 font-bold sm:table-cell">출처</th>
             </tr>
