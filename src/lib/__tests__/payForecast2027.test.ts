@@ -197,7 +197,7 @@ const CASES = [
     entry: teacherForecastRows()[0],
     full2026: "/teacher-pay-2026#teacher-full-table",
     fullId: "teacher-full-table",
-    below: ["net-table", "jan-feb", "first-pay", "contract-teacher"],
+    below: ["net-table", "jan-feb", "first-pay", "contract-teacher", "rank-pay"],
   },
   {
     name: "/police-pay-2027",
@@ -210,7 +210,7 @@ const CASES = [
     entry: policeFireForecastRows("police")[0],
     full2026: "/police-pay-2026#police-full-table",
     fullId: "police-full-table",
-    below: ["police-net", "police-overtime", "police-investigation", "police-january"],
+    below: ["police-net", "police-overtime", "police-investigation", "police-january", "rank-pay"],
   },
   {
     name: "/firefighter-pay-2027",
@@ -223,7 +223,7 @@ const CASES = [
     entry: policeFireForecastRows("fire")[0],
     full2026: "/firefighter-pay-2026#fire-full-table",
     fullId: "fire-full-table",
-    below: ["fire-net", "fire-shift", "fire-january"],
+    below: ["fire-net", "fire-shift", "fire-january", "rank-pay"],
   },
 ];
 
@@ -294,7 +294,7 @@ describe("2027 직렬별 예상 페이지 — 본문·구조", () => {
     expect(jsonLd.some((d) => d["@type"] === "FAQPage")).toBe(true);
   });
 
-  it.each(CASES)("$name: 확정표 빈칸(null) — 2027 전체표 섹션이 그려지지 않고, 마지막 광고 아래에는 세후·수당 글만 있다", ({ Page, fullId, below }) => {
+  it.each(CASES)("$name: 확정표 빈칸(null) — 2027 전체표 섹션이 그려지지 않고, 마지막 광고 아래에는 세후·수당 글과 계급별 월급 링크 표만 있다", ({ Page, fullId, below }) => {
     const { body } = render(Page);
     expect(body).not.toContain(`id="${fullId}"`);
     expect(body).not.toContain(`id="${fullId}-title"`);

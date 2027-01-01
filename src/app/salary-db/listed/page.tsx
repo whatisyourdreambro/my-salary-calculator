@@ -11,7 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, itemListLd } from "@/lib/structuredData";
-import { listedCohort, DART_LITE_DATE } from "@/lib/salary-data/dartLite";
+import { listedCohort, listedFirst, DART_LITE_DATE } from "@/lib/salary-data/dartLite";
 import { industryButtons } from "@/lib/salary-data/dartRanking";
 import { ShieldCheck, TrendingUp } from "lucide-react";
 import { GuideMidAd } from "@/components/AdPlacement";
@@ -30,9 +30,9 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ListedIndexPage() {
-  // 업종별 그룹 (평균연봉 내림차순 유지)
+  // 업종별 그룹 (평균연봉 내림차순 유지) — 처음부터 있던 곳만. 2026-12-26 에 더한 곳은 마지막 광고 아래(@below, ListedMoreCompanies)
   const byIndustry = new Map<string, typeof listedCohort>();
-  for (const c of listedCohort) {
+  for (const c of listedFirst) {
     if (!byIndustry.has(c.industryKo)) byIndustry.set(c.industryKo, []);
     byIndustry.get(c.industryKo)!.push(c);
   }

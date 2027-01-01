@@ -24,13 +24,32 @@ import { resolveHub } from "@/lib/companyJobsResolve";
 import { resolveCompanyNextSteps, type CompanyNextStepsContent } from "@/lib/companyNextSteps";
 import { buildCompanyNextStepsGroups } from "@/lib/companyNextStepsMap";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { getComparePairBySlug } from "@/lib/salary-data/companyComparePairs";
+import { getComparePairBySlug, getComparePairsOf } from "@/lib/salary-data/companyComparePairs";
 import { getListedByStockCode, listedCohort } from "@/lib/salary-data/dartLite";
 import { listedView } from "@/lib/salary-data/listedCompanyText";
 import { getWelfareByCompany, getWelfareByCorp, type Welfare } from "@/lib/salary-data/welfare";
 
 const companyJobsMap = buildCompanyJobsMap(companyRepository.getAll(), listedCohort);
 const companyNextStepsGroups = buildCompanyNextStepsGroups(companyJobsMap);
+
+const plainName = (id: string) => (companyRepository.getById(id)?.name.ko ?? "").replace(/\s*\([^()]*\)$/, "");
+
+/** 많이 찾는 비교를 앞에 둔다 — 회사 쪽은 그 회사의 짝, 비교 쪽은 두 회사의 다른 짝을 번갈아 */
+function withDemandPairs(path: string, content: CompanyNextStepsContent | null): CompanyNextStepsContent | null {
+  if (!content) return null;
+  const compare = /^\/salary-db\/compare\/([^/]+)$/.exec(path)?.[1];
+  const ids = compare ? compare.split("-vs-") : content.kind === "company" ? [content.company.id] : [];
+  const lists = ids.map((id) => getComparePairsOf(id).filter((p) => p.demand && p.slug !== compare));
+  const mixed = Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.flatMap((l) => l.slice(i, i + 1))).flat();
+  const links = [...new Set(mixed)].slice(0, 4).map((p) => ({
+    href: `/salary-db/compare/${p.slug}`,
+    label: `${plainName(p.aId)} vs ${plainName(p.bId)} 연봉 비교`,
+  }));
+  if (!links.length) return content;
+  const rest = content.links.filter((link) => !links.some((l) => l.href === link.href));
+  // 회사 쪽의 업종 짝은 광고 사이(CompanyConnections)에 이미 있다 — 많이 찾는 짝이 있으면 그것과 성과급·순위만 둔다
+  return { ...content, links: [...links, ...(content.kind === "company" ? rest.filter((l) => !l.href.includes("/compare/")) : rest)].slice(0, 6) };
+}
 
 /** 비교 쪽에서 공시 평균 표를 만들 수 없지만 두 회사 모두 확인한 자료(companyPay 의 본문용이나 광고 아래용)가 있는 쌍 — 그 자료. 아니면 null */
 function comparePayCompanies(
@@ -113,7 +132,7 @@ function listedCompany(path: string) {
 
 /** path = 이 쪽의 주소. 무엇을 보일지는 주소로 정해진다(resolveHub·resolveCompanyNextSteps). */
 export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
-  const nextSteps = resolveCompanyNextSteps(path, companyJobsMap, companyNextStepsGroups);
+  const nextSteps = withDemandPairs(path, resolveCompanyNextSteps(path, companyJobsMap, companyNextStepsGroups));
   const payCompanies = comparePayCompanies(path, nextSteps);
   const publicPay = companyPublicPay(path);
   const payFacts = companyPayFacts(path);

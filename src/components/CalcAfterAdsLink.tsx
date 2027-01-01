@@ -60,6 +60,7 @@ export const CALC_AFTER_ADS_GROUPS: Readonly<Record<string, keyof typeof GROUPS>
   "parental-leave-household-gap": "simple",
   "pension-hike-2027": "simple",
   "registration-tax-quick": "simple",
+  "severance-vs-pension": "simple",
   "smb-income-tax-break": "simple",
 };
 

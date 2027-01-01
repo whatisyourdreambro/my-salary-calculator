@@ -17,7 +17,7 @@ import {
   DART_DATA_DATE,
   type DartDisclosedEntry,
 } from "@/data/dart/dartDisclosed";
-import { LISTED_STOCK_CODES } from "@/data/dart/listedStockCodes";
+import { LISTED_MORE_CODES, LISTED_STOCK_CODES } from "@/data/dart/listedStockCodes";
 import { mapKsicToIndustry } from "@/data/dart/ksicToIndustry";
 import { getIndustryMeta } from "./industryTaxonomy";
 import { companyRepository } from "./CompanyRepository";
@@ -168,8 +168,8 @@ function toLite(d: DartDisclosedEntry): DartLiteCompany {
   };
 }
 
-/** 쪽이 있는 상장사 — 평균연봉 내림차순. 목록에 있어도 올해 공시가 없거나 걸러진 회사는 빠진다(시험이 219곳을 확인) */
-const listedPages = new Set(LISTED_STOCK_CODES);
+/** 쪽이 있는 상장사 — 평균연봉 내림차순. 목록에 있어도 올해 공시가 없거나 걸러진 회사는 빠진다(시험이 수를 확인) */
+const listedPages = new Set([...LISTED_STOCK_CODES, ...LISTED_MORE_CODES]);
 export const listedCohort: DartLiteCompany[] = listedEligible
   .filter((d) => listedPages.has(d.stockCode))
   .map(toLite)
@@ -177,13 +177,18 @@ export const listedCohort: DartLiteCompany[] = listedEligible
 
 const cohortByStock = new Map(listedCohort.map((c) => [c.stockCode, c]));
 
+/** 처음부터 있던 219곳 — 목록 쪽의 업종별 표(광고 사이)와 그 회사들의 '비슷한 기업'은 이 안에서만 고른다. 나머지는 listedMore */
+const firstCodes = new Set(LISTED_STOCK_CODES);
+export const listedFirst: DartLiteCompany[] = listedCohort.filter((c) => firstCodes.has(c.stockCode));
+export const listedMore: DartLiteCompany[] = listedCohort.filter((c) => !firstCodes.has(c.stockCode));
+
 export function getListedByStockCode(stockCode: string): DartLiteCompany | null {
   return cohortByStock.get(stockCode) ?? null;
 }
 
 /** 코호트 내 유사 연봉 이웃 (±12%, 최대 5곳) — lite 페이지 상호 메쉬 */
 export function getSalaryNeighbors(c: DartLiteCompany, limit = 5): DartLiteCompany[] {
-  return listedCohort
+  return (firstCodes.has(c.stockCode) ? listedFirst : listedCohort)
     .filter(
       (o) =>
         o.stockCode !== c.stockCode &&

@@ -477,17 +477,18 @@ describe("검색과 사이트맵", () => {
     const pairs = SEARCH_OCCUPATIONS.map(([slug, name]) => `${slug} ${name}`).sort();
     expect(pairs).toEqual(occupationPages.map((page) => `${page.slug} ${page.searchName}`).sort());
     for (const page of occupationPages) {
-      expect(searchEntries(`${page.searchName} 연봉`, 3)[0]?.href, page.searchName).toBe(`/job/${page.slug}`);
-      // '임원'은 직급을 묻는 말로도 쓰여 '대기업 임원 월급' 은 대기업 업계 쪽이 먼저다
-      if (page.slug !== "corporate-executive") expect(searchEntries(`${page.searchName} 월급`, 3)[0]?.href, page.searchName).toBe(`/job/${page.slug}`);
+      expect(searchEntries(`${page.searchName} 연봉`, 3).slice(0, page.slug === "school-principal" ? 2 : 1).map((entry) => entry.href), page.searchName).toContain(`/job/${page.slug}`);
+      // '임원'은 직급을 묻는 말로도 쓰여 '대기업 임원 월급' 은 대기업 업계 쪽이 먼저다. '교장 월급' 은 호봉으로 셈한 교장·교감 쪽이 먼저다
+      if (!["corporate-executive", "school-principal"].includes(page.slug)) expect(searchEntries(`${page.searchName} 월급`, 3)[0]?.href, page.searchName).toBe(`/job/${page.slug}`);
     }
   });
 
   it.each([
     ["부사관 연봉", "/job/non-commissioned-officer"],
-    ["하사 월급", "/job/non-commissioned-officer"],
+    ["하사 월급", "/military-pay/hasa"],
     ["직업군인 연봉", "/job/soldier"],
-    ["대위 월급", "/job/army-officer"],
+    ["대위 월급", "/military-pay/daewi"],
+    ["중위 월급", "/military-pay/jungwi"],
     ["육군 중위 월급", "/job/army-officer"],
     ["중위 연봉", "/job"],
     ["데이터 분석가 연봉", "/job/data-analyst"],

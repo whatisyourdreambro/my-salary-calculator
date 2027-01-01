@@ -24,6 +24,7 @@ const routes = [
   ["industry", "industry/[slug]", () => import("@/app/industry/[slug]/page")],
   ["job", "job/[slug]", () => import("@/app/job/[slug]/page")],
   ["monthly", "monthly/[amount]", () => import("@/app/monthly/[amount]/page")],
+  ["public institution", "public-institutions/[slug]", () => import("@/app/public-institutions/[slug]/page")],
   ["Q&A", "qna/[slug]", () => import("@/app/qna/[slug]/page")],
   ["region", "region/[slug]", () => import("@/app/region/[slug]/page")],
   ["salary", "salary/[amount]", () => import("@/app/salary/[amount]/page")],
@@ -32,6 +33,11 @@ const routes = [
   ["listed company", "salary-db/listed/[stockCode]", () => import("@/app/salary-db/listed/[stockCode]/page")],
   ["company", "salary-db/[id]", () => import("@/app/salary-db/[id]/page")],
   ["share", "share/[data]", () => import("@/app/share/[data]/page")],
+  ["military rank pay", "military-pay/[rank]", () => import("@/app/military-pay/[rank]/page")],
+  ["police rank pay", "police-pay/[rank]", () => import("@/app/police-pay/[rank]/page")],
+  ["firefighter rank pay", "firefighter-pay/[rank]", () => import("@/app/firefighter-pay/[rank]/page")],
+  ["civil servant grade pay", "civil-servant-pay/[rank]", () => import("@/app/civil-servant-pay/[rank]/page")],
+  ["school head pay", "teacher-pay/[rank]", () => import("@/app/teacher-pay/[rank]/page")],
 ] as const;
 
 // The static English 404 takes no parameters, so there is nothing to wait for.

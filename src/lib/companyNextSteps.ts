@@ -173,6 +173,13 @@ export function resolveCompanyNextSteps(
   const ids = jobs.flatMap((hub) => hub.companies);
   const index = ids.indexOf(wanted[0]);
   if (index < 0) return null;
+  // 업종이 다른 짝(많이 찾는 짝)의 상대는 다른 업종 묶음에 있다
+  const findElsewhere = (id: string): NextStepsCompany | null => {
+    const at = ids.indexOf(id);
+    if (at < 0) return null;
+    const cell = groups.flatMap((g) => g.split("|").slice(2)).find((c) => c.startsWith(encode36(at, 2)));
+    return cell ? decodeNextStepsCompany(cell, ids) : null;
+  };
   const marker = `|${encode36(index, 2)}`;
 
   for (const group of groups) {
@@ -184,7 +191,7 @@ export function resolveCompanyNextSteps(
     const pairs = comparePairs(cells);
 
     if (isCompare) {
-      const other = cells.find((cell) => cell?.id === wanted[1]);
+      const other = cells.find((cell) => cell?.id === wanted[1]) ?? findElsewhere(wanted[1]);
       if (!other) return null;
       const links = pairs
         .filter(([high, low]) => {

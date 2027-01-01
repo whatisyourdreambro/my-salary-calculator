@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 
-/** 모듈 파일 → 기대 data-msy-module id (≤60종 — GA4 position 측정기준 카디널리티, 아래 MAX_MODULE_IDS 주석) */
+/** 모듈 파일 → 기대 data-msy-module id (≤70종 — GA4 position 측정기준 카디널리티, 아래 MAX_MODULE_IDS 주석) */
 const MODULES: Record<string, string[]> = {
   "src/app/guides/[slug]/GuidePageClient.tsx": ["guide-primary-calculator"],
   "src/components/CompanyIndustryRank.tsx": ["industry-rank"],
@@ -109,6 +109,9 @@ const MODULES: Record<string, string[]> = {
   "src/components/JobNearbyOccupations.tsx": ["job-nearby"],
   // 2026-11-18 R5 JOBS (RL-55, 10월 MI-13 재착지) — 공기업 업종 MultiplexAd 뒤 공기업·공공기관 연봉 계산기 링크
   "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads", "industry-pay-rank", "industry-disclosed"],
+  // 2026-12-26 — 계급·급수별 월급 쪽으로 가는 표(봉급표 다섯 쪽과 계급별 쪽의 맨 아래), 9·7·5급 직업 쪽의 호봉표
+  "src/components/RankPayLinks.tsx": ["rank-pay-links"],
+  "src/components/JobStepPay.tsx": ["job-step-pay"],
   // 2026-12-25 — 지역 쪽 마지막 광고 아래 공시 평균 급여 표
   "src/app/region/[slug]/page.tsx": ["region-disclosed"],
   // 2026-12-26 국세청 2025년 귀속 통계 — 모두 그 쪽의 마지막 광고 아래
@@ -180,7 +183,8 @@ const SELF_TRACKED = [
 // 2026-12-26: 60 → 70. 국세청 통계 표 여섯과 직업·업계의 한 줄(모두 마지막 광고 아래) — 근거는 위와 같다.
 // 2026-12-27: 70 → 75. 회사 84곳의 급여 사실(마지막 광고 아래)과 회사 찾기 칸 아래의 다섯 곳(salary-db-search — 카드 목록 salary-db-hub 와
 // 목적지가 같아 id 로만 갈린다). 근거는 위와 같다.
-const MAX_MODULE_IDS = 75;
+// 새 주소 묶음(기관·계급·직업 쪽)의 서로 이동 링크까지 80.
+const MAX_MODULE_IDS = 80;
 const ATTR_RE = /data-msy-module="([a-z0-9-]+)"/g;
 
 /** 광고·쿠팡 컴포넌트 — 모듈 속성을 단 요소 안에 있으면 안 된다(광고 클릭은 ad_unit_click 몫, 속성은 링크 목록만 감싼다) */

@@ -18,6 +18,12 @@ export const links: readonly CalcAfterAdsLinkItem[] = [
     after: "에서 볼 수 있습니다.",
   },
   {
+    before: "PS 일부를 퇴직연금에 넣을 때와 현금으로 받을 때 남는 돈은 ",
+    href: "/calc/bonus-dc-pension",
+    label: "성과급 퇴직연금(DC) 계산기",
+    after: "에서 비교할 수 있습니다.",
+  },
+  {
     before: "SK하이닉스 PS처럼 기본급 대비 %로 주는 회사와 연봉 대비 %로 주는 회사를 기준별로 나눠 모은 대기업별 실지급률은 ",
     ...PAYOUT_REPORT,
     after: "에서 확인하세요.",

@@ -63,6 +63,12 @@ const EXPLICIT_CRUMB_ROUTES = new Set([
   "/salary-db/listed/industry/[industryId]",
   "/guides/category/[slug]",
   "/share/[data]",
+  // 계급·급수별 월급 — 가운데 단계가 주소의 앞부분(쪽 없음)이 아니라 봉급표 쪽(/military-pay-2026 등)이다
+  "/military-pay/[rank]",
+  "/police-pay/[rank]",
+  "/firefighter-pay/[rank]",
+  "/civil-servant-pay/[rank]",
+  "/teacher-pay/[rank]",
 ]);
 const AUTO_TRAIL_IN_PAGE = /autoBreadcrumbLd\(|buildBreadcrumbTrail\(|<AutoBreadcrumb\b|<Breadcrumbs\b[^>]*\bpath=/;
 

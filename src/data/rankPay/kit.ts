@@ -1,0 +1,185 @@
+// 계급·급수별 월급 쪽의 글(src/data/rankPay/*.ts)이 함께 쓰는 모양과 도구. 서버에서만 쓴다.
+//
+// 글을 쓰는 규칙
+//   - 법령 사실은 2026-12-26 에 시행 중인 조문을 열어 확인했고, 다른 사람이 한 번 더 대조했다. 문장마다 근거(law·table·rule)를 단다
+//   - 봉급에서 나온 금액은 손으로 적지 않는다. pay·net 으로 셈해 2027년 봉급표가 들어오면 문장도 함께 바뀐다
+//   - 수당 금액은 확인한 해를 행마다 적는다(year). 2027년 수당규정이 공포되면 바뀌는 값만 엔진에서 읽는다
+//   - '보통 몇 년'은 공식 통계가 없어 쓰지 않는다. 법에 적힌 최저 기간과 근속승진 기간만 쓴다
+//   - 숫자만 갈아 끼운 문장을 두 쪽에 쓰지 않는다(y27RankPayPages.test.ts 가 막는다)
+import { ANNUAL_LIMITS, type AnnualGrade } from "@/lib/annualGradePay";
+import { overtimeHour, positionPay, rankYear, stepPay, tablePay, yearOfRank, type PayYear, type RankFamily, type SteppedRank } from "@/lib/rankPay";
+import { ALLOWANCE_DRAFT_NOTICE_URL, PAY_DRAFT_NOTICE_URL } from "@/lib/payForecast2027";
+
+export interface Source {
+  label: string;
+  href: string;
+  /** 법령 이름과 조·별표 — 근거 줄에서 이름을 한 번만 적으려고 나눠 둔다 */
+  name?: string;
+  part?: string;
+}
+const LAW = "https://www.law.go.kr/";
+const compact = (text: string) => text.replace(/\s/g, "");
+/** 조문 — law("군인사법", "제26조") */
+export const law = (name: string, article: string): Source => ({ label: `${name} ${article}`, href: `${LAW}법령/${compact(name)}/${article}`, name, part: article });
+/** 별표 — table("공무원보수규정", "13") */
+export const table = (name: string, no: string): Source => ({ label: `${name} 별표 ${no}`, href: `${LAW}법령별표서식/(${compact(name)},별표${no})`, name, part: `별표 ${no}` });
+/** 예규·훈령 — rule("공무원보수 등의 업무지침", "제7장") */
+export const rule = (name: string, part: string): Source => ({ label: `${name} ${part}`, href: `${LAW}행정규칙/${compact(name)}`, name, part });
+export const link = (label: string, href: string): Source => ({ label, href });
+
+export const PAY_NOTICE = link("인사혁신처 공고 제2026-670호(공무원보수규정 개정안)", PAY_DRAFT_NOTICE_URL);
+export const ALLOWANCE_NOTICE = link("인사혁신처 공고 제2026-671호(수당규정 개정안)", ALLOWANCE_DRAFT_NOTICE_URL);
+
+/** 2027년 예산과 추가 인상 — 공포되기 전의 글(next.intro)에만 쓰는 발표와 보도. 2026-12-26 에 열어 확인했다 */
+export const JUNIOR_RAISE = link("정책브리핑 2027년 국방예산안(초급간부 기본급 5.9%)", "https://www.korea.kr/news/policyNewsView.do?newsId=148971153");
+export const BUDGET_PASSED = link("시대 2026년 12월 3일 보도(2027년 예산 국회 통과)", "https://www.sidae.com/article/2026120222091230857");
+export const LOW_GRADE_RAISE = link("한국경제 2026년 9월 1일 보도(7~9급 저연차 추가 인상)", "https://www.hankyung.com/article/202609017426v");
+
+const ALLOWANCE_LAW = "공무원수당 등에 관한 규정";
+export const POSITION_TABLE = table(ALLOWANCE_LAW, "15");
+export const OVERTIME_GUIDE = rule("공무원보수 등의 업무지침", "제7장 별표 2");
+export const BONUS_GUIDE = rule("공무원보수 등의 업무지침", "제8장 성과상여금 지급기준액");
+export const allowance = (article: string) => law(ALLOWANCE_LAW, article);
+export const allowanceTable = (no: string) => table(ALLOWANCE_LAW, no);
+export const payRule = (article: string) => law("공무원보수규정", article);
+export const payTable = (no: string) => table("공무원보수규정", no);
+
+/** 근거가 있는 한 문장 */
+export interface Fact {
+  text: string;
+  source: Source | readonly Source[];
+}
+/** 표의 한 줄. year 는 금액을 확인한 해 */
+export interface FactRow {
+  label: string;
+  value: string;
+  source: Source | readonly Source[];
+  year?: PayYear;
+}
+/**
+ * 2027년에 달라지는 것. pay 는 공무원보수규정, allowance 는 수당규정 개정안의 내용이다.
+ * 공포되기 전에는 draft 를, 공포된 뒤에는 done 을 보인다(done 이 없으면 뺀다).
+ */
+export interface NextItem {
+  kind: "pay" | "allowance";
+  draft: string;
+  done?: string;
+}
+
+export interface RankContent {
+  /** 제목(34자 이내)과 설명(126자 이내) */
+  title: string;
+  description: string;
+  /** 첫 문단 — 처음 두 문장이 '얼마를 받나'의 답 */
+  lead: readonly string[];
+  /** 위쪽 칸 [이름, 금액, 설명] */
+  cards: readonly (readonly [string, string, string])[];
+  /** 호봉표 아래, 이 계급에만 맞는 말 */
+  tableNotes: readonly string[];
+  extras: { title: string; facts: readonly Fact[]; rows: readonly FactRow[] };
+  career: { title: string; facts: readonly Fact[]; rows: readonly FactRow[] };
+  gap: { title: string; text: readonly string[]; compare: Compare };
+  /** sources 는 공포되기 전의 intro 에 쓴 발표와 보도 — 봉급표가 공포되면 보이지 않는다 */
+  next: { intro: string; sources?: readonly Source[]; steps: readonly (readonly [SteppedRank, number])[]; items: readonly NextItem[] };
+  faq: readonly { question: string; answer: string }[];
+}
+
+/** 이웃 계급과 견주는 표 — 칸마다 [계급, 호봉]. label 은 '같은 10호봉'·'복무 7년' */
+export interface Compare {
+  label: string;
+  columns: readonly (readonly [SteppedRank, number])[];
+}
+
+export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
+/** 약 226만원 */
+export const about = (n: number) => `약 ${Math.round(n / 10_000).toLocaleString("ko-KR")}만원`;
+/** 화면의 해의 봉급 */
+export const pay = (name: SteppedRank, step: number) => tablePay(name, step);
+export const payWon = (name: SteppedRank, step: number) => won(tablePay(name, step));
+/** 두 봉급의 차이 */
+export const payGap = (a: readonly [SteppedRank, number], b: readonly [SteppedRank, number]) => won(Math.abs(tablePay(...a) - tablePay(...b)));
+/** 화면의 해의 평달 세후 — '약 226만원' */
+export const net = (name: SteppedRank, step: number) => about(stepPay(name, step).net);
+/** 세후 차이 — '약 11만원' */
+export const netGap = (a: readonly [SteppedRank, number], b: readonly [SteppedRank, number]) => about(Math.abs(stepPay(...a).net - stepPay(...b).net));
+
+/** 약 265만원에서 494만원 */
+export const aboutRange = (low: number, high: number) => `${about(low)}에서 ${about(high).slice(2)}`;
+export const netRange = (name: SteppedRank, from: number, to: number) => aboutRange(stepPay(name, from).net, stepPay(name, to).net);
+/** 제목 — '대위 월급 실수령액 2026 — 1호봉 289만원, 호봉표' */
+export const stepTitle = (name: SteppedRank, step: number) =>
+  `${name} 월급 실수령액 ${yearOfRank(name)} — ${step}호봉 ${Math.round(stepPay(name, step).net / 10_000)}만원, 호봉표`;
+/** 연봉제인 계급의 제목 — 연봉 한계액이 화면의 해의 값일 때만 하한과 상한을 쓴다 */
+export const annualTitle = (word: string, name: SteppedRank, step: number, range: { year: PayYear; low: number; high: number }) =>
+  range.year === yearOfRank(name)
+    ? `${word} ${range.year} — 세후 ${Math.round(range.low / 10_000)}만~${Math.round(range.high / 10_000)}만원, 연봉제`
+    : `${word} ${yearOfRank(name)} — ${step}호봉 세후 ${Math.round(stepPay(name, step).net / 10_000)}만원, 연봉제`;
+
+export const card = (label: string, name: SteppedRank, step: number, sub = `봉급 ${payWon(name, step)}`): readonly [string, string, string] => [
+  label,
+  `${(stepPay(name, step).net / 10_000).toFixed(1)}만원`,
+  sub,
+];
+
+/** from 호봉에서 to 호봉까지 한 칸에 똑같이 오르면 그 금액, 아니면 null — 2027년 표에서는 고르지 않을 수 있다 */
+export function evenStep(name: SteppedRank, from: number, to: number): string | null {
+  const first = pay(name, from + 1) - pay(name, from);
+  for (let step = from + 1; step < to; step += 1) if (pay(name, step + 1) - pay(name, step) !== first) return null;
+  return won(first);
+}
+/** 봉급표가 끝난 뒤 1년마다 더하는 근속가봉 — 마지막 승급액과 같다(보수규정 제30조의2) */
+export const afterTop = (name: SteppedRank, last: number) => payGap([name, last - 1], [name, last]);
+
+/** 2027년 봉급표에서 오른 금액과 비율 — '96,000원(4.5%)'. 공포된 뒤의 문장에만 쓴다 */
+export function raised(name: SteppedRank, step: number): string {
+  const [before, after] = [tablePay(name, step, 2026), tablePay(name, step, 2027)];
+  return `${won(after - before)}(${((after / before - 1) * 100).toFixed(1)}%)`;
+}
+
+/** 직급보조비 줄. 하사만 2027년 수당규정이 금액을 바꾼다 */
+export const positionRow = (name: SteppedRank, note = ""): FactRow => ({
+  label: "직급보조비",
+  value: `월 ${won(positionPay(name))}${note && ` (${note})`}`,
+  source: POSITION_TABLE,
+  year: positionPay(name) === positionPay(name, 2026) ? 2026 : 2027,
+});
+/** 위험근무수당을 받는 현장에서 시간외근무를 40시간 했을 때의 세후 */
+export const fieldRow = (label: string, name: SteppedRank, step: number, note: string): FactRow => ({
+  label,
+  value: `${step}호봉 ${about(stepPay(name, step, { field: true, hours: 40 }).net)} (${note})`,
+  source: [allowanceTable("8"), allowanceTable("9"), OVERTIME_GUIDE],
+  year: yearOfRank(name),
+});
+/** 연봉 한계액 — 화면의 해의 표가 자료에 없으면 2026년 값과 그 해를 준다 */
+export function annualLimit(grade: AnnualGrade): { year: PayYear; min: number; max: number } {
+  const page = yearOfRank(grade);
+  const year = ANNUAL_LIMITS[page] ? page : 2026;
+  const [min, max] = ANNUAL_LIMITS[year]![grade];
+  return { year, min, max };
+}
+/** 시간외근무 1시간 단가 줄 */
+export const overtimeRow = (name: SteppedRank, note: string): FactRow => ({
+  label: "시간외근무 1시간",
+  value: `${won(overtimeHour(name))} (${note})`,
+  source: OVERTIME_GUIDE,
+  year: yearOfRank(name),
+});
+/** 정근수당과 명절휴가비 — 한 호봉을 본보기로 */
+export function bonusRows(name: SteppedRank, step: number, who: string): readonly FactRow[] {
+  const base = stepPay(name, step);
+  const january = stepPay(name, step, { month: "january", hours: 0 });
+  const plain = stepPay(name, step, { hours: 0 });
+  const year = yearOfRank(name);
+  return [
+    { label: "정근수당 1회", value: `${won(january.gross - plain.gross)} (${who}, 1월과 7월)`, source: allowanceTable("2"), year },
+    { label: "명절휴가비 1회", value: `${won(Math.floor(Math.round(base.pay * 60) / 100))} (${step}호봉, 설과 추석)`, source: allowance("제18조의3"), year },
+  ];
+}
+/** 성과상여금 — 2026년 지급기준액에 등급 비율을 곱한 값(별표 2의4) */
+export const performanceRow = (base: number, note = ""): FactRow => ({
+  label: "성과상여금 1년",
+  value: `S등급 ${about(base * 1.725)}, A등급 ${about(base * 1.25)}, B등급 ${about(base * 0.85)}${note && ` (${note})`}`,
+  source: [BONUS_GUIDE, allowanceTable("2의4")],
+  year: 2026,
+});
+export const isConfirmed = (family: RankFamily) => rankYear(family) === 2027;
