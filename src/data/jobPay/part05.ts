@@ -326,7 +326,7 @@ export const jobPayPart05: JobPayPart = {
         ],
         text: [
           "2025년 협약은 해를 넘겨 2026년 초에 끝난 은행이 많았고, 금요일 1시간 단축근무도 함께 들어갔습니다.",
-          "신한은행의 2026년 협약은 일반직 3.0% 인상으로 합의해 12월 29일 조합원 투표에서 가결됐습니다.",
+          "2026년 협약은 신한은행(12월 29일 가결)과 농협(12월 28일 합의)이 모두 3.0% 인상입니다.",
         ],
       },
       {
@@ -352,6 +352,7 @@ export const jobPayPart05: JobPayPart = {
       { label: "연합뉴스 — 주요 시중은행 2025년 임단협 합의(2026년 2월 1일)", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
       { label: "연합뉴스 — 신한은행 2026년 임단협 가결(2026년 12월 29일)", url: "https://www.yna.co.kr/view/AKR20261229135800002" },
       { label: "이데일리 — 신한은행 2026년 임단협 합의안(2026년 12월 28일)", url: "https://news.nate.com/view/20261228n27860" },
+      { label: "연합인포맥스 — 농협 2026년 임단협 타결(2026년 12월 29일)", url: "https://news.einfomax.co.kr/news/articleView.html?idxno=4451749" },
     ],
   },
 

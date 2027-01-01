@@ -4,11 +4,12 @@
 // 2025년분: 통합 HD현대중공업 600%대(합병 전 HD현대중공업 소속 638%·HD현대미포 소속 559%) / HD현대삼호 837%
 //   — 파이낸셜뉴스 2025-12-30 https://www.fnnews.com/news/202512301745275677
 //   추가분을 더한 최종 수준(삼호 상한 1,000%·중공업 600~800%): 대한경제 2026-02-09 https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292
-// 2026년분 연말 성과급(비연봉제) 12월 31일 지급 예정: 전자신문 2026-12-17 https://www.etnews.com/20261217000225
+// 2026년분 연말 성과급(비연봉제) 763%, 12월 31일 지급, 연봉제는 2027년 2월 예정: 디지털데일리 2026-12-30 https://www.ddaily.co.kr/page/view/2026123015594780071
+//   (같은 763% 를 적은 다른 보도는 data.ts 머리에 있다). 12월 31일 지급, 직영 약 1만 명 평균 2,200만원: 연합뉴스 2026-12-31 https://www.yna.co.kr/view/AKR20261231054000057
 // 2026 임단협: 10/27 2차 합의안 가결(기본급 월 12만원, 일시금 1,150만원+200%) — 경향신문 https://khan.co.kr/article/202610271807001 ,
 //   https://www.news2day.co.kr/article/20261027500331 . 노조의 영업이익 30% 요구는 채택되지 않았다(요구안 시나리오 버튼도 2026-12-25 에 뺐다).
 // 영업이익: 2025년 2조 375억원(전년 대비 188% 증가) — 비즈워치 2026-02-09 https://news.bizwatch.co.kr/article/industry/2026/02/09/0036
-// ★갱신: 2026년분 지급률은 2025년에 12월 30일 보도됐다 — 연말·연초에 다시 찾아 data.ts·FAQ 를 고친다.
+// ★갱신: 2027년 2월 실적 설명회에서 2026년분의 추가 성과급과 HD현대삼호 비율이 나오는지 본다(2025년분은 2월 9일에 600~800%·1,000%).
 
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
@@ -37,13 +38,13 @@ const PAGE_PATH = "/calc/hd-hyundai-bonus";
 const PAGE_TITLE = "HD현대중공업 성과급 2027 — 지급률·지급일과 세후";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
-  "HD현대중공업 2026년분 연말 성과급은 2026년 12월 31일 지급 예정으로 보도됐습니다. 2025년분 638%와 HD현대삼호·한화오션·삼성중공업의 지급률, 기준임금별 세후를 정리했습니다.";
+  "HD현대중공업 2026년분 연말 성과급은 기준임금의 763%이고 2026년 12월 31일 지급됐습니다(보도). 2025년분 638%와 HD현대삼호·한화오션·삼성중공업의 지급률, 기준임금별 세후를 정리했습니다.";
 
 const FAQ_ITEMS = [
   {
     question: "HD현대중공업 성과급은 어떻게 결정되나요?",
     answer:
-      "연말 성과급은 영업이익이 일정 수준에 이르면 지급하고(대한경제 2026-02-09), 임단협 격려금과 일시금은 따로 줍니다. 비연봉제 지급률은 2023년 251%, 2024년 377%(해사신문), 2025년 638%였습니다. 2025년분은 합병 전 HD현대미포 소속이 559%, HD현대삼호가 837%였습니다(파이낸셜뉴스 2025-12-30). 2026년 임단협은 10월 27일 조합원 투표에서 찬성 55.06%로 가결돼 기본급 월 12만원 인상(호봉승급분 5만 5,000원 포함), 일시금 1,150만원과 200%, 복지포인트 30만원이 담겼습니다. 2026년분 연말 성과급은 2026년 12월 31일 지급 예정으로 보도됐고(전자신문 2026-12-17), 지급률은 2026년 12월 26일까지 보도되지 않았습니다.",
+      "연말 성과급은 영업이익이 일정 수준에 이르면 지급하고(대한경제 2026-02-09), 임단협 격려금과 일시금은 따로 줍니다. 비연봉제 지급률은 2023년 251%, 2024년 377%(해사신문), 2025년 638%였습니다. 2025년분은 합병 전 HD현대미포 소속이 559%, HD현대삼호가 837%였습니다(파이낸셜뉴스 2025-12-30). 2026년 임단협은 10월 27일 조합원 투표에서 찬성 55.06%로 가결돼 기본급 월 12만원 인상(호봉승급분 5만 5,000원 포함), 일시금 1,150만원과 200%, 복지포인트 30만원이 담겼습니다. 2026년분 연말 성과급(비연봉제)은 763%이고 2026년 12월 31일에 지급됐습니다(디지털데일리 2026-12-30, 연합뉴스 2026-12-31). 연봉제 직원은 2027년 2월에 받을 예정입니다.",
   },
   {
     question: "왜 조선업 성과급이 갑자기 폭증한 건가요?",
@@ -53,7 +54,7 @@ const FAQ_ITEMS = [
   {
     question: "HD현대삼호와 HD현대중공업 성과급 차이는?",
     answer:
-      "두 회사는 같은 HD현대 그룹이지만 별도 법인이라 지급률을 따로 정합니다. 2025년분은 HD현대삼호 837%, HD현대중공업 638%였고, 2026년 2월 추가분까지 더하면 HD현대삼호는 상한인 1,000%, HD현대중공업은 600~800% 수준이라고 HD한국조선해양이 밝혔습니다(대한경제 2026-02-09). 이 계산기에서는 두 회사의 지급률을 모두 고를 수 있습니다.",
+      "두 회사는 같은 HD현대 그룹이지만 별도 법인이라 지급률을 따로 정합니다. 2025년분은 HD현대삼호 837%, HD현대중공업 638%였고, 2026년 2월 추가분까지 더하면 HD현대삼호는 상한인 1,000%, HD현대중공업은 600~800% 수준이라고 HD한국조선해양이 밝혔습니다(대한경제 2026-02-09). 2026년분은 HD현대중공업이 763%이고, HD현대삼호의 비율은 2027년 1월 2일까지 보도를 찾지 못했습니다. 이 계산기에서는 두 회사의 지급률을 모두 고를 수 있습니다.",
   },
   {
     question: "2026년 노조 요구안 영업이익 30%는 얼마인가요?",
@@ -73,7 +74,7 @@ const FAQ_ITEMS = [
   {
     question: "이 계산기 결과를 어디까지 신뢰할 수 있나요?",
     answer:
-      "언론에 보도된 지급률(2024년 377%, 2025년 638%, 추가분을 더한 600~800%, HD현대삼호 1,000%)을 입력한 월 기본급에 곱한 추정입니다. 실제 지급은 직군·근속·평가에 따라 달라집니다. 2026년 임단협은 10/27 가결됐고, 2026년분 연말 성과급률은 이 계산기에 아직 반영하지 않았습니다.",
+      "언론에 보도된 지급률(2025년 638%, 2026년 763%, 추가분을 더한 600~800%, HD현대삼호 1,000%)을 입력한 월 기본급에 곱한 추정입니다. 실제 지급은 직군·근속·평가에 따라 달라집니다. 2025년분처럼 2월에 추가 성과급이 붙을지는 2027년 1월 2일까지 보도되지 않았습니다.",
   },
 ];
 
@@ -122,14 +123,14 @@ export default function HdHyundaiBonusPage() {
           <header data-ms-enter="each" className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Ship className="w-3.5 h-3.5" />
-              조선 슈퍼사이클 · 2025 638% + HD삼호 837% 실 지급
+              조선 슈퍼사이클 · 2026 763%, 2025 638% 실 지급
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
               HD현대중공업 성과급 계산기 2027
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              보도된 지급률을 고르고 월 기본급만 입력하면 세전·세후 금액이 바로 나옵니다. 2024년 377%, 2025년 638%, HD현대삼호 1,000%를 견줘 보세요.
+              보도된 지급률을 고르고 월 기본급만 입력하면 세전·세후 금액이 바로 나옵니다. 2025년 638%, 2026년 763%, HD현대삼호 1,000%를 견줘 보세요.
             </p>
             <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
@@ -157,14 +158,14 @@ export default function HdHyundaiBonusPage() {
                 </thead>
                 <tbody>
                   <tr className="border-b border-canvas-deep">
-                    <td className="py-2 px-3 font-bold">2025년 연말 (통합 HD중공업)</td>
-                    <td className="py-2 px-3 text-right tabular-nums font-bold text-primary">600%대</td>
-                    <td className="py-2 px-3 text-faint">소속별 638%·559%</td>
+                    <td className="py-2 px-3 font-bold">2026년 연말</td>
+                    <td className="py-2 px-3 text-right tabular-nums font-bold text-primary">763%</td>
+                    <td className="py-2 px-3 text-faint">12월 31일 지급</td>
                   </tr>
                   <tr className="border-b border-canvas-deep">
-                    <td className="py-2 px-3 font-bold">2025년 연말 (HD현대삼호)</td>
-                    <td className="py-2 px-3 text-right tabular-nums font-bold text-primary">837%</td>
-                    <td className="py-2 px-3 text-faint">별도 법인</td>
+                    <td className="py-2 px-3 font-bold">2025년 연말</td>
+                    <td className="py-2 px-3 text-right tabular-nums font-bold text-primary">638%</td>
+                    <td className="py-2 px-3 text-faint">옛 미포 559%</td>
                   </tr>
                   <tr>
                     <td className="py-2 px-3 font-bold">2026 격려금</td>
@@ -209,8 +210,8 @@ export default function HdHyundaiBonusPage() {
               <span>
                 <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
-                  2025 실 지급 보도 + 2026 교섭 보도 기반 추정. 실제 지급은
-                  직군·근속·평가에 따라 차이 가능. 2026년분 지급률 미반영.
+                  2025·2026년 실 지급 보도 기반 추정. 실제 지급은
+                  직군·근속·평가에 따라 차이 가능.
                 </span>
               </span>
             </p>
@@ -248,7 +249,7 @@ export default function HdHyundaiBonusPage() {
               <Info className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
               <span>
                 <strong>데이터 출처</strong>: 해사신문(2024년 377%), 파이낸셜뉴스 2025-12-30,
-                대한경제 2026-02-09, 전자신문 2026-12-17. {CURRENT_RATES_YEAR} 세법 반영.
+                대한경제 2026-02-09, 디지털데일리 2026-12-30, 전자신문 2026-12-17. {CURRENT_RATES_YEAR} 세법 반영.
               </span>
             </p>
           </footer>

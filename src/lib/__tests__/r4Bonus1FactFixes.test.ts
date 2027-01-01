@@ -134,9 +134,10 @@ describe("CB-07 성과급 허브 카드 시즌 라벨 (광고 위 한 줄 안)",
       expect(BONUS_CALCS.find((c) => c.slug === slug)?.seasonLabel, slug).toBe("하반기 임단협 시즌");
     }
   });
-  it("HD현대중공업은 '연초 지급' 유지 — 2025년분은 2026년 2월로 미뤄 지급(아시아경제 2026-01-23, 헤럴드경제 2026-01-10)", async () => {
+  // 비연봉제는 2025년분(뉴스1 2025-12-30)도 2026년분(디지털데일리 2026-12-30)도 12월 31일에 받았다. 이듬해 2월은 연봉제와 추가분이다
+  it("HD현대중공업은 '연말 지급' — 2026년분 763%가 2026년 12월 31일에 나갔다", async () => {
     const { BONUS_CALCS } = await import("@/data/bonusCalcHub");
-    expect(BONUS_CALCS.find((c) => c.slug === "hd-hyundai-bonus")?.seasonLabel).toBe("연초 지급");
+    expect(BONUS_CALCS.find((c) => c.slug === "hd-hyundai-bonus")?.seasonLabel).toBe("연말 지급");
   });
 });
 

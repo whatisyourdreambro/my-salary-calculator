@@ -94,7 +94,7 @@ describe("회사가 밝힌 직급별 평균을 본문에 적는다", () => {
     ["dl-enc", ["남 1억2,200만·여 1억500만원", "남 6,700만·여 6,300만원"]],
     ["hyundai", ["2023년 0.81%, 2024년 0.39%, 2025년 0.42%"]],
     ["kia", ["남 1억6,781만·여 1억4,318만원", "남 8,367만·여 6,650만원"]],
-    ["hd-hyundai-heavy", ["남 1억2,400만·여 1억3,900만원", "700% 안팎"]],
+    ["hd-hyundai-heavy", ["남 1억2,400만·여 1억3,900만원", "2026년분 성과급 763%"]], // 디지털데일리 2026-12-30 — '700% 안팎' 전망 자리
     ["hyundai-enc", ["남 1억2,922만·여 1억766만원"]],
     ["kai", ["교육부가 2026년 8월 31일 밝힌 수준"]],
   ])("%s", (id, words) => {
@@ -114,9 +114,9 @@ describe("HD현대중공업 성과급 계산기", () => {
   const client = readFileSync("src/app/calc/hd-hyundai-bonus/Client.tsx", "utf8");
 
   it("보도된 지급률 추이와 지급 조건을 적고, 근거 없던 400%·1,400%·통상임금은 없다", () => {
-    for (const s of ["2023년 251%, 2024년 377%(해사신문), 2025년 638%", "영업이익이 일정 수준에 이르면", "별도 법인"]) expect(page).toContain(s);
+    for (const s of ["2023년 251%, 2024년 377%(해사신문), 2025년 638%", "763%", "영업이익이 일정 수준에 이르면", "별도 법인"]) expect(page).toContain(s);
     expect(page + client).not.toMatch(/평년|1,400%|통상임금\)|아주경제|쏘아 올린|사업부별 영업이익 차등/);
-    for (const s of ["638%", "377%", "2023년분은 251%"]) expect(hdArticle).toContain(s);
+    for (const s of ["763%", "638%", "377%", "2023년분은 251%"]) expect(hdArticle).toContain(s);
     expect(hdArticle).not.toMatch(/이 계산기의 600%|700% 안팎/);
   });
 
@@ -126,9 +126,10 @@ describe("HD현대중공업 성과급 계산기", () => {
     expect(client).toContain("기본급 × {ANNUAL_PER_BASIC}");
   });
 
-  it("리포트의 2025년분은 합병 전 소속 638%이고 출처가 보도 이름과 날짜다", () => {
-    const [hhi, samho] = BONUS_PROFILES.find((p) => p.calcSlug === "hd-hyundai-bonus")!.payouts;
-    expect([hhi.percentOfBase, samho.percentOfBase]).toEqual([638, 837]);
+  it("리포트의 2026년분은 763%, 2025년분은 합병 전 소속 638%이고 출처가 보도 이름과 날짜다", () => {
+    const [latest, hhi, samho] = BONUS_PROFILES.find((p) => p.calcSlug === "hd-hyundai-bonus")!.payouts;
+    expect([latest.percentOfBase, hhi.percentOfBase, samho.percentOfBase]).toEqual([763, 638, 837]);
+    expect(latest.source).toBe("아주경제 2026-12-30, 디지털데일리 2026-12-30");
     expect(hhi.note).toContain("559%");
     expect(hhi.source).toBe("파이낸셜뉴스 2025-12-30, 대한경제 2026-02-09");
   });

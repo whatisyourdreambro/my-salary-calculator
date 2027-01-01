@@ -143,7 +143,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  benefits: [
  { category: "financial", title: "자녀 학자금", description: "고등학교·대학교 등록금 전액 지원" },
  { category: "lifestyle", title: "주거·통근", description: "기숙사, 통근버스, 주택자금 이자" },
- { category: "financial", title: "성과급", description: "2025년분 638%, 옛 미포 559% (보도)" },
+ { category: "financial", title: "성과급", description: "2026년분 763%, 2025년분 638% (보도)" },
  { category: "health", title: "의료비·종합검진", description: "의료비와 종합검진 지원" },
  ],
  culture: {

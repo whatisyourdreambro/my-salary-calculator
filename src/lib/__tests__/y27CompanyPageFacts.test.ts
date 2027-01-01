@@ -133,7 +133,7 @@ describe("성과급 계산기 카드 문구", () => {
   const desc = (companyId: string) => text(renderToStaticMarkup(createElement(CompanyBonusCalculatorLink, { companyId })));
   it.each([
     ["sk-hynix", "PS 현금 50%+자사주 50% · PI 최대 150%"],
-    ["hd-hyundai-heavy", "2025년 638% · 2026 타결 200%+1,150만"],
+    ["hd-hyundai-heavy", "2026년 763% · 2025년 638%"],
     ["kakao", "격려금 300만"],
     ["hyundai-rotem", "2025 타결 450% + 1,620만원"],
     ["posco", "2026 타결 620만"],

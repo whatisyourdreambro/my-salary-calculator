@@ -90,13 +90,13 @@ export const companyPayPart03: CompanyPayPart = {
     },
   },
   "nh-bank": {
-    checkedOn: "2026-12-25",
+    checkedOn: "2027-01-02",
     entry: BANK_ENTRY,
     average: "2025년 직원 1인 평균 보수는 임원을 빼고 1억 1,692만원입니다(은행연합회 경영현황 보고서).",
     points: [
       {
-        title: "성과급은 통상임금의 200%",
-        text: "2025년 임단협에서 임금 3.1% 인상과 함께 합의한 비율입니다. 2024년 임단협 때는 200%에 현금 300만원이 붙었습니다.",
+        title: "특별성과급 200%와 500만원",
+        text: "2026년 12월 28일 임금 3.0% 인상과 함께 합의한 금액입니다. 2025년에는 200%, 2024년에는 200%와 300만원이었습니다.",
       },
       {
         title: "2월과 8월 변동성과급",
@@ -116,6 +116,7 @@ export const companyPayPart03: CompanyPayPart = {
       },
     ],
     sources: [
+      { label: "연합인포맥스 2026-12-29", url: "https://news.einfomax.co.kr/news/articleView.html?idxno=4451749" },
       { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
       { label: "은행연합회 2025년 경영현황 보고서", url: KFB_REPORT_URL },
       { label: "프레스나인 2026-11-20", url: "https://www.press9.kr/news/articleView.html?idxno=86768" },
