@@ -118,7 +118,7 @@ test('private API response policy wins even if the underlying handler provides a
 test('contact, feedback and participation responses override public cache policy even on success', async () => {
   const f = fixture({ dynamic: async request => new URL(request.url).pathname.startsWith('/api/')
     ? Response.json({ ok: true }, { headers: { 'Cache-Control': 'public, max-age=3600' } }) : null });
-  for (const path of ['/api/contact', '/api/feedback', '/api/participation/opinions', '/api/participation/reactions', '/api/participation/summary']) {
+  for (const path of ['/api/contact', '/api/feedback', '/api/participation/opinions', '/api/participation/reactions', '/api/participation/summary', '/api/participation/votes']) {
     const response = await f.request(path);
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('Cache-Control'), 'private, no-store');

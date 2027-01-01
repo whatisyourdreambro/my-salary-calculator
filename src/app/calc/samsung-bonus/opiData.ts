@@ -4,7 +4,8 @@
 //
 // 갱신 절차 — 세 날로 나뉜다. 지난해 보도 흐름: 예상 2025-12-30 → 확정 2026-01-16 → 지급 2026-01-30.
 //   ① 예상 지급률 보도(12월 말~1월 초): 이 파일은 고치지 않는다(확정값만 넣는 곳).
-//   ② 확정 지급률 보도(1월 중순): src/data/opiAnnouncement.ts 4필드 + src/data/bonusAnnouncements.ts "samsung-bonus" 항목.
+//   ② 확정 지급률 보도(1월 중순): src/data/opiAnnouncement.ts 4필드 + src/data/bonusAnnouncements.ts "samsung-bonus" 항목
+//      + src/data/opiVote.ts OPI_VOTE_RESULT(쪽 아래의 예상 투표를 닫고 확정 지급률을 나란히 보인다).
 //   ③ 지급일(1월 말): 여기 OPI_ACTUAL 끝에 새 연도 블록 추가(높은 지급률부터) → OPI_LATEST 자동 파생 → data.test.ts·
 //      model.test.ts 기대값. 지급일 전에 넣으면 본문이 "…에 지급됐습니다"라는 틀린 문장이 된다.
 // 추정치 기입 금지 — 복수 언론 보도로 확인된 값만

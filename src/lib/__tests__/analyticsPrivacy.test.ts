@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { sanitizeAnalyticsParams, sanitizeAnalyticsUrl } from "../analyticsPrivacy";
-import { trackCalcStart, trackCalcSuccess, trackCalcResultView, trackEvent, trackOfferCompareComplete, trackOfferCompareExplanationView, trackSharePreview } from "../analytics";
+import { trackCalcStart, trackCalcSuccess, trackCalcResultView, trackEvent, trackOfferCompareComplete, trackOfferCompareExplanationView, trackSharePreview, trackVote } from "../analytics";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -88,6 +88,18 @@ describe("custom analytics privacy", () => {
     for (const [, , params] of gtag.mock.calls) {
       expect(JSON.stringify(params)).not.toMatch(/80000000|eyJ|secret/);
     }
+  });
+  it("sends one event per vote that says which vote it was, never the answer, the division or the browser number", () => {
+    const gtag = vi.fn(), location = { pathname: "/calc/samsung-bonus", href: "https://www.moneysalary.com/calc/samsung-bonus" };
+    vi.stubGlobal("window", { gtag, location });
+    vi.stubGlobal("location", location);
+    vi.stubGlobal("document", { referrer: "" });
+    trackVote("opi");
+    trackVote("pay");
+    expect(gtag.mock.calls.map((call) => [call[1], call[2].position, call[2].page_path])).toEqual([["vote_cast", "vote-opi", "/calc/samsung-bonus"], ["vote_cast", "vote-pay", "/calc/samsung-bonus"]]);
+    for (const [, , params] of gtag.mock.calls) expect(Object.keys(params).sort()).toEqual(["page_location", "page_path", "page_referrer", "position"]);
+    trackEvent("vote_cast", { position: "opi26.mx", answer: 1, division: "MX", voter: "21926472-c435-4fe1-87c2-67d735a302bf", page_path: "/calc/samsung-bonus?division=mx" });
+    expect(gtag.mock.calls[2][2]).toEqual({ page_path: "/calc/samsung-bonus", page_location: location.href, page_referrer: "" });
   });
   it("remains harmless without a browser, without GA or with a blocked GA function", () => {
     expect(() => trackEvent("calc_success")).not.toThrow();

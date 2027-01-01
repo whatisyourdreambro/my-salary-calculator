@@ -24,9 +24,9 @@ div.mx-auto:empty ~ .ms-vote-first { margin-top: 1rem; }
 /* The sentence takes the place of the button, so the card keeps its height. */
 .ms-ballot-sum { display: flex; align-items: center; min-height: 2.75rem; font-size: 0.875rem; font-weight: 700; line-height: 1.5; }
 .ms-ballot-peek { min-height: 2.75rem; color: hsl(var(--link)); font-size: 0.875rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
-/* Only when the answer takes longer than a blink; it stops with the answer. */
+/* Only when the answer takes longer than a blink. It goes with the answer, or after the ten seconds a request may take. */
 .ms-ballot-wait { display: flex; gap: 3px; }
-.ms-ballot-wait > i { width: 5px; height: 5px; border-radius: 999px; background: hsl(var(--link)); animation: ms-ballot-wait 900ms ease-in-out 350ms infinite both; }
+.ms-ballot-wait > i { width: 5px; height: 5px; border-radius: 999px; background: hsl(var(--link)); opacity: 0; animation: ms-ballot-wait 900ms ease-in-out 350ms 11; }
 .ms-ballot-wait > :nth-child(2) { animation-delay: 470ms; }
 .ms-ballot-wait > :nth-child(3) { animation-delay: 590ms; }
 @keyframes ms-ballot-wait { from, to { opacity: 0; } 50% { opacity: 1; } }

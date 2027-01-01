@@ -89,6 +89,47 @@ SELECT COUNT(*) AS remaining FROM helpfulness_feedback WHERE submission_id = '<r
 
 Removal also removes the deduplication evidence. A later retry of a deleted/expired receipt can become a new submission; there is no long-lived tombstone table.
 
+## One-tap votes (2027-01-01)
+
+The owner chose votes only: no comments, no board, no free text. Two votes stand below the last ad of their page and ask the server only after a tap:
+
+| Poll name | Page | Question | Answers (number) |
+|---|---|---|---|
+| `opi26.ds`, `opi26.mx`, `opi26.vd-da-nw-med`, `opi26.biz-support` | `/calc/samsung-bonus` | 2027년 1월에 받을 OPI, 몇 %로 예상하세요? | 0% (1), 1~19% (2), 20~39% (3), 40~49% (4), 50% (5) |
+| `pay.<company id>` | `/salary-db/<company id>` | 이 연봉, 실제와 비슷한가요? | 비슷해요 (1), 실제보다 높아요 (2), 실제보다 낮아요 (3) |
+
+`GET /api/participation/votes?poll=<name>` returns the counts, `POST` with exactly `{"poll","answer","voter"}` (at most 512 bytes) casts or changes one vote and returns the counts including it. Contract: `src/lib/voteContract.ts`; handler: `src/lib/server/voteHandler.ts`; SQL: `src/lib/server/voteSql.ts`. The Pages Worker passes the page list of its own build, so a vote about a company without a page is refused. Plain `next start` and the QA Worker have no database and answer 503.
+
+**Storage: no new table and no migration.** A vote is one row of the existing `feedback_rate_limits` table (migration 0001): `bucket_key` = `vote:<poll>:<opaque browser value>`, `attempts` = the number of the answer (that column only takes 1 to 5, so a vote can have at most five answers), `expires_at` = one year after the vote. The browser makes a random number when it votes for the first time and keeps it in `localStorage` (`moneysalary-votes`); the server stores only an HMAC of it, different for every company, so votes of one person cannot be joined. One browser has one vote per poll and one of the four Samsung divisions; another tap changes it. No name, address, IP, salary or free text is stored. Ordinary rate buckets in the same table are 64 hexadecimal characters and never start with `vote:`.
+
+- **Never empty `feedback_rate_limits` as a whole.** Clean it by `expires_at` only, as the maintenance Worker does twice a day; that also removes votes after their year.
+- Limit: 60 votes an hour per connection (12 buckets of five), HMAC of the address as for the other forms. No log, no outbound request.
+- The count is kept in the edge cache for 3 minutes (up to 15 for very large polls, because counting reads every row of that poll). New votes are added to the kept count, so a visitor always sees their own vote at once.
+- Off switch: set the Pages variable `PARTICIPATION_VOTES_ENABLED` to `0` (any other value or none means on) and publish again. The page then says that the answer could not be taken.
+- Changing the meaning or number of answers needs a new poll name (`opi27.…`), otherwise old and new votes are counted together.
+- Closing the OPI vote: `OPI_VOTE_RESULT` in `src/data/opiVote.ts`, see [the announcement kit](bonus-announcement-kit.md). Without it the vote ends by itself on 1 February 2027.
+
+Read-only questions for the owner's D1 console:
+
+```sql
+-- All votes of the Samsung question.
+SELECT substr(bucket_key, 6, instr(substr(bucket_key, 6), ':') - 1) AS poll, attempts AS answer, COUNT(*) AS votes
+FROM feedback_rate_limits
+WHERE bucket_key >= 'vote:opi26.' AND bucket_key < 'vote:opi26/' AND expires_at > unixepoch()
+GROUP BY poll, answer ORDER BY poll, answer;
+
+-- Companies whose pay figures visitors doubt most: look at these numbers again.
+SELECT substr(bucket_key, 10, instr(substr(bucket_key, 10), ':') - 1) AS company,
+       SUM(attempts = 1) AS similar, SUM(attempts = 2) AS shown_too_high, SUM(attempts = 3) AS shown_too_low
+FROM feedback_rate_limits
+WHERE bucket_key >= 'vote:pay.' AND bucket_key < 'vote:pay/' AND expires_at > unixepoch()
+GROUP BY company HAVING COUNT(*) >= 10 ORDER BY SUM(attempts > 1) * 1.0 / COUNT(*) DESC LIMIT 30;
+```
+
+Votes are answers of self-selected browsers, not a survey: never quote them as the real pay of a company.
+
+Tests: `npx vitest run vote`, `python scripts/verify-participation-storage.py`, `node --test scripts/__tests__/votes-workerd.test.mjs`, and on a guarded local server `npm run qa:run -- scripts/qa-votes.mjs`.
+
 ## Acceptance and recovery
 
 Run the contact and feedback HTTP regressions together:

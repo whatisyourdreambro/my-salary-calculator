@@ -87,6 +87,12 @@ const tableTwo = await read('/api/salary-table?type=annual&page=2', { type: 'app
 assert.notDeepEqual(JSON.parse(tableOne.body()), JSON.parse(tableTwo.body()));
 assert.equal(tableOne.response.headers.get('cache-control'), 'public, s-maxage=86400');
 
+// One-tap votes: the packaged Worker knows every company page of its own build. The QA runtime has no database, so a
+// known poll is unavailable (503) and a vote about a page that does not exist is refused (400). Neither may be cached.
+for (const [poll, status] of [['pay.samsung-electronics', 503], ['opi26.ds', 503], ['pay.not-a-company', 400], ['pay.ranking', 400]]) {
+  privateResponse((await read('/api/participation/votes?poll=' + poll, { status, type: 'application/json' })).response);
+}
+
 const token = Buffer.from(JSON.stringify({ v: 1, taxYear: 2026, incomeType: 'regular', annualSalary: 50000000, nonTaxableAmount: 200000, dependents: 1, children: 0 })).toString('base64url');
 const shared = await read('/share/' + token);
 privateResponse(shared.response); noAdTags(shared.body());

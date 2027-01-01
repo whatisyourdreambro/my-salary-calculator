@@ -30,6 +30,10 @@ Calculation events contain calculator type, sanitized page path, measurement ver
 
 These partner events describe site observations. Partner-recognized clicks, purchases, approvals, and commissions remain separate data sources.
 
+## One-tap votes
+
+`vote_cast` is sent once after the server has accepted a vote (also when a visitor changes it), never when a page is opened or a result is only looked at. It carries `position` = `vote-opi` (Samsung bonus calculator) or `vote-pay` (company pages) and the page path. The chosen answer, the division and the browser number are not sent; `sanitizeAnalyticsParams` drops anything else. `position` is already registered as a custom dimension, so nothing has to be added in the GA4 console.
+
 ## Analysis and rollout
 
 Register event-scoped definitions for `calc_type`, `measurement_version`, `result_origin`, `slot_kind`, `position`, `offer_id`, `vertical`, `banner_size`, `nav_type`, and `dest_tpl` as needed in the reporting property. `calc_success` may be a key event with no default monetary value. Do not assign fictional revenue to calculation or partner clicks.

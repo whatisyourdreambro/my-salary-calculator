@@ -95,7 +95,7 @@ test('all fixed synthetic cases use literal IPv4 loopback and never follow redir
       count++;
       assert.equal(options.hostname, '127.0.0.1'); assert.equal(options.family, 4);
       assert.equal(options.port, 3319); assert.equal(options.method, 'POST'); assert.equal(options.agent, false);
-      assert.ok(['/api/contact', '/api/feedback', '/api/participation/opinions', '/api/participation/reactions', '/api/participation/summary', '/__qa-body-limit-missing'].includes(options.path));
+      assert.ok(['/api/contact', '/api/feedback', '/api/participation/opinions', '/api/participation/reactions', '/api/participation/summary', '/api/participation/votes', '/__qa-body-limit-missing'].includes(options.path));
       assert.equal(options.headers['User-Agent'], 'MoneySalary-QA/1.0');
       assert.equal(options.headers.Origin, 'http://127.0.0.1:3319');
       if (scenario.chunked) { assert.equal(options.headers['Content-Length'], undefined); assert.equal(options.headers['Transfer-Encoding'], 'chunked'); }
