@@ -1,4 +1,4 @@
-// 새 주소인 직업 112쪽의 문이 닫혀 있는 동안(src/config/newPages.ts) — 주소·사이트맵·검색·링크 어디에도 나오지 않고,
+// 새 주소인 직업 111쪽의 문이 닫혀 있는 동안(src/config/newPages.ts) — 주소·사이트맵·검색·링크 어디에도 나오지 않고,
 // /job 의 직업별 연봉 순위 461줄만 보인다. 문을 열면 이 시험은 건너뛴다.
 import { execFileSync } from "node:child_process";
 import { createElement } from "react";
@@ -14,12 +14,12 @@ import { jobsData } from "@/data/jobsData";
 import { allOccupationPages, occupationPages, occupations } from "@/data/occupations";
 import { searchEntries } from "@/lib/searchIndex";
 
-describe.skipIf(OCCUPATION_PAGES_LIVE)("직업 112쪽의 문이 닫혀 있는 동안", () => {
+describe.skipIf(OCCUPATION_PAGES_LIVE)("직업 111쪽의 문이 닫혀 있는 동안", () => {
   const closed = new Set(allOccupationPages.map((page) => page.slug));
   const newLinks = (html: string) => [...html.matchAll(/href="\/job\/([a-z0-9-]+)"/g)].map((m) => m[1]).filter((slug) => closed.has(slug));
 
   it("주소와 사이트맵에 없고, 주소를 직접 열면 없는 쪽이다", async () => {
-    expect(closed.size).toBe(112);
+    expect(closed.size).toBe(111);
     expect(occupationPages).toEqual([]);
     expect((await generateStaticParams()).map((p) => p.slug).sort()).toEqual(jobsData.map((job) => job.id).sort());
     const fixture = "const {default:sitemap}=require('./src/app/sitemap.ts');console.log(JSON.stringify(sitemap().map(e=>new URL(e.url).pathname).filter(p=>p.startsWith('/job/'))))";

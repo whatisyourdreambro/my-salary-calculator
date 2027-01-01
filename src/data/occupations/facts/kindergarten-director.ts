@@ -1,4 +1,4 @@
-// 유치원 원장 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 51881dfc430d
+// 유치원 원장 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 8c6995e069a6
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -85,8 +85,8 @@ export const facts: OccupationFacts = {
       "label": "유치원 교사 연봉 보기"
     },
     {
-      "href": "/job/school-principal",
-      "label": "교장 연봉과 비교"
+      "href": "/teacher-pay/principal",
+      "label": "교장·교감 월급과 비교"
     },
     {
       "href": "/teacher-pay-2026",

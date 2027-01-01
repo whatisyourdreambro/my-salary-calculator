@@ -83,7 +83,7 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`증권사 연봉 순위 ${y}</h1>`, `${y}년 요율로 셈한 세후 월급입니다.`],
   },
   {
-    // 2026-12-26 — 정부 조사로 만든 직업 쪽 112개의 세후 기준(직장인·공무원)과 직업별 연봉 순위. 112쪽 전부는 y27OccupationsRates2027.test.ts
+    // 2026-12-26 — 정부 조사로 만든 직업 쪽 111개의 세후 기준(직장인·공무원)과 직업별 연봉 순위. 111쪽 전부는 y27OccupationsRates2027.test.ts
     id: "/job 순위와 /job/bus-driver·/job/correctional-officer",
     load: async () => {
       const { default: JobPage } = await import("@/app/job/[slug]/page");

@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { buildCompanyJobsMap } from "@/lib/companyJobsMap";
 import { isHoldingCompanyKsic, resolveHub } from "@/lib/companyJobsResolve";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { LISTED_MORE_PAGES_LIVE } from "@/config/newPages";
 import { getListedByStockCode, listedCohort } from "@/lib/salary-data/dartLite";
 
 const map = buildCompanyJobsMap(companyRepository.getAll(), listedCohort);
@@ -21,8 +22,10 @@ describe("MISSED-lite-1 지주회사(KSIC 64992·649) lite 는 업종 허브에 
 
   it("SK·효성·한국앤컴퍼니·동원산업·웅진·GRT·로스웰 lite 는 어느 허브에도 없고, 그 lite 페이지에는 직업 블록이 없다", () => {
     const holding = listedCohort.filter((c) => isHoldingCompanyKsic(c.ksicCode)).map((c) => c.stockCode).sort();
-    // 처음부터 있던 일곱 곳은 그대로, 2026-12-26 에 더한 상장사의 지주회사(LG·GS·LS 등)도 같은 규칙을 따른다
-    for (const code of ["000240", "004800", "006040", "016880", "034730", "900260", "900290", "003550"]) expect(holding).toContain(code);
+    const first = ["000240", "004800", "006040", "016880", "034730", "900260", "900290"];
+    // 더한 상장사의 문(newPages.ts)이 열리면 그 지주회사(LG·GS·LS 등)도 같은 규칙을 따른다
+    if (LISTED_MORE_PAGES_LIVE) for (const code of [...first, "003550"]) expect(holding).toContain(code);
+    else expect(holding).toEqual(first);
     for (const code of holding) {
       expect(map.some((h) => h.listed.includes(code)), code).toBe(false);
       expect(resolveHub(`/salary-db/listed/${code}`, map)).toBeNull();

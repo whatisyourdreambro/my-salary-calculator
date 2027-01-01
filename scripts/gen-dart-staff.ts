@@ -10,7 +10,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { listedCohort } from "@/lib/salary-data/dartLite";
+import { allListedCompanies } from "@/lib/salary-data/dartLite";
 
 const FISCAL_YEAR = 2025;
 const args = process.argv.slice(2);
@@ -107,7 +107,8 @@ export function buildStaff(rows: RawRow[]): { segments: [string, Cell | null, Ce
 function main() {
   const corps = new Set<string>();
   for (const [id, entry] of Object.entries(corpCodeMap)) if (companyRepository.getById(id)) corps.add(entry.corpCode);
-  for (const company of listedCohort) corps.add(company.corpCode);
+  // 아직 열지 않은 상장사(newPages.ts)의 자료도 함께 만든다 — 문을 열 때 다시 모으지 않게
+  for (const company of allListedCompanies) corps.add(company.corpCode);
   const out: string[] = [];
   let skipped = 0;
   for (const corp of [...corps].sort()) {

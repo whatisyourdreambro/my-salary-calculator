@@ -2,11 +2,13 @@
 //
 // 상장사 목록 쪽(/salary-db/listed)의 마지막 광고 아래 — 2026-12-26 에 더한 상장사들. 업종별로 접어 둔다.
 // 위쪽 목록(광고 사이)에 넣으면 마지막 광고가 크게 내려가므로 따로 둔다. 링크는 접혀 있어도 HTML 에 있다. 서버 컴포넌트.
+// 더한 곳의 문(src/config/newPages.ts LISTED_MORE_PAGES_LIVE)이 닫혀 있으면 아무것도 그리지 않는다.
 import Link from "@/components/AppLink";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { listedMore, type DartLiteCompany } from "@/lib/salary-data/dartLite";
 
 export default function ListedMoreCompanies() {
+  if (!listedMore.length) return null;
   const groups = new Map<string, DartLiteCompany[]>();
   for (const company of [...listedMore].sort((a, b) => a.nameKo.localeCompare(b.nameKo, "ko"))) {
     groups.set(company.industryKo, [...(groups.get(company.industryKo) ?? []), company]);

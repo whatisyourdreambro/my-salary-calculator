@@ -1,4 +1,6 @@
-// /calc/bonus-dc-pension 계산부 — 2026-12-26 에 따로 셈해 둔 다섯 보기를 원 단위까지 맞춘다.
+// /calc/bonus-dc-pension 계산부 — 따로 셈해 둔 다섯 보기를 원 단위까지 맞춘다.
+// 보기의 값은 2027-01-01 에 법 조문(소득세법 제47·48·50·51의3·52·55·59조)과 2027년 요율(국민연금 5.0%, 건강보험 3.595%, 장기요양 13.90%,
+// 고용보험 1.0%)로 이 저장소의 코드를 쓰지 않고 분수로 다시 셈했다 — 종전 값은 고용보험이 0.9% 일 때의 것이다.
 // 가정: 본인 1명, 다른 공제 없음, 2027년 요율, 연봉·성과급이 해마다 같음, 퇴직금과 적립금을 같은 해에 함께 받음.
 import { describe, expect, it } from "vitest";
 import {
@@ -40,8 +42,8 @@ const EXAMPLES: Example[] = [
     deposit: 29_640_000,
     otherSeverance: 208_333_333,
     accumulated: 29_640_000,
-    lessNow: 16_636_660,
-    cashKept: 16_636_660,
+    lessNow: 16_619_409,
+    cashKept: 16_619_409,
     cashDeductedPct: 43.9,
     taxWithout: 6_194_375,
     taxWith: 8_395_145,
@@ -49,7 +51,7 @@ const EXAMPLES: Example[] = [
     extraTaxPct: 7.4,
     lump: 27_439_230,
     annuity: { annuity10: 28_099_461, annuity20: 28_319_538, annuity21: 28_539_615 },
-    difference: 27_439_230 - 16_636_660,
+    difference: 27_439_230 - 16_619_409,
   },
   {
     name: "기본값 — 연봉 1억원, 성과급 1억원의 20%, 근속 25년",
@@ -57,16 +59,16 @@ const EXAMPLES: Example[] = [
     deposit: 20_000_000,
     otherSeverance: 208_333_333,
     accumulated: 20_000_000,
-    lessNow: 11_252_035,
-    cashKept: 11_252_035,
-    cashDeductedPct: 43.7,
+    lessNow: 11_246_335,
+    cashKept: 11_246_335,
+    cashDeductedPct: 43.8,
     taxWithout: 6_194_375,
     taxWith: 7_679_375,
     extraTax: 1_485_000,
     extraTaxPct: 7.4,
     lump: 18_515_000,
     annuity: { annuity10: 18_960_500 },
-    difference: 7_262_965,
+    difference: 7_268_665,
   },
   {
     name: "10해 적립",
@@ -74,16 +76,16 @@ const EXAMPLES: Example[] = [
     deposit: 20_000_000,
     otherSeverance: 208_333_333,
     accumulated: 200_000_000,
-    lessNow: 11_252_035,
-    cashKept: 112_520_350,
-    cashDeductedPct: 43.7,
+    lessNow: 11_246_335,
+    cashKept: 112_463_350,
+    cashDeductedPct: 43.8,
     taxWithout: 6_194_375,
     taxWith: 28_919_000,
     extraTax: 22_724_625,
     extraTaxPct: 11.4,
     lump: 177_275_375,
     annuity: { annuity10: 184_092_763 },
-    difference: 64_755_025,
+    difference: 64_812_025,
   },
   {
     name: "연봉 6,000만원, 성과급 1,500만원의 50%, 5해, 수익률 3%",
@@ -91,8 +93,8 @@ const EXAMPLES: Example[] = [
     deposit: 7_500_000,
     otherSeverance: 50_000_000,
     accumulated: 39_818_519,
-    lessNow: 5_274_563,
-    cashKept: 27_745_908,
+    lessNow: 5_275_725,
+    cashKept: 27_752_021,
     cashDeductedPct: 29.7,
     taxWithout: 748_000,
     taxWith: 3_479_025,
@@ -100,7 +102,7 @@ const EXAMPLES: Example[] = [
     extraTaxPct: 6.9,
     lump: 37_087_494,
     annuity: { annuity10: 37_906_802 },
-    difference: 9_341_586,
+    difference: 9_335_473,
   },
   {
     name: "근속 3년 — 성과급 1억 4,820만원의 50%",
@@ -108,8 +110,8 @@ const EXAMPLES: Example[] = [
     deposit: 74_100_000,
     otherSeverance: 25_000_000,
     accumulated: 74_100_000,
-    lessNow: 41_798_949,
-    cashKept: 41_798_949,
+    lessNow: 41_761_567,
+    cashKept: 41_761_567,
     cashDeductedPct: 43.6,
     taxWithout: 1_010_625,
     taxWith: 15_746_720,
@@ -117,7 +119,7 @@ const EXAMPLES: Example[] = [
     extraTaxPct: 19.9,
     lump: 59_363_905,
     annuity: { annuity10: 63_784_733 },
-    difference: 17_564_956,
+    difference: 17_602_338,
   },
 ];
 
@@ -147,7 +149,7 @@ describe("따로 셈해 둔 보기와 원 단위까지 같다", () => {
   });
 
   it("적립금이 몇 % 줄면 현금과 같아지는지", () => {
-    expect(oneDecimal(run().breakEvenLossPct!)).toBe(39.2);
+    expect(oneDecimal(run().breakEvenLossPct!)).toBe(39.3);
     expect(oneDecimal(run({ salary: 80_000_000, bonus: 30_000_000, ratio: 30, tenure: 20 }).breakEvenLossPct!)).toBe(24.6);
     expect(oneDecimal(run({ salary: 60_000_000, bonus: 15_000_000, ratio: 50, tenure: 10 }).breakEvenLossPct!)).toBe(25.2);
   });
@@ -209,10 +211,10 @@ describe("계산 방식", () => {
   it("수익이 나면 현금 쪽에서만 15.4% 를 떼고, 손실이면 두 쪽이 같은 비율로 준다", () => {
     const gain = run({ times: 1, yearsLeft: 10, returnRate: 4 });
     expect(gain.accumulated).toBe(Math.round(20_000_000 * 1.04 ** 10));
-    expect(gain.cashKept).toBe(Math.round(11_252_035 * (1 + 0.04 * (1 - 0.154)) ** 10));
+    expect(gain.cashKept).toBe(Math.round(11_246_335 * (1 + 0.04 * (1 - 0.154)) ** 10));
     const loss = run({ times: 1, yearsLeft: 10, returnRate: -3 });
     expect(loss.accumulated).toBe(Math.round(20_000_000 * 0.97 ** 10));
-    expect(loss.cashKept).toBe(Math.round(11_252_035 * 0.97 ** 10));
+    expect(loss.cashKept).toBe(Math.round(11_246_335 * 0.97 ** 10));
   });
 
   it("마지막으로 넣은 해에는 수익이 붙지 않고, 남은 해만큼 더 굴린다", () => {

@@ -13,9 +13,14 @@ import { koGuideCards } from "@/lib/guidesData";
 import { glossaryData, toGlossarySlug } from "@/data/glossaryData";
 import { qnaData, toQnaSlug } from "@/data/qnaData";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { listedCohort } from "@/lib/salary-data/dartLite";
+import { listedCohort, type DartLiteCompany } from "@/lib/salary-data/dartLite";
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { getPublicPay } from "@/data/publicPay";
+import { PUBLIC_INSTITUTIONS } from "@/data/publicInstitutions";
+import { PUBLIC_PAY_ALL } from "@/data/publicPayAll";
+import { occupationPages } from "@/data/occupations";
+import { middleWord } from "@/lib/occupationText";
+import { plainName, publicInstitutionPath } from "@/lib/publicInstitutionPages";
 import { jobsData } from "@/data/jobsData";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
@@ -26,7 +31,6 @@ import { createSearch, type SearchEntry } from "@/lib/searchEngine";
 import { SEARCH_INDUSTRIES, SEARCH_JOBS, SEARCH_OCCUPATIONS, SEARCH_REGIONS, type SearchTopic } from "@/lib/searchTopics";
 // 계급·급수별 월급 29쪽의 이름표(순수 데이터, 봉급표와 계산 엔진은 싣지 않는다)
 import { RANK_NAV, rankPath } from "@/data/rankPay/nav";
-import { OCCUPATION_PAGES_LIVE } from "@/config/newPages";
 import { popularCompanies } from "@/config/popularCompanies";
 
 export type { SearchCategory, SearchEntry } from "@/lib/searchEngine";
@@ -302,14 +306,33 @@ const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => ({
 }));
 // 상세 쪽이 없는 상장사 200여 곳 — 공시 평균연봉 쪽으로 잇는다. 종전에는 이름을 쳐도 0건이었다(회사 목록의 찾기 칸과 같은 곳, 2026-12-27)
 const companyNames = new Set(companyRepository.getAll().map((c) => c.name.ko));
-const listedEntries: SearchEntry[] = listedCohort.filter((c) => !companyNames.has(c.nameKo)).map((c) => ({
+export const listedSearchEntry = (c: DartLiteCompany): SearchEntry => ({
  title: c.nameKo,
  href: `/salary-db/listed/${c.stockCode}`,
- category: "회사" as const,
+ category: "회사",
  description: "사업보고서로 본 평균 급여",
  name: c.nameKo,
  pay: `평균 ${formatManwonKorean(c.avgSalaryManwon)}`,
-}));
+ priority: 100, // 이름이 같은 직업이나 계산기가 있으면 그쪽이 먼저다(상장사 '성우' ↔ 직업 성우)
+});
+const listedEntries: SearchEntry[] = listedCohort.filter((c) => !companyNames.has(c.nameKo)).map(listedSearchEntry);
+
+// 기관별 연봉 쪽이 있는 공공기관·지방공기업 (2027-01-01) — 금액은 그 쪽의 신입 초봉(알리오·클린아이 공시)과 같다
+const institutionShort = new Map(PUBLIC_PAY_ALL.map((row) => [row[1], row[8]]));
+const institutionEntries: SearchEntry[] = PUBLIC_INSTITUTIONS.map((item) => {
+ const name = plainName(item);
+ // 괄호 안의 정식 이름·약칭과 줄임말로도 찾는다
+ const others = [...(/\((.+)\)/.exec(item.name)?.[1].split(",") ?? []), ...(institutionShort.get(item.name)?.split(" ") ?? [])].map((text) => text.trim()).filter((text) => text && text !== name);
+ return {
+  title: name,
+  href: publicInstitutionPath(item),
+  category: "회사" as const,
+  description: "공시로 본 신입 초봉과 평균연봉",
+  ...(others.length ? { keywords: others.join("|") } : {}),
+  name,
+  pay: `초임 ${formatManwonKorean(Math.round(item.entry![0] / 10))}`,
+ };
+});
 
 // 회사 별칭을 그 회사의 성과급 계산기에도 붙인다 — "삼전 성과급"·"하닉 성과급"이 계산기로 간다
 const companyKeywordsById = new Map(companyRepository.getAll().map((c) => [c.id, `${c.name.ko}|${companyKeywords(c)}`]));
@@ -339,7 +362,11 @@ const payTopicEntries: SearchEntry[] = [
  { title: "지역별 연봉", href: "/region", category: "연봉", description: "시·도별 평균 연봉" },
  // 금액은 직업 쪽 제목 아래의 평균과 같다
  ...topicEntries(SEARCH_JOBS, "/job", (name) => `${name} 연봉`, "신입·경력 연봉과 세후 월급").map((entry, i) => ({ ...entry, pay: `평균 ${formatManwonKorean(jobsData[i].salary.overall)}` })),
- ...(OCCUPATION_PAGES_LIVE ? topicEntries(SEARCH_OCCUPATIONS, "/job", (name) => `${name} 연봉`, "하위·중위·상위 연봉과 세후 월급") : []),
+ // 정부 조사로 만든 직업 — 금액은 그 쪽 첫 문장의 중위 연봉
+ ...topicEntries(SEARCH_OCCUPATIONS, "/job", (name) => `${name} 연봉`, "하위·중위·상위 연봉과 세후 월급").flatMap((entry) => {
+  const page = occupationPages.find((item) => entry.href === `/job/${item.slug}`);
+  return page ? [{ ...entry, pay: `${middleWord(page.slug).short} ${formatManwonKorean(page.pay[1])}` }] : [];
+ }),
  ...topicEntries(SEARCH_INDUSTRIES, "/industry", (name) => (/(기업|스타트업|기관)$/.test(name) ? `${name} 연봉` : `${name} 업계 연봉`), "회사별 연봉 순위와 초봉"),
  ...topicEntries(SEARCH_REGIONS, "/region", (name) => `${name} 평균 연봉`, "지역 평균 연봉과 주요 회사"),
 ];
@@ -375,6 +402,7 @@ export const searchIndex: SearchEntry[] = [
  ...qnaEntries,
  ...companyEntries,
  ...listedEntries,
+ ...institutionEntries,
  ...bonusCalcEntries.map(withBonusKeywords),
  ...payTopicEntries,
  ...rankPayEntries,

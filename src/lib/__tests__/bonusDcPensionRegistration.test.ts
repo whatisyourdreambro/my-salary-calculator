@@ -5,12 +5,12 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-const nav = vi.hoisted(() => ({ pathname: "/calc/bonus-dc-pension" }));
-vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/calc/bonus-dc-pension" }));
 
 import { ROUTE_OVERRIDES, staticRouteLastModified } from "@/app/sitemap";
-import CalcAfterAdsLink from "@/components/CalcAfterAdsLink";
-import { CALC_AFTER_ADS_LINKS } from "@/components/calc-after/all";
+import { CALC_AFTER_ADS_GROUPS } from "@/components/CalcAfterAdsLink";
+import LinksView from "@/components/calc-after/LinksView";
+import { CALC_AFTER_ADS_LINKS, calcAfterAdsLinkFor } from "@/components/calc-after/all";
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
 import { CALC_TO_GUIDES, STATIC_CALC_CARDS } from "@/lib/crossLink";
 import { guideSupplements } from "@/lib/guides/supplements";
@@ -91,8 +91,10 @@ describe("이 쪽으로 오는 링크는 마지막 광고 아래에만", () => {
     const from = [...CALC_AFTER_ADS_LINKS].filter(([, items]) => items.some((item) => item.href === HREF)).map(([path]) => path);
     expect(from).toEqual(["/calc/sk-hynix-bonus", "/calc/severance-vs-pension"]);
     for (const path of from) {
-      nav.pathname = path;
-      const html = renderToStaticMarkup(createElement(CalcAfterAdsLink));
+      // 화면은 글을 묶음으로 나눠 그 쪽에서만 받는다(next/dynamic, 2026-12-27) — 여기서는 같은 그림(LinksView)에 글을 바로 넣어 본다.
+      // 그 쪽이 묶음에 올라 있는지도 함께 본다(글과 묶음이 어긋나는지는 calcAfterSlots.test.ts).
+      expect(CALC_AFTER_ADS_GROUPS[path.slice("/calc/".length)], path).toBeTruthy();
+      const html = renderToStaticMarkup(createElement(LinksView, { links: calcAfterAdsLinkFor(path) }));
       expect(html.split(`href="${HREF}"`), path).toHaveLength(2);
       expect(html).toContain("성과급 퇴직연금(DC) 계산기</a>");
       // 쪽 소스에는 넣지 않는다 — page.tsx 는 calc/layout 의 광고 위다

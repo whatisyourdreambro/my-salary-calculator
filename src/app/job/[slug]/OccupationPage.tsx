@@ -1,6 +1,6 @@
 // src/app/job/[slug]/OccupationPage.tsx
 //
-// 정부 조사(워크피디아)로 만든 직업 쪽 112개의 화면 — 같은 폴더의 page.tsx 가 주소를 보고 고른다 (2026-12-26).
+// 정부 조사(워크피디아)로 만든 직업 쪽 111개의 화면 — 같은 폴더의 page.tsx 가 주소를 보고 고른다 (2026-12-26).
 // 차례: 답(중위·사분위·세후) → 사분위 표 → 세 가지 자료 → 급여가 정해지는 방식(자료가 있는 직업만) → 되는 길과 전망 → 질문 → 비슷한 직업.
 // 광고는 종전 직업 쪽(page.tsx)과 같은 컴포넌트를 같은 차례로 쓴다: HomeTop → CalcResult → InArticle → GuideMid → 쿠팡 → 공유 → Multiplex.
 // 두 화면은 주소로 갈려 함께 그려지지 않는다(scripts/ad-audit-allow.json 의 /job/[slug] 항목).

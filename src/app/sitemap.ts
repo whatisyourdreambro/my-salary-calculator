@@ -231,7 +231,7 @@ const SALARY_METHOD_REVIEW_DATE = new Date('2027-01-01T00:00:00+09:00');
 // 같은 A17 엔진 교체로 FAQ 실수령 수치가 바뀐 직업 상세 (jobsData 의 nurse·care-worker FAQ).
 // 다른 직업 상세는 엔진을 쓰지 않아 STATIC_LAST_MODIFIED 그대로.
 const JOB_NET_PAY_FAQ_IDS = new Set(['nurse', 'care-worker']);
-// 정부 조사(워크피디아)로 만든 직업 쪽 112개를 낸 날. 조사 값이나 급여 사실을 다시 실은 날에만 올린다.
+// 정부 조사(워크피디아)로 만든 직업 쪽 111개를 낸 날. 조사 값이나 급여 사실을 다시 실은 날에만 올린다.
 const OCCUPATION_PAGES_DATE = new Date('2026-12-26T00:00:00+09:00');
 // 2026-09-25 A18: 성과급 소득세를 연간 결정세액 차이로 바꾸고 세액공제 30% 기본 가정을 없애
 // 결과·기본값이 바뀐 계산기. ROUTE_OVERRIDES 에 있는 5곳도 같은 날짜로 맞춰 두었다.

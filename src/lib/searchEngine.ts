@@ -182,7 +182,10 @@ export function createSearch(entries: readonly SearchEntry[]) {
 
     const amount = amountAnswer(query);
     // 다른 이름이 친 말과 똑같은 회사는 그 말로 시작하는 제목보다 먼저다 — "현대차"는 현대차증권보다 현대자동차(회사 찾기와 같은 규칙)
-    const alias = (doc: Doc) => (doc.name && doc.words.includes(whole) ? 101 : 0);
+    // 그 말을 제 이름으로 가진 쪽이 따로 있으면 그쪽이 먼저다 — "순경"은 경찰관(다른 이름이 순경)보다 순경 월급
+    const isAlias = (doc: Doc) => Boolean(doc.name) && doc.words.includes(whole);
+    const contested = all().some(isAlias);
+    const alias = (doc: Doc) => (contested && doc.name === whole ? 102 : isAlias(doc) ? 101 : 0);
     const versus = loose && korean ? pair(query) : null;
     const found = [...(amount ? [amount.entry] : []), ...(versus ? [versus] : []), ...rank((doc) => Math.max(scoreSearch(doc, whole, tokens), alias(doc), korean ? scoreTyping(doc, whole) : 0))];
     if (loose && found.length < 3) found.push(...rank((doc) => scoreLoose(doc, tokens)));

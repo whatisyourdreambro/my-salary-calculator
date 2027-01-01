@@ -72,7 +72,7 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-// 2026-12-26 — 주소가 정부 조사로 만든 직업(src/data/occupations 의 112개)이면 화면과 제목을 OccupationPage.tsx 가 맡는다.
+// 2026-12-26 — 주소가 정부 조사로 만든 직업(src/data/occupations 의 111개)이면 화면과 제목을 OccupationPage.tsx 가 맡는다.
 export async function generateStaticParams() {
   return [...jobsData.map((job) => ({ slug: job.id })), ...occupationPages.map((page) => ({ slug: page.slug }))];
 }

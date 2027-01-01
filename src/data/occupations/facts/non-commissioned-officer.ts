@@ -1,4 +1,4 @@
-// 부사관 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 75f059f8310e
+// 부사관 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 59f28f498a9d
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -79,7 +79,7 @@ export const facts: OccupationFacts = {
   "faq": [
     {
       "q": "부사관 월급은 2027년에 얼마가 되나요?",
-      "a": "국회를 통과한 2027년 국방예산 기준으로 하사 1호봉 보수가 월 300만원(세전) 수준입니다. 2026년 하사 1호봉은 봉급에 직급보조비 16만5,000원, 주택수당 16만원, 부대 밖에 사는 간부의 급식비 13만7,000원, 정근수당, 명절휴가비를 더해 월평균 약 284만원, 연 약 3,413만원입니다(시간외수당과 정근수당 가산금 제외). 호봉마다 얼마인지 정하는 2027년 봉급표는 2026년 12월 26일까지 나오지 않았습니다."
+      "a": "국회를 통과한 2027년 국방예산 기준으로 하사 1호봉 보수가 월 300만원(세전) 수준입니다. 2026년 하사 1호봉은 봉급에 직급보조비 16만5,000원, 주택수당 16만원, 부대 밖에 사는 간부의 급식비 13만7,000원, 정근수당, 명절휴가비를 더해 월평균 약 284만원, 연 약 3,413만원입니다(시간외수당과 정근수당 가산금 제외). 2026년 12월 29일 국무회의를 통과한 수당 개정안은 하사의 직급보조비를 월 17만5,000원으로 1만원 올립니다. 호봉마다 얼마인지는 봉급표가 관보에 실리면 확정됩니다."
     },
     {
       "q": "공군·해군 부사관 연봉은 육군 부사관보다 많나요?",
@@ -91,6 +91,14 @@ export const facts: OccupationFacts = {
     }
   ],
   "links": [
+    {
+      "href": "/military-pay/hasa",
+      "label": "하사 월급을 호봉마다 보기"
+    },
+    {
+      "href": "/military-pay/jungsa",
+      "label": "중사 월급과 진급 기간 보기"
+    },
     {
       "href": "/military-pay-2026",
       "label": "2026년 군인 봉급표 보기"
@@ -124,6 +132,10 @@ export const facts: OccupationFacts = {
     {
       "label": "국방부 — 2027년 국방예산 확정 보도자료(2026년 12월 3일)",
       "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792063"
+    },
+    {
+      "label": "인사혁신처 — 2027년 공무원 보수·수당 개정안 국무회의 의결(2026년 12월 29일)",
+      "url": "https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&mode=view&cntId=4396"
     },
     {
       "label": "머니투데이 — 육군 부사관 종합발전 4.0(2026년 6월 19일)",

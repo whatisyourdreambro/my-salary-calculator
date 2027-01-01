@@ -83,7 +83,6 @@ import { facts as qualityControl } from "./quality-control";
 import { facts as safetyManager } from "./safety-manager";
 import { facts as salesRepresentative } from "./sales-representative";
 import { facts as salesSupport } from "./sales-support";
-import { facts as schoolPrincipal } from "./school-principal";
 import { facts as screenwriter } from "./screenwriter";
 import { facts as secretary } from "./secretary";
 import { facts as securityGuard } from "./security-guard";
@@ -198,7 +197,6 @@ export const occupationFacts: Readonly<Record<string, OccupationFacts>> = {
   "safety-manager": safetyManager,
   "sales-representative": salesRepresentative,
   "sales-support": salesSupport,
-  "school-principal": schoolPrincipal,
   "screenwriter": screenwriter,
   "secretary": secretary,
   "security-guard": securityGuard,

@@ -1,11 +1,11 @@
-// 가사도우미 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 62de493f1522
+// 가사도우미 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 2c4a68e0e5c5
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
   "slug": "housekeeper",
   "name": "가사도우미",
   "checkedOn": "2026-12-26",
-  "lead": "가사도우미 벌이는 시급에 일한 시간을 곱한 금액이고, 누가 고용했느냐가 최저임금을 가릅니다. 정부 인증 기관에 고용되면 2026년 시급 1만320원, 2027년 1만700원보다 적게 받을 수 없지만, 개인 가정이 직접 고용한 가사도우미에게는 최저임금법과 근로기준법이 적용되지 않습니다.",
+  "lead": "가사도우미 벌이는 시급에 일한 시간을 곱한 금액이고, 누가 고용했느냐가 최저임금을 가릅니다. 정부 인증 기관에 고용되면 2027년 시급 1만700원보다 적게 받을 수 없지만, 개인 가정이 직접 고용한 가사도우미에게는 최저임금법과 근로기준법이 적용되지 않습니다.",
   "blocks": [
     {
       "title": "인증 기관 소속이면 법으로 보장되는 것",

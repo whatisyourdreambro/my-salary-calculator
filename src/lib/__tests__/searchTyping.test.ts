@@ -3,7 +3,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { lookUp } from "@/components/header/SearchBody";
+import { occupationPages } from "@/data/occupations";
+import { PUBLIC_INSTITUTIONS } from "@/data/publicInstitutions";
 import { COMPANY_NICKNAMES } from "@/lib/companyNicknames";
+import { formatManwonKorean } from "@/lib/manwonFormat";
+import { publicInstitutionPath } from "@/lib/publicInstitutionPages";
 import { amountAnswer } from "@/lib/searchEngine";
 import { distance, fromQwerty, hangulSpan, initials, keystrokes, typedInitials } from "@/lib/searchHangul";
 import { searchIndex } from "@/lib/searchIndex";
@@ -206,6 +210,14 @@ describe("방문자가 받는 목록", () => {
     const companies = light.searchList.filter((entry) => entry.category === "회사");
     expect(companies.length).toBeGreaterThan(600); // 상세 쪽이 없는 상장사 200여 곳까지
     for (const entry of companies) expect(entry.pay, entry.title).toMatch(/^(?:신입|초임|평균) (?:\d+억(?: [\d,.]+만)?|[\d,.]+만)원$/);
-    for (const entry of light.searchList.filter((e) => /^\/job\/./.test(e.href))) expect(entry.pay, entry.title).toMatch(/^평균 /);
+    // 종전 직업 62곳은 그 쪽의 평균을, 정부 조사로 만든 직업 쪽은 그 쪽 첫 문장의 중위 연봉을 보여 준다(조사에는 평균이 없다). 장교만 '중위'가 계급으로 읽혀 '가운데'라고 적는다
+    const surveyed = new Map(occupationPages.map((page) => [`/job/${page.slug}`, page]));
+    for (const entry of light.searchList.filter((e) => /^\/job\/./.test(e.href))) {
+      const page = surveyed.get(entry.href);
+      expect(entry.pay, entry.title).toMatch(!page ? /^평균 / : page.slug === "army-officer" ? /^가운데 / : /^중위 /);
+      if (page) expect(entry.pay, entry.title).toContain(formatManwonKorean(page.pay[1]));
+    }
+    // 기관별 연봉 쪽은 신입 초봉(그 쪽의 첫 숫자)
+    for (const item of PUBLIC_INSTITUTIONS) expect(pay(publicInstitutionPath(item)), item.name).toBe(`초임 ${formatManwonKorean(Math.round(item.entry![0] / 10))}`);
   });
 });
