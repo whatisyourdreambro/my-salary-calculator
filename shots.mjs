@@ -18,6 +18,15 @@ async function open(route, o) {
     deviceScaleFactor: o.scale ?? 1, colorScheme: o.theme === 'dark' ? 'dark' : 'light', reducedMotion: o.motion ? 'no-preference' : 'reduce',
     javaScriptEnabled: o.js !== false, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
   if (o.js !== false) await ctx.addInitScript(t => { try { localStorage.setItem('theme', t); } catch {} }, o.theme ?? 'light');
+  // optional "mock": {"POST /api/x": {"status":200,"body":{...},"headers":{...}}} answers a request of our own pages inside the page (the guard lets no POST out)
+  if (o.mock && o.js !== false) await ctx.addInitScript(mock => {
+    const real = window.fetch.bind(window);
+    window.fetch = async (input, options = {}) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+      const answer = url.origin === location.origin && mock[`${options.method ?? 'GET'} ${url.pathname}`];
+      return answer ? new Response(JSON.stringify(answer.body), { status: answer.status ?? 200, headers: { 'Content-Type': 'application/json', ...answer.headers } }) : real(input, options);
+    };
+  }, o.mock);
   const page = await ctx.newPage(); const errors = [];
   page.on('pageerror', e => errors.push(String(e.message).slice(0, 300)));
   page.on('console', m => { if (m.type() === 'error' && !/ERR_BLOCKED_BY_CLIENT|Failed to load resource/.test(m.text())) errors.push('console: ' + m.text().slice(0, 300)); });
@@ -31,7 +40,7 @@ for (const s of req.shots ?? []) {
     const name = `${(s.name ?? (s.route.replace(/\W+/g, '_').replace(/^_|_$/g, '') || 'home'))}-${width}-${theme}`;
     let h;
     try {
-      h = await open(s.route, { width, theme, scale: s.scale, height: s.height, motion: s.motion });
+      h = await open(s.route, { width, theme, scale: s.scale, height: s.height, motion: s.motion, mock: s.mock });
       await h.page.waitForTimeout(s.wait ?? 700);
       for (const a of s.actions ?? []) {
         if (a.click) await h.page.locator(a.click).first().click({ timeout: 8000 });
@@ -39,6 +48,9 @@ for (const s of req.shots ?? []) {
         if (a.press) await h.page.keyboard.press(a.press);
         if (a.hover) await h.page.locator(a.hover).first().hover({ timeout: 8000 });
         if (a.scrollTo) { await h.page.locator(a.scrollTo).first().scrollIntoViewIfNeeded({ timeout: 8000 }); }
+        // {"seq": 8, "every": 300, "element": ".sel"} : a run of pictures of one place, to see something move
+        if (a.seq) { const c = a.element ? await h.page.locator(a.element).first().boundingBox() : null; const pad = a.pad ?? 24;
+          for (let i = 0; i < a.seq; i++) { await h.page.screenshot({ path: path.join(out, `${name}-seq${String(i).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 80, ...(c ? { clip: { x: Math.max(0, c.x - pad), y: Math.max(0, c.y - pad), width: c.width + 2 * pad, height: c.height + 2 * pad } } : {}) }); await h.page.waitForTimeout(a.every ?? 300); } }
         if (a.scrollY !== undefined) await h.page.evaluate(y => window.scrollTo(0, y), a.scrollY);
         await h.page.waitForTimeout(a.wait ?? 400);
       }
