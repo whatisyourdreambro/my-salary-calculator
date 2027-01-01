@@ -1,6 +1,14 @@
+// /public-institutions — 공기업·공공기관 연봉 순위 (서버 컴포넌트)
+//
+// 광고(운영자 허락 2027-01-01 '순위 쪽에 광고 넣기'): 짝이 되는 대기업 순위(/salary-db/ranking)와 같은 네 종류, 같은 차례다.
+//   머리의 답(첫 문장·공기업 다섯 곳) → HomeTop → 순위표와 읽는 법 → InArticle → 유형별 평균·계산기 → CalcResult → 원문·비교할 때 볼 것 → GuideMid → 질문답·자료·공유
+// ★ 지킬 것(y27PublicPayAds.test.ts): 광고끼리 잇지 않는다 · 단추·고르는 칸·링크에서 떨어뜨린다(실측은 docs/ad-experiments.md 2027-01-01 절) ·
+//   광고를 감싼 칸(aside)에는 움직임도 고정(sticky)도 걸지 않는다 · 새 글과 링크는 마지막 광고(GuideMid) 아래에 둔다.
+// 바깥 태그가 aside 인 이유: 이 쪽의 section·div 순번을 밀지 않는다(자동광고가 배운 CSS 경로 보존).
 import TopicNextSteps from '@/components/TopicNextSteps';
 import type { Metadata } from "next";
-import { ArrowRight, Building2, ExternalLink, FileCheck2, Landmark } from "lucide-react";
+import { ArrowDown, ArrowRight, Building2, ExternalLink, FileCheck2, Landmark } from "lucide-react";
+import { CalcResultAd, GuideMidAd, HomeTopAd, InArticleAd } from "@/components/AdPlacement";
 import Link from "@/components/AppLink";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -8,17 +16,21 @@ import AutoShareSection from "@/components/AutoShareSection";
 import { buildPageMetadata } from "@/lib/seo";
 import { autoBreadcrumbLd, datasetLd, faqLd } from "@/lib/structuredData";
 import { PUBLIC_INSTITUTION_FAQ, PUBLIC_INSTITUTION_SALARY_PATH as PATH } from "@/lib/publicInstitutionSalary";
-import { PUBLIC_PAY_FAQ, PUBLIC_PAY_LEAD, PUBLIC_PAY_TITLE as TITLE, publicPayByKind, publicPayRows } from "@/lib/publicPayRows";
+import { PUBLIC_PAY_FAQ, PUBLIC_PAY_LEAD, PUBLIC_PAY_TITLE as TITLE, publicCorporations, publicPayByKind, publicPayRows } from "@/lib/publicPayRows";
 import { PUBLIC_PAY_ALL_YEAR } from "@/data/publicPayAll";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import PublicInstitutionSalaryClient from "./PublicInstitutionSalaryClient";
 import PublicPayRanking from "./PublicPayRanking";
-import { BaseBar, UNDER } from "@/components/stats/RowBar";
+import RowBar, { BARS, BaseBar, UNDER } from "@/components/stats/RowBar";
+import "../../components/stats/looks.css";
 
 const local = publicPayByKind[3];
 const DESCRIPTION = `공기업·준정부기관·기타공공기관 ${publicPayRows.length - local.count}곳과 지방공기업 ${local.count}곳의 신입 초봉, 세후 월급, 평균연봉을 공시 그대로 순위로 봅니다. 이름과 지역으로 찾고 내 조건의 실수령액도 계산하세요.`;
 const FAQ = [...PUBLIC_PAY_FAQ, ...PUBLIC_INSTITUTION_FAQ];
+/** 첫 광고 위의 답 — '공기업 연봉 순위'로 온 사람에게 공기업만의 앞 다섯 곳. 아래 순위표의 첫 화면은 은행과 연구기관이 차지한다 */
+const TOP_CORPORATIONS = publicCorporations.slice(0, 5);
+const FIRST_ENTRY = TOP_CORPORATIONS[0][3]!;
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE, description: DESCRIPTION, path: PATH,
@@ -40,22 +52,56 @@ export default function PublicInstitutionsPage() {
       ]} />
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
         <Breadcrumbs path={PATH} leafName="공기업·공공기관 연봉 순위" className="mb-5" />
-        <header data-ms-enter="each" className="mb-7">
+        <header data-ms-enter="each" className="wage-head">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accent-foreground"><Building2 aria-hidden="true" className="h-4 w-4" />알리오·클린아이 {PUBLIC_PAY_ALL_YEAR}년 결산 공시</p>
           <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">공기업 연봉 순위 {CURRENT_RATES_YEAR}<br /><span className="text-link">공공기관 {publicPayRows.length}곳 신입 초봉</span></h1>
           <p className="speakable-summary mt-4 max-w-3xl text-base leading-7 text-muted-foreground">{PUBLIC_PAY_LEAD}</p>
+          {/* 첫 화면의 답. 바로 아래가 광고라 머리의 움직임(data-ms-enter)에서 뺀다(looks.css .wage-top). 1024px 부터는 제목 옆 */}
+          <div className="wage-top mt-5 max-w-3xl">
+            <div className="flex items-center justify-between gap-3">
+              <p id="top-corporations" className="font-bold">공기업 신입 초봉 TOP {TOP_CORPORATIONS.length}</p>
+              <a href="#ranking-heading" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-link">{publicPayRows.length}곳 순위 보기<ArrowDown aria-hidden="true" className="h-3.5 w-3.5" /></a>
+            </div>
+            <div className={BARS}>
+              <table aria-labelledby="top-corporations" className="ms-tight-table w-full text-sm wage-a-text-link [&_a]:underline [&_tbody_th]:bg-transparent [&_td]:text-right">
+                <thead><tr><th scope="col" className="w-10 whitespace-nowrap">순위</th><th scope="col">공기업</th><th scope="col" className="text-right">신입 초봉</th><th scope="col" className="text-right">평균연봉</th></tr></thead>
+                <tbody>
+                  {TOP_CORPORATIONS.map(([name, , , entry, , average, , href], index) => (
+                    <tr key={name} data-ms-quiet="">
+                      <td><RowBar value={entry! / FIRST_ENTRY} />{index + 1}</td>
+                      <th scope="row" className="wage-max-389px-break-all">{href ? <Link href={href} className="-my-3 inline-block py-3">{name}</Link> : name}</th>
+                      <td className="whitespace-nowrap font-bold">{formatManwonKorean(entry!)}</td>
+                      <td className="whitespace-nowrap">{formatManwonKorean(average)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">세전 1년 금액입니다. 평균연봉에는 성과급이 들어 있고, 이 다섯 곳의 신입 초봉에는 빠져 있습니다.</p>
+          </div>
         </header>
 
-        <section aria-labelledby="ranking-heading" className="mb-14">
-          <h2 id="ranking-heading" className="mb-3 text-2xl font-bold">기관별 신입 초봉과 평균연봉</h2>
+        {/* 첫 광고 — 소재가 들어와도 순위표가 밀리지 않게 회사 쪽 상단 광고(K1)와 같은 높이를 비워 둔다 */}
+        <aside aria-label="광고" data-msy-ad="public-top" className="my-8 min-h-[344px] lg:min-h-[324px]">
+          <HomeTopAd />
+        </aside>
+
+        <section aria-labelledby="ranking-heading" className="mb-10">
+          <h2 id="ranking-heading" className="mb-2 text-2xl font-bold">기관별 신입 초봉과 평균연봉</h2>
+          <p className="mb-4 text-sm leading-7 text-muted-foreground">신입 초봉에 붙은 *는 성과상여금이 들어 있다는 표시입니다. 표 머리의 평균연봉을 누르면 평균연봉이 높은 순서로 바뀝니다.</p>
           <PublicPayRanking rows={publicPayRows} />
           <ul className="mt-5 list-disc space-y-1.5 pl-5 text-sm leading-7 text-muted-foreground">
-            <li>신입 초봉은 대졸 사무직, 군 미필, 무경력 신입이 대졸 최하위 직급에서 1년 동안 받는 세전 금액입니다. *는 성과상여금이 들어 있는 곳입니다.</li>
+            <li>신입 초봉은 대졸 사무직, 군 미필, 무경력 신입이 대졸 최하위 직급에서 1년 동안 받는 세전 금액입니다.</li>
             <li>평균연봉은 정규직 1인당 금액이고 성과상여금이 들어 있습니다. 1만원 미만은 반올림했습니다.</li>
             <li>세후 월급은 신입 초봉을 12로 나누고 {CURRENT_RATES_YEAR}년 요율로 계산한 값입니다(본인 1명, 비과세 월 20만원).</li>
             <li>지방공기업은 클린아이의 신입사원 평균임금(성과급 제외)입니다. 직원 평균의 80%를 넘거나 전년과 20% 넘게 다른 값은 잘못 신고됐을 수 있어 비웠습니다.</li>
           </ul>
         </section>
+
+        {/* 순위표의 '더 보기' 단추와 광고 사이에는 늘 위의 읽는 법 네 줄이 있다 */}
+        <aside aria-label="광고" data-msy-ad="public-table" className="mb-12">
+          <InArticleAd />
+        </aside>
 
         <section aria-labelledby="kind-heading" className="mb-14">
           <h2 id="kind-heading" className="mb-4 text-2xl font-bold">유형별 평균, 어디가 높을까요?</h2>
@@ -74,8 +120,14 @@ export default function PublicInstitutionsPage() {
 
         <PublicInstitutionSalaryClient />
 
-        <section aria-labelledby="official-sources-heading" className="mt-14">
-          <h2 id="official-sources-heading" className="mb-4 text-xl font-bold">원문은 여기에서 볼 수 있어요</h2>
+        {/* 계산기의 마지막 글(계산 기준) 아래 — 결과 카드의 접힌 칸과 떨어져 있다 */}
+        <aside aria-label="광고" data-msy-ad="public-result" className="mb-12 mt-10">
+          <CalcResultAd />
+        </aside>
+
+        <section aria-labelledby="official-sources-heading" className="mt-12">
+          <h2 id="official-sources-heading" className="mb-2 text-xl font-bold">원문은 여기에서 볼 수 있어요</h2>
+          <p className="mb-4 text-sm leading-7 text-muted-foreground">공공기관은 알리오에, 지방공기업은 클린아이에 해마다 급여를 공시합니다.</p>
           <div className="grid gap-4 md:grid-cols-3">
             <a href="https://www.alio.go.kr/" target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <Building2 aria-hidden="true" className="mb-3 h-5 w-5 text-link" /><h3 className="font-bold">공기업·준정부·기타공공기관</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">ALIO에서 기관을 찾아 ‘직원 평균보수’와 ‘신입사원 초임’을 확인하세요.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-link">ALIO 공식 조회<ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></span>
@@ -102,13 +154,18 @@ export default function PublicInstitutionsPage() {
           <p className="mt-7 border-t border-border pt-5 text-sm leading-7 text-muted-foreground">상장 공기업의 DART 직원 보수와 ALIO 공시는 대상·산정 기준이 다를 수 있습니다. 서로 다른 공시를 한 순위로 합치기 전에 원문의 기준을 확인하세요.</p>
         </section>
 
+        {/* 이 쪽의 마지막 광고 — 새 글과 링크는 이 아래에만 더한다 */}
+        <aside aria-label="광고" data-msy-ad="public-end" className="mb-12 mt-10">
+          <GuideMidAd />
+        </aside>
+
         <section aria-labelledby="public-faq-heading" className="mt-12">
           <h2 id="public-faq-heading" className="mb-5 text-2xl font-bold">자주 묻는 질문</h2>
           <div className="space-y-3">{FAQ.map((faq) => <details key={faq.question} className="rounded-2xl border border-border bg-card p-5"><summary className="cursor-pointer font-semibold leading-7">{faq.question}</summary><p className="faq-answer mt-3 text-sm leading-7 text-muted-foreground">{faq.answer}</p></details>)}</div>
         </section>
 
         <section aria-labelledby="public-references-heading" className="mt-12 text-sm leading-7 text-muted-foreground">
-          <h2 id="public-references-heading" className="font-bold text-foreground">공식 자료와 계산 기준</h2>
+          <h2 id="public-references-heading" className="text-xl font-bold text-foreground">공식 자료와 계산 기준</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li><a href="https://job.alio.go.kr/information.do" target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">JOB-ALIO 공공기관 유형 안내</a> · 공기업·준정부기관·기타공공기관 구분</li>
             <li><a href="https://www.alio.go.kr/" target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">ALIO 공공기관 경영정보</a> · 기관별 직원 평균보수·신입사원 초임 및 원문 주석</li>
