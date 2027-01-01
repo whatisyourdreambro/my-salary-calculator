@@ -147,8 +147,8 @@ describe("첫 화면의 답 — 공기업 다섯 곳", () => {
     expect(rows).toEqual(expected.map((row, i) => [String(i + 1), row[0], formatManwonKorean(row[3]!), formatManwonKorean(row[5])]));
   });
 
-  it("'다섯 곳의 신입 초봉에는 성과급이 빠져 있다'는 말이 자료와 맞는다", () => {
-    expect(plain(html)).toContain("평균연봉에는 성과급이 들어 있고, 이 다섯 곳의 신입 초봉에는 빠져 있습니다.");
+  it("'신입 초봉에는 성과급이 빠져 있다'는 말이 다섯 곳의 자료와 맞는다", () => {
+    expect(plain(html)).toContain("신입 초봉은 대졸 사무직 기준이고 성과급이 빠져 있습니다. 평균연봉에는 들어 있습니다.");
     expect(publicCorporations.slice(0, 5).map((row) => row[8])).toEqual([0, 0, 0, 0, 0]);
   });
 
