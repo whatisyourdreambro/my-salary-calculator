@@ -1,0 +1,3 @@
+SHOT public-calc-390-light http 200
+SHOT home-after-ad-768-light http 200
+FAIL contrast-home (1)
