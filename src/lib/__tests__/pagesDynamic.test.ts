@@ -105,8 +105,13 @@ describe('Pages route ownership and failure boundary', { timeout: 30_000 }, () =
     const inputs = Object.keys(result.metafile!.inputs).map(path => path.replaceAll('\\', '/'));
     expect(inputs.some(path => /node_modules\/(?:next|react|@opennextjs)\//.test(path))).toBe(false);
     expect(inputs.some(path => /(?:generateData|TaxLogic|dartDisclosed|dartInjection|dartNameMap|data\/companies)/.test(path))).toBe(false);
-    // Includes four bounded participation handlers (votes since 2027-01), still no framework runtime.
-    expect(result.outputFiles[0].contents.byteLength).toBeLessThan(62 * 1024);
+    // Includes three bounded participation handlers, still no framework runtime. The one-tap votes (2027-01-01) are a fourth one with a
+    // limit of their own, so the limit of everything else stays where it was.
+    const [bundle] = Object.values(result.metafile!.outputs);
+    const votes = Object.entries(bundle.inputs).filter(([path]) => /(?:vote\w*|opiVote)\.ts$/i.test(path)).reduce((total, [, { bytesInOutput }]) => total + bytesInOutput, 0);
+    expect(votes).toBeGreaterThan(1024);
+    expect(votes).toBeLessThan(9 * 1024);
+    expect(result.outputFiles[0].contents.byteLength - votes).toBeLessThan(52 * 1024);
   });
   it('does not consume routes owned by static pages, OG or share', async () => {
     const { env, calls } = assetsEnv();

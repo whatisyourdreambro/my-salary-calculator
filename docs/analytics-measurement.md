@@ -32,7 +32,7 @@ These partner events describe site observations. Partner-recognized clicks, purc
 
 ## One-tap votes
 
-`vote_cast` is sent once after the server has accepted a vote (also when a visitor changes it), never when a page is opened or a result is only looked at. It carries `position` = `vote-opi` (Samsung bonus calculator) or `vote-pay` (company pages) and the page path. The chosen answer, the division and the browser number are not sent; `sanitizeAnalyticsParams` drops anything else. `position` is already registered as a custom dimension, so nothing has to be added in the GA4 console.
+`vote_cast` is sent once per browser and question, after the server has accepted the first vote. A changed vote, a vote moved to another division, a look at the result, a refused vote and an opened page send nothing. It carries `position` = `vote-opi` (Samsung bonus calculator) or `vote-pay` (company pages) and the page path. The chosen answer, the division and the browser number are not sent; `sanitizeAnalyticsParams` drops anything else. `position` is already registered as a custom dimension, so nothing has to be added in the GA4 console.
 
 ## Analysis and rollout
 

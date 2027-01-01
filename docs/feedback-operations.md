@@ -100,12 +100,12 @@ The owner chose votes only: no comments, no board, no free text. Two votes stand
 
 `GET /api/participation/votes?poll=<name>` returns the counts, `POST` with exactly `{"poll","answer","voter"}` (at most 512 bytes) casts or changes one vote and returns the counts including it. Contract: `src/lib/voteContract.ts`; handler: `src/lib/server/voteHandler.ts`; SQL: `src/lib/server/voteSql.ts`. The Pages Worker passes the page list of its own build, so a vote about a company without a page is refused. Plain `next start` and the QA Worker have no database and answer 503.
 
-**Storage: no new table and no migration.** A vote is one row of the existing `feedback_rate_limits` table (migration 0001): `bucket_key` = `vote:<poll>:<opaque browser value>`, `attempts` = the number of the answer (that column only takes 1 to 5, so a vote can have at most five answers), `expires_at` = one year after the vote. The browser makes a random number when it votes for the first time and keeps it in `localStorage` (`moneysalary-votes`); the server stores only an HMAC of it, different for every company, so votes of one person cannot be joined. One browser has one vote per poll and one of the four Samsung divisions; another tap changes it. No name, address, IP, salary or free text is stored. Ordinary rate buckets in the same table are 64 hexadecimal characters and never start with `vote:`.
+**Storage: no new table and no migration.** A vote is one row of the existing `feedback_rate_limits` table (migration 0001): `bucket_key` = `vote:<poll>:<opaque browser value>`, `attempts` = the number of the answer (that column only takes 1 to 5, so a vote can have at most five answers), `expires_at` = one year after the vote. The browser makes a random number when it votes for the first time and keeps it in `localStorage` (`moneysalary-votes`); the server stores only an HMAC of it under `FEEDBACK_RATE_LIMIT_SECRET`, different for every company, so votes of one person cannot be joined. Changing that secret makes every browser a new voter. One browser has one vote per poll and one of the four Samsung divisions; another tap changes it. No name, address, IP, salary or free text is stored. Ordinary rate buckets in the same table are 64 hexadecimal characters and never start with `vote:`.
 
 - **Never empty `feedback_rate_limits` as a whole.** Clean it by `expires_at` only, as the maintenance Worker does twice a day; that also removes votes after their year.
-- Limit: 60 votes an hour per connection (12 buckets of five), HMAC of the address as for the other forms. No log, no outbound request.
-- The count is kept in the edge cache for 3 minutes (6 minutes at 1,000 votes, up to an hour for very large polls, because counting reads every row of that poll: one edge location reads at most about 430,000 rows a day for one poll). New votes are added to the kept count, so a visitor always sees their own vote at once.
-- Off switch: set the Pages variable `PARTICIPATION_VOTES_ENABLED` to `0` (any other value or none means on) and publish again. The page then says that the answer could not be taken.
+- Limit: 60 votes an hour per connection (12 buckets of five), HMAC of the address as for the other forms. No log, no outbound request. Someone with many addresses can still push a count.
+- The count is kept in the edge cache for 3 minutes plus one second per vote (at most 12 hours), because counting reads every row of that poll: up to 40,000 votes one edge location reads at most 200,000 rows a day for one poll, and the free D1 limit is five million a day for the whole account. New votes are added to the kept count, so a visitor always sees their own vote at once; other edge locations see it at their next count.
+- Off switch: set the Pages variable `PARTICIPATION_VOTES_ENABLED` to `0` (any other value or none means on) and publish again. The page then says that votes cannot be taken; everything else works and the stored votes stay.
 - Changing the meaning or number of answers needs a new poll name (`opi27.…`), otherwise old and new votes are counted together.
 - Closing the OPI vote: `OPI_VOTE_RESULT` in `src/data/opiVote.ts`, see [the announcement kit](bonus-announcement-kit.md). Without it the vote ends by itself on 1 February 2027.
 
@@ -126,9 +126,9 @@ WHERE bucket_key >= 'vote:pay.' AND bucket_key < 'vote:pay/' AND expires_at > un
 GROUP BY company HAVING COUNT(*) >= 10 ORDER BY SUM(attempts > 1) * 1.0 / COUNT(*) DESC LIMIT 30;
 ```
 
-Votes are answers of self-selected browsers, not a survey: never quote them as the real pay of a company.
+Votes are answers of self-selected browsers, a mood and not a survey: never quote them as the real pay of a company or as a forecast.
 
-Tests: `npx vitest run vote`, `python scripts/verify-participation-storage.py`, `node --test scripts/__tests__/votes-workerd.test.mjs`, and on a guarded local server `npm run qa:run -- scripts/qa-votes.mjs`.
+Tests: `npx vitest run vote` (contract, handler on real SQLite, client, screen, closing, place), `python scripts/verify-participation-storage.py`, `node --test scripts/__tests__/votes-workerd.test.mjs`, and on a guarded local server `npm run qa:run -- scripts/qa-votes.mjs`.
 
 ## Acceptance and recovery
 

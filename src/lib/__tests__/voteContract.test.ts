@@ -1,48 +1,64 @@
-// 한 번 누르는 투표의 약속·말·기억 (2027-01-01) — 정해진 것만 오가고, 적으면 적은 대로 말하고, 표를 줄 때에만 브라우저에 남긴다.
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+// 한 번 누르는 투표의 약속과 말 (2027-01-01 운영자 결정: 투표만, 글은 받지 않는다) — 정해진 것만 오가고, 적으면 적은 대로 말한다.
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
 import { OPI_ANSWERS, OPI_GROUPS } from "@/data/opiVote";
-import { isPollOpen, parsePoll, parseVote, parseVoteCounts, PAY_ANSWERS } from "@/lib/voteContract";
+import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { uuidV4 } from "@/lib/uuidV4";
+import { isPollOpen, isVoterId, parsePoll, parseVote, parseVoteCounts, PAY_ANSWERS } from "@/lib/voteContract";
 import { percentOf, topOf, votesAloud, voteSentence } from "@/lib/voteWords";
 
 const voter = "21926472-c435-4fe1-87c2-67d735a302bf";
 
-describe("투표의 이름과 한 표", () => {
-  it("삼성전자 사업부 넷과 회사 쪽만 투표다", () => {
+describe("무엇을 받는가", () => {
+  it("한 사람은 삼성전자 네 사업부 가운데 하나에만 투표한다 — 다른 세 곳의 표는 지운다", () => {
     for (const { id } of OPI_GROUPS) {
       const poll = parsePoll(`opi26.${id}`)!;
       expect(poll).toMatchObject({ id: `opi26.${id}`, answers: OPI_ANSWERS.length });
       expect(poll.company).toBeUndefined();
-      // 다른 세 사업부 — dropSiblings 문장의 자리도 셋이다
       expect(poll.siblings).toEqual(OPI_GROUPS.filter((group) => group.id !== id).map((group) => `opi26.${group.id}`));
-      expect(poll.siblings).toHaveLength(3);
+      expect(poll.siblings).toHaveLength(3); // voteSql.ts dropSiblings 의 물음표 셋
     }
-    expect(parsePoll("pay.sk-hynix")).toEqual({ id: "pay.sk-hynix", company: "sk-hynix", answers: PAY_ANSWERS.length, siblings: [] });
-    for (const name of [undefined, null, 5, "", "pay", "pay.", ".ds", "payx", "opi26", "opi26.", "opi26.memory", "opi27.ds", "pay.ranking", "pay.listed",
-      "pay.SK", "pay.sk hynix", "pay.sk:hynix", "pay.sk;", "pay.a/b", `pay.${"a".repeat(65)}`, "pay.sk\n", ["pay.sk"], { toString: () => "pay.sk" }]) expect(parsePoll(name), String(name)).toBeNull();
+    expect(parsePoll("pay.naver")).toEqual({ id: "pay.naver", company: "naver", answers: PAY_ANSWERS.length, siblings: [] });
   });
 
-  it("세 칸이 모두 맞고 다른 칸이 없을 때만 한 표다", () => {
-    expect(parseVote({ poll: "opi26.ds", answer: 5, voter })).toMatchObject({ answer: 5, voter, poll: { id: "opi26.ds" } });
-    expect(parseVote({ poll: "pay.naver", answer: 3, voter })).toMatchObject({ answer: 3, poll: { company: "naver" } });
-    for (const value of [null, [], "x", 1, {}, { poll: "opi26.ds", answer: 5 }, { poll: "opi26.ds", voter }, { answer: 1, voter },
-      { poll: "opi26.ds", answer: 0, voter }, { poll: "opi26.ds", answer: 6, voter }, { poll: "pay.naver", answer: 4, voter }, { poll: "opi26.ds", answer: 1.5, voter },
-      { poll: "opi26.ds", answer: "1", voter }, { poll: "opi26.ds", answer: 1, voter: voter.toUpperCase() }, { poll: "opi26.ds", answer: 1, voter: `${voter}x` },
-      { poll: "opi26.ds", answer: 1, voter: "21926472-c435-1fe1-87c2-67d735a302bf" }, { poll: "opi26.ds", answer: 1, voter, comment: "글" }]) expect(parseVote(value), JSON.stringify(value)).toBeNull();
+  it("회사 쪽 430곳의 id 를 모두 받고, 회사가 아닌 쪽과 모르는 이름은 받지 않는다", () => {
+    for (const { id } of companyRepository.getAll()) expect(parsePoll(`pay.${id}`)?.company, id).toBe(id);
+    // /salary-db 바로 아래의 회사 아닌 쪽 — 새로 생기면 voteContract.ts 의 NOT_COMPANIES 에 넣는다
+    const pages = readdirSync("src/app/salary-db", { withFileTypes: true }).filter((dir) => dir.isDirectory() && /^[a-z]/.test(dir.name)
+      && readdirSync(`src/app/salary-db/${dir.name}`).includes("page.tsx")).map((dir) => dir.name);
+    expect(pages.sort()).toEqual(["listed", "ranking"]);
+    for (const name of [...pages.map((page) => `pay.${page}`), undefined, null, 5, "", "pay", "pay.", ".ds", "payx", "opi26", "opi26.", "opi26.memory", "opi27.ds", "opi26.ds ", "pay.SK",
+      "pay.__proto__", "pay.a:b", "pay.a;", "pay.%", "pay.a/b", `pay.${"a".repeat(65)}`, "pay.sk\n", ["pay.sk"], { toString: () => "pay.sk" }]) expect(parsePoll(name), String(name)).toBeNull();
   });
 
-  it("저장하는 칸이 1~5 만 받으므로 답은 다섯 가지까지다", () => {
-    expect(OPI_ANSWERS.length).toBeLessThanOrEqual(5);
-    expect(PAY_ANSWERS.length).toBeLessThanOrEqual(5);
+  it("정해진 세 칸만 — 글이나 연봉처럼 그 밖의 것이 있으면 받지 않는다", () => {
+    const vote = { poll: "opi26.ds", answer: 4, voter };
+    expect(parseVote(vote)).toMatchObject({ answer: 4, voter, poll: { id: "opi26.ds" } });
+    for (const extra of [{ text: "안녕" }, { salary: 8000 }, { name: "" }, { poll2: 1 }]) expect(parseVote({ ...vote, ...extra })).toBeNull();
+    for (const change of [{ answer: 0 }, { answer: 6 }, { answer: 2.5 }, { answer: "4" }, { answer: undefined }, { poll: "pay.naver" }, { poll: "opi26" }, { voter: "someone" }, { voter: undefined },
+      { voter: voter.toUpperCase() }, { voter: `${voter}x` }, { voter: voter.replace("-4fe1", "-1fe1") }]) expect(parseVote({ ...vote, ...change }), JSON.stringify(change)).toBeNull();
+    for (const value of [null, [], "opi26.ds", 1, undefined, {}]) expect(parseVote(value)).toBeNull();
+  });
+
+  it("브라우저가 만드는 번호는 서버가 받는 모양이다", () => {
+    for (let i = 0; i < 20; i++) expect(isVoterId(uuidV4())).toBe(true);
+  });
+
+  it("답은 다섯 가지까지다 — 저장하는 칸이 1~5 만 받는다", () => {
+    expect(readFileSync("migrations/0001_private_contact.sql", "utf8")).toContain("attempts INTEGER NOT NULL CHECK (attempts BETWEEN 1 AND 5)");
+    expect(Math.max(OPI_ANSWERS.length, PAY_ANSWERS.length)).toBeLessThanOrEqual(5);
   });
 
   it("회사 투표는 늘 열려 있다", () => {
     expect(isPollOpen(parsePoll("pay.naver")!, Date.parse("2031-01-01"))).toBe(true);
   });
+});
 
-  it("받은 결과가 약속한 모양일 때만 쓴다", () => {
+describe("받은 결과", () => {
+  it("약속한 모양일 때만 쓴다 — 아니면 지어낸 0 을 보이지 않는다", () => {
     expect(parseVoteCounts({ ok: true, open: true, counts: [1, 0, 2] }, 3)).toEqual({ open: true, counts: [1, 0, 2] });
-    for (const value of [null, undefined, "x", {}, { ok: false, error: "UNAVAILABLE" }, { ok: true, counts: [1, 0, 2] }, { ok: true, open: true, counts: [1, 0] },
-      { ok: true, open: true, counts: [1, 0, -1] }, { ok: true, open: true, counts: [1, 0, 0.5] }, { ok: true, open: true, counts: ["1", 0, 0] }, { ok: true, open: true, counts: "100" }]) expect(parseVoteCounts(value, 3), JSON.stringify(value)).toBeNull();
+    for (const value of [null, undefined, "x", {}, { ok: false, error: "UNAVAILABLE" }, { ok: true, counts: [1, 0, 2] }, { ok: true, open: true, counts: [1, 0] }, { ok: true, open: true, counts: [1, 0, -1] },
+      { ok: true, open: true, counts: [1, 0, 0.5] }, { ok: true, open: true, counts: [1, 2, null] }, { ok: true, open: true, counts: ["1", 0, 0] }, { ok: true, open: true, counts: "100" }]) expect(parseVoteCounts(value, 3), JSON.stringify(value)).toBeNull();
   });
 });
 
@@ -77,55 +93,5 @@ describe("결과를 말로", () => {
     expect(topOf([5, 5, 0])).toBe(-1);
     expect(votesAloud([6, 1228, 0], labels)).toBe("비슷해요 6명 1% 미만, 실제보다 높아요 1,228명 100%, 실제보다 낮아요 0명 0%");
     expect(votesAloud([0, 0, 0], labels)).toBe("");
-  });
-});
-
-describe("이 브라우저의 기억", () => {
-  let shelf: Map<string, string>;
-  const storage = (broken = false) => ({
-    getItem: (key: string) => { if (broken) throw new Error("blocked"); return shelf.get(key) ?? null; },
-    setItem: (key: string, value: string) => { if (broken) throw new Error("blocked"); shelf.set(key, value); },
-  });
-  const load = () => import("@/lib/voteMemory");
-  beforeEach(() => { shelf = new Map(); vi.resetModules(); vi.stubGlobal("localStorage", storage()); });
-  afterEach(() => vi.unstubAllGlobals());
-
-  it("읽기만 해서는 아무것도 남기지 않고, 표를 준 뒤에 같은 번호로 기억한다", async () => {
-    const memory = await load();
-    expect(memory.savedAnswer("opi26.ds")).toBe(0);
-    const id = memory.voterId();
-    expect(shelf.size).toBe(0);
-    const heard = vi.fn(), stop = memory.onVoteMemory(heard);
-    memory.saveAnswer("pay.naver", 2);
-    memory.saveAnswer("opi26.ds", 4);
-    stop();
-    memory.saveAnswer("pay.naver", 1);
-    expect(heard).toHaveBeenCalledTimes(2);
-    expect(JSON.parse(shelf.get(memory.VOTE_MEMORY_KEY)!)).toEqual({ voter: id, answers: { "pay.naver": 1, "opi26.ds": 4 } });
-    vi.resetModules();
-    const again = await load();
-    expect([again.voterId(), again.savedAnswer("opi26.ds"), again.savedAnswer("pay.naver")]).toEqual([id, 4, 1]);
-  });
-
-  it("다른 사업부에 표를 주면 앞 사업부의 답은 잊는다", async () => {
-    const memory = await load();
-    memory.saveAnswer("opi26.ds", 5);
-    memory.saveAnswer("opi26.mx", 1);
-    expect([memory.savedAnswer("opi26.ds"), memory.savedAnswer("opi26.mx")]).toEqual([0, 1]);
-  });
-
-  it("깨진 내용, 모르는 투표, 범위를 벗어난 답은 버리고, 저장소가 막혀도 이번 방문 동안은 기억한다", async () => {
-    shelf.set("moneysalary-votes", "{oops");
-    expect((await load()).savedAnswer("opi26.ds")).toBe(0);
-    vi.resetModules();
-    shelf.set("moneysalary-votes", JSON.stringify({ voter, answers: { "opi26.ds": 9, "opi99.ds": 1, "pay.naver": 3, __proto__: { x: 1 } } }));
-    const memory = await load();
-    expect([memory.voterId(), memory.savedAnswer("opi26.ds"), memory.savedAnswer("opi99.ds"), memory.savedAnswer("pay.naver")]).toEqual([voter, 0, 0, 3]);
-    vi.resetModules();
-    vi.stubGlobal("localStorage", storage(true));
-    const blocked = await load();
-    blocked.saveAnswer("pay.naver", 2);
-    expect(blocked.savedAnswer("pay.naver")).toBe(2);
-    expect(blocked.voterId()).toBe(blocked.voterId());
   });
 });

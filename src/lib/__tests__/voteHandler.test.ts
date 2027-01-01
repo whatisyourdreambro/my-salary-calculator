@@ -1,8 +1,10 @@
-// 투표를 받고 세는 서버 (2027-01-01). 실제 D1·Workerd·엣지 보관의 흐름은 scripts/__tests__/votes-workerd.test.mjs,
-// SQL 의 뜻은 scripts/verify-participation-storage.py 가 본다. 여기서는 HTTP 의 울타리와 무엇을 담는지를 본다.
-import { afterEach, describe, expect, it, vi } from "vitest";
+// 투표를 받고 세는 처리기 — 진짜 migration 을 올린 SQLite 로 본다. 바깥 요청은 막혀 있다.
+// D1 에서도 같은지는 scripts/__tests__/votes-workerd.test.mjs 가 본다(진짜 Workerd).
+import { readdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-// 확정 지급률을 채운 뒤에도 열려 있는 투표를 시험한다. 닫는 것은 voteOpi.test.ts 가 본다
+// 확정 지급률을 채운 뒤에도 열려 있는 투표를 시험한다. 상수로 닫는 것은 voteOpi.test.ts 가 본다
 vi.mock("@/data/opiVote", async (original) => {
   const real = await original<typeof import("@/data/opiVote")>();
   return { ...real, OPI_VOTE_RESULT: null, isOpiVoteOpen: (now: number) => real.isOpiVoteOpen(now, null) };
@@ -11,187 +13,216 @@ vi.mock("@/data/opiVote", async (original) => {
 import * as route from "@/app/api/participation/votes/route";
 import type { FeedbackDatabase, FeedbackResult, FeedbackStatement } from "@/lib/server/feedbackStorage";
 import type { ParticipationBindings } from "@/lib/server/participationRuntime";
-import { handleVotes, VOTE_KEEP_SECONDS, VOTE_SHARDS, VOTE_WINDOW_LIMIT, voteCacheSeconds } from "@/lib/server/voteHandler";
-import { VOTE_SQL, voteKeyEnd, voteKeyPrefix } from "@/lib/server/voteSql";
+import { handleVotes, VOTE_KEEP_SECONDS, voteCacheSeconds } from "@/lib/server/voteHandler";
+import { VOTE_SQL } from "@/lib/server/voteSql";
 
-const now = Date.parse("2027-01-10T09:20:00+09:00"), seconds = now / 1000;
-const voter = "21926472-c435-4fe1-87c2-67d735a302bf", ip = "192.0.2.1";
-const origin = "https://www.moneysalary.com";
-type Statement = FeedbackStatement & { sql: string; values: (string | number | null)[] };
+// Node 22 의 내장 SQLite — @types/node 20 에는 아직 없는 이름이라 쓰는 만큼만 적는다
+interface Sqlite { exec(sql: string): void; prepare(sql: string): { all(...values: unknown[]): unknown[]; run(...values: unknown[]): { changes: number | bigint } } }
+const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as { DatabaseSync: new (file: string) => Sqlite };
+const ORIGIN = "https://www.moneysalary.com"; // 시험용 Request 에 적는 이름일 뿐이다 — 아무 데도 보내지 않는다
+const NOW = Date.parse("2027-01-10T12:20:00+09:00");
+const voter = (n: number) => `21926472-c435-4fe1-87c2-${String(n).padStart(12, "0")}`;
+const isCompany = (id: string) => ["naver", "samsung-electronics"].includes(id);
 
-/** 다섯 문장에 미리 정한 답을 준다 */
-function storage({ before, cast = 1, dropped = 0, rows = [{ answer: 5, votes: 4 }] }: { before?: number; cast?: number; dropped?: number; rows?: Record<string, unknown>[] } = {}) {
-  const answers: Record<string, Partial<FeedbackResult>> = {
-    [VOTE_SQL.previous]: { results: before ? [{ attempts: before }] : [] },
-    [VOTE_SQL.castVote]: { meta: { changes: cast } },
-    [VOTE_SQL.dropSiblings]: { meta: { changes: dropped } },
-    [VOTE_SQL.count]: { results: rows },
-  };
-  const batch = vi.fn(async (items: FeedbackStatement[]): Promise<FeedbackResult[]> =>
-    (items as Statement[]).map(({ sql }) => ({ success: true, meta: { changes: 0 }, results: [], ...answers[sql] })));
-  const db: FeedbackDatabase = { prepare: (sql) => ({ sql, values: [], bind(...values) { this.values = values; return this; } }) as Statement, batch };
-  const sent = () => batch.mock.calls.map(([items]) => items as Statement[]);
-  const bindings: ParticipationBindings = { FEEDBACK_DB: db, FEEDBACK_RATE_LIMIT_SECRET: "test-only-long-secret-for-votes-1234567890" };
-  return { batch, sent, bindings };
+type Sql = FeedbackStatement & { sql: string; values: (string | number | null)[] };
+function database() {
+  const db = new DatabaseSync(":memory:");
+  for (const file of readdirSync("migrations").sort()) db.exec(readFileSync(`migrations/${file}`, "utf8"));
+  const batch = vi.fn(async (items: FeedbackStatement[]): Promise<FeedbackResult[]> => {
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      const results = (items as Sql[]).map(({ sql, values }) => {
+        const statement = db.prepare(sql);
+        if (/^\s*SELECT/.test(sql)) return { success: true, meta: { changes: 0 }, results: statement.all(...values) as Record<string, unknown>[] };
+        return { success: true, meta: { changes: Number(statement.run(...values).changes) }, results: [] };
+      });
+      db.exec("COMMIT");
+      return results;
+    } catch (error) { db.exec("ROLLBACK"); throw error; }
+  });
+  const store: FeedbackDatabase = { prepare: (sql) => ({ sql, values: [], bind(...values) { return { ...this, values }; } }) as Sql, batch };
+  return { db, batch, store, rows: () => db.prepare("SELECT * FROM feedback_rate_limits ORDER BY bucket_key").all() as { bucket_key: string; expires_at: number; attempts: number }[] };
 }
-const post = (body: unknown = { poll: "opi26.ds", answer: 5, voter }, headers: Record<string, string> = {}) => new Request(`${origin}/api/participation/votes`, {
-  method: "POST", headers: { origin, "content-type": "application/json", "cf-connecting-ip": ip, ...headers }, body: typeof body === "string" ? body : JSON.stringify(body) });
-const get = (query: string) => new Request(`${origin}/api/participation/votes?${query}`);
-const isCompany = (id: string) => id === "naver" || id === "kakao";
-afterEach(() => vi.unstubAllGlobals());
 
-describe("받기 전의 울타리", () => {
-  it("Next 만 돌 때는 데이터베이스가 없어 닫혀 있다", async () => {
-    expect(Object.keys(route).sort()).toEqual(["GET", "POST", "dynamic"]);
-    expect((await route.GET(get("poll=opi26.ds"))).status).toBe(503);
+/** 엣지에 두는 값 — 주소마다 하나. 시험의 시계로 보므로 max-age 는 처리기가 스스로 셈한 것만 믿는다 */
+function shelf() {
+  const kept = new Map<string, { body: string; control: string }>();
+  return { kept, default: {
+    match: async (url: string) => (kept.has(url) ? new Response(kept.get(url)!.body) : undefined),
+    put: async (url: string, response: Response) => { kept.set(url, { body: await response.text(), control: response.headers.get("cache-control")! }); },
+    delete: async (url: string) => kept.delete(url),
+  } };
+}
+
+const noFetch = vi.fn(() => { throw new Error("no network"); });
+const logs = ["log", "info", "warn", "error"] as const;
+beforeAll(() => { vi.stubGlobal("fetch", noFetch); logs.forEach((name) => vi.spyOn(console, name)); });
+afterAll(() => {
+  expect(noFetch).not.toHaveBeenCalled();
+  logs.forEach((name) => expect(console[name], name).not.toHaveBeenCalled());
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+let data: ReturnType<typeof database>;
+let edge: ReturnType<typeof shelf>;
+let env: ParticipationBindings;
+beforeEach(() => {
+  data = database();
+  edge = shelf();
+  vi.stubGlobal("caches", edge);
+  env = { FEEDBACK_DB: data.store, FEEDBACK_RATE_LIMIT_SECRET: "test-only-long-secret-for-votes-1234567890" };
+});
+
+const post = (body: unknown, { ip = "192.0.2.1", headers = {}, now = NOW, bindings = env }: { ip?: string; headers?: Record<string, string>; now?: number; bindings?: ParticipationBindings } = {}) =>
+  handleVotes(new Request(`${ORIGIN}/api/participation/votes`, { method: "POST", headers: { origin: ORIGIN, "content-type": "application/json", "cf-connecting-ip": ip, ...headers },
+    body: typeof body === "string" ? body : JSON.stringify(body) }), bindings, isCompany, now);
+const get = (query: string, now = NOW, bindings = env) => handleVotes(new Request(`${ORIGIN}/api/participation/votes${query}`), bindings, isCompany, now);
+const say = async (response: Response) => [response.status, await response.json()];
+const ok = (counts: number[], open = true) => [200, { ok: true, open, counts }];
+
+describe("한 표", () => {
+  it("누르면 내 표까지 더한 답이 오고, 바꾸면 옮겨 간다", async () => {
+    expect(await say(await post({ poll: "pay.naver", answer: 1, voter: voter(1) }))).toEqual(ok([1, 0, 0]));
+    expect(await say(await post({ poll: "pay.naver", answer: 1, voter: voter(2) }))).toEqual(ok([2, 0, 0]));
+    expect(await say(await post({ poll: "pay.naver", answer: 3, voter: voter(1) }))).toEqual(ok([1, 0, 1]));
+    const votes = data.rows().filter(({ bucket_key }) => bucket_key.startsWith("vote:pay.naver:"));
+    expect(votes.map(({ attempts }) => attempts).sort()).toEqual([1, 3]);
+    expect(votes.every(({ expires_at }) => expires_at === NOW / 1000 + VOTE_KEEP_SECONDS)).toBe(true);
   });
 
-  it("정해진 모양이 아니면 데이터베이스에 묻지 않는다", async () => {
-    const { batch, bindings } = storage();
-    for (const [request, status] of [
-      [post({ poll: "opi26.ds", answer: 6, voter }), 400], [post({ poll: "pay.unknown", answer: 1, voter }), 400], [post("{"), 400], [post(""), 400],
-      [post({ poll: "opi26.ds", answer: 5, voter, memo: "자유 글" }), 400], [post(undefined, { origin: "https://example.com" }), 403],
-      [post(undefined, { "sec-fetch-site": "cross-site" }), 403], [post(undefined, { "content-type": "text/plain" }), 415], [post(undefined, { "content-encoding": "gzip" }), 415],
-      [post(undefined, { "content-length": "513" }), 413], [post({ poll: "opi26.ds", answer: 5, voter, pad: "x".repeat(520) }), 413], [post(undefined, { "cf-connecting-ip": "" }), 503],
-      [get(""), 400], [get("poll=opi26.ds&poll=opi26.mx"), 400], [get("poll=opi26.ds&x=1"), 400], [get("Poll=opi26.ds"), 400], [get("poll=pay.unknown"), 400],
-    ] as const) {
-      const response = await handleVotes(request, bindings, isCompany, now);
-      expect(response.status).toBe(status);
+  it("결과만 보는 것은 아무것도 적지 않는다", async () => {
+    expect(await say(await get("?poll=pay.naver"))).toEqual(ok([0, 0, 0]));
+    expect(data.rows()).toEqual([]);
+  });
+
+  it("둔 값과 데이터베이스가 늘 같다 — 처음, 다시, 다른 사업부로, 다시 돌아와", async () => {
+    const steps: [string, number, number][] = [["ds", 4, 1], ["ds", 4, 2], ["ds", 5, 1], ["mx", 1, 1], ["mx", 1, 1], ["ds", 3, 1], ["biz-support", 2, 2], ["ds", 3, 2]];
+    for (const [group, answer, who] of steps) {
+      const [status, seen] = await say(await post({ poll: `opi26.${group}`, answer, voter: voter(who) })) as [number, { counts: number[] }];
+      expect(status).toBe(200);
+      const real = [0, 0, 0, 0, 0];
+      for (const row of data.rows()) if (row.bucket_key.startsWith(`vote:opi26.${group}:`)) real[row.attempts - 1] += 1;
+      expect(seen.counts, `${group} ${answer}`).toEqual(real);
+    }
+    expect(data.rows().filter(({ bucket_key }) => bucket_key.startsWith("vote:"))).toHaveLength(2);
+    expect(await say(await get("?poll=opi26.mx"))).toEqual(ok([0, 0, 0, 0, 0]));
+  });
+
+  it("브라우저 번호도 IP 도 적지 않고, 회사마다 다른 값이라 한 사람의 표를 이어 볼 수 없다", async () => {
+    await post({ poll: "pay.naver", answer: 1, voter: voter(1) }, { ip: "2001:db8:1:2:3:4:5:6" });
+    await post({ poll: "pay.samsung-electronics", answer: 1, voter: voter(1) }, { ip: "2001:db8:1:2:3:4:5:6" });
+    const keys = data.rows().map(({ bucket_key }) => bucket_key);
+    expect(keys.join()).not.toMatch(/21926472|2001|db8/);
+    const tails = keys.filter((key) => key.startsWith("vote:")).map((key) => key.split(":")[2]);
+    expect(tails).toHaveLength(2);
+    expect(tails[0]).not.toBe(tails[1]);
+    // 횟수 제한의 줄은 64자 16진수라 표의 줄과 겹치지 않는다
+    expect(keys.filter((key) => !key.startsWith("vote:")).every((key) => /^[0-9a-f]{64}$/.test(key))).toBe(true);
+  });
+});
+
+describe("받지 않는 것", () => {
+  it.each([
+    ["다른 사이트에서", 403, { headers: { origin: "https://elsewhere.example" } }],
+    ["다른 사이트에서(브라우저가 알려 줌)", 403, { headers: { "sec-fetch-site": "cross-site" } }],
+    ["폼으로", 415, { headers: { "content-type": "text/plain" } }],
+    ["주소를 알 수 없을 때", 503, { ip: "" }],
+  ] as const)("%s 온 것", async (_, status, more) => {
+    expect((await post({ poll: "pay.naver", answer: 1, voter: voter(1) }, more as never)).status).toBe(status);
+    expect(data.batch).not.toHaveBeenCalled();
+  });
+
+  it("없는 회사, 모르는 투표, 긴 글, 깨진 글", async () => {
+    for (const body of [{ poll: "pay.nowhere", answer: 1, voter: voter(1) }, { poll: "opi26.foundry", answer: 1, voter: voter(1) }, { poll: "pay.naver", answer: 1, voter: voter(1), text: "글" }, "{", ""])
+      expect((await post(body)).status).toBe(400);
+    expect((await post({ poll: "pay.naver", answer: 1, voter: "x".repeat(600) })).status).toBe(413);
+    for (const query of ["", "?poll=pay.nowhere", "?poll=pay.naver&poll=pay.naver", "?poll=pay.naver&cb=1", "?q=pay.naver"]) expect((await get(query)).status, query).toBe(400);
+    expect(data.batch).not.toHaveBeenCalled();
+  });
+
+  it("끝난 투표 — 새 표는 거절하고 결과는 보인다", async () => {
+    await post({ poll: "opi26.ds", answer: 4, voter: voter(1) });
+    const late = Date.parse("2027-02-01T00:00:00+09:00");
+    expect(await say(await post({ poll: "opi26.ds", answer: 1, voter: voter(1) }, { now: late }))).toEqual([409, { ok: false, error: "CLOSED" }]);
+    expect(await say(await get("?poll=opi26.ds", late))).toEqual(ok([0, 0, 0, 1, 0], false));
+  });
+
+  it("데이터베이스가 없거나 꺼 두었거나 멈췄으면 503 이고 까닭을 흘리지 않는다", async () => {
+    const vote = { poll: "pay.naver", answer: 1, voter: voter(1) };
+    const broken: ParticipationBindings = { ...env, FEEDBACK_DB: { ...data.store, batch: async () => { throw new Error("D1_ERROR: secret detail"); } } };
+    for (const bindings of [{}, { ...env, FEEDBACK_RATE_LIMIT_SECRET: "short" }, { ...env, PARTICIPATION_VOTES_ENABLED: "0" }, broken])
+      expect(await say(await post(vote, { bindings }))).toEqual([503, { ok: false, error: "UNAVAILABLE" }]);
+    for (const bindings of [{}, { ...env, PARTICIPATION_VOTES_ENABLED: "0" }, broken]) expect(await say(await get("?poll=pay.naver", NOW, bindings))).toEqual([503, { ok: false, error: "UNAVAILABLE" }]);
+    // 일반 Next(시험 빌드)에는 데이터베이스가 없다 — 회사 쪽도 503 이다
+    for (const poll of ["opi26.ds", "pay.naver"]) expect((await route.GET(new Request(`http://127.0.0.1/api/participation/votes?poll=${poll}`))).status).toBe(503);
+    expect((await route.POST(new Request("http://127.0.0.1/api/participation/votes", { method: "POST", body: JSON.stringify(vote) }))).status).toBe(503);
+  });
+
+  it("끄는 것은 정확히 0 일 때뿐이다 — 운영에서 따로 켤 것은 없다", async () => {
+    for (const value of [undefined, "1", "", "false"]) expect((await get("?poll=pay.naver", NOW, { ...env, PARTICIPATION_VOTES_ENABLED: value })).status, String(value)).toBe(200);
+  });
+
+  it("이미 있는 표(table) 하나만 쓴다 — 운영 데이터베이스를 바꾸지 않는다", () => {
+    for (const [name, sql] of Object.entries(VOTE_SQL)) expect(new Set([...sql.matchAll(/\b(?:FROM|INTO|UPDATE|JOIN)\s+(?!SET\b)(\w+)/g)].map(([, table]) => table)), name).toEqual(new Set(["feedback_rate_limits"]));
+    expect(readFileSync("migrations/0001_private_contact.sql", "utf8")).toMatch(/CREATE TABLE (?:IF NOT EXISTS )?feedback_rate_limits/);
+  });
+
+  it("모든 답은 저장하지 말라고 적혀 나간다", async () => {
+    for (const response of [await get("?poll=pay.naver"), await get("?poll="), await post({ poll: "pay.naver", answer: 1, voter: voter(1) })]) {
       expect(response.headers.get("cache-control")).toBe("private, no-store");
       expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     }
-    expect(batch).not.toHaveBeenCalled();
+  });
+});
+
+describe("한 연결에서 한 시간에 60표", () => {
+  it("넘으면 언제 다시 되는지 알려 주고, 앞서 고른 답은 그대로 둔다", async () => {
+    let last!: Response;
+    let taken = 0;
+    for (let i = 0; i < 300; i++) { last = await post({ poll: "pay.naver", answer: 2, voter: voter(i) }); taken += Number(last.status === 200); }
+    expect(taken).toBe(60);
+    expect(last.status).toBe(429);
+    expect(Number(last.headers.get("retry-after"))).toBe(40 * 60); // 12시 20분 → 1시
+    // 이미 투표한 사람이 답을 바꾸려 해도 기다려야 하고, 그동안 앞의 답이 남는다
+    expect((await post({ poll: "pay.naver", answer: 1, voter: voter(0) })).status).toBe(429);
+    expect((await post({ poll: "pay.naver", answer: 2, voter: voter(0) })).status).toBe(200); // 같은 답은 표를 쓰지 않는다
+    expect(await say(await get("?poll=pay.naver"))).toEqual(ok([0, 60, 0]));
+    expect((await post({ poll: "pay.naver", answer: 2, voter: voter(999) }, { ip: "192.0.2.2" })).status).toBe(200);
+  });
+});
+
+describe("세는 값", () => {
+  it("엣지에 둔 동안은 데이터베이스를 읽지 않고, 그사이의 표는 더해 보인다", async () => {
+    await get("?poll=pay.naver");
+    await get("?poll=pay.naver");
+    expect(data.batch).toHaveBeenCalledTimes(1);
+    expect(await say(await post({ poll: "pay.naver", answer: 1, voter: voter(1) }))).toEqual(ok([1, 0, 0]));
+    expect(data.batch.mock.calls.at(-1)![0]).toHaveLength(3); // 표를 적을 뿐 다시 세지 않았다
+    expect(await say(await get("?poll=pay.naver"))).toEqual(ok([1, 0, 0]));
+    expect(data.batch).toHaveBeenCalledTimes(2);
+    expect([...edge.kept.values()].every(({ control }) => /^public, max-age=\d+$/.test(control))).toBe(true);
   });
 
-  it("끄는 것은 정확히 0 일 때뿐이다 — 따로 켤 것은 없다", async () => {
-    for (const value of [undefined, "1", "", "false"]) expect((await handleVotes(post(), { ...storage().bindings, PARTICIPATION_VOTES_ENABLED: value }, isCompany, now)).status, String(value)).toBe(200);
-    const { batch, bindings } = storage();
-    for (const request of [post(), get("poll=opi26.ds")]) expect((await handleVotes(request, { ...bindings, PARTICIPATION_VOTES_ENABLED: "0" }, isCompany, now)).status).toBe(503);
-    expect(batch).not.toHaveBeenCalled();
+  it("다른 곳에서 들어온 표는 다음에 셀 때 더해진다", async () => {
+    await get("?poll=pay.naver");
+    vi.stubGlobal("caches", shelf()); // 다른 엣지
+    await post({ poll: "pay.naver", answer: 3, voter: voter(1) });
+    vi.stubGlobal("caches", edge);
+    expect(await say(await get("?poll=pay.naver"))).toEqual(ok([0, 0, 0]));
+    expect(await say(await get("?poll=pay.naver", NOW + 181_000))).toEqual(ok([0, 0, 1]));
   });
 
-  it("데이터베이스나 비밀 키가 없거나 데이터베이스가 실패하면 받은 척하지 않는다", async () => {
-    const { bindings } = storage();
-    const down = { ...bindings.FEEDBACK_DB!, batch: async () => { throw new Error("private SQL"); } };
-    const half = { ...bindings.FEEDBACK_DB!, batch: async (items: FeedbackStatement[]) => items.map((_, i) => ({ success: i !== 1, meta: {}, results: [] })) };
-    for (const broken of [{}, { ...bindings, FEEDBACK_RATE_LIMIT_SECRET: "short" }, { ...bindings, FEEDBACK_DB: undefined }, { ...bindings, FEEDBACK_DB: down }, { ...bindings, FEEDBACK_DB: half }]) {
-      const response = await handleVotes(post(), broken, isCompany, now);
-      expect(response.status).toBe(503);
-      expect(await response.json()).toEqual({ ok: false, error: "UNAVAILABLE" });
+  it("엣지가 없거나 고장 나도 센다", async () => {
+    for (const caches of [undefined, { default: { match: async () => { throw new Error("edge"); }, put: async () => { throw new Error("edge"); } } }]) {
+      vi.stubGlobal("caches", caches);
+      expect((await post({ poll: "pay.naver", answer: 1, voter: voter(1) })).status).toBe(200);
+      expect(await say(await get("?poll=pay.naver"))).toEqual(ok([1, 0, 0]));
     }
-    expect((await handleVotes(get("poll=opi26.ds"), { ...bindings, FEEDBACK_DB: down }, isCompany, now)).status).toBe(503);
-  });
-});
-
-describe("무엇을 담는가", () => {
-  it("한 번의 묶음으로 처리하고, 브라우저 번호와 IP 는 어디에도 그대로 들어가지 않는다", async () => {
-    const { sent, bindings } = storage();
-    const response = await handleVotes(post(), bindings, isCompany, now);
-    expect(await response.json()).toEqual({ ok: true, open: true, counts: [0, 0, 0, 0, 4] });
-    expect(sent()).toHaveLength(1);
-    const [statements] = sent();
-    expect(statements.map(({ sql }) => sql)).toEqual(Object.values(VOTE_SQL));
-    const [previous, reserve, cast, drop, count] = statements.map(({ values }) => values);
-    const own = previous[0] as string;
-    expect(own).toMatch(/^vote:opi26\.ds:[\da-f]{32}$/);
-    expect(reserve).toEqual([expect.stringMatching(/^[\da-f]{64}$/), Date.parse("2027-01-10T10:00:00+09:00") / 1000, own, 5, seconds, VOTE_WINDOW_LIMIT]);
-    expect(cast).toEqual([own, seconds + VOTE_KEEP_SECONDS, 5]);
-    expect(drop).toEqual(["mx", "vd-da-nw-med", "biz-support"].map((id) => own.replace(".ds:", `.${id}:`)));
-    expect(count).toEqual([voteKeyPrefix("opi26.ds"), voteKeyEnd("opi26.ds"), seconds]);
-    expect(JSON.stringify(statements)).not.toMatch(new RegExp(`${voter}|${ip.replaceAll(".", "\\.")}`));
   });
 
-  it("같은 사람이라도 회사마다 다른 값이라 표를 이어 볼 수 없다", async () => {
-    const { sent, bindings } = storage({ rows: [] });
-    for (const poll of ["pay.naver", "pay.kakao"]) await handleVotes(post({ poll, answer: 1, voter }), bindings, isCompany, now);
-    const [a, b] = sent().map((statements) => (statements[0].values[0] as string).split(":")[2]);
-    expect(a).not.toBe(b);
-    // 회사 투표에는 지울 다른 대상이 없다
-    for (const statements of sent()) expect(statements.map(({ sql }) => sql)).not.toContain(VOTE_SQL.dropSiblings);
-  });
-
-  it("한 연결에서 한 시간에 쓰는 칸은 열둘까지다", async () => {
-    const { sent, bindings } = storage();
-    for (let n = 0; n < 60; n++) await handleVotes(post({ poll: "opi26.ds", answer: 1, voter: voter.replace(/..$/, String(10 + n)) }), bindings, isCompany, now);
-    const buckets = new Set(sent().map((statements) => statements[1].values[0]));
-    expect(buckets.size).toBeGreaterThan(3);
-    expect(buckets.size).toBeLessThanOrEqual(VOTE_SHARDS);
-  });
-});
-
-describe("답하기", () => {
-  it("제한에 걸리면 다시 올 때를 알려 주고, 같은 답을 또 보낸 것은 제한과 상관없이 받은 것으로 본다", async () => {
-    const limited = await handleVotes(post(), storage({ cast: 0 }).bindings, isCompany, now);
-    expect(limited.status).toBe(429);
-    expect(limited.headers.get("retry-after")).toBe(String(40 * 60));
-    expect(await limited.json()).toEqual({ ok: false, error: "RATE_LIMITED" });
-    const same = await handleVotes(post(), storage({ before: 5, cast: 0 }).bindings, isCompany, now);
-    expect(await same.json()).toEqual({ ok: true, open: true, counts: [0, 0, 0, 0, 4] });
-    expect((await handleVotes(post(), storage({ before: 4, cast: 0 }).bindings, isCompany, now)).status).toBe(429);
-  });
-
-  it("결과만 물을 때는 세기만 하고, 모르는 번호의 줄은 넣지 않는다", async () => {
-    const { sent, bindings } = storage({ rows: [{ answer: 1, votes: 3 }, { answer: 3, votes: 2 }, { answer: 5, votes: 9 }] });
-    const response = await handleVotes(get("poll=pay.naver"), bindings, isCompany, now);
-    expect(await response.json()).toEqual({ ok: true, open: true, counts: [3, 0, 2] });
-    expect(sent().map((statements) => statements.map(({ sql }) => sql))).toEqual([[VOTE_SQL.count]]);
-  });
-
-  it("마감일이 지나면 표를 받지 않고 결과만 보인다", async () => {
-    const end = Date.parse("2027-02-01T00:00:00+09:00"), { batch, bindings } = storage();
-    expect((await handleVotes(post(), bindings, isCompany, end - 1000)).status).toBe(200);
-    batch.mockClear();
-    const late = await handleVotes(post(), bindings, isCompany, end);
-    expect([late.status, await late.json()]).toEqual([409, { ok: false, error: "CLOSED" }]);
-    expect(batch).not.toHaveBeenCalled();
-    expect(await (await handleVotes(get("poll=opi26.ds"), bindings, isCompany, end)).json()).toMatchObject({ ok: true, open: false });
-    expect((await handleVotes(post({ poll: "pay.naver", answer: 1, voter }), bindings, isCompany, end)).status).toBe(200);
-  });
-});
-
-describe("엣지에 잠깐 두기", () => {
-  function edge() {
-    const kept = new Map<string, Response>();
-    const cache = { match: vi.fn(async (key: string) => kept.get(key)?.clone()), put: vi.fn(async (key: string, value: Response) => { kept.set(key, value); }), delete: vi.fn(async (key: string) => kept.delete(key)) };
-    vi.stubGlobal("caches", { default: cache });
-    return { kept, cache };
-  }
-  const later = (s: number) => now + s * 1000;
-  const read = async (bindings: ParticipationBindings, time: number) => ((await (await handleVotes(get("poll=opi26.ds"), bindings, isCompany, time)).json()) as { counts: number[] }).counts;
-
-  it("3분 동안은 세지 않고, 그동안의 내 표는 둔 값에 더해 보이며, 표를 보태도 둔 시간은 늘지 않는다", async () => {
-    const { kept } = edge(), { sent, bindings } = storage({ before: 5 });
-    expect(await read(bindings, now)).toEqual([0, 0, 0, 0, 4]);
-    expect(await read(bindings, later(60))).toEqual([0, 0, 0, 0, 4]);
-    expect(sent()).toHaveLength(1);
-    expect([...kept.keys()]).toEqual([`${origin}/_msy/votes/opi26.ds`]);
-    // 5번에서 3번으로 바꾼 표
-    const changed = await handleVotes(post({ poll: "opi26.ds", answer: 3, voter }), bindings, isCompany, later(100));
-    expect(((await changed.json()) as { counts: number[] }).counts).toEqual([0, 0, 1, 0, 3]);
-    expect(sent()[1].map(({ sql }) => sql)).not.toContain(VOTE_SQL.count);
-    expect(kept.get(`${origin}/_msy/votes/opi26.ds`)!.headers.get("cache-control")).toBe("public, max-age=80");
-    expect(await read(bindings, later(179))).toEqual([0, 0, 1, 0, 3]);
-    expect(await read(bindings, later(180))).toEqual([0, 0, 0, 0, 4]);
-    expect(sent()).toHaveLength(3);
-  });
-
-  it("표가 많을수록 오래 두되 한 시간을 넘지 않는다 — 셀 때마다 그 투표의 줄을 모두 읽기 때문이다", () => {
-    expect([voteCacheSeconds([0]), voteCacheSeconds([500, 500]), voteCacheSeconds([90_000])]).toEqual([180, 380, 3600]);
-    // 쉬지 않고 물어도 엣지 한 곳이 하루에 읽는 줄은 43만 2천 줄까지다(한 시간에 닿는 17,100표까지)
-    for (const votes of [1, 100, 1_000, 5_000, 17_100]) expect(votes * 86_400 / voteCacheSeconds([votes])).toBeLessThanOrEqual(432_000);
-  });
-
-  it("사업부를 옮긴 표는 앞 사업부에 둔 값을 버리게 하고, 둔 값이 깨졌거나 둘 수 없으면 그냥 센다", async () => {
-    const { kept, cache } = edge();
-    kept.set(`${origin}/_msy/votes/opi26.ds`, Response.json({ at: seconds, counts: [1, 1, 1, 1, 1] }));
-    await handleVotes(post({ poll: "opi26.mx", answer: 1, voter }), storage({ dropped: 1 }).bindings, isCompany, now);
-    expect(kept.has(`${origin}/_msy/votes/opi26.ds`)).toBe(false);
-    kept.set(`${origin}/_msy/votes/opi26.ds`, new Response("{"));
-    expect(await read(storage().bindings, now)).toEqual([0, 0, 0, 0, 4]);
-    kept.set(`${origin}/_msy/votes/opi26.ds`, Response.json({ at: seconds, counts: [1, 1] }));
-    expect(await read(storage().bindings, now)).toEqual([0, 0, 0, 0, 4]);
-    cache.put.mockRejectedValue(new Error("full"));
-    cache.match.mockRejectedValue(new Error("down"));
-    expect(await read(storage().bindings, now)).toEqual([0, 0, 0, 0, 4]);
+  it("표가 4만이 될 때까지 한 투표가 한 곳에서 하루에 읽는 줄은 20만 안쪽이다", () => {
+    for (const votes of [0, 10, 500, 5_000, 20_000, 40_000]) expect(86_400 / voteCacheSeconds([votes]) * votes * 2, `${votes}표`).toBeLessThan(200_000);
+    expect(voteCacheSeconds([0])).toBe(180);
   });
 });

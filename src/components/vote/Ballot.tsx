@@ -1,70 +1,40 @@
 "use client";
 
-// 투표의 답과 결과 (2027-01-01). 누르면 그 자리에서 답마다 막대가 자라고 사람 수가 선다.
-//  - 쪽을 열 때는 서버에 묻지 않는다. 답을 누르거나 "결과만 보기"를 눌렀을 때만 묻는다.
-//  - 결과는 진짜 표만 보인다. 말은 src/lib/voteWords.ts 가 고른다(열 명이 모이기 전에는 몇 %가 아니라 몇 명).
-//  - 줄의 높이는 누르기 전과 뒤가 같다 — 누른 손가락 아래에서 답이 움직이지 않는다.
+// 투표의 답과 결과 (2027-01-01). 누르면 그 자리에서 답마다 막대가 자라고 사람 수가 선다. 답과 그림은 쓰는 쪽(OpiVote·PayBallot)이 정한다.
+//  - 언제 무엇을 묻는지는 src/lib/voteClient.ts, 결과를 옮긴 말은 src/lib/voteWords.ts(열 명이 모이기 전에는 몇 %가 아니라 몇 명).
+//  - 줄과 상자의 높이는 누르기 전과 뒤가 같다 — 누른 손가락 아래에서 답이 움직이지 않는다.
 //  - 낭독: 움직이는 것은 낭독 구역 밖에 두고, 마지막 결과를 sr-only 구역에 한 번만 적는다.
-import { ArrowDown, ArrowUp, Check, Crown, EqualApproximately } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import AnimatedNumber from "@/components/AnimatedNumber";
-import { OPI_ANSWERS } from "@/data/opiVote";
-import { trackVote } from "@/lib/analytics";
-import { parseVoteCounts, PAY_ANSWERS, VOTE_PATH, type VoteError } from "@/lib/voteContract";
-import { onVoteMemory, saveAnswer, savedAnswer, voterId } from "@/lib/voteMemory";
+import { VOTE_START, voteOf } from "@/lib/voteClient";
+import { onVoteMemory, savedAnswer } from "@/lib/voteMemory";
 import { people, percentOf, topOf, votesAloud, voteSentence } from "@/lib/voteWords";
 import "./vote.css";
 
-/** 쌓인 동전 n 닢 — 0% 는 빈 자리. 몇 닢이든 네모의 한가운데에 선다 */
-const Coins = ({ n }: { n: number }) => (
-  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" className="ms-ballot-coins">
-    {Array.from({ length: n }, (_, i) => <path key={i} d={`M4.5 ${(8.6 + n * 1.7 - i * 3.4).toFixed(1)}v3.4c0 1.6 3.4 2.7 7.5 2.7s7.5-1.1 7.5-2.7v-3.4`} />)}
-    <ellipse cx="12" cy={(12 - n * 1.7).toFixed(1)} rx="7.5" ry="2.7" strokeDasharray={n ? undefined : "2.6 2.4"} />
-  </svg>
+/** 선 하나로 그린 그림 — 그림 다섯에 아이콘 묶음을 부르지 않는다 */
+export const Line = ({ d, size = 18, ...rest }: { d: string; size?: number } & { className?: string; style?: CSSProperties; "data-ms-enter"?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...rest}><path d={d} /></svg>
 );
+/** 쪽을 열어 둔 사이에 투표가 끝났다 */
+const OVER = "투표가 끝나 새 표는 받지 않습니다.";
+const CHECK = "M20 6 9 17l-5-5";
+const CROWN = "M11.6 3.3a.5.5 0 0 1 .8 0l3 5.6a1 1 0 0 0 1.5.3l4.3-3.7a.5.5 0 0 1 .8.5l-2.8 10.3a1 1 0 0 1-1 .7H5.8a1 1 0 0 1-1-.7L2 6a.5.5 0 0 1 .8-.5l4.3 3.7a1 1 0 0 0 1.5-.3zM5 21h14";
 
-/** react 는 고른 줄에 작게 뜨는 한마디 — 줄 높이 안에 든다 */
-const BALLOTS: Record<"opi" | "pay", { label: string; icon: ReactNode; react: string }[]> = {
-  opi: ["예상이 빗나가면 좋겠어요", "조금 아쉬운 예상이네요", "가운데를 고르셨네요", "상한에 가까운 예상이네요", "상한을 꽉 채우셨네요!"]
-    .map((react, n) => ({ label: OPI_ANSWERS[n].label, icon: <Coins n={n} />, react })),
-  pay: [EqualApproximately, ArrowUp, ArrowDown]
-    .map((Icon, i) => ({ label: PAY_ANSWERS[i], icon: <Icon size={18} aria-hidden="true" />, react: ["다행이에요!", "실제는 더 적군요", "실제는 더 많군요!"][i] })),
-};
-
-const TROUBLE: Partial<Record<VoteError, string>> = {
-  RATE_LIMITED: "짧은 시간에 표가 많이 몰렸습니다. 잠시 뒤에 다시 눌러 주세요.",
-  UNAVAILABLE: "연결이 고르지 않아 답을 받지 못했습니다. 다시 눌러 주세요.",
-};
-
-interface Result {
-  open: boolean;
-  counts: number[];
-  /** 방금 "결과만 보기"로 본 것 */
-  peeked?: boolean;
-}
-/** 이번 방문에서 본 결과 — 사업부를 바꿨다 돌아와도 다시 묻지 않는다 */
-const seen = new Map<string, Result>();
-
-/** answer 가 있으면 한 표를 주고, 없으면 결과만 묻는다 */
-async function ask(poll: string, answers: number, answer?: number): Promise<Result | VoteError> {
-  const stop = new AbortController();
-  const timer = setTimeout(() => stop.abort(), 10_000);
-  try {
-    const response = await fetch(answer ? VOTE_PATH : `${VOTE_PATH}?poll=${poll}`, answer
-      ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ poll, answer, voter: voterId() }), signal: stop.signal }
-      : { cache: "no-store", signal: stop.signal });
-    const body: unknown = await response.json();
-    return parseVoteCounts(body, answers) ?? ((body as { error?: VoteError }).error || "UNAVAILABLE");
-  } catch {
-    return "UNAVAILABLE";
-  } finally {
-    clearTimeout(timer);
-  }
+export interface BallotRow {
+  label: string;
+  icon: ReactNode;
+  /** 고른 줄에 작게 뜨는 한마디 — 줄 높이 안에 든다 */
+  react: string;
 }
 
 export interface BallotProps {
+  /** voteContract.ts 의 투표 이름 */
   poll: string;
-  kind: "opi" | "pay";
+  /** 한 사람이 하나만 고르는 같은 물음의 다른 투표들 */
+  siblings?: readonly string[];
+  rows: readonly BallotRow[];
+  /** 이 결과가 무엇이 아닌지 한 문장 */
+  note: string;
   labelledBy: string;
   /** 표를 더 받지 않는다 */
   closed?: boolean;
@@ -72,76 +42,46 @@ export interface BallotProps {
   decided?: { answer: number; mark: string };
 }
 
-export default function Ballot({ poll, kind, labelledBy, closed, decided }: BallotProps) {
-  const rows = BALLOTS[kind], labels = rows.map(({ label }) => label);
+export default function Ballot({ poll, siblings, rows, note, labelledBy, closed, decided }: BallotProps) {
+  const vote = voteOf(poll, rows.length, siblings);
+  const { counts, going, closed: ended, peeked, trouble } = useSyncExternalStore(vote.subscribe, vote.get, () => VOTE_START);
   const mine = useSyncExternalStore(onVoteMemory, () => savedAnswer(poll), () => 0);
-  const [result, setResult] = useState(() => seen.get(poll));
-  /** 지금 보내는 답. 0 은 결과만 묻는 중 */
-  const [going, setGoing] = useState<number | null>(null);
-  const [trouble, setTrouble] = useState("");
-  const [ended, setEnded] = useState(false);
-  const busy = useRef(false);
-  const queued = useRef<[number, Element | null] | null>(null);
   const summary = useRef<HTMLParagraphElement>(null);
-  const over = closed || ended || result?.open === false;
+  const pressed = useRef(false);
 
-  // "결과만 보기" 단추는 결과가 나오면 사라진다 — 키보드로 누른 사람의 자리를 결과 문장으로 옮긴다
-  useEffect(() => { if (result?.peeked) summary.current?.focus({ preventScroll: true }); }, [result]);
+  // 누른 단추가 사라졌으면("결과만 보기", 그사이 끝난 투표의 답) 키보드의 자리를 결과 문장으로 옮긴다
+  useEffect(() => {
+    if (!counts) return;
+    if (peeked && pressed.current) summary.current?.focus({ preventScroll: true });
+    pressed.current = false;
+  }, [counts, peeked]);
 
-  async function go(answer: number, tile: Element | null = null): Promise<void> {
-    // 보내는 사이에 다른 답을 눌렀다(잘못 눌러 바로 고친 것) — 이어서 보낸다
-    if (busy.current) {
-      if (answer) { queued.current = [answer, tile]; setGoing(answer); }
-      return;
-    }
-    // 이미 고른 답을 또 누르면 결과만 묻는다
-    const vote = answer > 0 && answer !== savedAnswer(poll);
-    if (!vote && result) return;
-    busy.current = true;
-    setTrouble("");
-    setGoing(answer);
+  function cast(answer: number, tile: Element | null) {
+    pressed.current = true;
     // 불꽃 넷 + 막대 다섯 + 고른 표시 + 한마디 + 왕관 = 12. 한꺼번에 움직이는 것은 여기까지다
-    if (vote) void import("@/lib/motion/burst").then(({ burst }) => burst(tile, 40, 4), () => { /* 불꽃이 없어도 표는 간다 */ });
-    // 고른 표시가 톡 튀어나온 다음에 막대가 자란다
-    const [reply] = await Promise.all([ask(poll, rows.length, vote ? answer : undefined), new Promise((done) => setTimeout(done, vote ? 360 : 0))]);
-    busy.current = false;
-    const again = queued.current;
-    queued.current = null;
-    if (typeof reply !== "string") {
-      if (vote) {
-        saveAnswer(poll, answer);
-        trackVote(kind);
-      }
-      seen.set(poll, reply);
-      setResult({ ...reply, peeked: !answer });
-    }
-    if (reply === "CLOSED") {
-      setEnded(true);
-      return go(0);
-    }
-    if (again) return go(...again);
-    setGoing(null);
-    if (typeof reply === "string") setTrouble(TROUBLE[reply] ?? TROUBLE.UNAVAILABLE!);
+    if (answer !== mine) void import("@/lib/motion/burst").then(({ burst }) => burst(tile, 40, 4), () => { /* 불꽃이 없어도 표는 간다 */ });
+    void vote.cast(answer);
   }
 
-  const counts = result?.counts, total = counts?.reduce((sum, n) => sum + n, 0) ?? 0;
+  const labels = rows.map(({ label }) => label), over = closed || ended;
+  const total = counts?.reduce((sum, n) => sum + n, 0) ?? 0;
   const pick = going || mine, top = counts && !decided ? topOf(counts) : -1;
   const [before, crowd, after, more] = counts ? voteSentence(counts, { labels, mine, over, decided: decided?.answer }) : ["", 0, "", ""];
 
   return (
     <div className="ms-ballot">
-      <div role="group" aria-labelledby={labelledBy} className="grid gap-2">
+      <div role="group" aria-labelledby={labelledBy} className="grid gap-2" data-fresh={counts && !peeked ? "" : undefined}>
         {rows.map(({ label, icon, react }, i) => {
           const on = pick === i + 1, share = counts && percentOf(counts, i);
           const row = (
             <>
               <i style={{ "--v": total ? (counts![i] / total).toFixed(4) : 0, "--i": i } as CSSProperties} />
-              <span className="ms-ballot-tile">{on ? <Check size={18} strokeWidth={3} data-ms-enter="pop" aria-hidden="true" /> : icon}</span>
+              <span className="ms-ballot-tile">{on ? <Line d={CHECK} data-ms-enter="pop" /> : icon}</span>
               <span>
                 <span className="flex flex-wrap items-center gap-x-1.5 font-bold">
                   {label}
                   {on && <span className="sr-only">내가 고른 답</span>}
-                  {i === top && <Crown size={16} className="ms-ballot-crown" data-ms-enter="pop" style={{ "--ms-i": 11 } as CSSProperties} aria-hidden="true" />}
+                  {i === top && <Line d={CROWN} size={16} className="ms-ballot-crown" data-ms-enter="pop" style={{ "--ms-i": 11 } as CSSProperties} />}
                   {decided?.answer === i + 1 && <b className="ms-ballot-mark">{decided.mark}</b>}
                 </span>
                 {on && !over && <small data-ms-enter="new" className="block text-xs leading-4">{react}</small>}
@@ -156,18 +96,21 @@ export default function Ballot({ poll, kind, labelledBy, closed, decided }: Ball
           return over
             ? <div key={label} className="ms-ballot-row" data-on={on || undefined}>{row}</div>
             : <button key={label} type="button" className="ms-ballot-row" data-on={on || undefined} aria-pressed={on}
-                onClick={({ currentTarget }) => void go(i + 1, currentTarget.querySelector(".ms-ballot-tile"))}>{row}</button>;
+                onClick={({ currentTarget }) => cast(i + 1, currentTarget.querySelector(".ms-ballot-tile"))}>{row}</button>;
         })}
       </div>
       <div className="ms-ballot-foot">
         {counts
           ? <p ref={summary} tabIndex={-1} className="ms-ballot-sum"><span>{before}{crowd > 0 && <AnimatedNumber value={crowd} suffix="명" />}{after}{more && <>{" "}<span className="inline-block">{more}</span></>}</span></p>
-          : <button type="button" onClick={() => void go(0)} className="ms-ballot-peek">{mine || over ? "투표 결과 보기" : "결과만 보기"}</button>}
+          : <button type="button" onClick={() => { pressed.current = true; void vote.look(); }} className="ms-ballot-peek">{mine || over ? "투표 결과 보기" : "결과만 보기"}</button>}
         {trouble && <p role="alert" data-ms-enter="shake" className="text-sm font-bold text-destructive">{trouble}</p>}
-        {!over && <p className="text-xs leading-5 text-faint-blue">{!counts ? "이름도 연봉도 묻지 않습니다. 고른 답만 모읍니다." : mine ? "다른 답을 누르면 내 표가 바뀝니다." : "답을 누르면 투표에 들어갑니다."}</p>}
+        <p className="break-keep text-pretty text-xs leading-5 text-faint-blue">
+          {!closed && <span className="block">{ended ? OVER : !counts ? "이름도 연봉도 묻지 않습니다." : mine ? "다른 답을 누르면 내 표가 바뀝니다." : "답을 누르면 투표에 들어갑니다."}</span>}
+          {note}
+        </p>
       </div>
       {/* "결과만 보기"를 누른 사람은 자리가 결과 문장으로 옮겨 가며 그 문장을 듣는다 — 여기서는 답마다의 수만 잇는다 */}
-      <p role="status" className="sr-only">{counts && [...(result?.peeked ? [] : [`${before}${crowd ? people(crowd) : ""}${after}`, more]), votesAloud(counts, labels)].filter(Boolean).join(" ")}</p>
+      <p role="status" className="sr-only">{counts && [ended && !closed && OVER, ...(peeked ? [] : [`${before}${crowd ? people(crowd) : ""}${after}`, more]), votesAloud(counts, labels)].filter(Boolean).join(" ")}</p>
     </div>
   );
 }

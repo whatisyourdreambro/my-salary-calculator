@@ -9,9 +9,7 @@ vi.mock("next/navigation", () => ({ usePathname: () => place.path, useSearchPara
 // next/dynamic 은 시험에서 늦게 받으므로 그 자리에 바로 그린다
 vi.mock("next/dynamic", () => ({ default: (load: () => Promise<unknown>) => () => createElement("i", { "data-lazy": /@\/components\/([\w/-]+)|components\/([\w/-]+)/.exec(String(load))?.slice(1).find(Boolean) ?? String(load) }) }));
 
-// 회사 쪽 투표의 답은 따로 받는 조각이다(BallotLazy). 답의 모습은 그 안의 진짜 조각으로 본다
-vi.mock("@/components/vote/BallotLazy", async () => ({ default: (await import("@/components/vote/Ballot")).default }));
-
+import CompanyBelow from "@/app/salary-db/@below/[id]/page";
 import CalcArticle, { CALC_ARTICLES, CALC_VOTES } from "@/components/CalcArticle";
 import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import CompanyVote from "@/components/vote/CompanyVote";
@@ -63,62 +61,62 @@ describe("자리", () => {
     expect(code("src/components/vote/OpiVote.tsx")).toContain('className="ms-vote-first max-w-4xl"');
   });
 
-  it("회사 쪽 430곳 모두에서 비교 상자 바로 위, 직업 연봉 상자 아래에 한 번만 선다 — 광고와의 사이에 늘 다른 상자가 있다", () => {
+  it("회사 쪽 430곳 모두에서 비교 상자 바로 위, 직업 연봉 상자 아래에 한 번만 선다 — 광고와의 사이에 늘 다른 상자가 있다", async () => {
+    const below = async (id: string) => modules(renderToStaticMarkup(await CompanyBelow({ params: Promise.resolve({ id }) })));
     for (const { id } of companies) {
-      const list = modules(renderToStaticMarkup(createElement(CompanyBelowAdsBlocks, { path: `/salary-db/${id}` })));
+      const list = await below(id);
       expect(list.slice(-2), id).toEqual(["vote", "company-after-ads"]);
       expect(list.filter((name) => name === "vote"), id).toHaveLength(1);
       expect(list.indexOf("job-related"), id).toBeGreaterThan(-1);
     }
-    for (const path of ["/salary-db/compare/samsung-electronics-vs-sk-hynix", "/salary-db/listed/005930", "/salary-db/no-such-company", "/salary-db"]) {
+    expect(await below("no-such-company")).not.toContain("vote");
+    for (const path of ["/salary-db/compare/samsung-electronics-vs-sk-hynix", "/salary-db/listed/005930", "/salary-db"]) {
       expect(modules(renderToStaticMarkup(createElement(CompanyBelowAdsBlocks, { path }))), path).not.toContain("vote");
     }
+    // 그 조각은 회사 쪽의 모든 광고 아래에 있다
+    const layout = code("src/app/salary-db/layout.tsx");
+    expect(layout.lastIndexOf("{below}")).toBeGreaterThan(layout.lastIndexOf("<PageFooterAds"));
+    expect(layout.slice(layout.lastIndexOf("{below}"))).not.toMatch(/<\w*Ads?\b|<CoupangBanner/);
   });
 
   it("쪽(page)과 광고 위의 조각에는 투표를 두지 않는다", () => {
     const users = (name: string) => sources(`components/vote/${name}"`);
+    // 회사 쪽(@below/[id])만 CompanyVote 를 부른다 — 비교 쪽·상장사 쪽은 투표의 모양과 스크립트를 받지 않는다
     expect(users("OpiVote")).toEqual(["src/components/CalcArticle.tsx"]);
-    expect(users("CompanyVote")).toEqual(["src/components/CompanyBelowAdsBlocks.tsx"]);
+    expect(users("CompanyVote")).toEqual(["src/app/salary-db/@below/[id]/page.tsx"]);
+    expect(users("PayBallot")).toEqual(["src/components/vote/CompanyVote.tsx"]);
     expect(users("VoteCard")).toEqual(["src/components/vote/CompanyVote.tsx", "src/components/vote/OpiVote.tsx"]);
-    expect(users("Ballot")).toEqual(["src/components/vote/BallotLazy.tsx", "src/components/vote/OpiVote.tsx"]);
-  });
-
-  it("투표가 없는 비교 쪽·상장사 쪽은 투표의 모양과 스크립트를 받지 않는다 — 회사 쪽은 답을 따로 받고, 오류는 그 자리에서 멈춘다", () => {
-    const lazy = code("src/components/vote/BallotLazy.tsx");
-    expect(read("src/components/vote/BallotLazy.tsx").startsWith('"use client";')).toBe(true);
-    // 옵션이 없어야 Suspense 경계가 생기지 않고 서버 HTML 에 답이 그대로 남는다(privateFeedbackLazy.test.ts)
-    expect(lazy).toContain('const Ballot = dynamic(() => import("@/components/vote/Ballot"));');
-    expect(lazy).not.toMatch(/\bloading\b|\bssr\b|Suspense/);
-    expect(lazy).toMatch(/<IslandBoundary name="vote" fallback=\{<IslandFallback [\s\S]*?<Ballot \{\.\.\.props\} \/>\s*<\/IslandBoundary>/);
-    expect(code("src/components/vote/CompanyVote.tsx")).toContain('import Ballot from "@/components/vote/BallotLazy";');
-    // 모양은 답(Ballot)과 함께만 온다
-    expect(sources("vote.css")).toEqual(["src/components/vote/Ballot.tsx"]);
+    expect(users("Ballot")).toEqual(["src/components/vote/OpiVote.tsx", "src/components/vote/PayBallot.tsx"]);
+    // 회사 쪽 스크립트에는 삼성 사업부와 답의 목록이 실리지 않는다
+    for (const file of ["components/vote/Ballot.tsx", "components/vote/PayBallot.tsx", "lib/voteClient.ts", "lib/voteMemory.ts", "lib/voteWords.ts"]) expect(code(`src/${file}`), file).not.toMatch(/data\/opiVote|parsePoll/);
   });
 
   it("계산기에서 부문을 고르면 투표가 따라가고, 투표는 계산기를 움직이지 않는다", () => {
     const client = code("src/app/calc/samsung-bonus/Client.tsx");
-    expect(client.match(/opiGroup\.\w+/g)).toEqual(["opiGroup.set"]);
+    // DX부문의 묶음과 부문 단추(pickDx), DS부문 안의 사업부 단추. 계산기는 투표의 부문을 읽지 않는다
+    expect(client.match(/opiGroup\.\w+/g)).toEqual(["opiGroup.set", "opiGroup.set"]);
+    expect(client).toContain('else { setSelectedDivId(d.id); opiGroup.set("ds"); }');
     expect(client).toMatch(/const pickDx = [\s\S]{0,300}opiGroup\.set\(group \? \(group\.id as OpiGroupId\) : "ds"\)/);
   });
 });
 
 describe("묻는 때", () => {
-  const ballot = code("src/components/vote/Ballot.tsx");
-
   it("쪽을 그리고 여는 동안에는 서버에 묻지 않는다 — 묻는 것은 단추를 눌렀을 때뿐이다", () => {
     const fetching = vi.fn();
     vi.stubGlobal("fetch", fetching);
     renderToStaticMarkup(createElement(CompanyVote, { company: companies[0] }));
     vi.unstubAllGlobals();
     expect(fetching).not.toHaveBeenCalled();
-    // fetch 는 ask 안에만, ask 는 go 안에만, go 는 누르는 단추와 go 자신만 부른다
-    expect(ballot.match(/\bfetch\(/g)).toHaveLength(1);
-    expect(ballot.match(/\bask\(/g)).toHaveLength(2); // 정의와 go 안의 한 번
-    const calls = [...ballot.matchAll(/^.*\bgo\((?!answer: number).*$/gm)].map((m) => m[0].trim());
-    expect(calls).toHaveLength(4);
-    for (const line of calls) expect(line).toMatch(/onClick=|^return go\(0\);$|^if \(again\) return go\(\.\.\.again\);$/);
-    for (const [, body] of ballot.matchAll(/useEffect\(\(\) => \{([\s\S]*?)\}, \[/g)) expect(body).not.toMatch(/\bgo\(|ask\(|fetch\(/);
-    for (const file of ["OpiVote", "VoteCard", "CompanyVote"]) expect(code(`src/components/vote/${file}.tsx`)).not.toMatch(/fetch\(|useEffect/);
+    // 서버에 묻는 길은 voteClient 의 cast·look 뿐이고(voteClient.test.ts), 화면은 그것을 누르는 단추에서만 부른다
+    expect(sources("VOTE_PATH")).toEqual(["src/lib/voteClient.ts", "src/lib/voteContract.ts"]);
+    const calls = ["Ballot", "OpiVote", "PayBallot", "VoteCard", "CompanyVote"].flatMap((file) => [...code(`src/components/vote/${file}.tsx`).matchAll(/^.*\.(?:cast|look)\(.*$/gm)].map((m) => m[0].trim()));
+    expect(calls).toEqual(["void vote.cast(answer);", expect.stringMatching(/<button type="button" onClick=\{\(\) => \{ pressed\.current = true; void vote\.look\(\); \}\}/), "if (voteFor(id).get().counts) void voteFor(next).look();"]);
+    const ballot = code("src/components/vote/Ballot.tsx"), opi = code("src/components/vote/OpiVote.tsx");
+    expect(ballot.match(/\bcast\(/g)).toHaveLength(3); // 정의, vote.cast, 누르는 단추 하나
+    expect(ballot).toContain('onClick={({ currentTarget }) => cast(i + 1, currentTarget.querySelector(".ms-ballot-tile"))}');
+    expect(opi.match(/\bchoose\(/g)).toHaveLength(2); // 정의와 누르는 단추 하나
+    expect(opi).toContain("onClick={() => choose(item.id)}");
+    expect(`${ballot}${opi}`.match(/useEffect\(/g)).toHaveLength(1);
   });
 });
 
@@ -130,7 +128,9 @@ describe("쓰기 쉬움", () => {
   it("위 연봉표와 같은 금액으로 묻고, 추정이면 추정이라고 한다", () => {
     const won = (rank: "entry" | "senior") => formatManwonKorean(Math.round(companySalaryTableRow(company, rank).total / 10_000));
     expect(words).toContain("이 연봉, 실제와 비슷한가요?");
-    expect(words).toContain(`한화오션 신입 ${won("entry")}, 6~10년차 ${won("senior")}으로 적혀 있습니다(모두 추정).`);
+    expect(words).toContain(`한화오션의 세전 총 연봉이 신입 ${won("entry")}, 6~10년차 ${won("senior")}으로 적혀 있습니다(모두 추정).`);
+    // 표의 칸 이름과 같다 — 기본급이 아니라 성과급까지 넣은 총 연봉이다
+    expect(read("src/components/CompanySalaryTable.tsx")).toContain(">총 연봉</th>");
     const kepco = renderToStaticMarkup(createElement(CompanyVote, { company: companyRepository.getById("kepco")! }));
     expect(kepco).toContain("(신입은 공시, 6~10년차는 추정)");
   });
@@ -147,7 +147,7 @@ describe("쓰기 쉬움", () => {
     for (const answer of ["비슷해요", "실제보다 높아요", "실제보다 낮아요"]) expect(words).toContain(answer);
     expect(html.match(/role="status"/g)).toHaveLength(1);
     expect(html).not.toMatch(/role="alert"|aria-live/);
-    expect(words).toContain("이름도 연봉도 묻지 않습니다. 고른 답만 모읍니다.");
+    expect(words).toContain("이름도 연봉도 묻지 않습니다. 방문자 투표이며 공시 자료가 아닙니다.");
     // 지어낸 사람 수를 보이지 않는다
     expect(words).not.toMatch(/\d명|올해|내년|—/);
     expect(html).not.toMatch(/<(?:input|textarea|form)\b/);

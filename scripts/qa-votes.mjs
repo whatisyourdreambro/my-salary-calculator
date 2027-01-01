@@ -5,10 +5,11 @@
 // 한 쪽마다
 //  1) 스크립트가 돌기 전과 뒤 모두 투표가 모든 광고 아래에 있고 120px 넘게 떨어져 있다. 바로 위 광고 묶음이 비면 빈자리를 남기지 않고, 거기에 무엇이 나타나면 다시 물러난다
 //  2) 열고 끝까지 훑는 동안 서버에 묻지 않는다
-//  3) 누르면 그 답만 골라지고, 사람 수와 막대가 맞고, 줄과 상자의 높이가 그대로이고, 한꺼번에 12개 넘게 움직이지 않는다
+//  3) 누르면 그 답만 골라지고, 사람 수와 막대가 맞고, 줄과 상자의 높이가 그대로이고, 한꺼번에 12개 넘게 움직이지 않고, 막대 위의 글이 또렷하다
 //  4) 다른 답을 누르면 표가 옮겨 가고, 다시 열면 서버에 묻지 않고도 내 답이 보인다
 //  5) 키보드만으로 결과를 보고 표를 준다. 결과는 낭독 구역에서 한 번 말한다
-//  6) '동작 줄이기'에서는 바로 끝 모습이다. 서버가 답하지 않으면 그렇다고 말하고 고른 표시를 되돌린다
+//  6) '동작 줄이기'에서는 바로 끝 모습이다
+//  7) 서버가 답하지 않거나, 몰렸거나, 그사이 투표가 끝났으면 그렇다고 말하고 고른 표시를 되돌린다. 데이터베이스가 없는 진짜 주소로도 본다
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -26,7 +27,7 @@ const AD = '.ad-container,ins.adsbygoogle,.google-auto-placed,[data-affiliate-of
 const VOTE = '[data-msy-module="vote"]';
 const START = { opi: [6, 9, 31, 402, 786], pay: [23, 14, 5] };
 
-/** 투표 서버 흉내. window.__VOTES__ = { calls, mode } */
+/** 투표 서버 흉내. window.__VOTES__ = { calls, mode }. mode: ok, offline, UNAVAILABLE, RATE_LIMITED, CLOSED */
 function fakeServer(start) {
   const real = window.fetch.bind(window), polls = {}, mine = {}, state = window.__VOTES__ = { calls: [], mode: 'ok' };
   window.fetch = async (input, init = {}) => {
@@ -36,21 +37,22 @@ function fakeServer(start) {
     state.calls.push({ method: init.method || 'GET', poll, body });
     await new Promise(done => setTimeout(done, 120));
     if (state.mode === 'offline') throw new TypeError('Synthetic offline response');
-    if (state.mode !== 'ok') return new Response(JSON.stringify({ ok: false, error: state.mode }), { status: 503 });
+    const over = state.mode === 'CLOSED';
+    if (state.mode !== 'ok' && (body || !over)) return new Response(JSON.stringify({ ok: false, error: state.mode }), { status: { RATE_LIMITED: 429, CLOSED: 409 }[state.mode] || 503, headers: { 'Retry-After': '1200' } });
     const counts = polls[poll] ||= [...start[poll.startsWith('pay.') ? 'pay' : 'opi']];
     if (body) { if (mine[poll]) counts[mine[poll] - 1]--; counts[body.answer - 1]++; mine[poll] = body.answer; }
-    return new Response(JSON.stringify({ ok: true, open: true, counts }), { headers: { 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ ok: true, open: !over, counts }), { headers: { 'Content-Type': 'application/json' } });
   };
 }
 
-async function open(browser, route, width, { theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true } = {}) {
+async function open(browser, route, width, { theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, fake = true } = {}) {
   const mobile = width < 768;
   const ctx = await browser.newContext({ viewport: { width, height: mobile ? 800 : 900 }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1, serviceWorkers: 'block', reducedMotion, colorScheme: theme, javaScriptEnabled });
   const errors = [], network = [];
   ctx.on('request', request => { if (new URL(request.url()).pathname.startsWith('/api/participation/votes')) network.push(request.method()); });
   if (javaScriptEnabled) {
     await ctx.addInitScript(value => { try { localStorage.setItem('theme', value); sessionStorage.setItem('msy_sharebar_dismissed', '1'); } catch { /* 저장소가 막힌 화면 */ } }, theme);
-    await ctx.addInitScript(fakeServer, START);
+    if (fake) await ctx.addInitScript(fakeServer, START);
   }
   const page = await ctx.newPage();
   page.on('pageerror', error => errors.push(String(error).slice(0, 200)));
@@ -91,6 +93,26 @@ const busiest = page => page.evaluate(async VOTE => {
     most = Math.max(most, [...document.querySelector(VOTE).getAnimations({ subtree: true }), ...[...document.querySelectorAll('.ms-burst')].flatMap(el => el.getAnimations({ subtree: true }))].filter(a => a.playState === 'running' && !/^(?:background-color|color|border|box-shadow)/.test(a.transitionProperty || '')).length);
   }
   return most;
+}, VOTE);
+
+/** 줄의 글자마다 카드 바탕과 막대의 양 끝 색 위에서 가장 낮은 대비 */
+const faintest = page => page.evaluate(VOTE => {
+  const pen = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const rgba = color => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = color; pen.fillRect(0, 0, 1, 1); const [r, g, b, a] = pen.getImageData(0, 0, 1, 1).data; return [r, g, b, a / 255]; };
+  const over = ([r, g, b, a], [x, y, z]) => [r * a + x * (1 - a), g * a + y * (1 - a), b * a + z * (1 - a)];
+  const light = color => { const [r, g, b] = color.map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const card = rgba(getComputedStyle(document.querySelector(VOTE).firstElementChild).backgroundColor);
+  let least = [99, ''];
+  for (const row of document.querySelectorAll(`${VOTE} .ms-ballot-row`)) {
+    const grounds = [card, ...(getComputedStyle(row.querySelector(':scope > i')).backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(stop => over(rgba(stop), card))];
+    for (const el of row.querySelectorAll('span,small,b')) {
+      if (![...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()) || el.matches('.sr-only,.ms-ballot-mark')) continue;
+      const ink = rgba(getComputedStyle(el).color);
+      for (const ground of grounds) { const now = ratio(over(ink, ground), ground); if (now < least[0]) least = [Math.round(now * 100) / 100, el.textContent.trim()]; }
+    }
+  }
+  return least;
 }, VOTE);
 
 async function press(page, n, mobile) {
@@ -156,6 +178,8 @@ async function check(browser, route, width) {
   };
   const counts = start.map((n, i) => n + (i + 1 === first ? 1 : 0));
   await verify(counts, first);
+  const contrast = await faintest(page);
+  assert.ok(contrast[0] >= 4.5, `글의 대비 ${contrast}`);
   await page.locator(VOTE).screenshot({ path: `${pictures}/${name}-after.png` });
 
   // 4) 바꾸기, 같은 답 또 누르기, 다시 열기
@@ -172,15 +196,25 @@ async function check(browser, route, width) {
   assert.deepEqual(await calls(page), []);
   assert.equal(await page.locator(`${VOTE} .ms-ballot-peek`).textContent(), '투표 결과 보기');
 
-  // 서버가 답하지 않을 때: 고른 표시를 되돌리고 까닭을 말한다
-  await page.evaluate(() => { window.__VOTES__.mode = 'offline'; });
+  // 잘 안 될 때: 고른 표시를 되돌리고 까닭을 말한다. 지어낸 숫자는 없다
+  for (const [mode, words] of [['offline', '주고받지 못하고'], ['UNAVAILABLE', '주고받지 못하고'], ['RATE_LIMITED', '20분쯤 뒤에']]) {
+    await page.evaluate(value => { window.__VOTES__.mode = value; }, mode);
+    await press(page, first, mobile);
+    await page.locator(`${VOTE} [role="alert"]`).filter({ hasText: words }).waitFor();
+    assert.deepEqual(await pressed(), [second], mode);
+    assert.equal(await page.locator(`${VOTE} .ms-ballot-count b`).count(), 0, mode);
+  }
+  // 그사이 투표가 끝났다: 결과만 남고, 사라진 단추의 자리는 결과 문장으로 간다
+  await page.evaluate(() => { window.__VOTES__.mode = 'CLOSED'; });
   await press(page, first, mobile);
-  await page.locator(`${VOTE} [role="alert"]`).waitFor();
-  assert.deepEqual(await pressed(), [second]);
+  await page.locator(`${VOTE} .ms-ballot-sum`).waitFor();
+  await page.waitForFunction(vote => document.activeElement === document.querySelector(`${vote} .ms-ballot-sum`), VOTE);
+  assert.equal(await page.locator(`${VOTE} button.ms-ballot-row`).count(), 0);
+  assert.match(await said(page), /^투표가 끝나 새 표는 받지 않습니다\. /);
   assert.deepEqual(errors, [], '화면 오류');
   assert.deepEqual(network, [], '흉내 낸 서버 밖으로 요청이 나갔다');
   await ctx.close();
-  return { before: Math.round(before.above), after: Math.round(after.above), most };
+  return { before: Math.round(before.above), after: Math.round(after.above), most, contrast: contrast[0] };
 }
 
 /** 키보드와 낭독, 동작 줄이기, 어두운 화면 */
@@ -204,6 +238,8 @@ async function keyboard(browser, route) {
   await page.waitForFunction(vote => document.querySelector(`${vote} [role="status"]`).textContent.includes('나와 같은 답은'), VOTE);
   assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-pressed')), 'true', '표를 준 단추에 자리가 남아 있다');
   assert.equal(await page.locator('.ms-burst').count(), 0, '동작 줄이기인데 불꽃이 튀었다');
+  const contrast = await faintest(page);
+  assert.ok(contrast[0] >= 4.5, `글의 대비 ${contrast}`);
   await page.locator(VOTE).screenshot({ path: `${pictures}/${route.split('/').pop()}-390-dark.png` });
   assert.deepEqual(errors, []);
   await ctx.close();
@@ -247,6 +283,27 @@ async function follows(browser) {
   assert.equal(await chip(), 'MX');
   assert.equal(await page.locator('#div-select-label').locator('xpath=../..').getByRole('button', { name: /^VD·DA 등/ }).getAttribute('aria-pressed'), 'true', '투표가 계산기를 움직였다');
   assert.deepEqual(await calls(page), [], '사업부를 바꾸기만 했는데 서버에 물었다');
+  // 한 사업부의 결과를 본 뒤에는 다른 사업부의 결과도 누르는 대로 보인다
+  await press(page, 1, true);
+  await settle(page);
+  await page.locator(`${VOTE} [aria-label="내 사업부"] button`).nth(0).tap();
+  await page.waitForFunction(() => window.__VOTES__.calls.length === 2);
+  assert.deepEqual((await calls(page)).map(({ method, poll }) => `${method} ${poll}`), ['POST opi26.mx', 'GET opi26.ds']);
+  await settle(page);
+  assert.equal(await page.locator(`${VOTE} button.ms-ballot-row[aria-pressed="true"]`).count(), 0, '표를 준 적 없는 사업부에 내 답이 있다');
+  assert.ok((await said(page)).includes('50% (상한) 786명'));
+  await ctx.close();
+}
+
+/** 흉내 없이 — QA 서버의 진짜 주소에는 데이터베이스가 없다. 그렇다고 말하고 나머지는 그대로다 */
+async function bare(browser) {
+  const { ctx, page, errors } = await open(browser, '/salary-db/hanwha-ocean', 390, { fake: false });
+  const answered = page.waitForResponse(response => new URL(response.url()).pathname === '/api/participation/votes');
+  await page.locator(`${VOTE} .ms-ballot-peek`).tap();
+  assert.equal((await answered).status(), 503);
+  await page.locator(`${VOTE} [role="alert"]`).filter({ hasText: '주고받지 못하고' }).waitFor();
+  assert.equal(await page.locator(`${VOTE} .ms-ballot-count b`).count(), 0, '지어낸 숫자가 있다');
+  assert.deepEqual(errors, []);
   await ctx.close();
 }
 
@@ -261,6 +318,7 @@ try {
   for (const route of ['/calc/samsung-bonus', '/salary-db/hanwha-ocean']) await run(`키보드·낭독·동작 줄이기·어두운 화면 ${route}`, () => keyboard(browser, route));
   await run('광고 묶음과의 사이', () => keepsAway(browser));
   await run('계산기에서 고른 부문', () => follows(browser));
+  await run('데이터베이스가 없는 서버', () => bare(browser));
 } finally { await browser.close(); }
 console.log(failed ? `실패 ${failed}` : '모두 통과');
 process.exitCode = failed ? 1 : 0;

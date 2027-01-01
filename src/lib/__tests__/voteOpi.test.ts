@@ -1,4 +1,5 @@
 // 삼성 성과급 계산기의 투표 — 답의 범위가 지급률의 규칙과 맞는지, 상수 하나로 닫히는지 (2027-01-01).
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -25,8 +26,17 @@ describe("답과 사업부", () => {
   });
 
   it("DX부문 묶음은 계산기의 단추와 같은 id·이름이다 — 계산기에서 고른 부문이 투표로 이어진다", () => {
-    expect(OPI_GROUPS[0]).toEqual({ id: "ds", label: "DS부문" });
-    for (const { id, label } of DX_GROUPS) expect(OPI_GROUPS).toContainEqual({ id, label });
+    expect(OPI_GROUPS).toEqual([{ id: "ds", label: "DS부문" }, ...DX_GROUPS.map(({ id, label }) => ({ id, label }))]);
+  });
+
+  it("투표에 적힌 2025년 실적분 지급률과 사업부 이름은 계산기의 표(opiData.ts)와 같다", () => {
+    const source = readFileSync("src/components/vote/OpiVote.tsx", "utf8");
+    const written = [...source.matchAll(/^ {2}"?([a-z-]+)"?: \{ who: "([^"]+)", last: (\d+) \},\r?$/gm)].map(([, id, who, last]) => [id, who, Number(last)]);
+    expect(written).toEqual(OPI_GROUPS.map(({ id }) => {
+      const { division, rate } = OPI_ACTUAL_2025.rates.find((row) => row.id === (id === "ds" ? "ds-common" : id))!;
+      return [id, division.replace(/ \(.+\)$/, ""), rate];
+    }));
+    expect(OPI_ACTUAL_2025.payDate).toBe("2026-01-30");
   });
 });
 
@@ -45,8 +55,9 @@ describe("닫기", () => {
     }
   });
 
-  it("홈에 확정 발표를 알린 판에서는 투표도 닫혀 있다 (opiAnnouncement.ts 를 채웠으면 opiVote.ts 의 OPI_VOTE_RESULT 도 채울 것)", () => {
-    if (OPI_2026_ANNOUNCEMENT.announced) expect(OPI_VOTE_RESULT).not.toBeNull();
+  it("홈에 확정 발표를 알린 판에서는 투표도 같은 보도일로 닫혀 있다 — opiAnnouncement.ts 와 opiVote.ts(OPI_VOTE_RESULT) 가운데 하나만 채우지 않는다", () => {
+    expect(OPI_VOTE_RESULT !== null).toBe(OPI_2026_ANNOUNCEMENT.announced);
+    expect((OPI_VOTE_RESULT as OpiVoteResult | null)?.date ?? null).toBe(OPI_2026_ANNOUNCEMENT.date);
   });
 
   it("상수를 채우거나 1월이 지나면 닫힌다", () => {
@@ -78,7 +89,9 @@ describe("화면", () => {
   it("열려 있을 때: 연도를 적은 물음, 답 다섯, 결과는 아직 없다", async () => {
     const { html } = await load(null), words = text(html);
     expect(words).toContain("2027년 1월에 받을 OPI, 몇 %로 예상하세요?");
+    expect(words).toContain("DS부문의 2025년 실적분은 47%였습니다.");
     expect(words).toContain("특별경영성과급(OPI2)은 빼고 생각해 주세요.");
+    expect(words).toContain("방문자 투표이며 회사나 이 사이트의 전망이 아닙니다.");
     expect(words).not.toMatch(/올해|내년|작년|—|\d명/);
     expect(buttons(html)).toBe(5);
     expect(html.match(/class="ms-ballot-row" aria-pressed="false"/g)).toHaveLength(5);
