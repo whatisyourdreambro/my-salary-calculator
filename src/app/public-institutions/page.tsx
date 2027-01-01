@@ -78,8 +78,8 @@ export default function PublicInstitutionsPage() {
                 </tbody>
               </table>
             </div>
-            {/* 마지막 줄의 링크와 광고 사이를 늘 세 줄로 띄우는 글이기도 하다 — 폭을 좁혀 어느 화면에서나 세 줄이다 */}
-            <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">알리오 {PUBLIC_PAY_ALL_YEAR}년 결산 공시의 세전 1년 금액입니다. 신입 초봉은 대졸 사무직 기준이고 성과급이 빠져 있습니다. 평균연봉에는 들어 있습니다.</p>
+            {/* 마지막 줄의 링크와 광고 사이를 늘 세 줄로 띄우는 글이기도 하다 — 폭을 좁혀(wage-note) 어느 화면에서나 세 줄이다 */}
+            <p className="wage-note mt-3 text-sm leading-6 text-muted-foreground">알리오 {PUBLIC_PAY_ALL_YEAR}년 결산 공시의 세전 1년 금액입니다. 신입 초봉은 대졸 사무직 기준이고 성과급이 빠져 있습니다. 평균연봉에는 들어 있습니다.</p>
           </div>
         </header>
 

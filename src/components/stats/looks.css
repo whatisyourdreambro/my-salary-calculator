@@ -64,6 +64,8 @@
    (data-ms-enter). From 1024 px it is beside the title; the third row takes the height that is left, so title and text keep together. */
 .wage-top { animation: none; }
 .wage-top :is(th, td) { padding-block: 0.5625rem; }
+/* Three lines on every screen: they keep the last link of the table 120 px away from the ad. */
+.wage-note { max-width: 22.5rem; }
 @media (min-width: 1024px) {
   .wage-head { display: grid; grid-template-columns: minmax(0, 1fr) 26rem; grid-template-rows: auto auto 1fr; column-gap: 3rem; }
   .wage-head > :first-child { justify-self: start; }

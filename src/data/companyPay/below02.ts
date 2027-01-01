@@ -373,7 +373,7 @@ export const companyPayBelow02: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["성과급", "임금협상", "평균 급여"],
     meta: "포스코는 성과금 등이 해마다 기본급의 1,200%라고 설명했습니다(2026년 9월 보도).",
-    card: ["1,200%", "포스코, 기본급"],
+    card: ["1,200%", "해마다 포스코 기본급"],
     points: [
       {
         title: "성과금 등은 해마다 1,200%",

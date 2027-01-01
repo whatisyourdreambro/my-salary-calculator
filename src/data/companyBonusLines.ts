@@ -48,7 +48,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   "samsung-electro-mechanics": {
     meta: "2026년 1월 OPI는 연봉의 5~6%, 12월 격려금은 상여 기초액의 300%(보도).",
-    card: ["300%", "2026년 12월, 기초액"],
+    card: ["5~6%", "2026년 1월, 연봉"],
     title: "OPI와 한계돌파 격려금의 세후",
     text: "OPI 6%는 연봉 6,000만원이면 360만원, 세후 약 273만원입니다(2027년 요율). 12월 격려금은 상여 기초액을 300만원으로 놓으면 300%가 900만원, 세후 약 683만원이어서 1월 OPI의 두 배가 넘습니다. 2027년 초 OPI는 영업이익의 10%를 재원으로 쓰는 첫 지급이라 5~6%였던 비율로 어림할 수 없습니다.",
     link: { href: "/guides/samsung-opi-forecast-2027", label: "2027년 삼성 OPI 날짜와 비율" },
@@ -90,7 +90,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   "samsung-heavy": {
     meta: "2014년 뒤 첫 OPI가 상여 기초액의 208%로 나왔습니다(보도).",
-    card: ["208%", "2026년 1월, 기초액"],
+    card: ["208%", "2026년 기본급+수당"],
     title: "OPI 208%의 세후",
     text: "기본급에 고정수당을 더한 상여 기초액이 300만원이면 208%는 624만원, 세후 약 474만원입니다(연봉 6,000만원, 2027년 요율). 사내 협력사 직원도 근속 5년 이상이면 같은 208%, 3년 이상은 80%, 2년 이상은 70%를 받는다고 보도됐습니다. 연봉에 곱하는 삼성전자 OPI와는 바탕 금액이 다릅니다.",
     link: { href: "/guides/samsung-opi-forecast-2027", label: "2027년 삼성 OPI 날짜와 비율" },
@@ -583,7 +583,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   hmm: {
     meta: "2026년 5월 육상직에 1인당 격려금 450만원을 주기로 했습니다(보도).",
-    card: ["450만원", "2026년 5월, 육상직"],
+    card: ["450만원", "2026 육상직 격려금"],
     title: "격려금 450만원의 세후",
     text: "육상직 격려금 450만원은 연봉 8,000만원이면 세후 약 320만원입니다(2027년 요율). 해마다 날짜가 정해진 돈이 아니라 2025년과 2026년 모두 노사 협의가 끝난 뒤에 나왔습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
