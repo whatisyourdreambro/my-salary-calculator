@@ -89,8 +89,10 @@ describe("회사 자료", () => {
     const card = (id: string) => renderToStaticMarkup(createElement(CompanyDetailClient, { company: get(id), numbers: bodyNumbers(get(id)) })).replace(/<[^>]+>/g, "|");
     expect(card("sk-hynix")).toMatch(/인센티브 범위\|+상한 없음\|+2025년분 연봉의 148%/);
     expect(card("lgensol")).toMatch(/인센티브 범위\|+최대 45%\|+2022년분 지급 기준/); // 기본급의 900% ÷ 20
-    expect(card("lgelectronics")).toMatch(/인센티브 범위\|+최대 36%\|+2021년분 지급 기준/); // 기본급의 710% ÷ 20
-    for (const id of ["sk-cc", "wonik-ips", "kt", "skt"]) expect(card(id), id).toMatch(/인센티브 범위\|+최대 \d+%\|+연봉 대비 추정/);
+    // 제목에 '성과급'이 든 회사(2027-01-01)는 추정 상한 대신 마지막으로 준 성과급을 적는다 — y27CompanyBonusTitles.test.ts
+    expect(card("lgelectronics")).toMatch(/최근 성과급\|+47~539%\|+2026년 2월, 기본급/);
+    expect(card("kt")).toMatch(/최근 성과급\|+841만원\|+2026년 11월, 1인당/);
+    for (const id of ["sk-cc", "wonik-ips", "skt"]) expect(card(id), id).toMatch(/인센티브 범위\|+최대 \d+%\|+연봉 대비 추정/);
     expect(card("naver")).toContain("연봉 대비 비율");
   });
 

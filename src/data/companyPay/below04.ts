@@ -7,6 +7,7 @@ export const companyPayBelow04: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["성과급", "임금협상", "평균 급여"],
     meta: "2026년 특별격려금은 300만원, 주식은 1인당 101주였습니다(보도·공시).",
+    card: ["300만원", "2026년 8월, 격려금"],
     points: [
       {
         title: "2026년 연봉 재원 6.3% 인상",
@@ -205,6 +206,7 @@ export const companyPayBelow04: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["초봉", "성과급", "임금협상"],
     meta: "2025년 2월 신작 4개를 만든 부서에 성과급 1,600억원을 줬습니다(보도).",
+    card: ["1,600억원", "2025년, 신작 부서"],
     points: [
       {
         title: "2026년 기본급 재원 6% 증액",

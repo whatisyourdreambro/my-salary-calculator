@@ -1,11 +1,21 @@
 // 회사 쪽 제목의 '연봉·성과급'(src/config/companyBonusTitles.ts, 2026-12-27) — 쪽에 성과급 사실이 있는 회사만, 금액과 h1 은 그대로
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
+vi.mock("@/components/ShareButtons", () => ({ default: () => null }));
+vi.mock("@/components/FavoritesButton", () => ({ default: () => null }));
+import { bodyNumbers } from "@/app/salary-db/[id]/companyBody";
+import CompanyDetailClient from "@/app/salary-db/[id]/CompanyDetailClient";
 import { COMPANY_AVERAGE_CORRECTED_IDS } from "@/config/companyAverageCorrected";
 import { COMPANY_BONUS_TITLE_CANDIDATES, COMPANY_BONUS_TITLE_IDS, COMPANY_BONUS_TITLE_MAX_CHARS, COMPANY_BONUS_TITLES_APPROVED } from "@/config/companyBonusTitles";
 import { COMPANY_BONUS_TITLE_DATE, COMPANY_PAY_FACTS_DATE, TAX_TABLE_EFFECTIVE_DATE } from "@/config/siteDates";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { companyPayBelowNotes } from "@/data/companyPay/below";
+import { getPublicPay, publicPayCards } from "@/data/publicPay";
+import { companyBonusCard } from "@/lib/companyBonusCard";
 import { companyMetadataInput, companyPageTitleAndDescription } from "@/lib/companyPageMetadata";
 import { companyPageModified } from "@/lib/pageModified";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
@@ -71,6 +81,58 @@ describe("제목에 성과급이 들어가는 회사", () => {
 
   it("h1 은 종전 그대로 '{회사} 연봉 2026'이다", () => {
     expect(readFileSync("src/app/salary-db/[id]/CompanyDetailClient.tsx", "utf8")).not.toMatch(/companyBonusTitles|연봉·성과급/);
+  });
+});
+
+describe("첫 화면 넷째 칸 — 제목이 약속한 성과급을 광고보다 먼저 보여 준다 (2027-01-01)", () => {
+  const factsOf = (id: string) => {
+    const line = COMPANY_BONUS_LINES[id];
+    const notes = companyPayBelowNotes.get(id);
+    return [line?.meta, line?.text, line?.answer, notes?.meta, ...(notes?.points ?? []).flatMap(({ title, text }) => [title, text])].filter(Boolean).join(" ");
+  };
+  const withCard = [...COMPANY_BONUS_TITLE_IDS].filter((id) => companyBonusCard(id));
+  const fourth = (id: string) => {
+    const company = companyRepository.getById(id)!;
+    const pay = getPublicPay(id);
+    const html = renderToStaticMarkup(createElement(CompanyDetailClient, { company, numbers: bodyNumbers(company), publicCards: pay ? publicPayCards(pay) : undefined }));
+    return html.slice(0, html.indexOf("커리어 연봉 로드맵")).replace(/<[^>]+>/g, "|").replace(/\|+/g, "|");
+  };
+
+  it("공공기관 두 곳은 공시된 '성과급 평균' 칸이 이미 있고, 나머지 21곳은 '최근 성과급' 칸이다", () => {
+    expect([...COMPANY_BONUS_TITLE_IDS].filter((id) => !companyBonusCard(id)).sort()).toEqual(["korail", "lh"]);
+    for (const id of ["korail", "lh"]) expect(fourth(id), id).toMatch(/\|성과급 평균\|[\d,]+만원\|20\d\d년 1인당\|/);
+    for (const id of withCard) {
+      const { value, sub } = companyBonusCard(id)!;
+      expect(fourth(id), id).toContain(`|최근 성과급|${value}|${sub}|`);
+      expect(fourth(id), id).not.toContain("인센티브 범위");
+    }
+  });
+
+  it("값과 때는 그 회사의 급여 사실에 적힌 것이다", () => {
+    for (const id of withCard) {
+      const { value, sub } = companyBonusCard(id)!;
+      const facts = factsOf(id);
+      for (const number of value.match(/[\d.,]+/g)!) expect(facts, `${id} ${value}`).toMatch(new RegExp(`(?<![\\d.,])${number.replace(/[.,]/g, "\\$&")}(?![\\d,]*\\d)`));
+      const when = /(20\d\d)년(?: (\d+)월)?/.exec(sub);
+      if (when) expect(facts, `${id} ${sub}`).toContain(`${when[1]}년`);
+      if (when?.[2]) expect(facts, `${id} ${sub}`).toMatch(new RegExp(`(?<!\\d)${when[2]}월`));
+      expect(`${value} ${sub}`, id).not.toMatch(/올해|작년|지난해/);
+    }
+  });
+
+  it("두 줄이 되지 않는 길이다 — 칸 바로 아래가 첫 광고다(폭은 브라우저로 잰다: docs/ad-experiments.md 2027-01-01 절)", () => {
+    for (const id of withCard) {
+      const { value, sub } = companyBonusCard(id)!;
+      // 320px 에서 칸의 안쪽은 104px, 768px 에서 126px 이다. 한글 한 자를 1, 숫자와 기호를 0.6 으로 본 너비
+      const width = (text: string) => [...text].reduce((sum, ch) => sum + (/[가-힣]/.test(ch) ? 1 : 0.6), 0);
+      expect(width(value), value).toBeLessThanOrEqual(5.5);
+      expect(width(sub), sub).toBeLessThanOrEqual(10.5);
+    }
+  });
+
+  it("제목이 그대로인 회사의 칸은 종전 '인센티브 범위' 그대로다", () => {
+    for (const { id } of companies.filter(({ id }) => !COMPANY_BONUS_TITLE_IDS.has(id))) expect(companyBonusCard(id), id).toBeUndefined();
+    expect(fourth("hyundai")).toContain("|인센티브 범위|");
   });
 });
 

@@ -1,12 +1,14 @@
 // 회사 쪽의 성과급 한 줄(2026-12-26) — 회사 이름에 '성과급'을 붙여 찾는 사람에게 마지막으로 준 비율과 기준, 세후 금액을 보여 준다.
 // 쓰는 곳 셋: 검색 설명문의 끝 문장(companyPageMetadata → seo.ts), 마지막 광고 아래 문단(CompanyBonusLine), 접힌 질문 하나(companyFaqItems).
-// ★ 새 지급률이 보도되면 meta·text·answer 세 칸을 같은 날 고치고 sources 에 기사를 더한다. 비율, 곱하는 기준, 받은 날이 모두 적힌 보도나 공시만 쓴다
+// ★ 새 지급률이 보도되면 meta·text·answer(와 있으면 card) 칸을 같은 날 고치고 sources 에 기사를 더한다. 비율, 곱하는 기준, 받은 날이 모두 적힌 보도나 공시만 쓴다
 //   (노조가 밝힌 값은 '노조가 밝혔다'고 적고, 사내 공지·커뮤니티 글은 쓰지 않는다).
 // ★ 서버 전용 — 클라이언트 컴포넌트에서 import 하지 않는다(63곳 글이 통째로 실린다).
 
 export interface CompanyBonusLine {
   /** 검색 설명문의 끝 문장. 설명문 전체가 150자를 넘지 않는 길이 */
   meta: string;
+  /** 제목에 '성과급'이 든 회사(companyBonusTitles.ts)만 — 첫 화면 넷째 칸 '최근 성과급'의 값과 '언제, 무엇의'. 둘 다 한 줄에 든다(companyBonusCard.ts) */
+  card?: readonly [value: string, sub: string];
   /** 문단 제목 — 앞에 회사 이름이 붙는다 */
   title: string;
   text: string;
@@ -46,6 +48,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   "samsung-electro-mechanics": {
     meta: "2026년 1월 OPI는 연봉의 5~6%, 12월 격려금은 상여 기초액의 300%(보도).",
+    card: ["300%", "2026년 12월, 기초액"],
     title: "OPI와 한계돌파 격려금의 세후",
     text: "OPI 6%는 연봉 6,000만원이면 360만원, 세후 약 273만원입니다(2027년 요율). 12월 격려금은 상여 기초액을 300만원으로 놓으면 300%가 900만원, 세후 약 683만원이어서 1월 OPI의 두 배가 넘습니다. 2027년 초 OPI는 영업이익의 10%를 재원으로 쓰는 첫 지급이라 5~6%였던 비율로 어림할 수 없습니다.",
     link: { href: "/guides/samsung-opi-forecast-2027", label: "2027년 삼성 OPI 날짜와 비율" },
@@ -87,6 +90,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   "samsung-heavy": {
     meta: "2014년 뒤 첫 OPI가 상여 기초액의 208%로 나왔습니다(보도).",
+    card: ["208%", "2026년 1월, 기초액"],
     title: "OPI 208%의 세후",
     text: "기본급에 고정수당을 더한 상여 기초액이 300만원이면 208%는 624만원, 세후 약 474만원입니다(연봉 6,000만원, 2027년 요율). 사내 협력사 직원도 근속 5년 이상이면 같은 208%, 3년 이상은 80%, 2년 이상은 70%를 받는다고 보도됐습니다. 연봉에 곱하는 삼성전자 OPI와는 바탕 금액이 다릅니다.",
     link: { href: "/guides/samsung-opi-forecast-2027", label: "2027년 삼성 OPI 날짜와 비율" },
@@ -125,6 +129,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   "samsung-cnt": {
     meta: "2026년 상반기 TAI는 월 기본급의 100%로 보도됐습니다(7월 8일).",
+    card: ["100%", "2026년 7월, 기본급"],
     title: "TAI 100%와 OPI의 세후",
     text: "반기 TAI와 1월 OPI는 곱하는 바탕이 다릅니다. TAI 100%는 월 기본급 400만원이면 세후 약 285만원입니다(연봉 8,000만원, 2027년 요율). OPI는 연봉에 곱하며, 건설부문이 2024년 1월 말에 받은 약 25~30%가 찾은 보도 가운데 가장 최근입니다. 25%라면 2,000만원, 세후 약 1,423만원입니다.",
     link: { href: "/guides/samsung-opi-forecast-2027", label: "2027년 삼성 OPI 날짜와 비율" },
@@ -188,6 +193,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   semes: {
     meta: "2025년 실적 몫 OPI는 20%라고 노조가 밝혔습니다.",
+    card: ["20%", "2025년분, 노조 발표"],
     title: "OPI 20%의 세후(노조 발표 기준)",
     text: "회사 발표가 아니라 세메스노조가 2026년 12월에 밝힌 비율이라는 점을 먼저 보세요. 20%를 연봉 6,000만원에 곱하면 1,200만원, 세후 약 893만원입니다(2027년 요율). 노조는 2022년 실적 몫이 28%였다고 했으니 같은 연봉이면 세전 480만원 차이입니다.",
     link: { href: "/guides/samsung-opi-forecast-2027", label: "2027년 삼성 OPI 날짜와 비율" },
@@ -225,6 +231,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   lgelectronics: {
     meta: "2026년 2월 10일 성과급은 기본급의 47%(TV)~539%(전장)였습니다(보도).",
+    card: ["47~539%", "2026년 2월, 기본급"],
     title: "본부별 성과급의 세후",
     text: "본부에 따라 열 배 넘게 갈린 성과급입니다. LG전자는 연봉의 20분의 1을 기본급으로 보므로 연봉 8,000만원이면 400만원이고, 전장(VS) 539%는 2,156만원, 세후 약 1,533만원, TV(MS) 47%는 188만원, 세후 약 134만원입니다(2027년 요율). 생활가전(HS)은 200~320%, 에어컨을 맡는 ES는 215~445%로 본부 안에서도 달랐습니다.",
     link: { href: "/guides/lg-hyundai-posco-bonus-2026", label: "LG 계열 성과급 비교" },
@@ -260,6 +267,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   "lg-cns": {
     meta: "성과급이 월 기본급의 220%에서 2026년 1월 188%로 낮아졌습니다(보도).",
+    card: ["188%", "2026년 1월, 기본급"],
     title: "성과급 188%의 세후",
     text: "240%, 220%, 188%로 두 해 연속 낮아졌습니다(2023~2025년 실적 몫). 월 기본급 300만원이면 188%는 564만원, 세후 약 428만원입니다(연봉 6,000만원, 2027년 요율). 240%를 받던 때보다 세전 156만원이 적습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
@@ -443,6 +451,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   "hyundai-marine": {
     meta: "2026년 초 성과급은 0원, 3월에 한 달 치 자사주 격려금을 주기로 했습니다(보도).",
+    card: ["0원", "2026년 초"],
     title: "성과급 17%였던 해의 세후",
     text: "17%가 나왔던 2024년으로 셈하면 연봉 6,000만원에 1,020만원, 세후 약 763만원입니다(2027년 요율). 2026년처럼 성과급이 없던 해는 2006년 뒤 처음입니다. 새 기준은 당기순이익이 늘거나 자본건전성이 좋아지면 성과급도 커지는 구조라고 회사가 설명했습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
@@ -561,6 +570,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   "korean-air": {
     meta: "2026년 3월 성과급은 월 기본급의 평균 393%, 안전장려금 100%는 별도입니다(보도).",
+    card: ["393%", "2026년 3월, 기본급"],
     title: "성과급 393%와 안전장려금의 세후",
     text: "안전장려금까지 합치면 493%입니다. 월 기본급 300만원이면 1,479만원, 세후 약 1,083만원이고(연봉 6,000만원, 2027년 요율), 성과급 393%만 보면 1,179만원, 세후 약 877만원입니다. 2026년 12월 17일 아시아나항공과 통합한 뒤의 지급 기준은 보도된 것을 찾지 못했습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
@@ -573,6 +583,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   hmm: {
     meta: "2026년 5월 육상직에 1인당 격려금 450만원을 주기로 했습니다(보도).",
+    card: ["450만원", "2026년 5월, 육상직"],
     title: "격려금 450만원의 세후",
     text: "육상직 격려금 450만원은 연봉 8,000만원이면 세후 약 320만원입니다(2027년 요율). 해마다 날짜가 정해진 돈이 아니라 2025년과 2026년 모두 노사 협의가 끝난 뒤에 나왔습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
@@ -584,6 +595,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   kt: {
     meta: "2026년 11월 성과배분금 1차분은 1인당 841만원이었습니다(보도).",
+    card: ["841만원", "2026년 11월, 1인당"],
     title: "성과배분금 841만원의 세후",
     text: "모두 같은 841만원을 받아도 세후는 연봉에 따라 달라집니다. 연봉 6,000만원이면 약 638만원, 8,000만원이면 약 599만원입니다(2027년 요율). 957만원이던 2025년 1차분보다 116만원 적습니다. 2026년 11월 지급분부터는 휴직이나 무급으로 쉰 날만큼 빼고 줍니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
@@ -797,6 +809,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   },
   "lg-innotek": {
     meta: "2026년 2월 6일 성과급은 기본급의 325~523%(보도).",
+    card: ["최대 523%", "2026년 2월, 기본급"],
     title: "사업부별 성과급의 세후",
     text: "광학솔루션 523%는 월 기본급 300만원이면 1,569만원, 세후 약 1,143만원입니다(연봉 6,000만원, 2027년 요율). 패키지솔루션 402%는 세후 약 898만원, 모빌리티솔루션 325%는 약 740만원입니다. 모빌리티솔루션은 2025년에 260%였습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },

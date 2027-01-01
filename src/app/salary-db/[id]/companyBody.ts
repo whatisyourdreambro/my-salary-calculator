@@ -1,6 +1,7 @@
 // 회사 상세 본문(CompanyDetailClient)에 넘길 값 — 서버에서만 부른다 (2026-12-27).
 // 세액 계산(간이세액표)과 분류 보정표는 여기서 끝내고 방문자에게는 결과만 보낸다. 그래서 본문 쪽은 이 파일에서 타입만 가져간다.
 // 본문의 마크업은 클라이언트 컴포넌트에 둔다: 서버 컴포넌트로 두면 같은 마크업이 회사 쪽마다 스트림에 한 번 더 실린다(verify:payload 상한 +5.9%).
+import { companyBonusCard, type BonusCard } from "@/lib/companyBonusCard";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { salaryReportHref } from "@/lib/salaryRedirect";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
@@ -20,6 +21,8 @@ export interface BodyNumbers {
   tier: string;
   /** 공시된 직원 평균 연봉(만원)과 그 기준 — 있는 회사만. 첫 화면의 둘째 칸 */
   average?: { manwon: number; basis: string };
+  /** 마지막으로 준 성과급 — 제목에 '성과급'이 든 회사만. 첫 화면의 넷째 칸(그 밖의 회사는 종전 '인센티브 범위') */
+  bonus?: BonusCard;
   /** 신입 총보상의 세후 월급(원) */
   monthlyNet: number;
   /** 직급 계단의 다섯 단 */
@@ -90,10 +93,12 @@ const averageOf = ({ avgSalaryManwon, basis, fiscalYear }: NonNullable<CompanyPr
 
 export function bodyNumbers(company: CompanyProfile, publicEntry?: PublicEntry): BodyNumbers {
   const { base, incentive } = company.salary.entry;
+  const bonus = companyBonusCard(company.id);
   return {
     // 분류 보정(금융기관·상장사 등)은 원래 라벨과 같은 음절 수 — src/lib/companyDisplayTier.ts
     tier: displayTierBadge(company) ?? TIER_LABEL_KO[company.tier] ?? company.tier,
     ...(company.disclosed ? { average: averageOf(company.disclosed) } : {}),
+    ...(bonus ? { bonus } : {}),
     monthlyNet: netOf(base + (incentive.avgAmount || 0)),
     ladder: ladderSteps(company, publicEntry),
   };

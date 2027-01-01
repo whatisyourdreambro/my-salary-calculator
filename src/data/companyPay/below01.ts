@@ -163,6 +163,7 @@ export const companyPayBelow01: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["초봉", "성과급", "평균 급여"],
     meta: "2025년 1월 성과급(PI)은 연봉의 약 15%로 보도됐습니다.",
+    card: ["약 15%", "2025년 1월, 연봉"],
     points: [
       {
         title: "성과급은 연봉의 최대 50%",
@@ -230,6 +231,7 @@ export const companyPayBelow01: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["성과급", "임금협상", "평균 급여"],
     meta: "2026년분 성과급(OPI)은 연봉의 약 6%로 예정됐다고 7월 보도됐습니다.",
+    card: ["약 6%", "2026년분 예정, 연봉"],
     points: [
       {
         title: "OPI는 연봉의 10% 아래",

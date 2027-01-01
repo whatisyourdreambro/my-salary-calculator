@@ -196,6 +196,7 @@ export const companyPayBelow03: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["초봉", "성과급", "임금협상"],
     meta: "2025년 성과급·격려금은 1인당 1,100만원입니다(보도).",
+    card: ["1,100만원", "2025년 9월, 1인당"],
     points: [
       {
         title: "2025년 성과급·격려금 1,100만원",
@@ -230,6 +231,7 @@ export const companyPayBelow03: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["성과급", "임금협상", "평균 급여"],
     meta: "2025년분 성과급은 케미칼 연봉의 5%, 큐셀 0원입니다(보도).",
+    card: ["0~5%", "2026년 2월, 연봉"],
     points: [
       {
         title: "2025년분 성과급, 큐셀은 없음",

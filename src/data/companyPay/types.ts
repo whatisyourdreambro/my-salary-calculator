@@ -50,6 +50,8 @@ export interface CompanyPayBelowNotes extends Pick<CompanyPayNotes, "checkedOn" 
   topics: readonly CompanyPayTopic[];
   /** 제목에 '성과급'이 들어가는 회사(seo.ts COMPANY_BONUS_TITLE_IDS)의 검색 설명 끝 문장. 성과급 한 줄(companyBonusLines.ts)이 있으면 그 줄을 쓴다 */
   meta?: string;
+  /** 같은 회사의 첫 화면 넷째 칸 '최근 성과급' — 값과 '언제, 무엇의'. meta 를 고치는 날 함께 고친다(companyBonusCard.ts) */
+  card?: readonly [value: string, sub: string];
 }
 
 export type CompanyPayBelowPart = Readonly<Record<string, CompanyPayBelowNotes>>;
