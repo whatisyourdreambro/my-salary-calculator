@@ -21,7 +21,6 @@ export default function ArtPicture({ name, avif, webp, size = 128, auto, tap, la
     <span data-art={name} data-art-auto={auto ? "" : undefined} data-art-tap={tap ? "" : undefined} aria-hidden="true" className={className ? `ms-art ${className}` : "ms-art"}>
       <picture>
         <source srcSet={avif} type="image/avif" />
-        {/* eslint-disable-next-line @next/next/no-img-element -- 장식용 고정 파일(해시 이름), 최적화 라우트를 거치지 않는다 */}
         <img src={webp} alt="" width={size} height={size} decoding="async" fetchPriority="low" loading={lazy ? "lazy" : undefined} />
       </picture>
     </span>
