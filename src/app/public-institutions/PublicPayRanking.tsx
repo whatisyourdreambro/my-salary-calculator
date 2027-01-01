@@ -57,10 +57,11 @@ export default function PublicPayRanking({ rows }: { rows: readonly PublicPayRow
           );
         })}
       </div>
-      <label className="mt-2 flex min-h-12 items-center gap-2 rounded-xl border border-border bg-card px-4 wage-border-primary">
-        <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
+      {/* 칸을 입력 칸이 꽉 채운다 — 초점 테두리가 둥근 칸을 따라 그려진다(안쪽 글자만 네모나게 둘렀다, 2027-01-02) */}
+      <label className="relative mt-2 block">
+        <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <span className="sr-only">기관 이름이나 지역 찾기</span>
-        <input type="search" value={query} maxLength={30} placeholder="기관 이름이나 지역 (예: 코레일, 부산)" autoComplete="off" onChange={(event) => choose(() => setQuery(event.target.value))} className="min-w-0 flex-1 bg-transparent py-2 text-base text-foreground outline-none placeholder:text-muted-foreground" />
+        <input type="search" value={query} maxLength={30} placeholder="기관 이름이나 지역 (예: 코레일, 부산)" autoComplete="off" onChange={(event) => choose(() => setQuery(event.target.value))} className="ms-field block min-h-12 pl-10 pr-4 text-base" />
       </label>
       <p className="mt-2 text-sm text-muted-foreground" aria-live="polite">{shown.length.toLocaleString("ko-KR")}곳 · {by === "entry" ? "신입 초봉" : "평균연봉"} 높은 순</p>
 

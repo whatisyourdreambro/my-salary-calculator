@@ -57,7 +57,6 @@
 .wage-grid-cols-2 { @apply sm:max-lg:grid-cols-2; }
 .wage-min-360px-grid-cols-6 { @apply min-[360px]:grid-cols-6; }
 .wage-grid-cols-1-2fr-1fr { @apply grid-cols-[1.2fr_1fr]; }
-.wage-border-primary { @apply focus-within:border-primary; }
 .wage-a-text-link { @apply [&_a]:text-link [&_a]:underline-offset-4 [&_td]:tabular-nums; }
 .wage-max-389px-break-all { @apply max-[389px]:!break-all; }
 /* /public-institutions: the first answer (five public corporations). It stands right above the first ad, so it does not move with the rest of the header
