@@ -99,6 +99,11 @@
     "postcss-selector-parser": "7.1.8",
     "braces": "$braces",
     "glob": "$glob",
+    "minimatch@11": "11.0.33",
+    "@isaacs/nonrecursive-glob-match": "1.1.15",
+    "ws@7": "7.5.16",
+    "ws@8": "8.23.4",
+    "js-yaml@4": "4.3.3",
     "vite": "8.2.6",
     "@node-minify/terser": {
       "terser": "5.51.4"
