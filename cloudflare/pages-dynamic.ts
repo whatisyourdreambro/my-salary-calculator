@@ -4,6 +4,7 @@ import { handleFixedFeedbackPost } from '../src/lib/server/fixedFeedbackHandler'
 import { handleOpinionPost } from '../src/lib/server/opinionHandler';
 import { handleReactionPost } from '../src/lib/server/reactionHandler';
 import { handleParticipationSummaryGet } from '../src/lib/server/participationSummaryHandler';
+import { handleVotes } from '../src/lib/server/voteHandler';
 import type { ParticipationBindings } from '../src/lib/server/participationRuntime';
 import { WIDGET_HEADERS } from '../src/app/widget/shared';
 import type { SalaryData } from '../src/lib/generateData';
@@ -103,8 +104,11 @@ async function companyWidget(request: Request, env: PagesDynamicEnv, url: URL): 
   return new Response(response.body, { headers: WIDGET_HEADERS });
 }
 
-/** Returns null only when another route owns the request. Root applies the body limit before this call. */
-export async function handlePagesDynamic(request: Request, env: PagesDynamicEnv): Promise<Response | null> {
+/**
+ * Returns null only when another route owns the request. Root applies the body limit before this call.
+ * isPage answers from the page list of this build: a vote about a company that has no page is refused.
+ */
+export async function handlePagesDynamic(request: Request, env: PagesDynamicEnv, isPage: (path: string) => boolean = () => false): Promise<Response | null> {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/$/, '');
   if (path === '/api/contact') return request.method === 'POST' ? handleContactPost(request, env) : failure(405, 'POST', request.method === 'HEAD');
@@ -112,6 +116,8 @@ export async function handlePagesDynamic(request: Request, env: PagesDynamicEnv)
   if (path === '/api/participation/opinions') return request.method === 'POST' ? handleOpinionPost(request, env) : failure(405, 'POST', request.method === 'HEAD');
   if (path === '/api/participation/reactions') return request.method === 'POST' ? handleReactionPost(request, env) : failure(405, 'POST', request.method === 'HEAD');
   if (path === '/api/participation/summary') return request.method === 'GET' ? handleParticipationSummaryGet(request, env) : failure(405, 'GET', request.method === 'HEAD');
+  if (path === '/api/participation/votes') return request.method === 'GET' || request.method === 'POST'
+    ? handleVotes(request, env, id => isPage(`/salary-db/${id}`)) : failure(405, 'GET, POST', request.method === 'HEAD');
   if (path !== '/api/salary-table' && path !== '/widget/company') return null;
   if (request.method !== 'GET' && request.method !== 'HEAD') return failure(405, 'GET, HEAD');
   try {

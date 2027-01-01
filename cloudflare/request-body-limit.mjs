@@ -8,6 +8,7 @@ const PRIVATE_API_LIMITS = new Map([
   ['/api/participation/opinions', 2048],
   ['/api/participation/reactions', 1024],
   ['/api/participation/summary', 1024],
+  ['/api/participation/votes', 512],
 ]);
 
 export function requestBodyLimit(request) {
