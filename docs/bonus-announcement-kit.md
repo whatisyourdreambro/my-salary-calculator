@@ -26,6 +26,9 @@
    - `date`: 확정 보도일(KST). 2027-01-01 ~ 2027-02-28 밖이면 테스트가 실패한다.
    - 결과: description 끝에 ` 2026년 OPI 지급률 확정(1/27 보도).` 가 한 번 붙는다.
 3. **삼성 OPI 라면** `src/data/opiAnnouncement.ts`(홈 1월 배너 OPI 슬롯)도 같은 보도로 채운다 — 별도 파일·별도 줄.
+   같은 커밋에서 `src/data/opiVote.ts` 의 `OPI_VOTE_RESULT` 도 채운다(2027-01-01). 계산기의 'OPI 몇 %로 예상하세요?' 투표가 닫히고, 사업부마다 확정 지급률과
+   예상 투표가 나란히 보인다. 보도에 없는 사업부 묶음은 빼 둔다. 잊으면 `voteContract.test.ts` 가 실패한다. 아무것도 하지 않아도 2027-02-01 0시(KST)부터는 새 표를 받지 않는다.
+   확인: `npx vitest run voteContract voteBox`.
 4. **게이트**: `npx vitest run src/lib/__tests__/bonusAnnouncements.test.ts` · `npx tsc --noEmit` · `node scripts/ad-audit.mjs --diff --base origin/main`(ERROR 0 / WARN 0) · `npm run build` →
    바뀐 페이지 프리렌더 HTML 에서 `<meta name="description"` 끝의 구절 1회 확인 · `npm run verify:autoads`(소실 0%).
    화면 문장을 바꾸지 않으므로 adpos 는 해당 1쪽 4폭 동일 확인만.

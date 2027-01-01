@@ -89,6 +89,11 @@ export function trackSavedSalaryRecalculate(action: "request" | "apply" | "saved
   trackEvent("saved_salary_recalculate", { action, flow_version: "1" });
 }
 
+/** One event for each vote (first tap of this browser on a question). Only which question: never the answer, the division or the number of votes. */
+export function trackVote(question: "opi_rate" | "company_pay"): void {
+  trackEvent("vote_cast", { question });
+}
+
 export function trackCalcResultView(calcType: string, origin: "default" | "user", pagePath?: string): void {
   trackEvent("result_view", { ...calculationParams(calcType, pagePath), result_origin: origin });
 }

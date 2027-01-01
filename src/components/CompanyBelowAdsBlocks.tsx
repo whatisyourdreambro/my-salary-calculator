@@ -1,10 +1,12 @@
 // 회사·상장사·비교 페이지의 마지막 광고 아래 블록 — 회사마다 확인한 초봉·성과급·임금협상(CompanyPayFacts), 공공기관의 직급별 기본급·초임 추이(CompanyPublicPay),
 // 육아휴직·유연근무 사용 현황(CompanyWelfareFacts), 직업 연봉 링크(CompanyRelatedJobs), 비교·성과급·순위(CompanyNextSteps),
-// 공시 평균 표가 없는 비교 쪽의 확인한 급여·채용(ComparePayFacts), 회사 쪽의 성과급 한 문단(CompanyBonusLine), 채용 인원·임금 협약 한 문단(CompanyPayExtra).
+// 공시 평균 표가 없는 비교 쪽의 확인한 급여·채용(ComparePayFacts), 회사 쪽의 성과급 한 문단(CompanyBonusLine), 채용 인원·임금 협약 한 문단(CompanyPayExtra),
+// 회사 쪽의 한 번 누르는 투표(Vote).
 // 병렬 라우트 src/app/salary-db/@below 의 쪽들만 쓴다(salary-db/layout.tsx 의 {below} 자리 = PageFooterAds 뒤).
 // ★ 서버 전용: 회사 자료 전체와 DART 집계를 읽는다. 맵은 여기서 한 번만 만들고, 그 쪽의 몫만 그려 내보낸다
 //   (2026-12-25 WP-09 — 전에는 layout 이 맵 전체 약 23KB 를 클라이언트로 넘겨 회사 쪽마다 함께 실렸다).
 // 이름을 …Ads 로 끝내지 않는다 — 광고 인접 검사(adUnitAdjacency)가 *Ad·*Ads 태그를 광고로 센다.
+import type { ComponentType } from "react";
 import CompareBonusFacts, { type CompareBonusFact } from "@/components/CompareBonusFacts";
 import ComparePayFacts, { type ComparePayCompany } from "@/components/ComparePayFacts";
 import CompanyBonusLine from "@/components/CompanyBonusLine";
@@ -13,14 +15,17 @@ import CompanyPayExtra from "@/components/CompanyPayExtra";
 import CompanyPayFacts from "@/components/CompanyPayFacts";
 import CompanyPublicPay from "@/components/CompanyPublicPay";
 import CompanyRelatedJobs from "@/components/CompanyRelatedJobs";
+import type { CompanyVoteProps } from "@/components/vote/CompanyVote";
 import CompanyWelfareFacts from "@/components/CompanyWelfareFacts";
 import ListedCompanyMore from "@/components/ListedCompanyMore";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { getCompanyPayBelowNotes } from "@/data/companyPay/below";
+import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { getPublicPay } from "@/data/publicPay";
 import { buildCompanyJobsMap } from "@/lib/companyJobsMap";
 import { resolveHub } from "@/lib/companyJobsResolve";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 import { resolveCompanyNextSteps, type CompanyNextStepsContent } from "@/lib/companyNextSteps";
 import { buildCompanyNextStepsGroups } from "@/lib/companyNextStepsMap";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
@@ -111,8 +116,20 @@ function listedCompany(path: string) {
   return company ? listedView(company) : null;
 }
 
-/** path = 이 쪽의 주소. 무엇을 보일지는 주소로 정해진다(resolveHub·resolveCompanyNextSteps). */
-export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
+/** 회사 쪽(/salary-db/[id]) — '이 연봉, 실제와 비슷한가요?'에서 되짚는 직급별 표의 두 금액 */
+function companyVote(path: string) {
+  const id = /^\/salary-db\/([^/]+)$/.exec(path)?.[1];
+  const company = id ? companyRepository.getById(id) : undefined;
+  if (!company) return null;
+  const pay = (rank: "entry" | "senior") => formatManwonKorean(Math.round(companySalaryTableRow(company, rank).total / 10_000));
+  return { id: company.id, name: company.name.ko.replace(/\s*\([^()]*\)$/, ""), entry: pay("entry"), senior: pay("senior") };
+}
+
+/**
+ * path = 이 쪽의 주소. 무엇을 보일지는 주소로 정해진다(resolveHub·resolveCompanyNextSteps).
+ * Vote = 회사 쪽의 한 번 누르는 투표. 회사 쪽(@below/[id])만 넘긴다 — 여기서 불러오면 상장사·비교 쪽 수천 곳도 그 스크립트를 함께 싣는다.
+ */
+export default function CompanyBelowAdsBlocks({ path, Vote }: { path: string; Vote?: ComponentType<CompanyVoteProps> }) {
   const nextSteps = resolveCompanyNextSteps(path, companyJobsMap, companyNextStepsGroups);
   const payCompanies = comparePayCompanies(path, nextSteps);
   const publicPay = companyPublicPay(path);
@@ -121,6 +138,8 @@ export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
   const bonusLine = companyBonusLine(path);
   const facts = companyWelfare(path);
   const listed = listedCompany(path);
+  const vote = Vote && companyVote(path);
+  const hub = resolveHub(path, companyJobsMap);
   return (
     <>
       {payFacts && <CompanyPayFacts {...payFacts} />}
@@ -128,9 +147,11 @@ export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
       {bonusLine && !payFacts && <CompanyBonusLine {...bonusLine} />}
       {publicPay && <CompanyPublicPay {...publicPay} />}
       {facts && <CompanyWelfareFacts companyName={facts.name} welfare={facts.welfare} />}
-      <CompanyRelatedJobs hub={resolveHub(path, companyJobsMap)} maxWidth="5xl" />
+      <CompanyRelatedJobs hub={hub} maxWidth="5xl" />
       {payCompanies && <ComparePayFacts companies={payCompanies} />}
       {payExtra && <CompanyPayExtra {...payExtra} />}
+      {/* 한 번 누르는 투표(2027-01-01 운영자 결정). 위에 다른 블록이 없는 회사는 마지막 광고에서 120px 넘게 띄운다 */}
+      {Vote && vote && <Vote {...vote} far={!(payFacts || bonusLine || publicPay || facts || payExtra || hub?.jobs.length)} />}
       <CompareBonusFacts facts={compareBonusFacts(path)} />
       <CompanyNextSteps content={nextSteps} />
     </>

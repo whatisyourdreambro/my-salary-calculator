@@ -3,7 +3,7 @@
 // ★ 닫는 법: 확정 지급률이 언론에 보도된 날 아래 OPI_VOTE_RESULT 하나만 채운다. 그 판부터 화면은 확정 지급률과 투표 결과를 나란히 보이고
 //   서버는 새 표를 받지 않는다(화면과 서버가 이 파일을 함께 읽는다). 12월 말~1월 초에 보도되는 '예상 지급률'은 넣지 않는다.
 //   같은 날 함께 고치는 곳: src/data/opiAnnouncement.ts · bonusAnnouncements.ts (순서는 docs/bonus-announcement-kit.md).
-//   opiAnnouncement 만 채우고 여기를 잊으면 voteOpi.test.ts 가 실패한다.
+//   opiAnnouncement 만 채우고 여기를 잊으면 voteContract.test.ts 가 실패한다.
 // ★ 공개 출처만: 언론 보도·회사 발표·공시. 사내 공지는 쓰지 않는다.
 //
 // 지급률의 규칙: OPI 는 어느 사업부든 연봉의 0~50% 안에서 1% 단위로 정해진다(2026년 5월 합의에서도 상한 50% 유지). DS부문의 특별경영성과급(OPI2)은
