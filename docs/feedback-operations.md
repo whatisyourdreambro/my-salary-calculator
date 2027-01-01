@@ -115,7 +115,7 @@ Owner decision of 2027-01-01: votes only, no comments, no board, no free text. T
 
 Limits: 60 votes an hour for one IP address (12 rows of 5). Someone with many addresses can still push a count, so treat the figures as a mood and not as a survey. The counts are kept at the edge for 3 minutes plus one second per vote (at most 12 hours), and new votes are added to the kept figure at once. Other edges see them at their next count.
 
-Switch off without a release: set the Pages variable `PARTICIPATION_VOTES_ENABLED` to `0`. The page then says that votes cannot be taken and everything else works. The votes stay stored.
+Switch off: set the Pages variable `PARTICIPATION_VOTES_ENABLED` to `0` and publish again (Pages hands a changed variable to new deployments only). The page then says that votes cannot be taken and everything else works. The votes stay stored.
 
 Closing the OPI vote: fill `OPI_VOTE_RESULT` in `src/data/opiVote.ts` from a press report (see `bonus-announcement-kit.md`). Without that it stops taking votes at 2027-02-01 00:00 KST.
 

@@ -40,7 +40,8 @@
 .ms-vote-foot > button { min-height: 2.75rem; padding-right: 1rem; color: hsl(var(--link)); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 @media (hover: hover) { button.ms-vote-row:hover, .ms-vote-groups > button:hover { border-color: hsl(var(--link)); } }
 @media (min-width: 640px) { .ms-vote { padding-inline: 1.5rem; } .ms-vote-card { padding: 1.5rem; } }
-@media (max-width: 359.98px) { .ms-vote-foot { min-height: 6rem; } }
+/* On the smallest phones the answer, the badge of the announced rate and the figures still share one line. */
+@media (max-width: 359.98px) { .ms-vote-foot { min-height: 6rem; } .ms-vote-row { gap: 0.5rem; padding-inline: 0.5rem 0.75rem; } .ms-vote-label > b { margin-left: 0; padding-inline: 0.375rem; } }
 @media (min-width: 1024px) { .ms-vote { padding-inline: 2rem; } }
 /* Question on the left, answers on the right. */
 @media (min-width: 768px) {

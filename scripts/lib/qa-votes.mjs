@@ -151,6 +151,12 @@ export async function auditVotes(browser, base, { auditPage, report, output }) {
       await answer(answers[2]).click();
       await status.filter({ hasText: '투표가 끝났습니다.' }).waitFor();
       assert.equal(await group.getByRole('button').count(), 0, `${where}: a closed vote takes no more taps`);
+      if (answers.length === 5) {
+        // The badge of the announced rate, as OpiVote draws it once OPI_VOTE_RESULT is filled: no row gets taller.
+        await group.evaluate(el => { const badge = document.createElement('b'); badge.textContent = ' 확정'; el.children[3].querySelector('.ms-vote-label').append(badge); });
+        assert.deepEqual(await size(), before, `${where}: the badge fits on the line`);
+        await page.locator('[data-vote]').screenshot({ path: path.join(output, `closed-${width}-${theme}.png`) });
+      }
       assert.deepEqual(transport, [], `${where}: the fixture answered everything`);
       assert.deepEqual(errors, [], where);
       report.push({ route, width, theme, motion, place, rows: before, measured: colours.coverage.measured });

@@ -68,7 +68,10 @@ export default function OpiVote({ result = OPI_VOTE_RESULT }: { result?: OpiVote
           <a href={result.source} target="_blank" rel="nofollow noopener noreferrer">{result.press} {dayOf(result.date)} 보도</a>
         </p>
       ) : (
-        <p>{who} 직원이 2027년 1월 말에 받을 OPI{open ? "는 연봉의 몇 %일까요?" : "를 두고 물은 투표입니다."} 2025년 실적분은 <strong>{before}%</strong>였습니다(2026년 1월 30일 지급).</p>
+        <p>
+          {who} 직원이 2027년 1월 말에 받을 OPI{open ? <>는 연봉의 <span className="whitespace-nowrap">몇 %일까요?</span></> : "를 두고 물은 투표입니다."}{" "}
+          2025년 실적분은 <span className="whitespace-nowrap"><strong>{before}%</strong>였습니다</span>(2026년 1월 30일 지급).
+        </p>
       )}
     </VoteBox>
   );
