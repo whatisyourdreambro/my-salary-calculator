@@ -58,7 +58,7 @@ export default function Ballot({ poll, siblings, rows, note, labelledBy, closed,
 
   function cast(answer: number, tile: Element | null) {
     pressed.current = true;
-    // 불꽃 넷 + 막대 다섯 + 고른 표시 + 한마디 + 왕관 = 12. 한꺼번에 움직이는 것은 여기까지다
+    // 불꽃 넷 + 막대 다섯 + 고른 표시 + 왕관 + 눌린 줄 = 12. 한꺼번에 움직이는 것은 여기까지다(qa-votes.mjs 가 센다)
     if (answer !== mine) void import("@/lib/motion/burst").then(({ burst }) => burst(tile, 40, 4), () => { /* 불꽃이 없어도 표는 간다 */ });
     void vote.cast(answer);
   }
@@ -84,7 +84,7 @@ export default function Ballot({ poll, siblings, rows, note, labelledBy, closed,
                   {i === top && <Line d={CROWN} size={16} className="ms-ballot-crown" data-ms-enter="pop" style={{ "--ms-i": 11 } as CSSProperties} />}
                   {decided?.answer === i + 1 && <b className="ms-ballot-mark">{decided.mark}</b>}
                 </span>
-                {on && !over && <small data-ms-enter="new" className="block text-xs leading-4">{react}</small>}
+                {on && !over && <small className="block text-xs leading-4">{react}</small>}
               </span>
               <span className="ms-ballot-count">
                 {going === i + 1 && !counts && <span className="ms-ballot-wait" aria-hidden="true"><i /><i /><i /></span>}

@@ -7,7 +7,7 @@
 //   바로 위 광고 묶음(calc/layout.tsx)이 비어 있는 동안에만 다가선다 — 나중에라도 거기에 무엇이 보이면 다시 128px 물러난다.
 import { useSyncExternalStore } from "react";
 import Ballot, { type BallotRow } from "@/components/vote/Ballot";
-import VoteCard from "@/components/vote/VoteCard";
+import VoteCard, { VoteText } from "@/components/vote/VoteCard";
 import { isOpiVoteOpen, OPI_ANSWERS, OPI_GROUPS, OPI_VOTE_RESULT, opiAnswerOf, type OpiGroupId } from "@/data/opiVote";
 import { opiGroup } from "@/lib/opiGroup";
 import { voteOf } from "@/lib/voteClient";
@@ -75,18 +75,10 @@ export default function OpiVote() {
       className="ms-vote-first max-w-4xl"
       eyebrow={open ? undefined : "투표를 마쳤습니다"}
       title={open ? "2027년 1월에 받을 OPI, 몇 %로 예상하세요?" : rate === undefined ? "2026년 실적분 OPI, 모두의 예상" : `${label} OPI는 연봉의 ${rate}%로 정해졌습니다`}
-      lead={open
-        ? <>
-            내 사업부를 고르고, 연봉의 몇 %일지 하나만 눌러 주세요.{` ${who}의 2025년 실적분은 `}<span className="whitespace-nowrap">{last}%였습니다.</span>
-            {id === "ds" && " 따로 받는 특별경영성과급(OPI2)은 빼고 생각해 주세요."}
-          </>
-        : <>
-            {rate !== undefined && <>2026년 실적분이며, 2027년 {day(OPI_VOTE_RESULT!.date)} <a href={OPI_VOTE_RESULT!.source} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">{OPI_VOTE_RESULT!.press} 보도</a>입니다.</>}
-            {rate === undefined && (OPI_VOTE_RESULT ? `${label}의 확정 지급률은 보도에서 찾지 못했습니다.` : "예상 투표는 2027년 1월에 마쳤습니다.")}
-            {mine > 0 && ` 내 예상은 ${OPI_ANSWERS[mine - 1].label}였습니다.${hit ? " 딱 맞히셨어요!" : ""}`}
-          </>}
-      more={
-        <div role="group" aria-label="내 사업부" className="mt-3 flex flex-wrap gap-1.5">
+      lead={open && "내 사업부를 고르고, 연봉의 몇 %일지 하나만 눌러 주세요."}
+      more={<>
+        {/* 사업부마다 다른 말은 단추 아래에 둔다 — 위에 두면 줄 수가 바뀌며 누른 단추가 손가락 아래에서 움직인다 */}
+        <div role="group" aria-label="내 사업부" className="mb-3 mt-3 flex flex-wrap gap-1.5">
           {OPI_GROUPS.map((item) => (
             <button key={item.id} type="button" aria-pressed={item.id === id} onClick={() => choose(item.id)}
               className={`min-h-11 rounded-full px-3 text-[13px] font-bold transition-colors sm:px-3.5 ${item.id === id ? "bg-electric text-white" : "bg-canvas-50 text-muted-blue hover:bg-accent hover:text-link dark:bg-canvas-800"}`}>
@@ -94,7 +86,16 @@ export default function OpiVote() {
             </button>
           ))}
         </div>
-      }
+        <VoteText>
+          {open
+            ? <>{who}의 2025년 실적분은 <span className="whitespace-nowrap">{last}%였습니다.</span>{id === "ds" && " 따로 받는 특별경영성과급(OPI2)은 빼고 생각해 주세요."}</>
+            : <>
+                {rate !== undefined && <>2026년 실적분이며, 2027년 {day(OPI_VOTE_RESULT!.date)} <a href={OPI_VOTE_RESULT!.source} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">{OPI_VOTE_RESULT!.press} 보도</a>입니다.</>}
+                {rate === undefined && (OPI_VOTE_RESULT ? `${label}의 확정 지급률은 보도에서 찾지 못했습니다.` : "예상 투표는 2027년 1월에 마쳤습니다.")}
+                {mine > 0 && ` 내 예상은 ${OPI_ANSWERS[mine - 1].label}였습니다.${hit ? " 딱 맞히셨어요!" : ""}`}
+              </>}
+        </VoteText>
+      </>}
     >
       <Ballot key={id} poll={pollOf(id)} siblings={othersOf(id)} rows={ROWS} note="방문자 투표이며 회사나 이 사이트의 전망이 아닙니다." labelledBy="opi-vote-title" closed={!open}
         decided={rate === undefined ? undefined : { answer: opiAnswerOf(rate), mark: `확정 ${rate}%` }} />

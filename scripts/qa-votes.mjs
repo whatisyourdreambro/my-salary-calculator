@@ -65,6 +65,16 @@ async function open(browser, route, width, { theme = 'light', reducedMotion = 'n
   return { ctx, page, errors, network };
 }
 
+/** 받던 것을 마저 받은 뒤에 닫는다 — 그사이 닫으면 안전장치가 답하던 요청이 오류로 남는다 */
+async function close({ ctx, page }) {
+  await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => { /* 오래 받는 것이 있으면 그냥 닫는다 */ });
+  await ctx.close();
+}
+process.on('unhandledRejection', error => {
+  // 닫힌 쪽의 요청에 안전장치가 뒤늦게 답한 것뿐일 때만 넘어간다
+  if (!/Fetch response has been disposed|Target page, context or browser has been closed/.test(String(error))) { console.error(error); process.exit(1); }
+});
+
 const calls = page => page.evaluate(() => window.__VOTES__.calls);
 const said = page => page.locator(`${VOTE} [role="status"]`).textContent();
 const row = (page, n) => page.locator(`${VOTE} button.ms-ballot-row`).nth(n - 1);
@@ -131,7 +141,7 @@ async function check(browser, route, width) {
   assert.ok(before.ads > 0, '광고 자리가 하나도 없다 — 개발 서버가 아니라 qa:build 로 확인할 것');
   assert.equal(before.below, 0, '투표 아래에 광고가 있다');
   assert.ok(before.above >= 120, `스크립트 전 광고까지 ${before.above}px`);
-  await plain.ctx.close();
+  await close(plain);
 
   const { ctx, page, errors, network } = await open(browser, route, width);
   const after = await distance(page);
@@ -213,7 +223,7 @@ async function check(browser, route, width) {
   assert.match(await said(page), /^투표가 끝나 새 표는 받지 않습니다\. /);
   assert.deepEqual(errors, [], '화면 오류');
   assert.deepEqual(network, [], '흉내 낸 서버 밖으로 요청이 나갔다');
-  await ctx.close();
+  await close({ ctx, page });
   return { before: Math.round(before.above), after: Math.round(after.above), most, contrast: contrast[0] };
 }
 
@@ -242,7 +252,7 @@ async function keyboard(browser, route) {
   assert.ok(contrast[0] >= 4.5, `글의 대비 ${contrast}`);
   await page.locator(VOTE).screenshot({ path: `${pictures}/${route.split('/').pop()}-390-dark.png` });
   assert.deepEqual(errors, []);
-  await ctx.close();
+  await close({ ctx, page });
 }
 
 /** 바로 위 광고 묶음이 비었을 때와 거기에 늦게 무엇이 나타났을 때의 자리 */
@@ -266,7 +276,7 @@ async function keepsAway(browser) {
   await page.evaluate(() => document.querySelector('.qa-late').remove());
   await page.waitForTimeout(200);
   assert.deepEqual(await room(), first);
-  await ctx.close();
+  await close({ ctx, page });
   return { first, late };
 }
 
@@ -292,7 +302,7 @@ async function follows(browser) {
   await settle(page);
   assert.equal(await page.locator(`${VOTE} button.ms-ballot-row[aria-pressed="true"]`).count(), 0, '표를 준 적 없는 사업부에 내 답이 있다');
   assert.ok((await said(page)).includes('50% (상한) 786명'));
-  await ctx.close();
+  await close({ ctx, page });
 }
 
 /** 흉내 없이 — QA 서버의 진짜 주소에는 데이터베이스가 없다. 그렇다고 말하고 나머지는 그대로다 */
@@ -304,7 +314,7 @@ async function bare(browser) {
   await page.locator(`${VOTE} [role="alert"]`).filter({ hasText: '주고받지 못하고' }).waitFor();
   assert.equal(await page.locator(`${VOTE} .ms-ballot-count b`).count(), 0, '지어낸 숫자가 있다');
   assert.deepEqual(errors, []);
-  await ctx.close();
+  await close({ ctx, page });
 }
 
 const browser = await launchQaBrowser(chromium, base, { ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : process.platform === 'win32' ? { channel: 'chrome' } : {}) });

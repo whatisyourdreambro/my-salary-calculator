@@ -8,8 +8,8 @@ import type { ReactNode, Ref } from "react";
 interface VoteCardProps {
   id: string;
   title: string;
-  lead: ReactNode;
-  /** 설명 아래에 더 둘 것(사업부 고르기) */
+  lead?: ReactNode;
+  /** 설명 아래에 더 둘 것(사업부 고르기와 그 사업부의 말) */
   more?: ReactNode;
   eyebrow?: string;
   className: string;
@@ -17,6 +17,8 @@ interface VoteCardProps {
   /** <Ballot /> */
   children: ReactNode;
 }
+
+export const VoteText = ({ children }: { children: ReactNode }) => <p className="mt-2 break-keep text-pretty text-sm leading-6 text-muted-blue dark:text-canvas-300">{children}</p>;
 
 export default function VoteCard({ id, title, lead, more, eyebrow = "한 번 누르는 투표", className, ref, children }: VoteCardProps) {
   return (
@@ -28,7 +30,7 @@ export default function VoteCard({ id, title, lead, more, eyebrow = "한 번 누
             {eyebrow}
           </p>
           <h2 id={id} className="mt-1.5 break-keep text-lg font-black leading-snug text-navy dark:text-canvas-50 sm:text-xl">{title}</h2>
-          <p className="mt-2 break-keep text-pretty text-sm leading-6 text-muted-blue dark:text-canvas-300">{lead}</p>
+          {lead && <VoteText>{lead}</VoteText>}
           {more}
         </div>
         {children}
