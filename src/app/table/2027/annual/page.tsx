@@ -101,7 +101,7 @@ function AnnualTable2027() {
         }
         finder
         description={<TableFinder word="연봉" ticks={ANNUAL_TICKS} rows={TABLE_ROWS.map((row) => ({ shown: row.preTax, annual: row.preTax, net: row.monthlyNet }))}
-          note={<span className="max-[508px]:hidden">2027년부터 국민연금 요율이 오릅니다.</span>} />}
+          note={<span className="max-[508px]:hidden">2027년에 국민연금 요율이 올랐습니다.</span>} />}
       />
 
       <div className="page-width -mt-20 relative z-10">
@@ -126,8 +126,8 @@ function AnnualTable2027() {
             </h2>
             <p className="text-faint-blue leading-relaxed mb-4">
               2027년 1월 1일부터 <strong className="text-navy">국민연금 보험료율이 총
-              10.0%(근로자 5.0%)</strong>로 오릅니다. 2025년 연금개혁으로 법에 명시된
-              인상 스케줄(매년 +0.5%p, 2033년 13% 도달)의 두 번째 해입니다. 회사가 절반을
+              10.0%(근로자 5.0%)</strong>로 올랐습니다. 2025년 연금개혁법에 정해진
+              인상(매년 +0.5%p, 2033년 13%)의 두 번째 해입니다. 회사가 절반을
               부담하므로 근로자 몫은 월 소득의 5.0%이며, 기준소득월액 상한(659만원,
               2027년 6월까지)을 넘는 소득에는 부과되지 않습니다.
             </p>
