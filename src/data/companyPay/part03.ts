@@ -96,7 +96,7 @@ export const companyPayPart03: CompanyPayPart = {
     points: [
       {
         title: "특별성과급 200%+500만원",
-        text: "2026년 12월 28일 임금 3.0% 인상과 함께 합의했습니다. 2025년에는 200%만 받았습니다.",
+        text: "200%는 기본급 기준이고, 2026년 12월 28일 임금 3.0% 인상과 함께 합의했습니다.",
       },
       {
         title: "2월과 8월 변동성과급",
@@ -116,7 +116,7 @@ export const companyPayPart03: CompanyPayPart = {
       },
     ],
     sources: [
-      { label: "연합인포맥스 2026-12-29", url: "https://news.einfomax.co.kr/news/articleView.html?idxno=4451749" },
+      { label: "금융경제신문 2026-12-30", url: "https://www.fetimes.co.kr/news/articleView.html?idxno=129681" },
       { label: "은행연합회 2025년 경영현황 보고서", url: KFB_REPORT_URL },
       { label: "프레스나인 2026-11-20", url: "https://www.press9.kr/news/articleView.html?idxno=86768" },
       { label: "은행연합회 지배구조공시 2026-03-06", url: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6034" },
@@ -128,12 +128,12 @@ export const companyPayPart03: CompanyPayPart = {
     },
   },
   "woori-bank": {
-    checkedOn: "2026-12-25",
+    checkedOn: "2027-01-02",
     entry: BANK_ENTRY,
     points: [
       {
-        title: "경영성과급 233.5%",
-        text: "2024년 실적 몫으로 2025년에 월 기본급의 233.5%, 1인당 평균 976만원이 나왔습니다. 2024년에 받은 금액은 평균 738만원이었습니다. 현금과 우리사주 비중은 직원이 고릅니다.",
+        title: "2025년분 성과급 218%",
+        text: "기준 급여에 곱하는 비율로 보도됐습니다(서울파이낸스 2026-12-31). 2024년분은 월 기본급의 233.5%였습니다. 현금과 우리사주 비중은 직원이 고릅니다.",
       },
       {
         title: "직급별 평균 보수",
@@ -166,7 +166,7 @@ export const companyPayPart03: CompanyPayPart = {
     },
   },
   "shinhan-bank": {
-    checkedOn: "2026-12-29",
+    checkedOn: "2027-01-02",
     entry: BANK_ENTRY,
     points: [
       {
@@ -193,7 +193,7 @@ export const companyPayPart03: CompanyPayPart = {
     sources: [
       { label: "은행연합회 2025년 경영현황 보고서", url: KFB_REPORT_URL },
       { label: "은행연합회 지배구조공시 2026-04-15", url: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6156" },
-      { label: "연합뉴스 2026-12-29", url: "https://www.yna.co.kr/view/AKR20261229135800002" },
+      { label: "조선비즈 2027-01-01", url: "https://biz.chosun.com/stock/stock_general/2027/01/01/MY3WGMLCME2DKNJRMVRDIMLEMQ/" },
       { label: "이데일리 2026-12-28", url: "https://news.nate.com/view/20261228n27860" },
       { label: "연합뉴스 2026-12-11", url: "https://www.yna.co.kr/view/AKR20261211132000002" },
     ],

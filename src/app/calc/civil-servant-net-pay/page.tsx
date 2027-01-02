@@ -238,7 +238,7 @@ export default function CivilServantNetPayPage() {
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">{A27 ? `2027 인상률 ${RAISE} 적용 예상액` : "2027년에 오른 금액"}</h2>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
               {A27
-                ? `2027년 예산의 보수 인상률 ${RAISE}를 단순 적용하면 9급 1호봉 봉급은 ${won(A27.pay)}, 같은 조건 실수령액은 약 ${won(A27.net)}입니다. 저연차 추가 인상은 뺐고, 확정 봉급표는 국무회의 의결 뒤 나옵니다. 급수·호봉별 전망은 `
+                ? `2027년 예산의 보수 인상률 ${RAISE}를 단순 적용하면 9급 1호봉 봉급은 ${won(A27.pay)}, 같은 조건 실수령액은 약 ${won(A27.net)}입니다. 저연차 추가 인상은 뺐고, 확정 봉급표는 공포되면 나옵니다. 급수·호봉별 전망은 `
                 : `9급 1호봉 봉급은 2026년보다 ${won(A.pay - A26.pay)} 오른 ${won(A.pay)}, 같은 조건 실수령액은 약 ${won(A.net)}입니다. 급수·호봉별 봉급은 `}
               <Link href="/civil-servant-pay-2027" className="text-electric font-bold hover:underline">
                 2027 공무원 봉급표

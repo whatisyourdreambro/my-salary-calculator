@@ -235,7 +235,7 @@ export const companyPayBelow02: CompanyPayBelowPart = {
     ],
   },
   "hd-hyundai": {
-    checkedOn: "2026-12-26",
+    checkedOn: "2027-01-02",
     topics: ["초봉", "성과급", "임금협상"],
     points: [
       {
@@ -243,12 +243,12 @@ export const companyPayBelow02: CompanyPayBelowPart = {
         text: "HD현대삼호는 상한인 기본급 1,000%, HD현대중공업과 HD한국조선해양은 600~800%를 지급했다고 2026년 2월 9일 실적 설명회에서 밝혔습니다. 실적이 예상보다 좋아 추가 성과급이 생긴 결과입니다.",
       },
       {
-        title: "HD현대중공업 2026년분 763%",
-        text: "비연봉제 직원이 2026년 12월 31일에 받은 비율입니다(12월 30일 보도). 2025년 말에 먼저 나온 몫은 638%였습니다. HD현대삼호는 900% 이상을 예상한다고 11월 19일 밝혔고, 정해진 비율은 2027년 1월 2일까지 찾지 못했습니다.",
+        title: "HD현대중공업 2026년분 기준임금의 763%",
+        text: "비연봉제 직원이 2026년 12월 31일에 받은 비율입니다(12월 30일 보도). 2025년 말에 먼저 나온 몫은 638%였습니다. HD현대삼호의 2026년분 비율은 2027년 1월 2일까지 보도에서 찾지 못했습니다.",
       },
       {
-        title: "HD현대삼호 기본급 12만원 인상안",
-        text: "12만원에는 호봉 조정분이 들어 있습니다. 격려금 1,150만원(상품권 100만원 포함)과 약정임금의 200%를 따로 주는 조건으로 2026년 11월 18일 노사가 잠정 합의했습니다. 20일로 잡힌 조합원 투표의 결과는 12월 26일까지 보도에서 찾지 못했습니다.",
+        title: "HD현대삼호 기본급 12만원 인상",
+        text: "12만원에는 호봉 조정분이 들어 있습니다. 격려금 1,150만원(상품권 100만원 포함)과 약정임금의 200%를 따로 주는 합의안이 2026년 11월 20일 조합원 투표에서 찬성 55.0%로 가결됐습니다.",
       },
       {
         title: "신입 초임을 밝힌 계열사",
@@ -261,8 +261,8 @@ export const companyPayBelow02: CompanyPayBelowPart = {
     ],
     sources: [
       { label: "대한경제 2026-02-09", url: "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292" },
-      { label: "아주경제 2026-12-30", url: "https://www.ajunews.com/view/20261223102706700" },
-      { label: "파이낸셜뉴스 2026-11-19", url: "https://v.daum.net/v/20261119143640320" },
+      { label: "디지털데일리 2026-12-30", url: "https://www.ddaily.co.kr/page/view/2026123015594780071" },
+      { label: "뉴시스 2026-11-20", url: "https://v.daum.net/v/20261120182224899" },
       { label: "HD현대마린솔루션 지속가능경영보고서 2026-08-13", url: "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260813000224" },
       { label: "HD한국조선해양 지속가능경영보고서 2026-08-20", url: "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260820000399" },
     ],
