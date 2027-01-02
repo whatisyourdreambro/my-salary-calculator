@@ -228,7 +228,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "one-home-capital-gains-12eok-2026": ["5a35e5d313cce9db", "2026-10-06"],
   "p2p-investment-risk": ["9dfe06cd777e4a0f", "2026-12-25"],
   "parental-leave-6plus6-2026": ["3634f1989e290ab8", "2026-12-25"],
-  "parental-leave-complete-guide": ["52a529ac8f180523", "2026-12-25"],
+  "parental-leave-complete-guide": ["1c361d977b0676be", "2027-01-02"],
   "performance-pay-complete-2026": ["23180f7860fc6d5a", "2026-11-03"],
   "property-downsizing-1home-2026": ["89219683d0a9c50a", "2026-12-25"],
   "public-company-salary-ranking-2026": ["b1f052703c1893b4", "2026-10-03"],
