@@ -1,6 +1,7 @@
 // 2026-12-25 bonus-11 — 성과급 기록(bonusData)·대출 규칙·세후 엔진 회귀.
 // 출처: 삼성전자 하반기 TAI https://zdnet.co.kr/view?no=20261222150706 · 삼성디스플레이 https://news.dealsitetv.com/articles/180394 ·
 //       카카오 타결 https://www.inews24.com/view/1993056 · 지방 스트레스 DSR https://www.fnnews.com/news/202612101202333910
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ENCOURAGEMENT_BONUS } from "@/app/calc/kakao-bonus/data";
 import { TAI_RATES_2026_H1, TAI_RATES_2026_H2 } from "@/app/calc/samsung-bonus/taiData";
@@ -23,9 +24,11 @@ describe("bonusData — 2026 하반기 TAI", () => {
     expect(rate.get("MX (스마트폰)")).toBe(rate.get("VD (TV)"));
     expect(tai("samsung-bonus")).toHaveLength(10);
   });
-  it("삼성디스플레이 중소형 100%·대형 75%, 리포트 행 수는 90 그대로(표가 광고 위)", () => {
+  // 기록 표는 2026-12-26 부터 마지막 광고 아래(insights/@below)라 줄이 늘어도 광고가 내려가지 않는다. 91번째는 HD현대중공업 2026년분 763%(2027-01-02)
+  it("삼성디스플레이 중소형 100%·대형 75%, 리포트 행 수는 91(표는 마지막 광고 아래)", () => {
     expect(tai("samsung-display-bonus").map((r) => [r.division, r.percentOfBase])).toEqual([["중소형", 100], ["대형", 75]]);
-    expect(BONUS_PROFILES.reduce((n, p) => n + p.payouts.length, 0)).toBe(90);
+    expect(BONUS_PROFILES.reduce((n, p) => n + p.payouts.length, 0)).toBe(91);
+    expect(readFileSync("src/app/insights/@below/bonus-payout-history-2026/page.tsx", "utf8")).toContain("<PayoutHistoryTables />");
   });
   it("집 계획 계산기가 쓰는 세 사업부는 상·하반기 지급률이 같다(compEngines 의 × 2 근거)", () => {
     for (const id of ["memory", "lab", "foundry"]) {

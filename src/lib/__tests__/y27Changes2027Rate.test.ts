@@ -1,5 +1,5 @@
 // /tax-reform-2026 — 고용보험 근로자 부담이 1.0% 로 공포된 날의 모습(2026-12-27). 정본 요율 한 줄만 바꿔도 숫자·문장·표가 함께 바뀌는지 본다.
-// 고용노동부공고 제2026-450호(2026-09-22 입법예고, 2027-01-01 시행 예정). 2026년 12월 27일까지는 공포되지 않았다.
+// 2026-12-31 대통령령 제37053호로 공포됐다(2027-01-01 시행). 정본 요율이 이미 1.0% 라 이 파일의 값은 실제 화면과 같다.
 import { createElement, type AnchorHTMLAttributes } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -36,6 +36,6 @@ describe("고용보험 1.0% 판", () => {
     expect(text).not.toMatch(/인상안이|개정안이 공포되면/);
     const january = C.DATED_CHANGES[0].rows;
     expect(january.find((r) => r.id === "employment-rate")).toMatchObject({ before: "0.9%", after: "1.0%" });
-    expect(january.slice(0, 5).map((r) => r.id)).toEqual(["minimum-wage", "freelancer", "pension", "long-term-care", "employment-rate"]);
+    expect(january.slice(0, 5).map((r) => r.id)).toEqual(["minimum-wage", "freelancer", "pension", "durunuri", "long-term-care"]);
   });
 });

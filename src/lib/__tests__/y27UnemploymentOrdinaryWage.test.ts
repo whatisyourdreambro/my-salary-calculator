@@ -31,7 +31,7 @@ describe("통상임금 기준 구직급여", () => {
       expect(t).toContain("약 205만원");
       expect(t).toContain("월급이 모두 통상임금이면 하루 68,900원입니다");
     }
-    // 2027년: 통상임금 기준 60%(68,900원)는 하한 68,480원과 상한 70,534원 사이다
+    // 2027년: 통상임금 기준 60%(68,900원)는 하한 68,480원과 상한 70,568원 사이다
     const lower2027 = unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027);
     expect(lower2027).toBe(68_480);
     expect(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER).toBeGreaterThan(68_900);

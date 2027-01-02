@@ -17,7 +17,7 @@ vi.mock("@/components/RelatedCalculators", () => ({ default: () => null }));
 import Page, { metadata } from "@/app/tax-reform-2026/page";
 import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { buildSeasonLinks, SEASON_REST } from "@/config/seasonLinks";
-import { UNEMPLOYMENT_BENEFIT_2026 } from "@/config/unemploymentBenefit";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027 } from "@/config/unemploymentBenefit";
 import { CALC_AFTER_ADS_FACTS } from "@/components/calc-after/all";
 import { YEAR_END_REFORM_2027 } from "@/data/yearEndTaxHub";
 import * as C from "@/lib/changes2027";
@@ -124,7 +124,7 @@ describe("제목과 설명", () => {
 });
 
 /** 정부 누리집과 정책브리핑 */
-const OFFICIAL = /^https:\/\/www\.(?:(?:law|moel|mohw|fsc|mpm|mofe)\.go\.kr|korea\.kr)\//;
+const OFFICIAL = /^https:\/\/www\.(?:(?:law|moel|mohw|fsc|mpm|mofe|econedu)\.go\.kr|korea\.kr)\//; // econedu: 재정경제부 「2027년부터 이렇게 달라집니다」
 
 describe("날짜순 표", () => {
   it("날짜 차례이고 이름이 겹치지 않으며, 줄마다 무엇이 달라지는지 문장으로 시작한다", () => {
@@ -159,14 +159,19 @@ describe("날짜순 표", () => {
     expect(row("minimum-wage").who).toContain("2,236,300원");
     expect(row("unemployment-floor").after).toBe(`${won(10_700 * 0.8 * 8)}부터`);
     expect(10_700 * 0.8 * 8).toBeGreaterThan(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER);
-    // 상한은 2026-12-29 국무회의가 하한의 103% 로 의결했다. 원 단위 금액은 관보가 나온 뒤에 적는다
-    expect(row("unemployment-floor").who).toBe("1월 1일부터 그만둔 사람, 하루 8시간 근무 기준. 상한은 하한의 103%");
+    // 상한: 고용보험법 시행령 제68조 제1항(대통령령 제37052호, 2026-12-31 공포) — 최저시급 × 8시간 × 1.374배의 60%
+    expect(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER).toBe(Math.floor(10_700 * 8 * 1.374 * 0.6));
+    expect(row("unemployment-floor").who).toBe("1월 1일부터 그만둔 사람, 하루 8시간 기준. 상한은 하루 70,568원");
     expect(C.OPEN_ITEMS.map((i) => i.id)).not.toContain("unemployment-cap");
     expect([row("employment-threshold").before, row("employment-threshold").after]).toEqual(["월 60시간 이상", "월 80만원 이상"]);
     expect(row("freelancer").who).toContain(`100만원이면 세금 ${won(1_000_000 * 0.033)} → ${won(1_000_000 * 0.022)}`);
     expect(row("freelancer").href).toBe("/income-tax-2026#freelancer-withholding-2027");
     expect(readFileSync(resolve(process.cwd(), "src/app/income-tax-2026/page.tsx"), "utf8")).toContain('id="freelancer-withholding-2027"');
-    expect(row("pension-cap").before).toBe("월 659만원");
+    // 출산휴가 급여 상한: 고용노동부고시 제2026-118호(2026-12-30)
+    expect([row("maternity-cap").before, row("maternity-cap").after]).toEqual(["30일 220만원", "225만원"]);
+    // 국민연금 상한 659만원(6월까지)은 아래 글에만 있다
+    expect(rows.some((r) => r.id === "pension-cap")).toBe(false);
+    expect(text).toContain("659만원");
   });
 
   it("다른 쪽이 말하는 값과 같다 — 연말정산 허브의 개정표, 중소기업 감면 권역표", () => {
@@ -196,22 +201,24 @@ describe("날짜순 표", () => {
 describe("아직 정해지지 않은 것", () => {
   it("확인한 날을 적고, 확정된 것처럼 말하지 않는다", () => {
     const open = body.slice(body.indexOf('id="undecided"'), body.indexOf("[[GuideMidAd]]"));
-    expect(open).toContain('<time dateTime="2026-12-29">2026년 12월 29일</time>');
+    expect(open).toContain('<time dateTime="2027-01-02">2027년 1월 2일</time>');
     for (const i of C.OPEN_ITEMS) {
       expect(plain(open)).toContain(i.title);
       expect(i.text, i.id).toMatch(/개정안|시행령안|고시안|법안|않았습니다|계획입니다|확정됩니다/);
     }
+    // 책자에 시행일이 적혀 있어도 법이 국회에 남은 것은 대기 목록에 둔다
+    expect(C.OPEN_ITEMS.map((i) => i.id)).toEqual(["leave-unit", "public-pay", "child-basic", "basic-pension", "care-pay"]);
     // 날짜순 표에는 대기 항목이 없다
     const dated = body.slice(body.indexOf('id="dates"'), body.indexOf("[[InArticleAd]]"));
-    expect(plain(dated)).not.toMatch(/225만원|3\.9%|아동기본수당|상병수당|두루누리/);
+    expect(plain(dated)).not.toMatch(/3\.9%|아동기본수당|상병수당|육아수당|기초연금/);
   });
 
-  it("두루누리 80% → 60% 는 고시안이고, 월급 200만원의 국민연금 본인 몫은 손 계산과 같다", () => {
-    const item = C.OPEN_ITEMS.find((i) => i.id === "durunuri")!;
-    expect(item.text).toContain("고시안입니다");
+  it("두루누리 80% → 60% 는 고시됐고(고용노동부 제2026-93호, 보건복지부 제2026-314호), 월급 200만원의 국민연금 본인 몫은 손 계산과 같다", () => {
+    expect([row("durunuri").before, row("durunuri").after]).toEqual(["80%", "60%"]);
+    expect(row("durunuri").basis).toBe("고용노동부고시 제2026-93호(2026-12-29), 보건복지부고시 제2026-314호(2026-12-31)");
     // 2,000,000 × 4.75% × 20% = 19,000 · 2,000,000 × 5.0% × 40% = 40,000
     expect(C.DURUNURI_EXAMPLE).toBe("월급 200만원이면 국민연금 본인 몫이 19,000원에서 40,000원으로 늘어납니다");
-    expect(text.split(C.DURUNURI_EXAMPLE)).toHaveLength(3); // 대기 목록과 아래 글
+    expect(text.split(C.DURUNURI_EXAMPLE)).toHaveLength(2); // 아래 글 한 곳
   });
 });
 
@@ -256,7 +263,7 @@ describe("링크, 구조화 데이터, 광고 자리", () => {
     const at = (needle: string) => { const i = body.indexOf(needle); expect(i, needle).toBeGreaterThan(-1); return i; };
     const chain = ['id="january"', "[[CalcResultAd]]", 'id="dates"', "[[InArticleAd]]", 'id="pay"', 'id="undecided"', "[[GuideMidAd]]", "<details", "[[CoupangBanner]]", "[[HomeTopAd]]"].map(at);
     expect(chain).toEqual([...chain].sort((a, b) => a - b));
-    for (const id of ["tax", "realestate", "reform-phaseout-heading", "more-reform", "insurance", "leave", "family", "same", "already-2026", "tax-passed", "source"]) {
+    for (const id of ["tax", "realestate", "reform-phaseout-heading", "more-reform", "insurance", "leave", "family", "support", "same", "already-2026", "tax-passed", "source"]) {
       expect(at(`id="${id}"`), id).toBeGreaterThan(at("[[HomeTopAd]]"));
     }
   });

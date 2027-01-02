@@ -908,7 +908,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-28",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2300
+  "contentChars": 2280
  },
  {
   "slug": "inheritance-tax-strategy",
@@ -1386,7 +1386,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "unemployment-insurance-2026",
   "title": "실업급여 2026 완벽 가이드: 신청 자격·금액·기간",
-  "description": "실업급여 신청 자격 (자발적 퇴직 vs 비자발), 하루 6.8만, 최대 270일 수급, 신청 절차와 함정.",
+  "description": "실업급여 신청 자격 (자발적 퇴직 vs 비자발), 하루 7만, 최대 270일 수급, 신청 절차와 함정.",
   "category": "기초",
   "tags": [
    "실업급여",
@@ -1398,7 +1398,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2312
+  "contentChars": 2303
  },
  {
   "slug": "marriage-tax-benefits-2026",
@@ -2235,7 +2235,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3484
+  "contentChars": 3466
  },
  {
   "slug": "parental-leave-complete-guide",
@@ -4844,7 +4844,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5652
+  "contentChars": 5647
  },
  {
   "slug": "bonus-5000-net-payment-2026",
@@ -4863,7 +4863,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5813
+  "contentChars": 5822
  },
  {
   "slug": "income-tax-8-step-bracket-2026",
@@ -4920,7 +4920,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4749
+  "contentChars": 4748
  },
  {
   "slug": "four-insurance-ceiling-summary-2026",
@@ -4939,7 +4939,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5370
+  "contentChars": 5356
  },
  {
   "slug": "dependent-check-before-bonus-2026",

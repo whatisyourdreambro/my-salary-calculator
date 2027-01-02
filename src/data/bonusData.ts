@@ -707,6 +707,14 @@ export const BONUS_PROFILES: CompanyBonusProfile[] = [
     sourceFile: "src/app/calc/hd-hyundai-bonus/Client.tsx",
     payouts: [
       {
+        year: 2026,
+        scheme: "연말 성과급",
+        percentOfBase: 763,
+        // 아주경제 2026-12-30 https://www.ajunews.com/view/20261223102706700 · 디지털데일리 2026-12-30 https://www.ddaily.co.kr/page/view/2026123015594780071
+        note: "2026 연말, 비연봉제. 연봉제는 2027년 2월 예정",
+        source: "아주경제 2026-12-30, 디지털데일리 2026-12-30",
+      },
+      {
         year: 2025,
         scheme: "연말 성과급",
         percentOfBase: 638,

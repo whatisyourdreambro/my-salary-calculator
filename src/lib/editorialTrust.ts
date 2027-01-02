@@ -66,11 +66,11 @@ export const EDITORIAL_TRUST_PAGES: Readonly<Record<string, EditorialTrustNoteCo
     official: true,
     checkedOn: "2026-12-25",
   },
-  // PublishedMeta updatedDate — 고용보험 1.0%(2026-12-29 국무회의 의결) 반영.
+  // PublishedMeta updatedDate — 공포된 시행령(고용보험 1.0% 제37053호, 장기요양 제37003호)과 산재·건강보험료 상한 고시를 원문으로 대조한 날.
   "/social-insurance-rates-2027": {
-    sources: "연금개혁법, 건정심·장기요양위원회 의결, 고용노동부 고시",
+    sources: "연금개혁법, 보험료징수법 시행령, 고용노동부·보건복지부 고시",
     official: true,
-    checkedOn: "2026-12-29",
+    checkedOn: "2027-01-02",
   },
   // PublishedMeta updatedDate — 실수령 참고치에 2027 장기요양 확정 비율 반영.
   "/minimum-wage-2027": {

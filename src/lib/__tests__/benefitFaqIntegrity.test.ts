@@ -156,7 +156,7 @@ describe("benefit calculator FAQPage markup matches the visible FAQ (B15 META-02
 // FAQ 사실 확인 중 같은 페이지 본문에서 발견한 같은 사실의 오기 — 글자 폭이 같은(또는 한 자 짧은)
 // 범위에서만 정정했다 (2026-09-25 B15). 출처: call.nts.go.kr·korea.kr(기한 후 95% 지급),
 // easylaw.go.kr(육아기 근로시간 단축 최대 3년 · 구직급여 1년 미만 120일),
-// korea.kr(출산전후휴가 상한 220만원 · 배우자 출산휴가 9/18 개정).
+// korea.kr(출산전후휴가 상한 2026년 220만원 · 배우자 출산휴가 9/18 개정), 고용노동부고시 제2026-118호(2027년 상한 225만원).
 describe("benefit pages keep the verified facts that the FAQ now states", () => {
   const render = (page: FunctionComponent) =>
     decodeEntities(visibleContent(renderToStaticMarkup(createElement(page))));
@@ -184,10 +184,11 @@ describe("benefit pages keep the verified facts that the FAQ now states", () => 
     expect(item!.answer).not.toContain("출산일로부터 120일 이내");
   });
 
-  // 2026년 출산전후휴가 급여 상한 월 220만원 (korea.kr 148957375, 고용노동부 고시)
-  it("출산전후휴가 급여 상한은 2026년 월 220만원", () => {
+  // 2027년 출산전후휴가 급여 상한 월 225만원 (고용노동부고시 제2026-118호, 2026-12-30). 2026년 220만원은 비교표에만 남는다
+  it("출산전후휴가 급여 상한은 2027년 월 225만원", () => {
     const body = render(ParentalLeavePage);
-    expect(body).toContain("상한 월 220만원");
+    expect(body).toContain("상한 월 225만원");
+    expect(body).not.toContain("상한 월 220만원");
     expect(body).not.toContain("210만원");
   });
 

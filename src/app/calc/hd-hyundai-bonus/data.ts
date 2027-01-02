@@ -10,17 +10,18 @@
 // `node scripts/verify-bonus-data.mjs`(Client.tsx + data.ts 합산 스캔) 로 정합 확인.
 
 // HD현대중공업 시나리오 — 2026-12-25: 10월 27일 타결로 끝난 '노조 요구 1,400%' 를 빼고 보도된 지급률로 바꿨다.
+//   2026년 연말: 비연봉제 763%, 12월 31일 지급, 연봉제는 2027년 2월 예정 — 아주경제 2026-12-30 https://www.ajunews.com/view/20261223102706700 ,
+//     디지털데일리 2026-12-30 https://www.ddaily.co.kr/page/view/2026123015594780071 (2027-01-02 확인)
 //   2025년 연말: 합병 전 HD현대중공업 소속 638%(통합 600%대, HD현대미포 소속 559%), HD현대삼호 837% — 파이낸셜뉴스 2025-12-30
 //     https://www.fnnews.com/news/202512301745275677
 //   2026년 2월 추가분 뒤: HD현대중공업 600~800%, HD현대삼호 상한 1,000% — 대한경제 2026-02-09
 //     https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292
-//   2024년 연말 377%(2023년 251%): 해사신문 http://www.haesanews.com/news/articleView.html?idxno=130247 — 출처 없던 '평년 400%·사이클 평균' 자리(2026-12-25)
-//   2026년분은 12월 31일 지급 예정(전자신문 2026-12-17). 지급률이 보도되면 current 를 그 값으로 바꾼다.
+//   2024년 연말 377%(2023년 251%): 해사신문 http://www.haesanews.com/news/articleView.html?idxno=130247 — 2026년분이 들어오며 단추에서 뺐다(글의 표에 있다)
 export const SCENARIOS = [
-  { id: "average", label: "2024 연말 (377%)", percent: 377, hint: "합병 전 지급률" },
-  { id: "current", label: "2025 연말 (638%)", percent: 638, hint: "HD현대중공업 소속" },
+  { id: "average", label: "2025 연말 (638%)", percent: 638, hint: "옛 미포는 559%" },
+  { id: "current", label: "2026 연말 (763%)", percent: 763, hint: "비연봉제 지급률" },
   { id: "samho", label: "HD현대삼호 (1,000%)", percent: 1000, hint: "추가분 포함 상한" },
-  { id: "extra", label: "추가분 포함 (800%)", percent: 800, hint: "600~800% 보도" },
+  { id: "extra", label: "추가분 포함 (800%)", percent: 800, hint: "2025년분 상단" },
 ] as const;
 
 // 월 기본급과 연봉 — 상여금과 수당이 기본급 밖에 있어 고정연봉은 기본급의 약 28배다(회사 페이지 표와 같은 비율, src/data/krCompanies_Batch4.ts).

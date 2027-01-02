@@ -6,7 +6,7 @@ import { PAYOUT_REPORT } from "./shared";
 // 10월 S18 의 허브 → /calc/bonus-home-plan 줄은 TopicNextSteps 가 이미 같은 목적지를 링크해 다시 싣지 않는다(triage S4 T06b-S18 obsolete).
 export const links: readonly CalcAfterAdsLinkItem[] = [
   {
-    before: "은행·보험·조선까지 54곳이 가장 최근에 준 날과 비율, 세후 금액은 ",
+    before: "은행·보험·조선까지 55곳이 가장 최근에 준 날과 비율, 세후 금액은 ",
     ...PAYOUT_REPORT,
     after: " 표에서 확인할 수 있습니다.",
   },

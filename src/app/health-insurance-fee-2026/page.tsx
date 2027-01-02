@@ -1,5 +1,7 @@
 // src/app/health-insurance-fee-2026/page.tsx
 // 건강보험료 계산기 — 직장가입자 / 지역가입자 / 피부양자 전환 시점 확인
+// 2027-01-02: 제목·계산·질문을 2027년 요율로 옮겼다. 주소는 그대로 두고, 2026년 값은 마지막 광고 아래 구역에서 견준다.
+// 금액은 모두 taxConstants 정본에서 셈한다(계산기 본체는 HealthInsuranceFeeClient.tsx).
 
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -12,15 +14,29 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import ShareButtons from "@/components/ShareButtons";
 import HealthInsuranceFeeClient from "./HealthInsuranceFeeClient";
+import { rateLabels } from "@/config/currentRates";
+import { HEALTH_PREMIUM_LIMITS_2026 } from "@/lib/guides/bonusNetFigures2026";
+import { INSURANCE_RATES_2026, type InsuranceRates } from "@/lib/taxConstants2026";
+import { HEALTH_PREMIUM_LIMITS_2027, HEALTH_REGIONAL_POINT_VALUE_2027, INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
+
+const R = rateLabels(INSURANCE_RATES_2027);
+/** 장기요양 비율은 고시와 같은 자릿수로(13.14%, 13.90%) */
+const careLabel = (rates: InsuranceRates) => `${(rates.LONG_TERM_CARE_RATIO * 100).toFixed(2)}%`;
+const CARE_2026 = careLabel(INSURANCE_RATES_2026);
+const CARE_2027 = careLabel(INSURANCE_RATES_2027);
+const won = (n: number) => Math.round(n).toLocaleString("ko-KR");
+/** 월급 400만원의 장기요양보험료 본인 몫 — 고지서처럼 10원 아래는 버린다 */
+const careOn400 = (rates: InsuranceRates) => won(Math.floor((4_000_000 * rates.HEALTH_INSURANCE * rates.LONG_TERM_CARE_RATIO) / 10) * 10);
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "2026 건강보험료 계산기 — 직장가입자·지역가입자(재산분) 계산",
+  title: "2027 건강보험료 계산기 — 직장가입자·지역가입자(재산분) 계산",
   description:
-    "월급 400만원이면 본인 건보료 약 16만원, 600만원이면 약 24만원. 2026 직장가입자 보험료율 3.595% + 장기요양 0.472% 자동 계산. 지역가입자는 재산분 계산(소득분·임의계속가입은 별도 확인).",
+    `월급 400만원이면 본인 건보료 약 16만 4천원, 600만원이면 약 24만 6천원. 2027 직장가입자 보험료율 ${R.health} + 장기요양 ${R.ltcOfIncome} 자동 계산. 지역가입자는 재산분 계산(소득분·임의계속가입은 별도 확인).`,
   path: "/health-insurance-fee-2026",
   keywords: [
     "건강보험료 계산기",
-    "2026 건보료",
+    "2027 건보료",
+    "2027 건강보험료",
     "건강보험료 계산",
     "직장가입자 건보료",
     "지역가입자 건보료",
@@ -33,12 +49,12 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS = [
   {
-    q: "2026년 건강보험료율은 얼마인가요?",
-    a: "2026년 직장가입자 건강보험료는 보수월액의 7.19%(본인 3.595% + 회사 3.595%)이고, 장기요양보험료(건강보험료의 13.14%)가 더해집니다. 본인이 내는 금액은 보수월액의 약 4.067%(3.595% + 0.472%)로, 월 400만원이면 본인과 회사가 각각 약 16만원입니다. 2027년에는 건강보험료율이 7.19%로 같고, 장기요양보험료는 건강보험료의 13.90%입니다.",
+    q: "2027년 건강보험료율은 얼마인가요?",
+    a: `2027년 직장가입자 건강보험료는 보수월액의 ${R.healthTotal}(본인 ${R.health} + 회사 ${R.health})이고, 장기요양보험료(건강보험료의 ${CARE_2027})가 더해집니다. 본인이 내는 금액은 보수월액의 약 4.09%(${R.health} + ${R.ltcOfIncome})로, 월 400만원이면 본인과 회사가 각각 약 16만 4천원입니다. 2026년에는 건강보험료율이 같았고, 장기요양보험료가 건강보험료의 ${CARE_2026}였습니다.`,
   },
   {
     q: "지역가입자 건강보험료는 어떻게 계산되나요?",
-    a: "지역가입자는 소득에는 직장과 동일한 정률(7.19%)을, 재산(기본공제 1억원)에는 점수제(점수당 211.5원, 2026년 기준)를 적용해 산정합니다. 자동차 부과 점수는 2024년 2월부터 전면 폐지됐습니다. 재산분은 재산 등급이 가장 높아도 월 약 56만원(장기요양보험료 포함)이고, 소득분은 여기에 따로 더해집니다.",
+    a: "지역가입자는 소득에는 직장과 동일한 정률(7.19%)을, 재산(기본공제 1억원)에는 점수제(점수당 211.5원, 2027년 기준)를 적용해 산정합니다. 자동차 부과 점수는 2024년 2월부터 전면 폐지됐습니다. 재산분은 재산 등급이 가장 높아도 월 약 56만원(장기요양보험료 포함)이고, 소득분은 여기에 따로 더해집니다.",
   },
   {
     q: "퇴직 후 건강보험료는 어떻게 되나요?",
@@ -69,15 +85,15 @@ export default function HealthInsuranceFee2026Page() {
     <main className="w-full min-h-screen bg-canvas dark:bg-canvas-950 pb-20">
       <JsonLd
         data={[
-          autoBreadcrumbLd("/health-insurance-fee-2026", { leafName: "2026 건강보험료 계산기" }),
+          autoBreadcrumbLd("/health-insurance-fee-2026", { leafName: "2027 건강보험료 계산기" }),
           softwareApplicationLd({
-            name: "2026 건강보험료 계산기",
+            name: "2027 건강보험료 계산기",
             description: "직장가입자 건강보험료 + 장기요양보험료, 지역가입자 재산분 보험료 자동 산출",
             url: "/health-insurance-fee-2026",
           }),
           faqLd(FAQS.map((f) => ({ question: f.q, answer: f.a }))),
           howToLd({
-            name: "2026 건강보험료 계산법",
+            name: "2027 건강보험료 계산법",
             description: "월 보수액(직장가입자) 또는 재산 점수(지역가입자)로 건보료 1분 산출",
             totalTime: "PT1M",
             steps: HOWTO_STEPS,
@@ -86,7 +102,7 @@ export default function HealthInsuranceFee2026Page() {
       />
 
       <div className="page-width pt-24 pb-3">
-        <Breadcrumbs path="/health-insurance-fee-2026" leafName="건강보험료 계산기 2026" />
+        <Breadcrumbs path="/health-insurance-fee-2026" leafName="건강보험료 계산기 2027" />
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -95,7 +111,7 @@ export default function HealthInsuranceFee2026Page() {
             국민건강보험 NHIS
           </span>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy dark:text-canvas-50 leading-tight mb-3">
-            2026 건강보험료 계산기
+            2027 건강보험료 계산기
           </h1>
           <p className="text-[15px] leading-7 text-muted-blue dark:text-canvas-300">
             직장가입자는 월 보수액으로 건강보험·장기요양보험료를 계산합니다. 지역가입자는
@@ -166,8 +182,25 @@ export default function HealthInsuranceFee2026Page() {
         <GuideMidAd />
         {/* 14차 — ShareButtons (공유 유입) */}
         <div className="my-8">
-          <ShareButtons title="2026 건강보험료 계산기" description="직장/지역 가입자별 본인 부담 + 장기요양" />
+          <ShareButtons title="2027 건강보험료 계산기" description="직장/지역 가입자별 본인 부담 + 장기요양" />
         </div>
+
+        {/* 2026년과 견줌 — 마지막 광고(GuideMidAd) 아래. 노인장기요양보험법 시행령 제4조(대통령령 제37003호), 보건복지부고시 제2025-222호(2026년)·제2026-280호(2027년),
+            국민건강보험법 시행령 제44조(2027-01-02 확인) */}
+        <section className="my-10" aria-labelledby="fee-2026">
+          <h2 id="fee-2026" className="text-lg font-black text-navy dark:text-canvas-50 mb-3">2026년 건강보험료와 견주면</h2>
+          <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300">
+            건강보험료율 {R.healthTotal}(본인 {R.health})와 지역가입자 점수당 {HEALTH_REGIONAL_POINT_VALUE_2027}원은 2026년과 같습니다. 장기요양보험료는 2026년에 건강보험료의 {CARE_2026}였고
+            2027년 <strong className="text-navy dark:text-canvas-50">{CARE_2027}</strong>로 올랐습니다. 월급 400만원이면 장기요양보험료 본인 몫이 한 달{" "}
+            {careOn400(INSURANCE_RATES_2026)}원에서 {careOn400(INSURANCE_RATES_2027)}원이 됐습니다. 직장인이 한 달에 내는 건강보험료의 상한은 본인 몫{" "}
+            {won(HEALTH_PREMIUM_LIMITS_2026.MONTHLY_CAP_TOTAL / 2)}원에서 {won(HEALTH_PREMIUM_LIMITS_2027.MONTHLY_CAP_TOTAL / 2)}원으로 올랐습니다.
+          </p>
+          <p className="mt-2 text-sm leading-7 text-muted-blue dark:text-canvas-300">
+            2026년에 낸 보험료는 <Link href="/social-insurance-rates-2026" className="font-bold text-electric hover:underline">2026 4대보험 요율표</Link>, 국민연금과 고용보험까지 더한 2027년 금액은{" "}
+            <Link href="/social-insurance-rates-2027" className="font-bold text-electric hover:underline">2027 4대보험 요율표</Link>와{" "}
+            <Link href="/table/2027/monthly" className="font-bold text-electric hover:underline">2027 월급 실수령액 표</Link>에 있습니다.
+          </p>
+        </section>
 
         <section className="my-10">
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-4">함께 보면 좋은 계산기</h2>

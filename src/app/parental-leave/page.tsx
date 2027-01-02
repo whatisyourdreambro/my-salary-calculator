@@ -9,9 +9,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, faqLd, softwareApplicationLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = buildPageMetadata({
- title: "육아휴직 급여 계산기 2026 — 6+6 부모 육아휴직 수령액 즉시 계산",
+ title: "육아휴직 급여 계산기 2027 — 6+6 부모 육아휴직 수령액 즉시 계산",
  description:
-  "2026년 육아휴직 급여를 즉시 계산. 1~3개월 통상임금 100%(상한 250만원)·사후지급금 폐지 반영. 6+6 부모 육아휴직 최대 월 450만원, 배우자 출산휴가 20일, 신청 조건까지 완벽 가이드.",
+  "2027년 육아휴직 급여를 즉시 계산. 1~3개월 통상임금 100%(상한 250만원)·사후지급금 폐지 반영. 6+6 부모 육아휴직 최대 월 450만원, 배우자 출산휴가 20일, 신청 조건까지 완벽 가이드.",
  path: "/parental-leave",
  keywords: [
   "육아휴직 급여 계산기",
@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
   "육아휴직 조건",
   "출산전후휴가",
   "육아휴직 신청방법",
-  "2026 육아휴직",
+  "2027 육아휴직",
   "육아기 근로시간 단축",
   "육아휴직 급여",
  ],
@@ -39,7 +39,7 @@ export default function ParentalLeavePage() {
  const app = softwareApplicationLd({
   name: "육아휴직 급여 계산기",
   description:
-   "2026년 육아휴직 급여를 즉시 계산. 1~3개월 통상임금 100%(상한 250만원)·사후지급금 폐지 반영. 6+6 부모 육아휴직 최대 월 450만원, 배우자 출산휴가 20일, 신청 조건까지 완벽 가이드.",
+   "2027년 육아휴직 급여를 즉시 계산. 1~3개월 통상임금 100%(상한 250만원)·사후지급금 폐지 반영. 6+6 부모 육아휴직 최대 월 450만원, 배우자 출산휴가 20일, 신청 조건까지 완벽 가이드.",
   url: "/parental-leave",
  });
 

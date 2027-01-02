@@ -49,13 +49,15 @@ describe("근로장려금 — 오른 기준은 2027년 소득분부터", () => {
 
 describe("기부금 — 2027년 기부분 고향사랑 공제율 표", () => {
   const src = read("donation-tax-credit-2026");
-  it("마지막 광고 아래에 있고 지역은 시행령에서 정한다고 적는다", () => {
+  it("마지막 광고 아래에 있고 지역은 행정안전부 권역으로 적는다(재정경제부 「2027년부터 이렇게 달라집니다」 18쪽)", () => {
     const at = src.indexOf('aria-labelledby="hometown-2027"');
     expect(at).toBeGreaterThan(lastAd(src));
     const block = flat(src.slice(at, src.indexOf("</section>", at)));
     expect(block).toContain("40% 또는 50%");
     expect(block).toContain("15% 또는 25%");
-    expect(block).toContain("시행령에서 정합니다");
+    expect(block).toContain("50%는 행정안전부 지방우대 권역의 3권역");
+    expect(block).toContain("25%는 4권역입니다");
+    expect(block).toContain('href="/calc/smb-income-tax-break#region-tier"');
     // 20만원 기부 예시 — 10만원 전액 + 10만원 × 40%·50% × 1.1(지방소득세)
     for (const rate of [40, 50]) {
       const won = 100_000 + 1_100 * rate;

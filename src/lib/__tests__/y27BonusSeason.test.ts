@@ -27,6 +27,14 @@ describe("회사별 성과급 한 표", () => {
     expect(html).not.toMatch(/⟦|⟧|undefined|NaN/);
   });
 
+  it("삼성SDS — 받은 비율은 2025년분 8%, 2026년분 2~3%는 '예상'으로만 적는다(블로터·조선비즈 2026-12-31)", () => {
+    const sds = BONUS_SEASON_ROWS.find((row) => row.companies.some(([id]) => id === "samsung-sds"))!;
+    expect(sds.rate).toBe("연봉의 8%");
+    expect(sds.status).toBe("1월 말, 2~3% 예상");
+    expect(BONUS_SEASON_NEWS.find((item) => item.text.includes("삼성SDS"))!.text).toContain("2~3% 예상");
+    expect(html).not.toMatch(/삼성SDS[^<]*(?:확정|지급했)/);
+  });
+
   it("세후는 계산기와 같은 함수로 셈한다 — 삼성 47% 와 SK하이닉스 2,964%", () => {
     expect(html).toContain(`${Math.round(bonusNetAt60m(28_200_000) / 10_000).toLocaleString("ko-KR")}만원<span class="text-xs font-normal text-muted-blue"> (47%)</span>`);
     expect(html).toContain(`${Math.round(bonusNetAt60m(88_920_000) / 10_000).toLocaleString("ko-KR")}만원`);
@@ -56,7 +64,8 @@ describe("회사별 성과급 한 표", () => {
   it("검색 제목은 34자 이하이고, 내려받는 자료의 이름은 종전 그대로다", () => {
     const report = getReportBySlug("bonus-payout-history-2026")!;
     expect(report.seoTitle!.length).toBeLessThanOrEqual(34);
-    expect(report.description).toContain("회사 54곳");
+    // 54 → 55곳: 삼성SDS 줄을 더했다(2027-01-02)
+    expect(report.description).toContain("회사 55곳");
     expect(report.datasetTitle).toMatch(/지급률 기록 — \d+개사 \d+건$/);
   });
 });

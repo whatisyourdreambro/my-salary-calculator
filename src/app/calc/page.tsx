@@ -171,7 +171,7 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
  },
  {
    href: "/health-insurance-fee-2026",
-   title: "2026 건강보험료 계산기",
+   title: "2027 건강보험료 계산기",
    description: "직장/지역 가입자별 본인 부담 + 장기요양보험료까지",
    season: "연중",
  },

@@ -155,7 +155,7 @@ export const companyPayPart05: CompanyPayPart = {
     ],
   },
   "hd-hyundai-heavy": {
-    checkedOn: "2026-12-25",
+    checkedOn: "2027-01-02",
     entry: "시사브리핑은 2025년 11월 HD현대의 대졸 신입 초봉이 7,000만~8,000만원 선으로 알려졌다고 보도했습니다.", // https://www.nanews.co.kr/news/articleView.html?idxno=50904
     points: [
       {
@@ -167,8 +167,8 @@ export const companyPayPart05: CompanyPayPart = {
         text: "2025년 12월 비연봉제 지급률은 기본급의 638%, 합병 전 HD현대미포 소속은 559%로 보도됐습니다. 모회사는 2026년 2월 9일 추가 성과급이 생겼다고 설명했고, 지급 수준은 600~800%로 보도됐습니다.",
       },
       {
-        title: "2026년분 성과급",
-        text: "비연봉제는 2026년 12월 31일 지급 예정이라고 12월 17일 보도됐습니다. 직원들 사이에 700% 안팎 전망이 나온다고 했고, 확정 지급률은 없습니다.",
+        title: "2026년분 성과급 763%",
+        text: "비연봉제 직원이 2026년 12월 31일에 받았습니다. 연봉제는 2027년 2월에 받을 예정입니다.",
       },
       {
         title: "관리직과 비관리직 평균",
@@ -177,10 +177,9 @@ export const companyPayPart05: CompanyPayPart = {
     ],
     sources: [
       { label: "HD한국조선해양 2025 지속가능경영보고서(정정)", url: "https://kind.krx.co.kr/external/2026/08/20/000399/20260818000648/2025%20HD%ED%95%9C%EA%B5%AD%EC%A1%B0%EC%84%A0%ED%95%B4%EC%96%91%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%28%EC%A0%95%EC%A0%95%29.pdf" },
-      { label: "파이낸셜뉴스 2025-12-30", url: "https://www.fnnews.com/news/202512301745275677" },
       { label: "뉴스투데이 2026-10-27", url: "https://www.news2day.co.kr/article/20261027500331" },
       { label: "대한경제 2026-02-09", url: "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292" },
-      { label: "전자신문 2026-12-17", url: "https://www.etnews.com/20261217000225" },
+      { label: "디지털데일리 2026-12-30", url: "https://www.ddaily.co.kr/page/view/2026123015594780071" },
     ],
   },
   "hd-ksoe": {

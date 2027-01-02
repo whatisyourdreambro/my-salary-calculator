@@ -12,17 +12,15 @@
 //    NET_SALARY_RATES_2027.health = INSURANCE_RATES_2026.HEALTH_INSURANCE 참조 유지)
 // - 장기요양: 2027 건강보험료의 13.90%(소득 대비 0.9994%, 근로자 0.4997%) — 2026년 제5차
 //   장기요양위원회 2026-10-30 의결 (보건복지부 보도자료 2026-10-30. 정본: src/lib/taxConstants2027.ts)
-// 2026년과 같은 값을 쓰는 것 (바뀌면 이 페이지를 고친다):
-// - 산재(12월 고용노동부 고시)
-// - 고용보험 실업급여(2026-12-29 국무회의 의결): 총 1.8% → 2027년 2.0%(근로자·회사 각
-//   0.9%→1.0%) — 고용노동부 보도자료 2026-09-01(고용보험위원회 「고용보험 제도개편 방안」 심의,
-//   moel.go.kr news_seq=19866), 시행령 개정안 입법예고 2026-09-22(고용노동부공고 제2026-450호).
-//   2026-12-25 law.go.kr 연혁 확인 때는 공포 전이었다(최신본 대통령령 제35935호, 2025-12-23).
+// - 고용보험 실업급여: 총 1.8% → 2027년 2.0%(근로자·회사 각 0.9%→1.0%) — 고용산재보험료징수법 시행령 제12조제1항제2호,
+//   대통령령 제37053호(2026-12-31 공포, 2027-01-01 시행). 안: 고용노동부 보도자료 2026-09-01(news_seq=19866).
+// - 산재: 2027년도 사업종류별 산재보험료율 고용노동부고시 제2026-88호, 노무제공자 직종별 제2026-103호(모두 2026-12-31) — 평균 1.47%
+//   그대로, 보도자료 https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20508
+// - 건강보험료 월 상한 9,431,580원(근로자 몫 4,715,790원)·하한 20,160원 — 보건복지부고시 제2026-280호(2026-12-28, 2027-01-01 시행)
 //
 // ★갱신 슬롯 (완료 2026-09-25): 건보 2027 동결 확정 반영 (카드·배너·FAQ·generateData2027.ts 주석 동기화)
 // ★갱신 슬롯 (완료 2026-11-01): 장기요양 2027 확정 반영 (카드·배너·FAQ·taxConstants2027.ts 동기화)
-// ★갱신 슬롯: 산재(고용노동부 고시)
-//   2027 요율 확정 시 해당 카드·FAQ·배너 갱신. 고용보험 확정 시 taxConstants2027.ts 도 함께.
+// ★갱신 슬롯 (완료 2027-01-02): 고용보험(대통령령 제37053호)·산재 고시·건강보험료 상한. 다음은 2027년 7월 국민연금 상한·하한.
 
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -41,6 +39,7 @@ import {
   MIN_WAGE_2027_MONTHLY,
 } from "@/lib/generateData2027";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027, type MinimumWageYear } from "@/config/minimumWage";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { calculateInsuranceRateExample } from "@/lib/insuranceRateExample";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -50,7 +49,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/social-insurance-rates-2027",
   ogType: "article",
   publishedTime: "2026-08-31",
-  modifiedTime: "2027-01-01",
+  modifiedTime: "2027-01-02",
   keywords: [
     "2027 4대보험",
     "2027 국민연금 요율",
@@ -65,7 +64,7 @@ const FAQ_ITEMS = [
   {
     question: "2027년에 확정된 4대보험 변화는 무엇인가요?",
     answer:
-      "2026년 12월 29일 기준 확정된 것은 다섯 가지입니다. 첫째, 국민연금 보험료율이 2027년 1월 1일부터 총 10.0%(근로자 5.0%·회사 5.0%)로 오릅니다 — 2025년 통과된 국민연금법 개정(연금개혁)에 법정 스케줄로 명시된 인상입니다. 둘째, 2027년 최저임금이 시급 10,700원(주휴 포함 월 2,236,300원)으로 확정 고시됐습니다(고용노동부 고시 제2026-60호, 2026-08-05). 셋째, 건강보험료율은 2026년 9월 8일 건강보험정책심의위원회(건정심) 의결로 2027년에도 2026년과 같은 총 7.19%(근로자 3.595%)로 동결됐습니다. 넷째, 장기요양보험료율은 2026년 10월 30일 장기요양위원회 의결로 2027년 소득 대비 0.9994%(건강보험료의 13.90%, 2026년 0.9448%·13.14%)로 오릅니다. 다섯째, 고용보험 실업급여 요율은 2026년 12월 29일 국무회의 의결로 2027년 1월 1일부터 총 2.0%(근로자 1.0%, 2026년 0.9%)로 오릅니다. 산재보험 평균 요율은 1.47%로 2026년과 같습니다(2026년 12월 31일 고용노동부 발표).",
+      "2027년 1월 2일 기준 확정된 것은 다섯 가지입니다. 첫째, 국민연금 보험료율이 2027년 1월 1일부터 총 10.0%(근로자 5.0%·회사 5.0%)로 오릅니다 — 2025년 통과된 국민연금법 개정(연금개혁)에 법정 스케줄로 명시된 인상입니다. 둘째, 2027년 최저임금이 시급 10,700원(주휴 포함 월 2,236,300원)으로 확정 고시됐습니다(고용노동부 고시 제2026-60호, 2026-08-05). 셋째, 건강보험료율은 2026년 9월 8일 건강보험정책심의위원회(건정심) 의결로 2027년에도 2026년과 같은 총 7.19%(근로자 3.595%)로 동결됐습니다. 넷째, 장기요양보험료율은 2026년 10월 30일 장기요양위원회 의결로 2027년 소득 대비 0.9994%(건강보험료의 13.90%, 2026년 0.9448%·13.14%)로 오릅니다. 다섯째, 고용보험 실업급여 요율은 2027년 1월 1일부터 총 2.0%(근로자 1.0%, 2026년 0.9%)로 오릅니다(대통령령 제37053호, 2026년 12월 31일 공포). 산재보험 평균 요율은 1.47%로 2026년과 같습니다(2026년 12월 31일 고용노동부 고시).",
   },
   {
     question: "2027년 국민연금은 내 월급에서 얼마나 더 빠지나요?",
@@ -80,7 +79,7 @@ const FAQ_ITEMS = [
   {
     question: "고용보험료는 2027년에 오르나요?",
     answer:
-      "오릅니다. 2027년 1월 1일부터 실업급여 계정 보험료율이 1.8%(2022년 7월부터 적용)에서 2.0%로(근로자·회사 각 0.9%→1.0%) 오릅니다. 고용노동부가 2026년 9월 1일 고용보험위원회에서 심의한 「고용보험 제도개편 방안」에 따른 것으로, 개정 시행령이 2026년 12월 29일 국무회의에서 의결됐습니다. 월급 300만원 근로자의 고용보험료는 매달 27,000원에서 30,000원으로 3,000원 늘어납니다. 회사는 이와 별도로 고용안정·직업능력개발사업 보험료 0.25~0.85%(기업 규모별)를 추가 부담하며, 이 부분은 근로자 월급에서 공제되지 않습니다.",
+      "오릅니다. 2027년 1월 1일부터 실업급여 계정 보험료율이 1.8%(2022년 7월부터 적용)에서 2.0%로(근로자·회사 각 0.9%→1.0%) 오릅니다. 고용노동부가 2026년 9월 1일 고용보험위원회에서 심의한 「고용보험 제도개편 방안」에 따른 것으로, 개정 시행령(대통령령 제37053호)이 2026년 12월 31일 공포됐습니다. 월급 300만원 근로자의 고용보험료는 매달 27,000원에서 30,000원으로 3,000원 늘어납니다. 회사는 이와 별도로 고용안정·직업능력개발사업 보험료 0.25~0.85%(기업 규모별)를 추가 부담하며, 이 부분은 근로자 월급에서 공제되지 않습니다.",
   },
   {
     question: "2027년 4대보험 본인 부담은 월급의 몇 %인가요?",
@@ -181,6 +180,9 @@ const RELATED_2027_LINKS = [
   },
 ];
 
+/** 구직급여 하루 하한~상한 (8시간 근무) */
+const benefitLabel = (wage: MinimumWageYear, upper: number) =>
+  `${Math.round(unemploymentDailyLowerBound(8, wage)).toLocaleString("ko-KR")}~${upper.toLocaleString("ko-KR")}원`;
 const wageLabel = (wage: MinimumWageYear) =>
   `시급 ${wage.hourly.toLocaleString("ko-KR")}원 (월 ${wage.monthly.toLocaleString("ko-KR")}원)`;
 
@@ -191,6 +193,7 @@ const PAY_CHANGES_2027 = [
   { item: "국민연금 (근로자)", before: "4.75%", after: "5.0%", from: "2027년 1월 1일", href: "/calc/pension-hike-2027" },
   { item: "건강보험 (근로자)", before: "3.595%", after: "3.595% (동결)", from: "2027년 1월 1일", href: "/health-insurance-fee-2026" },
   { item: "장기요양보험", before: "건강보험료의 13.14%", after: "건강보험료의 13.90%", from: "2027년 1월 1일", href: "/health-insurance-fee-2026" },
+  { item: "건강보험료 월 상한 (근로자)", before: "4,591,740원", after: "4,715,790원 (월급 약 1억 3,118만원부터)", from: "2027년 1월 1일", href: "/health-insurance-fee-2026" },
   { item: "최저임금", before: wageLabel(MINIMUM_WAGE_2026), after: wageLabel(MINIMUM_WAGE_2027), from: "2027년 1월 1일", href: "/minimum-wage-2027" },
   { item: "프리랜서 원천징수", before: "3.3%", after: "2.2% (보험모집·의료보건·방문판매·음료품 배달은 3.3%)", from: "2027년 1월 1일 지급분", href: "/tax-reform-2026" },
   { item: "부양가족 소득요건", before: "100만원 (근로소득만 있으면 총급여 500만원)", after: "300만원 (총급여 750만원)", from: "2027년 귀속 (2028년 연말정산)", href: "/calc/dependent-check" },
@@ -198,6 +201,7 @@ const PAY_CHANGES_2027 = [
   { item: "대중교통 카드공제 40%", before: "있음", after: "폐지 (결제수단별 기본공제율 적용)", from: "2027년 사용분", href: "/tax-reform-2026" },
   { item: "근로장려금 최대 (단독/홑벌이/맞벌이)", before: "165/285/330만원", after: "180/310/360만원", from: "2027년 소득분 (첫 신청 2027년 9월)", href: "/earned-income-credit" },
   { item: "고용보험 (근로자)", before: "0.9%", after: "1.0%", from: "2027년 1월 1일", href: "/social-insurance-rates-2026" },
+  { item: "실업급여 하루 (8시간 근무)", before: benefitLabel(MINIMUM_WAGE_2026, UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER), after: benefitLabel(MINIMUM_WAGE_2027, UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER), from: "2027년 1월 1일 이후 퇴사", href: "/unemployment-benefit" },
   { item: "공무원 보수", before: "3.5% 인상", after: "3.9% 인상 의결, 봉급표는 공포되면 확정", from: "2027년 1월", href: "/civil-servant-pay-2027" },
 ];
 
@@ -222,12 +226,12 @@ export default function SocialInsuranceRates2027Page() {
         <div className="text-center mb-12">
           <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
             <Shield className="w-4 h-4" />
-            2027년 기준 · 2026-10-30 확정분 반영
+            2027년 기준 · 2027-01-02 확정분 반영
           </p>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             2027 4대보험 <span className="text-electric">요율표</span>
           </h1>
-          <PublishedMeta publishedDate="2026-08-31" updatedDate="2027-01-01" className="mb-2" />
+          <PublishedMeta publishedDate="2026-08-31" updatedDate="2027-01-02" className="mb-2" />
           {/* 광고(InArticleAd) 위 문단 — 문구 길이를 기존 이하로 유지 (2026-08-16 규칙) */}
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             국민연금 총 10.0% 인상·최저임금{" "}
@@ -277,7 +281,7 @@ export default function SocialInsuranceRates2027Page() {
         {/* 요율 고지 배너 — 광고 아래 배치 (2026-08-16 규칙 준수,
             table/2027/layout.tsx 20-32행 배너 패턴 복제). GuideMidAd 위라 문구 폭을 2026-08-31
             기준선 이하로 유지 — 건정심 의결일·고용보험 인상안은 카드·FAQ 가 담는다 (2026-09-25).
-            2026-11-01 장기요양 확정: 확정 사실은 카드·FAQ 가 담는다. 2027-01-01: 고용보험은 공포 전이라 0.9% 유지로 적는다 */}
+            2026-11-01 장기요양 확정, 2027-01-02 고용보험 공포: 확정 사실은 카드·FAQ·맨 아래 표가 담는다 */}
         <div className="mt-8 mb-12">
           <p className="rounded-xl bg-electric/5 border border-electric/20 px-4 py-3 text-xs leading-5 text-muted-blue">
             <strong className="text-navy">2027 확정:</strong> 국민연금 총 10.0%(근로자
@@ -447,7 +451,7 @@ export default function SocialInsuranceRates2027Page() {
             2027년 월급에 영향을 주는 변화
           </h2>
           <p className="text-sm text-muted-blue leading-relaxed mb-4">
-            항목 이름을 누르면 자세한 설명과 계산기로 이동합니다. 2026년 12월 25일 확인 기준입니다.
+            항목 이름을 누르면 자세한 설명과 계산기로 이동합니다. 2027년 1월 2일 확인 기준입니다.
           </p>
           <div
             className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white"
@@ -483,6 +487,11 @@ export default function SocialInsuranceRates2027Page() {
             </table>
           </div>
           <p className="mt-4 text-sm text-muted-blue leading-relaxed">
+            산재보험료율은 업종 28가지가 모두 2026년과 같습니다. 회사와 보험료를 절반씩 내는 노무제공자는 몇 직종만 바뀌었습니다.
+            퀵서비스기사 1.8%, 가전제품 설치기사 0.8%, 골프장 캐디 0.6%로 0.1%포인트씩 올랐고, 학습지·교육교구 방문강사는 0.6%로
+            내렸습니다. 교통사고조사원은 0.5%로 2027년부터 가입합니다.
+          </p>
+          <p className="mt-4 text-sm text-muted-blue leading-relaxed">
             내 월급에 적용한 금액은{" "}
             <Link href="/table/2027/monthly" className="font-bold text-electric hover:underline">2027 월급 실수령액 표</Link>
             에서, 2026년에 번 소득의 연말정산 일정은{" "}
@@ -494,6 +503,14 @@ export default function SocialInsuranceRates2027Page() {
             <a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">소득세법</a>
             ·{" "}
             <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">조세특례제한법</a>
+            입니다. 고용보험과 실업급여는{" "}
+            <a href="https://www.law.go.kr/법령/고용보험및산업재해보상보험의보험료징수등에관한법률시행령/(37053,20261231)" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">대통령령 제37053호</a>
+            와{" "}
+            <a href="https://www.law.go.kr/법령/고용보험법시행령/(37052,20261231)" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">제37052호</a>
+            (2026년 12월 31일 공포), 산재보험은{" "}
+            <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20508" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">고용노동부 2027년 산재보험료율 고시</a>
+            (2026년 12월 31일), 건강보험료 상한은{" "}
+            <a href="https://www.law.go.kr/행정규칙/월별건강보험료액의상한과하한에관한고시" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">보건복지부고시 제2026-280호</a>
             입니다.
           </p>
         </section>

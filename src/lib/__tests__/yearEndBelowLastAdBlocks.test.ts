@@ -131,9 +131,9 @@ describe("/year-end-tax-2027 — 개정 세법 블록·시즌 도구·질문형 
     const block = html.slice(html.indexOf('id="reform-2027-heading"'), html.indexOf('data-test="related"'));
     expect(block).toContain('<time dateTime="2026-12-02">2026년 12월 2일</time>');
     expect(block).toContain('<time dateTime="2026-12-22">12월 22일</time>');
-    expect(block).toContain('<time dateTime="2026-12-25">2026년 12월 25일</time> 확인');
+    expect(block).toContain('<time dateTime="2027-01-02">2027년 1월 2일</time> 확인');
     expect(block).toContain("2026년 귀속 연말정산(2027년 1~2월)은 종전 기준입니다.");
-    for (const s of YEAR_END_REFORM_2027.sources) expect(s.href.startsWith("https://www.law.go.kr/법령/")).toBe(true);
+    for (const s of YEAR_END_REFORM_2027.sources) expect(s.href, s.label).toMatch(/^https:\/\/www\.law\.go\.kr\/(?:법령|행정규칙)\//); // 지방우대 권역은 행정안전부 고시
     expect(block).not.toMatch(/정부안|국회 통과 시|올해|내년|재정지원/);
   });
 

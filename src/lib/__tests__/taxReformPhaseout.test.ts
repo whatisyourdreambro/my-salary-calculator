@@ -90,7 +90,7 @@ describe("/tax-reform-2026 — 축소·전환 항목은 마지막 광고 아래�
     expect(section).toContain(`<h3 class="font-bold text-navy text-base mb-2">${TITLE_TRANSIT}</h3>`);
     expect(section.split("가족 · 국회 통과 완료")).toHaveLength(2);
     expect(section.split("연말정산 · 국회 통과 완료")).toHaveLength(2);
-    expect(section).toContain('<time dateTime="2026-12-29">2026년 12월 29일</time> 법령 조문 확인');
+    expect(section).toContain('<time dateTime="2027-01-02">2027년 1월 2일</time> 법령 조문 확인'); // 12월 31일 고시·책자까지 다시 본 날
     expect(section).toContain("2026년 귀속 연말정산은 종전 기준");
   });
 
@@ -122,7 +122,7 @@ describe("/tax-reform-2026 축소·전환 항목 — 종전 수치는 정본 상
     const familyCard = section.slice(section.indexOf(TITLE_FAMILY), section.indexOf(TITLE_TRANSIT));
     expect(familyCard).toContain("혼인지원금 100만원(1명 50만원)을 주고, 신청은 하반기부터 받을 예정입니다(인구전략위원회, 2026년 12월 22일)");
     expect(section).toContain('href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794927"');
-    expect(section).toContain("아이맞이지원금과 아동기본수당 (법 공포 전)");
+    expect(section).toContain("아이맞이지원금과 아동기본수당 (국회 의결 전)"); // 2027-01-02: 본회의를 통과하지 않아 '공포 전'이 아니라 '의결 전'
   });
 
   it("대중교통 — 종전 15/30/40%·추가공제 한도 300/200만원 → 200/100만원, 2027년 사용분부터", () => {

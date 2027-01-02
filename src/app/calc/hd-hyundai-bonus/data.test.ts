@@ -7,12 +7,12 @@ import { describe, expect, it } from "vitest";
 import { ANNUAL_PER_BASIC, DEFAULT_BASIC_MANWON, SCENARIOS } from "./data";
 
 describe("hd-hyundai-bonus/data 동결값", () => {
-  it("SCENARIOS — 보도된 지급률(2026-12-25 갱신)", () => {
+  it("SCENARIOS — 보도된 지급률(2027-01-02 갱신: 2026년분 763%)", () => {
     expect(SCENARIOS).toEqual([
-      { id: "average", label: "2024 연말 (377%)", percent: 377, hint: "합병 전 지급률" },
-      { id: "current", label: "2025 연말 (638%)", percent: 638, hint: "HD현대중공업 소속" },
+      { id: "average", label: "2025 연말 (638%)", percent: 638, hint: "옛 미포는 559%" },
+      { id: "current", label: "2026 연말 (763%)", percent: 763, hint: "비연봉제 지급률" },
       { id: "samho", label: "HD현대삼호 (1,000%)", percent: 1000, hint: "추가분 포함 상한" },
-      { id: "extra", label: "추가분 포함 (800%)", percent: 800, hint: "600~800% 보도" },
+      { id: "extra", label: "추가분 포함 (800%)", percent: 800, hint: "2025년분 상단" },
     ]);
   });
   it("기본값", () => {

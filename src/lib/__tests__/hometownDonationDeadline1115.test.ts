@@ -44,8 +44,9 @@ describe("고향사랑기부 12/31 문항 (SEASONB ideas[7])", () => {
     expect(a).not.toMatch(/NaN|undefined/);
   });
 
-  it("기부금 쪽 블록은 근거 문구가 '현행 조문으로'이고, 확인일은 네 쪽 모두 2026-12-25", () => {
-    expect(DONATION_DATED_FAQ_CHECKED_ON).toBe("2026-12-25");
+  // 2027-01-02: 기부금 쪽만 우대·특별지원지역 고시(행정안전부)까지 다시 보고 확인일을 올렸다. 다른 세 쪽은 그대로다
+  it("기부금 쪽 블록은 근거 문구가 조문과 재정경제부 안내이고, 확인일은 기부금 쪽 2027-01-02, 다른 세 쪽 2026-12-25", () => {
+    expect(DONATION_DATED_FAQ_CHECKED_ON).toBe("2027-01-02");
     expect(YEAR_END_DATED_FAQ_CHECKED_ON).toBe("2026-12-25");
     const html = renderToStaticMarkup(
       createElement(YearEndDatedFaq, {
@@ -56,8 +57,9 @@ describe("고향사랑기부 12/31 문항 (SEASONB ideas[7])", () => {
         basis: DONATION_DATED_FAQ_BASIS,
       }),
     );
-    expect(html).toContain('dateTime="2026-12-25"');
-    expect(html).toContain("2026년 12월 25일</time> 국가법령정보센터 현행 조문으로 확인한 내용입니다.");
+    expect(html).toContain('dateTime="2027-01-02"');
+    expect(html).toContain(`2027년 1월 2일</time> ${DONATION_DATED_FAQ_BASIS}`);
+    expect(DONATION_DATED_FAQ_BASIS).toBe("국가법령정보센터 조문과 재정경제부 안내로"); // 특별지원지역·우대지역은 법이 아니라 정부 책자의 안내
     for (const f of DONATION_DATED_FAQS) expect(html).toContain(f.question);
 
     const page = readFileSync(resolve(process.cwd(), "src/app/donation-tax-credit-2026/page.tsx"), "utf8");

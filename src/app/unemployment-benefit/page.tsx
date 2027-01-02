@@ -15,8 +15,8 @@ import { UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config
 // 8시간(같은 조) — 금액은 이 상수에서만 읽는다(리터럴 금지, verify:tax). 1월 고시·최저임금 전환 때 상수만 바꾸면 이 문장도 따라간다.
 // 검색 설명 변경 기록: docs/gsc-sniping-log.md.
 const won = (n: number): string => Math.round(n).toLocaleString("en-US");
-// 2027년 이직자(8시간)는 하한이 상한보다 커서 하한액 하나만 적는다. 새 상한이 하한보다 큰 값으로 공포되면 상·하한을 함께 적는 문장으로 되돌린다.
-const UNEMPLOYMENT_DESCRIPTION = `${UNEMPLOYMENT_BENEFIT_2027.YEAR}년 실업급여(구직급여) 수령액을 즉시 계산. ${UNEMPLOYMENT_BENEFIT_2027.YEAR}년 퇴사자는 ${UNEMPLOYMENT_BENEFIT_2027.MAX_DAILY_HOURS}시간 근무 기준 1일 ${won(unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2027.MAX_DAILY_HOURS, MINIMUM_WAGE_2027))}원(하한액) 반영. 월급·가입기간 입력 → 예상 지급액과 지급 일수 자동 계산. 자진 퇴사 예외 조건, 신청 방법까지 정리.`;
+// 2027년 상한이 공포돼(대통령령 제37052호, 2026-12-31) 하한과 상한을 함께 적는다(2027-01-02).
+const UNEMPLOYMENT_DESCRIPTION = `${UNEMPLOYMENT_BENEFIT_2027.YEAR}년 실업급여(구직급여) 수령액을 즉시 계산. ${UNEMPLOYMENT_BENEFIT_2027.YEAR}년 퇴사자는 ${UNEMPLOYMENT_BENEFIT_2027.MAX_DAILY_HOURS}시간 근무 기준 1일 ${won(unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2027.MAX_DAILY_HOURS, MINIMUM_WAGE_2027))}~${won(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER)}원. 월급·가입기간 입력 → 예상 지급액과 지급 일수 자동 계산. 자진 퇴사 예외 조건, 신청 방법까지 정리.`;
 
 export const metadata: Metadata = buildPageMetadata({
  title: "실업급여 계산기 2027 — 수령액·기간·신청 조건 즉시 계산",

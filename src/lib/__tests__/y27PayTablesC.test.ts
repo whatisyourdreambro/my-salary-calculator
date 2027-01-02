@@ -20,7 +20,7 @@ const TABLES: [string, number[]][] = [
   ["hyundai", [8800, 10000, 12400, 15500, 56300]],
   ["kia", [9000, 10200, 12300, 15500, 44600]],
   ["hyundai-mobis", [8900, 10100, 12200, 14600, 45400]],
-  ["hd-hyundai-heavy", [7000, 8500, 10600, 13500, 42341]],
+  ["hd-hyundai-heavy", [7500, 9100, 11400, 13500, 42341]], // 2027-01-02: 763% 지급을 평균에 넣어 7000·8500·10600 에서 올림
   ["samsung-heavy", [6800, 8400, 10750, 13900, 26300]],
   ["hyundai-enc", [6250, 7700, 9950, 12400, 34800]],
   ["hyundai-engineering", [5800, 7050, 9200, 11800, 27500]],
@@ -56,7 +56,7 @@ describe("직급별 연봉표 — 건설·자동차·조선 12개사", () => {
     expect(t).toEqual(expected);
     for (let i = 1; i < t.length; i++) expect(t[i], LEVELS[i]).toBeGreaterThan(t[i - 1]);
     expect(t[0] % 50).toBe(0);
-    expect(allCompanies.find((c) => c.id === id)!.lastUpdated).toBe("2026-12-25"); // 데이터 날짜(화면 날짜는 요율 전환일이 하한)
+    expect(allCompanies.find((c) => c.id === id)!.lastUpdated).toBe(id === "hd-hyundai-heavy" ? "2027-01-02" : "2026-12-25"); // 데이터 날짜(화면 날짜는 요율 전환일이 하한)
   });
 
   // [회사, 정액 평균, 주식 평균, 상품권·포인트 평균] (만원) — 정률은 세 회사 모두 500·450·400%
@@ -84,7 +84,8 @@ describe("직급별 연봉표 — 건설·자동차·조선 12개사", () => {
   });
 
   it("HD현대중공업 신입~10년차 성과급 = 2024~2026년 지급률 평균(고정연봉의 1/28 기준)과 일시금 평균", () => {
-    const rate = mean([377, 738, 200]) / 100;
+    // 2026년 = 타결 일시금 200% + 12월 31일 성과급 763%(디지털데일리 2026-12-30)
+    const rate = mean([377, 738, 963]) / 100;
     const lump = mean([470, 640, 1180]);
     for (const k of ["entry", "junior", "senior"] as const) {
       expect(Math.abs((base("hd-hyundai-heavy", k) / 28) * rate + lump - incentive("hd-hyundai-heavy", k)), k).toBeLessThan(50);

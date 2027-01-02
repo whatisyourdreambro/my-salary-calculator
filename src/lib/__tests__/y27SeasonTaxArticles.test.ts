@@ -352,7 +352,7 @@ describe("다섯 쪽 모두", () => {
       return tables.length;
     };
     expect(check("한도표", LIMITS.content, 286) + check("간소화", SIMPLE.content, 286)).toBe(3);
-    expect(check("한도표 아래", LIMITS_BELOW, 328) + check("환급 아래", refundBelow, 328) + check("부양가족 아래", dependentBelow, 328) + check("감면 아래", smbBelow, 328)).toBe(10);
+    expect(check("한도표 아래", LIMITS_BELOW, 328) + check("환급 아래", refundBelow, 328) + check("부양가족 아래", dependentBelow, 328) + check("감면 아래", smbBelow, 328)).toBe(11); // 2027-01-02: 감면 글에 권역 표
     expect(["january-bonus", "dependent-check"].map((slug) => check(slug, calc[slug].html, 288))).toEqual([2, 1]);
     expect(check("감면", calc["smb-income-tax-break"].html, 290)).toBe(1); // 어림은 289px — 320px 화면에서 넘치지 않는 것을 실측했다
   });

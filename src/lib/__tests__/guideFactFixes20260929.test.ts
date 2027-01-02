@@ -95,11 +95,11 @@ describe("2026-09-29 정정 가이드 — 옛 값 재발 금지", () => {
     expect(t).toContain("<tr><td>3월 1~15일</td><td>월급·일당만 받은 사람</td><td>6월</td></tr>");
     expect(t).toContain("<tr><td>9월 1~17일</td><td>월급·일당만 받은 사람</td><td>12월에 35%</td></tr>");
   });
-  it("육아휴직: 6+6 첫 달 250만원, 7개월 이후 160만원, 출산휴가 220만원, 거부는 벌금", () => {
+  it("육아휴직: 6+6 첫 달 250만원, 7개월 이후 160만원, 출산휴가 225만원(2027년), 거부는 벌금", () => {
     const t = bySlug("parental-leave-complete-guide").content;
     expect(t).toContain("월 250만원</td><td class=\"p-2 text-right\">월 500만원");
     expect(t).toContain("상한 160만원) 적용");
-    expect(t).toContain("상한 월 220만원");
+    expect(t).toContain("상한 월 225만원"); // 고용노동부고시 제2026-118호(2026-12-30)
     expect(t).not.toContain("과태료");
     // 과태료→벌금 교체 뒤 조사까지 맞는지(벌금이) 고정
     expect(t).toContain("벌금</strong>이 부과");

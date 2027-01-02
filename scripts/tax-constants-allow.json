@@ -12,12 +12,6 @@
       ]
     },
     {
-      "src/app/health-insurance-fee-2026/HealthInsuranceFeeClient.tsx": [
-        "건강보험 3.595%",
-        "장기요양 13.14%"
-      ]
-    },
-    {
       "src/app/minimum-wage-2026/page.tsx": [
         "최저시급 10,320",
         "최저임금 월 2,156,880"
@@ -54,20 +48,9 @@
       ]
     },
     {
-      "src/app/unemployment-benefit/UnemploymentBenefitContent.tsx": [
-        "실업급여 일 상한 68,100"
-      ]
-    },
-    {
       "src/data/qnaData.ts": [
-        "최저시급 10,320",
         "실업급여 일 상한 68,100",
         "실업급여 일 하한 66,048"
-      ]
-    },
-    {
-      "src/lib/guides/hot-keywords-deepdive.ts": [
-        "실업급여 일 상한 68,100"
       ]
     },
     {

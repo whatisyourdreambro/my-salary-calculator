@@ -7,7 +7,7 @@ const BONUS_EOK_BREAKDOWN = `
 <h2>연봉 7,000만원 + 성과급 1억, 무엇이 얼마나 빠지나</h2>
 <p>성과급 1억원에서 약 ${manwon(EOK_MAIN.totalDeductions)}이 빠지고 세후 약 ${manwon(EOK_MAIN.net)}(${ratio(EOK_MAIN.net, EOK_MAIN.gross)})이 남습니다. 소득세는 '연봉만 받았을 때의 연간 결정세액'과 '성과급까지 합친 연간 결정세액'의 차이로 계산합니다. 연말정산에서 실제로 확정되는 방식과 같습니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
-<thead><tr><th>항목</th><th>금액</th><th>계산 근거</th></tr></thead>
+<thead><tr><th>항목</th><th>금액(2026년)</th><th>계산 근거</th></tr></thead>
 <tbody>
 <tr><td>소득세 증가분</td><td>${won(EOK_MAIN.incomeTaxDelta)}원</td><td>연간 결정세액 ${won(EOK_SALARY_ONLY.decidedTax)}원 → ${won(EOK_WITH_BONUS.decidedTax)}원</td></tr>
 <tr><td>지방소득세</td><td>${won(EOK_MAIN.localTaxDelta)}원</td><td>소득세 증가분의 ${RATE_LABEL.local}</td></tr>

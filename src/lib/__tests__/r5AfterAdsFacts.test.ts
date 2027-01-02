@@ -77,7 +77,8 @@ describe("공식 기준표 (RL-30)", () => {
     ]);
     expect(facts.note).toContain("과세기간당 200만원");
     expect(facts.note).toContain("2029년 12월 31일까지 취업한 사람");
-    expect(facts.note).toContain("권역에 들어가는 지역은 시행령에서 정합니다"); // 시행령이 공포되면 문장과 이 줄을 함께 고친다
+    // 권역은 행정안전부고시 제2026-66호 별표(재정경제부 「2027년부터 이렇게 달라집니다」 17쪽) — 시·군은 글의 표가 보인다(y27RegionTier.test.ts)
+    expect(facts.note).toContain("어느 시·군이 몇 권역인지는 위 '회사가 있는 곳은 몇 권역인가요' 표에 있습니다.");
   });
 
   it("기준표는 서버 HTML 에 table 로 들어가고 법인세 쪽은 표 다음에 링크 한 줄", () => {

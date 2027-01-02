@@ -12,7 +12,7 @@ import "../app/salary-db/looks.css";
 // 회사 ID → 계산기 경로 + 라벨 매핑.
 // desc 는 GuideMidAd 와 Display2Ad 사이라 광고 위다 — 바꿀 때 종전보다 넓어지지 않게, 허브(bonusCalcHub.ts)의 hook 과 같은 말로.
 // 2026-12-25 근거: SK하이닉스 9/16 가결 임금안(PS 현금 50%·자사주 30%·이연 주식 20%, PI 최대 150%),
-//   HD현대중공업 10/27 가결 https://www.news2day.co.kr/article/20261027500331 , 2025년분 638% https://www.fnnews.com/news/202512301745275677 ,
+//   HD현대중공업 2026년분 763% https://www.ddaily.co.kr/page/view/2026123015594780071 , 2025년분 638% https://www.fnnews.com/news/202512301745275677 ,
 //   카카오 8/7 타결 https://www.inews24.com/view/1993056 , 포스코 11/28 타결 https://www.fnnews.com/news/202611282044100922 ,
 //   삼성SDI 2026 하반기 TAI https://news.dealsitetv.com/articles/180394 . 현대로템은 계산기가 2025년 타결안이라 2025년임을 밝힌다(2026년 타결은 DART 2026-11-25 공시로 확인).
 const COMPANY_BONUS_MAP: Record<
@@ -49,7 +49,7 @@ const COMPANY_BONUS_MAP: Record<
   "hd-hyundai-heavy": {
     calc: "/calc/hd-hyundai-bonus",
     label: "HD현대중공업 성과급 계산기",
-    desc: "2025년 638% · 2026 타결 200%+1,150만",
+    desc: "2026년 763% · 2025년 638%",
   },
   naver: {
     calc: "/calc/naver-bonus",

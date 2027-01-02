@@ -27,7 +27,7 @@ describe("허브 카드 한 줄", () => {
   it("보도된 최종 결과를 적는다", () => {
     expect(hook("kakao-bonus")).toContain("격려금 300만");
     expect(hook("hyundai-rotem-bonus")).toBe("2025 타결 450% + 1,620만원");
-    expect(hook("hd-hyundai-bonus")).toContain("2026 타결 200%+1,150만");
+    expect(hook("hd-hyundai-bonus")).toBe("2026년 763% · 2025년 638%"); // 2026년분 비연봉제, 디지털데일리 2026-12-30
     expect(hook("hd-hyundai-bonus")).not.toContain("영업이익 30%");
     expect(hook("s-oil-bonus")).toContain("2024년분");
   });

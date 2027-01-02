@@ -180,13 +180,13 @@ const SUPPLEMENT_PINS: Array<[string, string[], number]> = [
   [
     "unemployment-insurance-2026",
     [
-      `${UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER.toLocaleString("en-US")}원 (2025년 이직자 66,000원)`,
-      `${unemploymentDailyLowerBound().toLocaleString("en-US")}원 (최저시급 × 80% × 8시간)`,
+      `${UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER.toLocaleString("en-US")}원 (30일 약 204만원)`,
+      `${unemploymentDailyLowerBound().toLocaleString("en-US")}원 (30일 약 198만원)`,
       'href="/unemployment-benefit"',
       "구직급여 수급자가(재산·소득 요건 충족 시) 신청하면",
       // 스윕 수정(moved-below, GB-05·MISSED-gb-1) — 본문 리드·금액 문단·함정 2줄·자기계발 li 는 프로덕션 문구
       "2026년 이직자의 하루 구직급여는 퇴직 전 평균임금의 60%",
-      "2027년 1월 1일 이후 퇴사자는 하한이 하루 68,480원",
+      "2027년 1월 1일 이후 퇴사자는 하루 68,480원(8시간 기준)에서 70,568원 사이입니다",
       "금액과 관계없이 실업인정 때 신고해야 합니다",
       "과정과 대상에 따라 달라 자부담이 생길 수 있습니다",
     ],

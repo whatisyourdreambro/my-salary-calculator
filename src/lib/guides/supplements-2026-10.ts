@@ -8,7 +8,7 @@
 // - 항목은 그 글의 쪽에만 실린다(병렬 라우트 @below). 항목당 상한은 guidesLayoutPayload.test.ts.
 // supplements.ts 파일 끝에서 guideSupplements 에 합친다(guidesa 배치가 같은 파일의 맵·import 줄을 고치므로 줄 충돌을 피하려고 별도 모듈).
 
-import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 
 /** 원 단위 천 단위 구분 — en-US 그룹핑은 ko-KR 과 같고 ICU 유무에 좌우되지 않는다 */
@@ -21,15 +21,18 @@ const UB_LOWER = won(unemploymentDailyLowerBound());
 const UB_LOWER_2027 = won(Math.round(MINIMUM_WAGE_2027.hourly * 8 * 0.8));
 const UB_UPPER_30 = Math.floor((UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER * 30) / 10000);
 const UB_LOWER_30 = Math.floor((unemploymentDailyLowerBound() * 30) / 10000);
+const UB_UPPER_2027 = won(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER);
+const UB_UPPER_30_2027 = Math.floor((UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER * 30) / 10000);
+const UB_LOWER_30_2027 = Math.floor((MINIMUM_WAGE_2027.hourly * 8 * 0.8 * 30) / 10000);
 
 const unemploymentInsurance2026Supplement = `
 <h2>2026년 기준 확인 사항 — 구직급여 상·하한과 신청 창구</h2>
-<p>본문의 금액과 절차를 공식 자료로 다시 확인했습니다(2026년 9월 29일). 2026년 이직자의 하루 구직급여는 퇴직 전 평균임금의 60%이며 아래 상한과 하한 사이에서 정해집니다. 2027년 1월 1일 이후 퇴사자는 하한이 하루 ${UB_LOWER_2027}원(8시간 기준)입니다. 2026년 상한 ${UB_UPPER}원보다 높은 금액이며, 상한이 바뀌는지는 고용노동부 발표(고용보험법 시행령 제68조)로 확인하세요.</p>
+<p>본문의 금액과 절차를 공식 자료로 다시 확인했습니다(2026년 9월 29일). 2026년 이직자의 하루 구직급여는 퇴직 전 평균임금의 60%이며 아래 상한과 하한 사이에서 정해집니다. 2027년 1월 1일 이후 퇴사자는 하루 ${UB_LOWER_2027}원(8시간 기준)에서 ${UB_UPPER_2027}원 사이입니다(고용보험법 시행령 제68조, 2026년 12월 31일 공포).</p>
 <table class="w-full text-sm">
-<thead><tr><th>구분</th><th>2026년 이직자</th><th>30일 환산</th></tr></thead>
+<thead><tr><th>구분</th><th>2026년 이직자</th><th>2027년 이직자</th></tr></thead>
 <tbody>
-<tr><td>1일 상한액</td><td>${UB_UPPER}원 (2025년 이직자 66,000원)</td><td>약 ${UB_UPPER_30}만원</td></tr>
-<tr><td>1일 하한액</td><td>${UB_LOWER}원 (최저시급 × 80% × 8시간)</td><td>약 ${UB_LOWER_30}만원</td></tr>
+<tr><td>1일 상한액</td><td>${UB_UPPER}원 (30일 약 ${UB_UPPER_30}만원)</td><td>${UB_UPPER_2027}원 (30일 약 ${UB_UPPER_30_2027}만원)</td></tr>
+<tr><td>1일 하한액 (8시간)</td><td>${UB_LOWER}원 (30일 약 ${UB_LOWER_30}만원)</td><td>${UB_LOWER_2027}원 (30일 약 ${UB_LOWER_30_2027}만원)</td></tr>
 </tbody>
 </table>
 <ul>
@@ -41,11 +44,11 @@ const unemploymentInsurance2026Supplement = `
 </ul>
 <h2>실업급여 금액 관련 자주 묻는 질문</h2>
 <ul>
-<li><strong>Q. 2026년 실업급여는 하루 최대 얼마인가요?</strong> — 2026년에 이직했다면 하루 ${UB_UPPER}원이 상한이고, 30일이면 약 ${UB_UPPER_30}만원입니다.</li>
-<li><strong>Q. 월급이 적어도 받는 최소 금액이 있나요?</strong> — 네. 이직 당시 최저시급의 80%에 1일 소정근로시간(최대 8시간)을 곱한 하한보다 적지 않습니다. 8시간 근무자는 2026년 하루 ${UB_LOWER}원입니다.</li>
+<li><strong>Q. 2026년 실업급여는 하루 최대 얼마인가요?</strong> — 2026년에 이직했다면 하루 ${UB_UPPER}원이 상한이고, 30일이면 약 ${UB_UPPER_30}만원입니다. 2027년에 이직했다면 ${UB_UPPER_2027}원입니다.</li>
+<li><strong>Q. 월급이 적어도 받는 최소 금액이 있나요?</strong> — 네. 이직 당시 최저시급의 80%에 1일 소정근로시간(최대 8시간)을 곱한 하한보다 적지 않습니다. 8시간 근무자는 2026년 하루 ${UB_LOWER}원, 2027년 ${UB_LOWER_2027}원입니다.</li>
 </ul>
 <p>내 평균임금과 가입기간으로 받을 금액은 <a href="/unemployment-benefit">실업급여 계산기</a>에서 바로 계산할 수 있습니다.</p>
-<p><em>출처: 고용노동부 보도자료 2025-12-16(구직급여 상한액 ${UB_UPPER}원) · 고용보험법 제45조·제46조 · 한국고용정보원 고용24 안내 · 정책브리핑 2024-07-08(국민연금 실업크레딧) · 정부24 실업크레딧 지원 안내(국민연금공단 접수) · 고용보험법 제47조(취업 신고)·제62조(반환명령·추가징수) · 고용24 국민내일배움카드 안내.</em></p>
+<p><em>출처: 고용노동부 보도자료 2025-12-16(구직급여 상한액 ${UB_UPPER}원) · 고용보험법 제45조·제46조, 시행령 제68조(대통령령 제37052호, 2026-12-31) · 한국고용정보원 고용24 안내 · 정책브리핑 2024-07-08(국민연금 실업크레딧) · 정부24 실업크레딧 지원 안내(국민연금공단 접수) · 고용보험법 제47조(취업 신고)·제62조(반환명령·추가징수) · 고용24 국민내일배움카드 안내.</em></p>
 `;
 
 // ── minimum-wage-impact-2026 (GB-08) ──
@@ -211,8 +214,8 @@ const cryptoTax2026Supplement = `
 // ── isa-account-guide (GB-12) ──
 const isaAccountGuideSupplement = `
 <h2>2027년 신설되는 생산적금융 ISA</h2>
-<p>2026년 12월 국회를 통과한 조세특례제한법 개정으로 <strong>생산적금융 ISA</strong>가 2027년 1월 1일 시행됩니다. 국내 상장주식·국내 주식형 펀드 등 국내 자산에 투자하는 계좌로, 납입 한도는 연 2,000만원·총 2억원이고 3년 이상 유지하면 이자·배당에 세금이 없습니다. 총급여 7,500만원 이하 청년은 납입액의 10%(연 200만원 한도)를 소득공제받습니다. 일반 ISA 납입 한도(연 2,000만원·총 1억원)는 그대로입니다. 상품 출시일은 금융회사 안내로 확인하세요.</p>
-<p><em>출처: 조세특례제한법 제91조의29(법률 제22152호) · 국회예산정책처 2026-12-18.</em></p>
+<p>2026년 12월 국회를 통과한 개정 조세특례제한법이 2027년 1월 1일 시행돼 <strong>생산적금융 ISA</strong>가 새로 생겼습니다. 국내 상장주식·국내 주식형 펀드 등 국내 자산에 투자하는 계좌로, 납입 한도는 연 2,000만원·총 2억원이고 3년 이상 유지하면 이자·배당에 세금이 없습니다. 총급여 7,500만원 이하 청년은 납입액의 10%(연 200만원 한도)를 소득공제받습니다. 일반 ISA 납입 한도(연 2,000만원·총 1억원)는 그대로입니다. 정부는 2027년 상반기에 상품이 나온다고 안내했습니다.</p>
+<p><em>출처: 조세특례제한법 제91조의29(법률 제22152호) · 국회예산정책처 2026-12-18 · <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=b684c2a3-5188-43ec-a072-0224626ffeff&amp;temp=2027&amp;temp2=HALF001" target="_blank" rel="noopener noreferrer">「2027년부터 이렇게 달라집니다」</a> 21쪽(재정경제부, 2026-12-31).</em></p>
 `;
 
 // ── n-job-tax-2026 (GB-03·MISSED-gb-4·MISSED-gb-6a) ──

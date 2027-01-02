@@ -2,7 +2,7 @@
 // 두 layout 의 PageFooterAds(마지막 광고) 아래 {below} 자리(@below 병렬 라우트)에만 둔다. 광고 위로 옮기지 말 것.
 // 목록 쪽은 전체 표, 용어·질문 쪽은 그 글이 다루는 주제(keyFigureTopics)의 줄만 보인다 — 상관있는 줄이 없으면 아무것도 그리지 않는다.
 // 연도를 적은 사실만 담아 2027-01-01 전후 모두 맞다. 요율·금액은 정본 상수에서 만든다.
-// 고용보험 요율(1.0%)은 이 표에 넣지 않는다 — /social-insurance-rates-2027 이 안내한다.
+// 고용보험 1.0%: 대통령령 제37053호, 실업급여 상한 70,568원: 제37052호(모두 2026-12-31 공포, 2027-01-02 넣음).
 //
 // 상수가 아닌 두 줄의 근거 (2026-12-22 공포, 2027-01-01 시행):
 // - 프리랜서 원천징수 2.2%(소득세 2% + 지방소득세 0.2%): 소득세법 제129조, 부칙 제16조 — 지급일 기준
@@ -11,7 +11,7 @@
 //   https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)
 import Link from "@/components/AppLink";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
-import { unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 import type { KeyFigureTopic } from "@/lib/keyFigureTopics";
@@ -61,9 +61,21 @@ const ROWS: { topic: KeyFigureTopic; label: string; y2026: string; y2027: string
   },
   {
     topic: "unemployment",
+    label: "고용보험 본인 부담",
+    y2026: percent(INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE, 1),
+    y2027: percent(INSURANCE_RATES_2027.EMPLOYMENT_INSURANCE, 1),
+  },
+  {
+    topic: "unemployment",
     label: "실업급여 1일 하한액 (8시간)",
     y2026: won(unemploymentDailyLowerBound(HOURS_PER_DAY, MINIMUM_WAGE_2026)),
     y2027: won(unemploymentDailyLowerBound(HOURS_PER_DAY, MINIMUM_WAGE_2027)),
+  },
+  {
+    topic: "unemployment",
+    label: "실업급여 1일 상한액",
+    y2026: won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER),
+    y2027: won(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER),
   },
   { topic: "freelance", label: "프리랜서 원천징수", y2026: "3.3%", y2027: "2.2%" },
   { topic: "rent", label: "월세 세액공제 대상 한도", y2026: "연 1,000만원", y2027: "연 1,400만원" },

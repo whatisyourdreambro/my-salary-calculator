@@ -11,9 +11,9 @@ const daily = (def: ReturnType<typeof calc>, avgMonthly: number) =>
   def.compute({ avgMonthly, workMonths: 24 }).secondary!.find((s) => s.label === "일일 구직급여")!.value;
 
 describe("실업급여 간편 계산기 — 하한을 상한보다 나중에 적용", () => {
-  it("2027년 이직자는 하한 68,480원과 상한 70,534원(하한의 103%) 사이에서 받는다", () => {
+  it("2027년 이직자는 하한 68,480원과 상한 70,568원(시행령 제68조, 2026-12-31 공포) 사이에서 받는다", () => {
     const def = calc("unemployment-benefit");
-    expect([3_000_000, 3_350_000, 3_450_000, 6_000_000].map((pay) => daily(def, pay))).toEqual([68_480, 68_480, 69_000, 70_534]);
+    expect([3_000_000, 3_350_000, 3_450_000, 6_000_000].map((pay) => daily(def, pay))).toEqual([68_480, 68_480, 69_000, 70_568]);
   });
 
   it("하한이 더 낮아도 60% 금액을 상·하한 사이에서 준다", async () => {
@@ -26,15 +26,15 @@ describe("실업급여 간편 계산기 — 하한을 상한보다 나중에 적
     const def = batch2Calculators.find((c) => c.slug === "unemployment-benefit")!;
     expect(daily(def, 3_000_000)).toBe(66_048);
     expect(daily(def, 3_350_000)).toBe(67_000);
-    expect(daily(def, 6_000_000)).toBe(70_534);
+    expect(daily(def, 6_000_000)).toBe(70_568);
     vi.doUnmock("@/config/unemploymentBenefit");
     vi.resetModules();
   });
 
   it("2027년 하한과 상한을 답과 유의사항에 적는다", () => {
     const def = calc("unemployment-benefit");
-    expect(def.faqs!.map((f) => f.a).join("\n")).toContain("2027년 이직자는 일액이 하한 68,480원(8시간 근무 기준)에서 상한 70,534원(하한의 103%) 사이로");
-    expect(def.caveats!.join("\n")).toContain("2027년 이직자 기준 상한 70,534원·하한 68,480원");
+    expect(def.faqs!.map((f) => f.a).join("\n")).toContain("2027년 이직자는 일액이 하한 68,480원(8시간 근무 기준)에서 상한 70,568원 사이로");
+    expect(def.caveats!.join("\n")).toContain("2027년 이직자 기준 상한 70,568원·하한 68,480원");
     // 기본값 설명의 금액 — 68,480 × 150일, × 30일
     expect(def.details).toContain("예상 총 수급액은 10,272,000원, 월 환산 수급액은 2,054,400원");
     expect(JSON.stringify(def)).not.toContain("하한이 상한");

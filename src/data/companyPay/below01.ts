@@ -1,7 +1,7 @@
 import type { CompanyPayBelowPart } from "./types";
 
 // 반도체·디스플레이·배터리·정유·화학 14곳 — 마지막 광고 아래의 급여 사실(CompanyPayFacts). 규칙은 types.ts 와 y27CompanyPayNotes.test.ts.
-// 다시 볼 때: 2027년 1월 삼성리서치·삼성SDS 의 OPI 와 DB하이텍 PI, 2월 LG디스플레이·LG이노텍·GS칼텍스·S-OIL 의 2026년 실적분, SK에너지·SK이노베이션의 경영성과급 협의 결과. SK실트론은 매각이 끝나면(2027-01-31 예정) 회사 이름도 본다.
+// 다시 볼 때: 2027년 1월 말 삼성리서치·삼성SDS 의 OPI 확정(SDS 예상 2~3%)과 DB하이텍 PI, 2월 LG디스플레이·LG이노텍·GS칼텍스·S-OIL 의 2026년 실적분, SK에너지·SK이노베이션의 경영성과급 협의 결과. SK실트론은 매각이 끝나면(2027-01-31 예정) 회사 이름도 본다.
 export const companyPayBelow01: CompanyPayBelowPart = {
   "lg-display": {
     checkedOn: "2026-12-26",
@@ -227,15 +227,17 @@ export const companyPayBelow01: CompanyPayBelowPart = {
       { label: "DART 삼성전자 2026 반기보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003699" },
     ],
   },
+  // 2026년분 OPI 는 회사가 2026-12-30 에 직원에게 안내한 '예상' 지급률이다(노조를 인용한 조선비즈·블로터·재경일보 2026-12-31). 1월 말에 확정되면
+  // meta·첫 항목과 bonusSeason2027.ts 의 줄(rate·paid·status)을 함께 고친다. 노조는 1월 6일 첫 임금교섭에서 다루자고 했다
   "samsung-sds": {
-    checkedOn: "2026-12-26",
+    checkedOn: "2027-01-02",
     topics: ["성과급", "임금협상", "평균 급여"],
-    meta: "2026년분 성과급(OPI)은 연봉의 약 6%로 예정됐다고 7월 보도됐습니다.",
-    card: ["약 6%", "2026년분 예정, 연봉"],
+    meta: "2026년분 성과급(OPI)은 연봉의 2~3%로 예상된다고 12월 31일 보도됐습니다.",
+    card: ["2~3%", "2026년분 예상, 연봉"],
     points: [
       {
-        title: "OPI는 연봉의 10% 아래",
-        text: "초과이익성과급(OPI)은 몇 해째 연봉의 10%를 밑돌았고, 2026년분도 약 6%로 책정될 예정이었다고 7월 조선비즈가 보도했습니다. 2026년분은 2027년 1월에 지급될 예정이라고 12월 24일 보도됐습니다. 목표달성장려금(TAI)은 기본급의 최대 100%를 한 해 두 번 줍니다.",
+        title: "2026년분 OPI는 연봉의 2~3% 예상",
+        text: "회사가 2026년 12월 30일 직원에게 안내한 초과이익성과급(OPI)의 예상 지급률이라고 이튿날 보도됐습니다. 지급은 2027년 1월 말 예정입니다. 2025년분은 8%였고, 최근 10년 평균은 12% 안팎이었습니다. 노조는 12% 이상을 요구하며 1월 6일 첫 임금교섭에서 다루자고 했습니다. 목표달성장려금(TAI)은 한 해에 두 번 따로 나옵니다.",
       },
       {
         title: "2027년 1월분부터 주식 선택",
@@ -247,7 +249,7 @@ export const companyPayBelow01: CompanyPayBelowPart = {
       },
       {
         title: "창사 뒤 첫 임금교섭 요구",
-        text: "연봉 20%를 기준으로 자사주를 주려던 개편안은 2026년 7월에 직원 동의율 40%로 무산됐습니다. 그때 생긴 과반 노조가 같은 해 12월 23일에 2027년 임금협약 교섭을 요구했습니다.",
+        text: "연봉 20%를 기준으로 자사주를 주려던 개편안은 2026년 7월에 직원 과반의 동의를 얻지 못해 무산됐습니다. 그때 생긴 과반 노조가 같은 해 12월 23일에 2027년 임금협약 교섭을 요구했습니다.",
       },
       {
         title: "2026년 상반기 평균 7,100만원",
@@ -255,7 +257,7 @@ export const companyPayBelow01: CompanyPayBelowPart = {
       },
     ],
     sources: [
-      { label: "조선비즈 2026-07-02", url: "https://v.daum.net/v/20260702165616210" },
+      { label: "블로터 2026-12-31", url: "https://www.bloter.net/news/articleView.html?idxno=682971" },
       { label: "지디넷코리아 2026-11-27", url: "https://zdnet.co.kr/view/?no=20261127172828" },
       { label: "지디넷코리아 2026-12-23", url: "https://zdnet.co.kr/view/?no=20261223173501" },
       { label: "블로터 2026-12-24", url: "https://www.bloter.net/news/articleView.html?idxno=682321" },
