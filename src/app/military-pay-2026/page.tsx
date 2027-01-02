@@ -62,7 +62,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/military-pay-2026",
   ogType: "article",
   publishedTime: "2026-08-30",
-  modifiedTime: "2026-12-26",
+  modifiedTime: "2027-01-02",
   keywords: [
     "2027 군인 월급",
     "군인 월급날",
@@ -128,14 +128,14 @@ export default function MilitaryPay2026Page() {
             slug: "military-pay-2026",
             url: "/military-pay-2026",
             publishedDate: "2026-08-30",
-            modifiedDate: "2026-12-26",
+            modifiedDate: "2027-01-02",
           }),
           datasetLd({
             name: `${MILITARY_YEAR}년 군인 봉급표 데이터 (병·간부 전 호봉)`,
             description: `공무원보수규정 별표 13 기준 ${MILITARY_YEAR}년 병(이병~병장) 봉급과 하사~소장 계급별 전 호봉 봉급 데이터셋.`,
             url: "/military-pay-2026",
             datePublished: "2026-08-30",
-            dateModified: MILITARY_2027_CONFIRMED ? amended : "2026-12-26",
+            dateModified: MILITARY_2027_CONFIRMED ? amended : "2027-01-02",
             keywords: ["군인 월급", "병장 월급", "군인 봉급표", "하사 월급"],
             // 사이트 인용 정책 URL — 페이지 인용 복사 상자('출처 표기 시 자유 인용')와 같은 정책 (G3, 2026-11-01)
             license: CITATION_POLICY_URL,
@@ -157,7 +157,7 @@ export default function MilitaryPay2026Page() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             {MILITARY_YEAR} 군인 월급 <span className="text-electric">병사·간부 봉급표</span>
           </h1>
-          <PublishedMeta publishedDate="2026-08-30" updatedDate="2026-12-26" className="mb-2" />
+          <PublishedMeta publishedDate="2026-08-30" updatedDate="2027-01-02" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             {`병장 월 봉급 ${manwon(ENLISTED_PAY.병장)}만원에 장병내일준비적금 매칭(월 최대 55만원, 전역 시 일괄)을 더하면 월 ${manwon(WITH_SAVINGS)}만원 구조입니다. 병사 봉급표와 간부 세후 월급, 1월 월급날을 한 페이지에 정리했습니다.`}
           </p>
