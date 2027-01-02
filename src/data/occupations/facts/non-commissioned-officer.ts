@@ -1,4 +1,4 @@
-// 부사관 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 a77cbaaff288
+// 부사관 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 e11cb555d551
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
