@@ -98,15 +98,16 @@ The owner chose votes only: no comments, no board, no free text. Two votes stand
 | `opi26.ds`, `opi26.mx`, `opi26.vd-da-nw-med`, `opi26.biz-support` | `/calc/samsung-bonus` | 2027년 1월에 받을 OPI, 몇 %로 예상하세요? | 0% (1), 1~19% (2), 20~39% (3), 40~49% (4), 50% (5) |
 | `pay.<company id>` | `/salary-db/<company id>` | 이 연봉, 실제와 비슷한가요? | 비슷해요 (1), 실제보다 높아요 (2), 실제보다 낮아요 (3) |
 
-`GET /api/participation/votes?poll=<name>` returns the counts, `POST` with exactly `{"poll","answer","voter"}` (at most 512 bytes) casts or changes one vote and returns the counts including it. Contract: `src/lib/voteContract.ts`; handler: `src/lib/server/voteHandler.ts`; SQL: `src/lib/server/voteSql.ts`. The Pages Worker passes the page list of its own build, so a vote about a company without a page is refused. Plain `next start` and the QA Worker have no database and answer 503.
+`GET /api/participation/votes?poll=<name>` returns the counts, `POST` with exactly `{"poll","answer","voter"}` (at most 512 bytes) casts or changes one vote and returns the counts including it. Contract: `src/lib/voteContract.ts` (what the pages load) and `src/lib/server/votePolls.ts` (names and checks, server only); handler: `src/lib/server/voteHandler.ts`; SQL: `src/lib/server/voteSql.ts`. The Pages Worker passes the page list of its own build, so a vote about a company without a page is refused. Plain `next start` and the QA Worker have no database and answer 503.
 
 **Storage: no new table and no migration.** A vote is one row of the existing `feedback_rate_limits` table (migration 0001): `bucket_key` = `vote:<poll>:<opaque browser value>`, `attempts` = the number of the answer (that column only takes 1 to 5, so a vote can have at most five answers), `expires_at` = one year after the vote. The browser makes a random number when it votes for the first time and keeps it in `localStorage` (`moneysalary-votes`); the server stores only an HMAC of it under `FEEDBACK_RATE_LIMIT_SECRET`, different for every company, so votes of one person cannot be joined. Changing that secret makes every browser a new voter. One browser has one vote per poll and one of the four Samsung divisions; another tap changes it. No name, address, IP, salary or free text is stored. Ordinary rate buckets in the same table are 64 hexadecimal characters and never start with `vote:`.
 
 - **Never empty `feedback_rate_limits` as a whole.** Clean it by `expires_at` only, as the maintenance Worker does twice a day; that also removes votes after their year.
-- Limit: 60 votes an hour per connection (12 buckets of five), HMAC of the address as for the other forms. No log, no outbound request. Someone with many addresses can still push a count.
+- Limit per connection and hour: 12 buckets of five votes, HMAC of the address as for the other forms. The OPI question spreads browsers over all buckets (60 an hour: a company network is one address for many people). A company page uses one bucket, so one connection can bring at most five votes an hour about one company, however many browsers it opens; most of those pages have few votes and would be easy to tip. No log, no outbound request. Someone with many addresses can still push a count.
 - The count is kept in the edge cache for 3 minutes plus one second per vote (at most 12 hours), because counting reads every row of that poll: up to 40,000 votes one edge location reads at most 200,000 rows a day for one poll, and the free D1 limit is five million a day for the whole account. New votes are added to the kept count, so a visitor always sees their own vote at once; other edge locations see it at their next count.
 - Off switch: set the Pages variable `PARTICIPATION_VOTES_ENABLED` to `0` (any other value or none means on) and publish again. The page then says that votes cannot be taken; everything else works and the stored votes stay.
 - Changing the meaning or number of answers needs a new poll name (`opi27.…`), otherwise old and new votes are counted together.
+- **When the pay figures of the companies are renewed (every April), change `PAY_POLL` in `src/lib/voteContract.ts`** (`pay` → `pay27`) in the same commit, together with `pay.` in the vote tests and in the query below. The older votes were answers about the old figures and would look like answers about the new ones. They go by themselves after their year.
 - Closing the OPI vote: `OPI_VOTE_RESULT` in `src/data/opiVote.ts`, see [the announcement kit](bonus-announcement-kit.md). Without it the vote ends by itself on 1 February 2027.
 
 Read-only questions for the owner's D1 console:
@@ -127,6 +128,21 @@ GROUP BY company HAVING COUNT(*) >= 10 ORDER BY SUM(attempts > 1) * 1.0 / COUNT(
 ```
 
 Votes are answers of self-selected browsers, a mood and not a survey: never quote them as the real pay of a company or as a forecast.
+
+If a count looks pushed, look at the hours in which it came; a vote expires exactly one year (31,536,000 seconds) after it was cast. Then remove only that poll and those hours. The pages show the new count when the kept one runs out (3 minutes plus one second per vote).
+
+```sql
+-- Votes per hour (Korean time) of one poll.
+SELECT datetime((expires_at - 31536000) / 3600 * 3600, 'unixepoch', '+9 hours') AS hour_kst, attempts AS answer, COUNT(*) AS votes
+FROM feedback_rate_limits
+WHERE bucket_key >= 'vote:pay.<company id>:' AND bucket_key < 'vote:pay.<company id>;'
+GROUP BY hour_kst, answer ORDER BY hour_kst DESC LIMIT 100;
+
+-- Remove the votes of 15 January 2027, 10:00 to 11:00 Korean time. Run it with SELECT COUNT(*) instead of DELETE first.
+DELETE FROM feedback_rate_limits
+WHERE bucket_key >= 'vote:pay.<company id>:' AND bucket_key < 'vote:pay.<company id>;'
+  AND expires_at - 31536000 >= unixepoch('2027-01-15 10:00:00', '-9 hours') AND expires_at - 31536000 < unixepoch('2027-01-15 11:00:00', '-9 hours');
+```
 
 Tests: `npx vitest run vote` (contract, handler on real SQLite, client, screen, closing, place), `python scripts/verify-participation-storage.py`, `node --test scripts/__tests__/votes-workerd.test.mjs`, and on a guarded local server `npm run qa:run -- scripts/qa-votes.mjs`.
 

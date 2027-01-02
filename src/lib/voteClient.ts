@@ -107,7 +107,7 @@ export type Vote = ReturnType<typeof createVote>;
 
 const votes = new Map<string, Vote>();
 
-/** 한 투표의 상태. answers 는 답의 수, siblings 는 한 사람이 하나만 고르는 같은 물음의 다른 투표들(voteContract.ts parsePoll 과 같다 — 시험이 맞춰 본다) */
+/** 한 투표의 상태. answers 는 답의 수, siblings 는 한 사람이 하나만 고르는 같은 물음의 다른 투표들(server/votePolls.ts parsePoll 과 같다 — 시험이 맞춰 본다) */
 export function voteOf(poll: string, answers: number, siblings: readonly string[] = []): Vote {
   let vote = votes.get(poll);
   if (!vote) votes.set(poll, (vote = createVote(poll, answers, siblings)));

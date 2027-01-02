@@ -1,6 +1,7 @@
 // 투표 화면의 속(src/lib/voteClient.ts·voteMemory.ts) — 언제 보내고, 무엇을 기억하고, 받지 못했을 때 무엇이라 말하는지.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { isVoterId, parsePoll } from "@/lib/voteContract";
+import { parsePoll } from "@/lib/server/votePolls";
+import { isVoterId } from "@/lib/voteContract";
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock("@/lib/analytics", () => ({ trackVote: track }));

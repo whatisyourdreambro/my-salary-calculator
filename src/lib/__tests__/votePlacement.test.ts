@@ -17,7 +17,7 @@ import OpiVote from "@/components/vote/OpiVote";
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { parsePoll } from "@/lib/voteContract";
+import { parsePoll } from "@/lib/server/votePolls";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const code = (file: string) => read(file).replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
@@ -27,6 +27,16 @@ const companies = companyRepository.getAll();
 const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__")).map((f) => `src/${f.replace(/\\/g, "/")}`);
 /** 이 글이 (주석 밖에) 든 파일 */
 const sources = (text: string) => files.filter((file) => code(file).includes(text)).sort();
+/** 그 파일이 곧바로 불러오는 것을 끝까지 따라간다 — 쪽이 함께 받는 파일들(type 만 부르는 것과 import() 로 나중에 받는 것은 뺀다) */
+function loads(file: string, seen = new Set<string>()): Set<string> {
+  if (seen.has(file)) return seen;
+  seen.add(file);
+  for (const [, name] of code(file).matchAll(/^import\s(?!type\b)(?:[^"';]*?from\s+)?"@\/([^"]+)"/gm)) {
+    const next = [".ts", ".tsx"].map((end) => `src/${name}${end}`).find((path) => files.includes(path));
+    if (next) loads(next, seen);
+  }
+  return seen;
+}
 
 describe("자리", () => {
   it("삼성 성과급 계산기에서만, 긴 글 바로 위에 선다 — 그 글은 calc/layout 의 모든 광고 아래다(r5AfterAdsCalcLayout)", () => {
@@ -87,8 +97,10 @@ describe("자리", () => {
     expect(users("PayBallot")).toEqual(["src/components/vote/CompanyVote.tsx"]);
     expect(users("VoteCard")).toEqual(["src/components/vote/CompanyVote.tsx", "src/components/vote/OpiVote.tsx"]);
     expect(users("Ballot")).toEqual(["src/components/vote/OpiVote.tsx", "src/components/vote/PayBallot.tsx"]);
-    // 회사 쪽 스크립트에는 삼성 사업부와 답의 목록이 실리지 않는다
-    for (const file of ["components/vote/Ballot.tsx", "components/vote/PayBallot.tsx", "lib/voteClient.ts", "lib/voteMemory.ts", "lib/voteWords.ts"]) expect(code(`src/${file}`), file).not.toMatch(/data\/opiVote|parsePoll/);
+    // 회사 쪽 스크립트에는 삼성 사업부와 답의 목록도, 표를 검사하는 서버의 일도 실리지 않는다
+    const company = [...loads("src/components/vote/PayBallot.tsx")];
+    expect(company).toEqual(expect.arrayContaining(["src/components/vote/Ballot.tsx", "src/lib/voteClient.ts", "src/lib/voteMemory.ts", "src/lib/voteWords.ts", "src/lib/voteContract.ts"]));
+    expect(company.filter((file) => /^src\/(?:data|lib\/server)\//.test(file))).toEqual([]);
   });
 
   it("계산기에서 부문을 고르면 투표가 따라가고, 투표는 계산기를 움직이지 않는다", () => {
@@ -159,6 +171,8 @@ describe("쓰기 쉬움", () => {
     expect(rem(".ms-ballot-peek")).toBe(44);
     expect(rem(".ms-ballot-sum")).toBe(rem(".ms-ballot-peek")); // 문장이 단추의 자리를 그대로 잇는다
     for (const [, what] of css.matchAll(/transition: ([^;]+);/g)) expect(what).not.toMatch(/\ball\b|width|height|margin|padding|\btop\b|\bleft\b/);
+    // 막대의 길이는 숫자다 — translate 를 모르는 브라우저(Chrome 104 앞)에서는 모든 막대가 가득 차 보이므로 transform 으로 적는다
+    expect(css).toMatch(/\.ms-ballot-row > i \{[^}]*transform: translateX\(calc\(\(var\(--v, 0\) - 1\) \* 100%\)\)/);
     expect(css).not.toMatch(/infinite|position: (?:fixed|sticky)/);
     expect(code("src/components/vote/OpiVote.tsx")).toContain("min-h-11");
   });

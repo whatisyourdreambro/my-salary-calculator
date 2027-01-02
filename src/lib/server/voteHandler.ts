@@ -1,16 +1,20 @@
-// 한 번 누르는 투표를 받고 센다 (2027-01-01). 약속은 src/lib/voteContract.ts, 담는 자리는 voteSql.ts.
+// 한 번 누르는 투표를 받고 센다 (2027-01-01). 약속은 src/lib/voteContract.ts, 표의 검사는 votePolls.ts, 담는 자리는 voteSql.ts.
 //   GET  /api/participation/votes?poll=opi26.ds      지금까지의 답
 //   POST {"poll","answer","voter"}                   한 표(다시 보내면 바뀐다) → 내 표까지 더한 답
 // 반응·의견과 같은 보호를 쓴다: 우리 쪽에서 보낸 것만, 정해진 세 칸만, 한 연결에서 한 시간에 정해진 수만. 기록(log)과 바깥 요청은 없다.
-import { isPollOpen, parsePoll, parseVote, type Poll } from "@/lib/voteContract";
 import { feedbackClientIp, feedbackHmac, hasFeedbackStorage, rateLimitSubject, type FeedbackDatabase, type FeedbackResult } from "./feedbackStorage";
 import { participationFailure as failure, participationResponse as response, readParticipationBody, validateParticipationTransport } from "./participationRequest";
 import type { ParticipationBindings } from "./participationRuntime";
+import { isPollOpen, parsePoll, parseVote, type Poll } from "./votePolls";
 import { VOTE_SQL, voteKeyEnd, voteKeyPrefix } from "./voteSql";
 
 /** 표는 고른 날부터 1년 동안 센다 */
 export const VOTE_KEEP_SECONDS = 365 * 86400;
-/** 한 연결(IP)에서 한 시간에 받는 표 = 12칸 × 5표. 회사 와이파이처럼 여럿이 한 주소를 쓰는 곳을 생각해 넉넉히 둔다 */
+/**
+ * 한 연결(IP)에서 한 시간에 받는 표 = 12칸 × 5표. 어느 칸에 세는지가 투표마다 다르다.
+ *  - OPI 예상은 브라우저마다 다른 칸 → 한 연결에서 60표까지. 회사 와이파이처럼 여럿이 한 주소를 쓰는 곳을 생각해 넉넉히 둔다.
+ *  - 회사 쪽은 회사마다 한 칸 → 한 연결에서 한 회사에 5표까지. 표가 몇 없는 쪽이라, 한 사람이 새 브라우저를 열어 가며 눌러도 결과를 뒤집기 어렵게 한다.
+ */
 export const VOTE_WINDOW_SECONDS = 3600;
 export const VOTE_WINDOW_LIMIT = 5;
 export const VOTE_SHARDS = 12;
@@ -103,7 +107,7 @@ export async function handleVotes(request: Request, bindings: ParticipationBindi
   const windowEnd = (Math.floor(now / VOTE_WINDOW_SECONDS) + 1) * VOTE_WINDOW_SECONDS;
   // 같은 물음(네 사업부)에서는 같은 값이라 앞 표를 지울 수 있고, 회사마다는 다른 값이라 한 사람의 표를 이어 볼 수 없다
   const scope = poll.siblings.length ? poll.id.slice(0, poll.id.indexOf(".")) : poll.id;
-  const shard = Array.from(scope + voter).reduce((sum, c) => sum + c.charCodeAt(0), 0) % VOTE_SHARDS;
+  const shard = Array.from(poll.company ? scope : voter).reduce((sum, c) => sum + c.charCodeAt(0), 0) % VOTE_SHARDS;
   try {
     const db = bindings.FEEDBACK_DB;
     const [person, bucket] = await feedbackHmac(bindings.FEEDBACK_RATE_LIMIT_SECRET, `voter\0${scope}\0${voter}`, `vote\0${windowEnd}\0${shard}\0${rateLimitSubject(ip)}`);

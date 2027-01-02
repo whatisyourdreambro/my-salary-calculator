@@ -7,54 +7,21 @@
 //
 // ★ 답의 뜻이나 개수를 바꾸면 묶음의 이름도 바꾼다(opi26 → opi27). 같은 이름이면 앞의 표와 섞여 세어진다.
 // ★ 답은 다섯 가지까지다 — 저장하는 칸(feedback_rate_limits.attempts)이 1~5 만 받는다(src/lib/server/voteSql.ts).
-import { isOpiVoteOpen, OPI_ANSWERS, OPI_GROUPS } from "@/data/opiVote";
+// ★ 투표의 이름을 푸는 일과 표를 검사하는 일은 서버의 것이다(src/lib/server/votePolls.ts). 이 파일은 회사 쪽 430곳이 모두 받으므로 다른 자료를 import 하지 않는다.
 
 export const VOTE_PATH = "/api/participation/votes";
+
+/**
+ * 회사 쪽 투표의 묶음 이름. ★ 회사들의 연봉 숫자를 새로 고치는 날(해마다 4월)에는 이 이름도 바꾼다(pay → pay27) —
+ * 앞의 표는 옛 숫자를 보고 한 답이라, 그대로 두면 새 숫자에 대한 답처럼 보인다.
+ */
+export const PAY_POLL = "pay";
 
 /** 회사 쪽 투표의 답 — "이 연봉, 실제와 비슷한가요?" */
 export const PAY_ANSWERS = ["비슷해요", "실제보다 높아요", "실제보다 낮아요"] as const;
 
-/** 회사 주소처럼 생겼지만 회사가 아닌 쪽 */
-const NOT_COMPANIES = ["listed", "ranking"];
-const POLL = /^(opi26|pay)\.([a-z\d-]{1,64})$/;
 const UUID = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/;
-
-export interface Poll {
-  id: string;
-  /** 회사 투표면 회사 id */
-  company?: string;
-  answers: number;
-  /** 한 사람이 하나만 고르는 같은 물음의 다른 대상(다른 사업부) — 여기에 표를 주면 거기 남긴 표는 지운다 */
-  siblings: readonly string[];
-}
-
-export function parsePoll(value: unknown): Poll | null {
-  const [id, family, target] = (typeof value === "string" && POLL.exec(value)) || [];
-  if (!id) return null;
-  if (family === "pay") return NOT_COMPANIES.includes(target) ? null : { id, company: target, answers: PAY_ANSWERS.length, siblings: [] };
-  const others = OPI_GROUPS.filter((group) => group.id !== target);
-  return others.length === OPI_GROUPS.length ? null : { id, answers: OPI_ANSWERS.length, siblings: others.map((group) => `opi26.${group.id}`) };
-}
-
-/** 지금 표를 받는 투표인가 */
-export const isPollOpen = (poll: Poll, now: number) => Boolean(poll.company) || isOpiVoteOpen(now);
-
 export const isVoterId = (value: unknown): value is string => typeof value === "string" && UUID.test(value);
-
-export interface VoteRequest {
-  poll: string;
-  answer: number;
-  voter: string;
-}
-
-/** 정해진 세 칸만, 정해진 값만. 그 밖의 것이 하나라도 있으면 받지 않는다 */
-export function parseVote(value: unknown): { poll: Poll; answer: number; voter: string } | null {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  const { poll: id, answer, voter, ...rest } = value as Record<string, unknown>;
-  const poll = parsePoll(id);
-  if (!poll || Object.keys(rest).length || !isVoterId(voter)) return null;
-  return Number.isInteger(answer) && (answer as number) >= 1 && (answer as number) <= poll.answers ? { poll, answer: answer as number, voter } : null;
-}
 
 export type VoteError = "INVALID_ORIGIN" | "UNSUPPORTED_MEDIA_TYPE" | "PAYLOAD_TOO_LARGE" | "INVALID_REQUEST" | "CLOSED" | "RATE_LIMITED" | "UNAVAILABLE";
 

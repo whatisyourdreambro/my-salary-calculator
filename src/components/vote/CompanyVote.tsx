@@ -6,6 +6,7 @@ import PayBallot from "@/components/vote/PayBallot";
 import VoteCard from "@/components/vote/VoteCard";
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import { PAY_POLL } from "@/lib/voteContract";
 import type { CompanyProfile, JobLevel } from "@/types/company";
 
 export default function CompanyVote({ company }: { company: CompanyProfile }) {
@@ -20,7 +21,7 @@ export default function CompanyVote({ company }: { company: CompanyProfile }) {
       title="이 연봉, 실제와 비슷한가요?"
       lead={`이 페이지에는 ${name}의 세전 총 연봉이 신입 ${pay("entry")}, 6~10년차 ${pay("senior")}으로 적혀 있습니다(${basis}). 다니고 있거나 다녀 본 분의 답이 다음 사람에게 도움이 됩니다.`}
     >
-      <PayBallot poll={`pay.${company.id}`} labelledBy="pay-vote-title" />
+      <PayBallot poll={`${PAY_POLL}.${company.id}`} labelledBy="pay-vote-title" />
     </VoteCard>
   );
 }

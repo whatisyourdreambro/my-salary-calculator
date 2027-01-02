@@ -19,7 +19,7 @@ export const OPI_GROUPS = [
 ] as const;
 export type OpiGroupId = (typeof OPI_GROUPS)[number]["id"];
 
-/** 고를 수 있는 답 — 연봉의 몇 %. from 은 그 답에 드는 가장 낮은 지급률. ★ 답을 바꾸면 투표의 이름(voteContract.ts 의 opi26)도 바꿀 것 */
+/** 고를 수 있는 답 — 연봉의 몇 %. from 은 그 답에 드는 가장 낮은 지급률. ★ 답을 바꾸면 투표의 이름(opi26 — server/votePolls.ts 와 OpiVote.tsx)도 바꿀 것 */
 export const OPI_ANSWERS = [
   { label: "0%", from: 0 },
   { label: "1~19%", from: 1 },

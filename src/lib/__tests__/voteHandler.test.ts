@@ -22,7 +22,7 @@ const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as { Data
 const ORIGIN = "https://www.moneysalary.com"; // 시험용 Request 에 적는 이름일 뿐이다 — 아무 데도 보내지 않는다
 const NOW = Date.parse("2027-01-10T12:20:00+09:00");
 const voter = (n: number) => `21926472-c435-4fe1-87c2-${String(n).padStart(12, "0")}`;
-const isCompany = (id: string) => ["naver", "samsung-electronics"].includes(id);
+const isCompany = (id: string) => /^(?:naver|samsung-electronics|company-\d+)$/.test(id);
 
 type Sql = FeedbackStatement & { sql: string; values: (string | number | null)[] };
 function database() {
@@ -176,19 +176,34 @@ describe("받지 않는 것", () => {
   });
 });
 
-describe("한 연결에서 한 시간에 60표", () => {
-  it("넘으면 언제 다시 되는지 알려 주고, 앞서 고른 답은 그대로 둔다", async () => {
+describe("한 연결에서 한 시간에 받는 표", () => {
+  it("OPI 예상은 60표까지 — 넘으면 언제 다시 되는지 알려 주고, 앞서 고른 답은 그대로 둔다", async () => {
     let last!: Response;
     let taken = 0;
-    for (let i = 0; i < 300; i++) { last = await post({ poll: "pay.naver", answer: 2, voter: voter(i) }); taken += Number(last.status === 200); }
+    for (let i = 0; i < 300; i++) { last = await post({ poll: "opi26.ds", answer: 2, voter: voter(i) }); taken += Number(last.status === 200); }
     expect(taken).toBe(60);
     expect(last.status).toBe(429);
     expect(Number(last.headers.get("retry-after"))).toBe(40 * 60); // 12시 20분 → 1시
     // 이미 투표한 사람이 답을 바꾸려 해도 기다려야 하고, 그동안 앞의 답이 남는다
-    expect((await post({ poll: "pay.naver", answer: 1, voter: voter(0) })).status).toBe(429);
-    expect((await post({ poll: "pay.naver", answer: 2, voter: voter(0) })).status).toBe(200); // 같은 답은 표를 쓰지 않는다
-    expect(await say(await get("?poll=pay.naver"))).toEqual(ok([0, 60, 0]));
-    expect((await post({ poll: "pay.naver", answer: 2, voter: voter(999) }, { ip: "192.0.2.2" })).status).toBe(200);
+    expect((await post({ poll: "opi26.ds", answer: 1, voter: voter(0) })).status).toBe(429);
+    expect((await post({ poll: "opi26.ds", answer: 2, voter: voter(0) })).status).toBe(200); // 같은 답은 표를 쓰지 않는다
+    expect(await say(await get("?poll=opi26.ds"))).toEqual(ok([0, 60, 0, 0, 0]));
+    expect((await post({ poll: "opi26.ds", answer: 2, voter: voter(999) }, { ip: "192.0.2.2" })).status).toBe(200);
+  });
+
+  it("회사 쪽은 한 회사에 5표까지 — 한 사람이 새 브라우저를 열어 가며 결과를 채우지 못한다. 여러 회사를 모두 더해도 60표다", async () => {
+    /** 한 연결에서 서로 다른 브라우저 스무 개가 누른다 */
+    const taken = async (company: string, from: number) => {
+      let count = 0;
+      for (let i = 0; i < 20; i++) count += Number((await post({ poll: `pay.${company}`, answer: 2, voter: voter(from + i) })).status === 200);
+      return count;
+    };
+    expect(await taken("naver", 0)).toBe(5);
+    expect(await say(await get("?poll=pay.naver"))).toEqual(ok([0, 5, 0]));
+    expect((await post({ poll: "pay.naver", answer: 1, voter: voter(999) }, { ip: "192.0.2.2" })).status).toBe(200);
+    let all = 5;
+    for (let company = 0; company < 40; company++) all += await taken(`company-${company}`, 1000 + company * 20);
+    expect(all).toBe(60);
   });
 });
 
