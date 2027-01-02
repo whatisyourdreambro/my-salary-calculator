@@ -60,7 +60,7 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/salary-db/sk-hynix': { title: 'SK하이닉스 직급별 연봉과 세후 월급', description: '신입부터 임원까지 연봉과 세후 월급을 봅니다. 2025년 공시 평균은 1억 8,500만원입니다.' },
   '/salary-db/hd-hyundai-heavy': { title: 'HD현대중공업 직급별 연봉과 세후 월급', description: '신입부터 임원까지 연봉과 세후 월급을 봅니다. 2025년 공시 평균은 1억 1,422만원입니다.' },
   '/company/compare#samsung-electronics-vs-sk-hynix': { title: '삼성전자와 SK하이닉스 연봉 비교', description: '신입은 SK하이닉스가 2,800만원 많습니다(추정). 팀장급까지 직급마다 나란히 봅니다.' },
-  '/company/compare#hd-hyundai-heavy-vs-hanwha-ocean': { title: 'HD현대중공업과 한화오션 연봉 비교', description: '신입은 HD현대중공업이 1,500만원 많습니다(추정). 팀장급까지 직급마다 나란히 봅니다.' },
+  '/company/compare#hd-hyundai-heavy-vs-hanwha-ocean': { title: 'HD현대중공업과 한화오션 연봉 비교', description: '신입은 HD현대중공업이 2,000만원 많습니다(추정). 팀장급까지 직급마다 나란히 봅니다.' },
   '/insights/bonus-payout-history-2026': { title: '2027 대기업 성과급 지급일·지급률', description: '연봉 기준과 기본급 기준을 나눠, 회사마다 언제 얼마나 줬는지 봅니다. 2026년에 삼성전자 OPI는 1월 30일, SK하이닉스 PS는 2월 5일에 나왔습니다.' },
 };
 

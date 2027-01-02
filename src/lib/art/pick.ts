@@ -88,7 +88,7 @@ const JOB: Record<string, ArtName> = {
 
 /** 정부 조사로 만든 직업 쪽(src/data/occupations) */
 const OCCUPATION: Record<string, ArtName> = {
-  "corporate-executive": "briefcase", "school-principal": "blackboard", "kindergarten-director": "blocks", "hotel-manager": "bell", "plant-manager": "factory", "administrative-attorney": "stamp",
+  "corporate-executive": "briefcase", "kindergarten-director": "blocks", "hotel-manager": "bell", "plant-manager": "factory", "administrative-attorney": "stamp",
   "labor-attorney": "hardhat", "customs-broker": "ship", appraiser: "magnifier", "tax-officer": "receipt", "sales-support": "chart", "general-affairs-clerk": "clipboard", bookkeeper: "calculator",
   "quality-control": "magnifier", "medical-coordinator": "calendar", stenographer: "laptop", secretary: "calendar", "claims-adjuster": "umbrella", "insurance-planner": "umbrella",
   "app-developer": "phone", "game-programmer": "gamepad", "network-engineer": "server", "data-analyst": "chart", "data-engineer": "server", "system-engineer": "server",

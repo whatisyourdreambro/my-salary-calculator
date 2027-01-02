@@ -30,7 +30,10 @@ describe("회사 제목의 성과급 — 되돌린 상태", () => {
 
   it("제목 때문에 오른 수정일도 함께 내려간다", () => {
     for (const company of companyRepository.getAll()) {
-      expect(companyPageModified(company).getTime(), company.id).toBeLessThan(COMPANY_BONUS_TITLE_DATE.getTime());
+      // 연봉 자료 자체를 그날 고친 회사(HD현대중공업, 2026년분 763%)는 제 자료의 날짜를 그대로 갖는다
+      const modified = companyPageModified(company).getTime();
+      if (modified === new Date(company.lastUpdated).getTime()) continue;
+      expect(modified, company.id).toBeLessThan(COMPANY_BONUS_TITLE_DATE.getTime());
     }
   });
 });
