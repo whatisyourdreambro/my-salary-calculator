@@ -551,7 +551,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             `${sameIndustry ? `${aIndustry} 업종 내` : `${josa(aIndustry, "과/와")} ${bIndustry} 업종에 속한`} ${a.name.ko}(${tierLabel(a)})${josaParticle(a.name.ko, "과/와")} ${b.name.ko}(${tierLabel(b)})의 직급별 추정 연봉·인센티브 구조·워라밸·복지를 나란히 비교합니다.`,
             // 둘 다 같은 회사가 높으면 한 문장으로 — 회사 이름을 두 번 되풀이하던 문장보다 늘 짧다(2026-12-25)
             ...(sameWinner
-              ? [`신입·시니어 영끌 연봉 모두 ${entryWinner.name.ko}${josaParticle(entryWinner.name.ko, "이/가")} 더 높습니다.`]
+              ? [`신입·시니어 영끌 연봉 모두 ${entryWinner.name.ko}${josaParticle(entryWinner.name.ko, "이/가")} 높습니다.`]
               : [
                   aEntry === bEntry
                     ? aSenior === bSenior ? "신입 영끌 연봉이 같고" : "신입 영끌 연봉은 두 회사가 같고,"
