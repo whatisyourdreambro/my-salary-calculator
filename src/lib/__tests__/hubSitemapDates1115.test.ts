@@ -4,6 +4,7 @@ import { isRevisedOn20261225 } from '../../config/revisedPages20261225';
 import { isRevisedOn20261226 } from '../../config/revisedPages20261226';
 import { isRevisedOn20261227 } from '../../config/revisedPages20261227';
 import { isRevisedOn20261229 } from '../../config/revisedPages20261229';
+import { isRevisedOn20270102 } from '../../config/revisedPages20270102';
 
 // N2-infra-02 (infra-b03-F01, 2026-11-15 감사): 허브 6곳의 사이트맵 lastmod 는 화면 문구를 마지막으로 바꾼
 // 운영 커밋의 날(ROUTE_OVERRIDES 행 + 콘텐츠 검토 원장)을 낸다 — 전역 기준일 7/16·DART 기준일 8/23 에 묶이지 않는다.
@@ -32,7 +33,7 @@ describe('hub sitemap dates (N2-infra-02)', () => {
       '/job': '2026-12-26T15:00:00.000Z', '/industry': '2026-10-04T15:00:00.000Z', '/region': '2026-10-16T15:00:00.000Z',
     };
     // 2026-12-25·26·27 에 글이 달라진 허브는 사이트맵이 더 늦은 그날을 쓴다(revisedPages20261225.ts·revisedPages20261226.ts·revisedPages20261227.ts)
-    const revisedDay = (path: string) => (isRevisedOn20261229(path) ? '2026-12-28T15:00:00.000Z' : isRevisedOn20261227(path) ? '2026-12-26T15:00:00.000Z' : isRevisedOn20261226(path) ? '2026-12-25T15:00:00.000Z' : isRevisedOn20261225(path) ? '2026-12-24T15:00:00.000Z' : '');
+    const revisedDay = (path: string) => (isRevisedOn20270102(path) ? '2027-01-01T15:00:00.000Z' : isRevisedOn20261229(path) ? '2026-12-28T15:00:00.000Z' : isRevisedOn20261227(path) ? '2026-12-26T15:00:00.000Z' : isRevisedOn20261226(path) ? '2026-12-25T15:00:00.000Z' : isRevisedOn20261225(path) ? '2026-12-24T15:00:00.000Z' : '');
     const now = Date.now();
     expect(result.rows).toHaveLength(6);
     for (const row of result.rows) {
