@@ -191,10 +191,11 @@ export const YEAR_END_REFORM_2027: {
   label: "국회 통과 완료 — 2027년 귀속부터",
   passed: "2026-12-02",
   promulgated: "2026-12-22",
-  checkedOn: "2026-12-25",
+  checkedOn: "2027-01-02",
   sources: [
     { label: "조세특례제한법(법률 제22152호)", href: "https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" },
     { label: "소득세법(법률 제22151호)", href: "https://www.law.go.kr/법령/소득세법/(22151,20261222)" },
+    { label: "행정안전부고시 제2026-66호(권역)", href: "https://www.law.go.kr/행정규칙/지방우대지수운영및관리규정" },
   ],
   rows: [
     {

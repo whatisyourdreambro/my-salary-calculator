@@ -444,7 +444,7 @@ const isaMaturitySupplement = `
 </tbody>
 </table>
 <p>가입한 지 3년이 지났다면 만기를 길게 잡아 두었어도 연금 계좌로 옮길 수 있습니다. 옮긴 때에 만기가 된 것으로 봅니다.</p>
-<p>생산적금융 ISA는 2027년에 새로 생기는 계좌입니다. 국내 상장주식과 국내 주식형 펀드 같은 정해진 상품에만 투자하고, 3년을 채우면 이자와 배당에 세금이 없습니다. 한 해 2,000만원, 모두 2억원까지 넣습니다. 정부는 <a href="https://www.econedu.go.kr/mec/ots/dif/main.do" target="_blank" rel="noopener noreferrer">2027년 상반기에 상품이 나온다고 안내했습니다</a>.</p>
+<p>생산적금융 ISA는 2027년에 새로 생기는 계좌입니다. 국내 상장주식과 국내 주식형 펀드 같은 정해진 상품에만 투자하고, 3년을 채우면 이자와 배당에 세금이 없습니다. 한 해 2,000만원, 모두 2억원까지 넣습니다. 정부는 <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=b684c2a3-5188-43ec-a072-0224626ffeff&amp;temp=2027&amp;temp2=HALF001" target="_blank" rel="noopener noreferrer">2027년 상반기에 상품이 나온다고 안내했습니다</a>.</p>
 <h2>300만원을 돌려받는 것이 아닙니다</h2>
 <p>3,000만원을 연금 계좌로 옮기면 그 10%인 300만원이 세액공제 대상에 더해집니다. 실제로 줄어드는 세금은 지방소득세까지 더해 총급여 5,500만원 이하면 49만 5,000원, 넘으면 39만 6,000원입니다(2026년 기준). 원래 있던 한 해 900만원 한도와 별개라 그해에는 1,200만원까지 공제 대상이 됩니다.</p>
 <p>2027년에 옮기는 돈부터 두 가지가 바뀝니다. 앞선 2년 동안 이 공제를 받은 금액은 300만원에서 뺍니다. 시행령으로 정하는 청년이 IRP로 옮긴 돈은 총급여가 5,500만원을 넘어도 소득세 공제율이 12%가 아니라 15%입니다.</p>
@@ -464,7 +464,7 @@ const isaMaturitySupplement = `
 <li><strong>금융소득이 2,000만원을 넘은 해가 있으면 어떻게 되나요?</strong> — 가입하거나 연장하는 해의 직전 3년 가운데 한 해라도 넘었다면 비과세와 9.9%를 받을 수 없습니다. 생산적금융 ISA도 같은 기준입니다. 이미 가입한 계좌는 만기까지 그대로입니다.</li>
 </ul>
 <p>가입 유형과 고르는 법은 <a href="/guides/isa-account-guide">ISA 안내</a>에, 연금 계좌로 옮긴 다음의 공제는 <a href="/tools/finance/irp">IRP·연금저축 계산기</a>에 있습니다.</p>
-<p><em>출처: <a href="https://www.law.go.kr/법령/조세특례제한법/제91조의18" target="_blank" rel="noopener noreferrer">조세특례제한법 제91조의18·제129조의2</a>, <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">제91조의29(법률 제22152호)</a>, <a href="https://www.law.go.kr/법령/조세특례제한법시행령/제93조의4" target="_blank" rel="noopener noreferrer">같은 법 시행령 제93조의4</a>, <a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호) 제59조의3</a> — 2026년 12월 25일 확인</em></p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/조세특례제한법/제91조의18" target="_blank" rel="noopener noreferrer">조세특례제한법 제91조의18·제129조의2</a>, <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">제91조의29(법률 제22152호)</a>, <a href="https://www.law.go.kr/법령/조세특례제한법시행령/제93조의4" target="_blank" rel="noopener noreferrer">같은 법 시행령 제93조의4</a>, <a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호) 제59조의3</a> — 2026년 12월 25일, 상품이 나오는 때는 2027년 1월 2일 확인</em></p>
 `;
 
 const cryptoSupplement = `

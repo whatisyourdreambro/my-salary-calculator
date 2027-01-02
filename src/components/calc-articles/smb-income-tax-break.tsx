@@ -86,8 +86,8 @@ export const html = `
 ${tierRows}
 </tbody>
 </table>
-<p>2025년 1월에 통영시(4권역)의 중소기업에 취업한 30세라면, 2029년 12월까지이던 90% 감면이 2034년 12월까지로 늘어납니다(재정경제부 보기). 세법 시행령은 2027년 2월에 바뀔 예정이니 그 뒤에 한 번 더 확인하세요.</p>
-<p>이 권역은 다른 제도에도 쓰입니다. <a href="/donation-tax-credit-2026">고향사랑기부금</a>은 3·4권역에 내면 10만원을 넘는 돈의 공제율이 50%이고, 2027년 7월에 시작할 <a href="/guides/newlywed-child-birth-benefit-2026">아이맞이지원금</a>은 3·4권역에 살면 500만원을 더 줍니다.</p>
+<p>2025년 1월에 통영시(4권역)의 중소기업에 취업한 30세라면, 2029년 12월까지이던 90% 감면이 2034년 12월까지로 늘어납니다(재정경제부 보기. 취업일부터 10년이 되는 날이 속한 달까지라, 1월 2일 이후에 취업했으면 2035년 1월까지입니다). 세법 시행령은 2027년 2월에 바뀔 예정이니 그 뒤에 한 번 더 확인하세요.</p>
+<p>이 권역은 다른 제도에도 쓰입니다. <a href="/donation-tax-credit-2026">고향사랑기부금</a>은 3·4권역에 내면 10만원 초과 20만원 이하 구간의 공제율이 50%이고(20만원을 넘는 돈은 3권역 15%, 4권역 25%), 2027년 7월에 시작할 계획인 <a href="/guides/newlywed-child-birth-benefit-2026">아이맞이지원금</a>도 3·4권역에 살면 500만원을 더 줄 예정입니다(근거 법안은 2027년 1월 2일 현재 국회 본회의를 통과하지 않았습니다).</p>
 <h2>회사가 안 내 주거나 그만뒀을 때</h2>
 <ul>
 <li><strong>다니는 중</strong>: 신청은 회사를 거칩니다. 회사가 대상이 아니라고 하면 아래 표와 맞춰 보고, 그래도 내 주지 않으면 국세상담센터 126(2번 → 3번)에 물어보세요. 2027년 1월에는 누르는 번호가 바뀔 수 있습니다(국세청 2026-12-16 안내)</li>
@@ -118,7 +118,7 @@ ${tierRows}
 </tbody>
 </table>
 <p>매달 56,850원씩 682,200원을 미리 뗐고, 국민연금 120만원과 건강보험 100만원을 냈다고 본 국세청의 2026년 귀속 보기입니다. 돌려받는 돈이 월급에 들어오는 때는 <a href="/calc/january-bonus">환급금 안내</a>에서 확인하세요. 국세청은 2026년 12월 16일 34만5,000명에게 카카오톡으로 이 감면을 안내했습니다. 안내를 못 받았어도 요건이 맞으면 신청할 수 있습니다.</p>
-<p><em>출처: 국세청 「중소기업 취업자 소득세 감면제도 안내」(2026년 11월), <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener noreferrer">연말정산 안내</a>(2026-12-16) · <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">조세특례제한법</a> 제30조, <a href="https://www.law.go.kr/법령/조세특례제한법시행령/제27조" target="_blank" rel="noopener noreferrer">같은 법 시행령 제27조</a> · 행정안전부고시 <a href="https://www.law.go.kr/행정규칙/지방우대지수운영및관리규정" target="_blank" rel="noopener noreferrer">제2026-66호 별표</a>(2026-11-03) · 재정경제부 <a href="https://www.econedu.go.kr/mec/ots/dif/main.do" target="_blank" rel="noopener noreferrer">「2027년부터 이렇게 달라집니다」</a> 17쪽(2026-12-31) · 통계청 한국표준산업분류</em></p>
+<p><em>출처: 국세청 「중소기업 취업자 소득세 감면제도 안내」(2026년 11월), <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener noreferrer">연말정산 안내</a>(2026-12-16) · <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">조세특례제한법</a> 제30조, <a href="https://www.law.go.kr/법령/조세특례제한법시행령/제27조" target="_blank" rel="noopener noreferrer">같은 법 시행령 제27조</a> · 행정안전부고시 <a href="https://www.law.go.kr/행정규칙/지방우대지수운영및관리규정" target="_blank" rel="noopener noreferrer">제2026-66호 별표</a>(2026-11-03) · 재정경제부 <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=f979bfc7-6225-4e6e-ab81-b59d5c590002&amp;temp=2027&amp;temp2=HALF001" target="_blank" rel="noopener noreferrer">「2027년부터 이렇게 달라집니다」</a> 17쪽(2026-12-31) · 통계청 한국표준산업분류</em></p>
 `;
 
 export default function Article() {

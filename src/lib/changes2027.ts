@@ -116,6 +116,8 @@ const MOEL_DRAFT = "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_se
 const MOEL_NOTICE = "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=";
 /** 정부 책자 「2027년부터 이렇게 달라집니다」 누리집(재정경제부, whatsnew.mofe.go.kr 이 여기로 이어진다). 분야·부처·시기별로 350건을 읽는다 */
 export const BOOKLET = "https://www.econedu.go.kr/mec/ots/dif/main.do";
+/** 책자의 한 항목 — 번호는 누리집의 항목 주소에 있는 difSer 값 */
+export const bookletItem = (id: string) => `https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=${id}&temp=2027&temp2=HALF001`;
 /** 인구전략위원회 「2027년 꼭 챙겨야 할 인구정책 22선」(2026-12-22) — 혼인지원금, 아이맞이지원금, 아동기본수당의 금액 */
 const POPULATION_22 = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794927";
 
@@ -235,7 +237,7 @@ export const DATED_CHANGES: ChangeGroup[] = [
         change: "출산휴가 급여 상한이 오릅니다",
         before: "30일 220만원",
         after: "225만원",
-        who: "출산휴가를 쓰는 직장인. 배우자 출산휴가 20일은 1,722,400원까지",
+        who: "출산휴가를 쓰는 직장인. 배우자 20일은 1,722,400원까지(중소기업만)",
         href: "/parental-leave",
         basis: "고용노동부고시 제2026-118호(2026-12-30)",
         source: `${MOEL_NOTICE}20261201811`,
@@ -247,7 +249,7 @@ export const DATED_CHANGES: ChangeGroup[] = [
         after: "65만원",
         who: "국민취업지원제도 수당. 일한 적이 없는 저소득 청년도 받습니다",
         href: "#support",
-        basis: "고용정책심의회 의결(고용노동부, 2026-12-17), 국민취업지원제도 운영규정(고용노동부고시 제89호, 2026-12-28)",
+        basis: "고용정책심의회 의결(고용노동부, 2026-12-17), 국민취업지원제도 운영규정(고용노동부고시 제2026-89호, 2027-01-01)",
         source: `${MOEL_NEWS}20433`,
       },
       {
@@ -255,10 +257,11 @@ export const DATED_CHANGES: ChangeGroup[] = [
         change: "취업한 청년이 받는 돈이 늘어납니다",
         before: "2년 720만원까지",
         after: "1,800만원까지",
-        who: "청년일자리도약장려금. 수도권은 조건이 맞으면 480만원, 비수도권은 1,440만~1,800만원",
+        // 시행일은 맡은 부처(고용노동부 2026-12-31 보도자료 4쪽)의 1월 25일을 쓴다. 재정경제부 책자 123쪽은 1월 1일로 적었다
+        who: "청년일자리도약장려금(1월 25일 시행, 회사가 신청). 수도권은 조건이 맞으면 480만원, 비수도권은 1,440만~1,800만원",
         href: "#support",
-        basis: "재정경제부 「2027년부터 이렇게 달라집니다」 123쪽(고용노동부, 2026-12-31)",
-        source: BOOKLET,
+        basis: "고용노동부 「2027년부터 이렇게 달라집니다」(2026-12-31, 시행일 1월 25일), 재정경제부 책자 123쪽",
+        source: "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796215",
       },
       {
         id: "smb",
@@ -466,12 +469,12 @@ export const OPEN_ITEMS: OpenItem[] = [
     href: "/basic-pension-2026",
     linkLabel: "기초연금 계산기",
     sourceLabel: "정부 책자 119쪽",
-    source: BOOKLET,
+    source: bookletItem("516d17a1-f30b-4481-9d88-0e6aee5b49af"),
   },
   {
     id: "care-pay",
     title: "프리랜서 육아수당, 상병수당",
-    text: "아이가 태어난 지 12개월 안인 프리랜서와 1인 자영업자에게 주는 육아수당 150만원은 6월, 아플 때 받는 상병수당은 하반기에 시작할 계획입니다. 소득 조건은 나오지 않았습니다.",
+    text: "돌 전 아이가 있는 프리랜서와 1인 자영업자에게 주는 육아수당 150만원은 6월, 아플 때 받는 상병수당은 하반기에 시작할 계획입니다. 소득 조건은 나오지 않았습니다.",
     sourceLabel: "2027년 경제정책방향",
     source:
       "https://www.mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080312&menuNo=4010100",

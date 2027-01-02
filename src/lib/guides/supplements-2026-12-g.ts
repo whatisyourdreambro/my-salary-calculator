@@ -235,7 +235,7 @@ const youthAccountsSupplement = `
 </tbody>
 </table>
 <p>미래적금 3차 모집은 2027년 1분기에 열릴 예정입니다. 직전 3년 가운데 한 번이라도 금융소득종합과세 대상이었다면 미래적금에 들 수 없고, 생산적금융 ISA의 세금 혜택도 받지 못합니다.</p>
-<p>생산적금융 ISA는 2027년 1월 1일에 시행된 법으로 생기는 계좌이고, 정부는 <a href="https://www.econedu.go.kr/mec/ots/dif/main.do" target="_blank" rel="noopener noreferrer">2027년 상반기에 상품이 나온다고 안내했습니다</a>. 이 계좌의 소득공제는 직전 해 총급여가 7,500만원 이하인 청년만 받고, 청년의 나이는 시행령으로 정합니다.</p>
+<p>생산적금융 ISA는 2027년 1월 1일에 시행된 법으로 생기는 계좌이고, 정부는 <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=b684c2a3-5188-43ec-a072-0224626ffeff&amp;temp=2027&amp;temp2=HALF001" target="_blank" rel="noopener noreferrer">2027년 상반기에 상품이 나온다고 안내했습니다</a>. 이 계좌의 소득공제는 직전 해 총급여가 7,500만원 이하인 청년만 받고, 청년의 나이는 시행령으로 정합니다.</p>
 <h2>월 125만원을 나눠 넣으면 한 해에 얼마인가</h2>
 <p>총급여 4,000만원이고 혼자 사는 무주택 세대주인 청년이라고 가정합니다. 세금은 소득세 15%에 지방소득세를 더한 16.5%로 셈했고, 이자와 투자 손익은 뺐습니다.</p>
 <table>
@@ -263,7 +263,7 @@ const youthAccountsSupplement = `
 <li>장기펀드는 계약한 기간이 끝날 때까지 소득공제를 계속 받습니다. 해마다 확인할 조건은 <a href="/guides/youth-investment-savings-tax-free-2026">장기펀드 글</a>에 있습니다.</li>
 <li>도약계좌나 미래적금 만기금은 청약통장에 5,000만원까지 한 번에 넣을 수 있습니다. 적금으로 모은 돈을 집 마련으로 이어 갈 때 쓰는 길입니다.</li>
 </ul>
-<p><em>출처: <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">2027년 시행 조세특례제한법(법률 제22152호) 제87조·제91조의25·제91조의29·제129조의2</a>, 금융위원회 <a href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener noreferrer">청년미래적금 2027년 모집 계획(2026년 12월 3일)</a>·<a href="https://www.fsc.go.kr/no010101/87106" target="_blank" rel="noopener noreferrer">도약계좌와 중복 가입 제한, 중도해지(6월)</a>, 주택도시기금 <a href="https://nhuf.molit.go.kr/FP/FP07/FP0701/FP07010301.jsp" target="_blank" rel="noopener noreferrer">청년 주택드림 청약통장(11월 30일 기준)</a> — 2026년 12월 25일 확인</em></p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">2027년 시행 조세특례제한법(법률 제22152호) 제87조·제91조의25·제91조의29·제129조의2</a>, 금융위원회 <a href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener noreferrer">청년미래적금 2027년 모집 계획(2026년 12월 3일)</a>·<a href="https://www.fsc.go.kr/no010101/87106" target="_blank" rel="noopener noreferrer">도약계좌와 중복 가입 제한, 중도해지(6월)</a>, 주택도시기금 <a href="https://nhuf.molit.go.kr/FP/FP07/FP0701/FP07010301.jsp" target="_blank" rel="noopener noreferrer">청년 주택드림 청약통장(11월 30일 기준)</a> — 2026년 12월 25일, 생산적금융 ISA 상품이 나오는 때는 2027년 1월 2일 확인</em></p>
 `;
 
 const housingDreamAccountSupplement = `

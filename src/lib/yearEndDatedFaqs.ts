@@ -68,9 +68,10 @@ export const RENT_DATED_FAQS: readonly YearEndDatedFaqItem[] = [
 // 2026-12-25 두 문항의 조문을 모두 다시 읽었다: 조세특례제한법 제58조 제1항(지출한 해당 과세연도, 제2호 40%)·제2항(산출세액 한도),
 // 개정 제58조(법률 제22152호)와 부칙 제51조(시행 전 기부분은 종전 규정), 고향사랑 기부금에 관한 법률 [시행 2025. 1. 1.]
 // 제4조 제1항(주민이 아닌 사람에게서만 모금·접수)·제8조 제3항(연간 상한 2천만원).
-export const DONATION_DATED_FAQ_CHECKED_ON = "2026-12-25";
-export const DONATION_DATED_FAQ_CHECKED_LABEL = "2026년 12월 25일";
-export const DONATION_DATED_FAQ_BASIS = "국가법령정보센터 현행 조문으로";
+// 2027-01-02: 3·4권역이라는 말은 재정경제부 책자 18쪽에서 온 것이라 근거 이름에 넣고, 조문(법률 제22152호 제58조)을 다시 읽었다.
+export const DONATION_DATED_FAQ_CHECKED_ON = "2027-01-02";
+export const DONATION_DATED_FAQ_CHECKED_LABEL = "2027년 1월 2일";
+export const DONATION_DATED_FAQ_BASIS = "국가법령정보센터 조문과 재정경제부 안내로";
 
 const D = DONATION_CREDIT_2026;
 const HOMETOWN_EXAMPLE = D.HOMETOWN_MID_UPPER; // 20만원
