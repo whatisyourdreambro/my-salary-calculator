@@ -27,7 +27,7 @@ jobs:
           # 게시 대기 감시(B20)가 운영 커밋(/.well-known/moneysalary-release.json 의 commit)과 main 을 git diff 로 비교한다.
           # 기본값 1(얕은 clone)이면 운영 커밋이 clone 에 없어 그 점검이 WARN 으로 생략된다.
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           package-manager-cache: false
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -68,7 +68,7 @@ jobs:
           # 광고 위 UI 게이트(ad-audit --diff)가 push 이전 커밋·PR base 커밋과 비교하려면 전체 이력이 필요.
           # 기본값 1(얕은 clone)이면 git diff 가 실패하고, 스크립트는 CI 에서 그 경우 exit 2 로 멈춘다.
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
