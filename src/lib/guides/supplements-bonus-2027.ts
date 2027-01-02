@@ -38,7 +38,7 @@ const CALC = '<p>내 연봉과 성과급으로는 <a href="/tools/finance/bonus"
 const EOK = [1, 3, 5, 10].map((eok) => ({ eok, a: bonusNet2026(100_000_000, eok * 100_000_000), b: bonusNet2027(100_000_000, eok * 100_000_000) }));
 const eok = `
 <h2>2027년에 받으면</h2>
-<p>위의 표는 모두 2026년 요율입니다. 2027년에도 소득세율은 같고 보험료율이 올랐습니다(${RATES.care}, ${RATES.employment}). 연봉 1억원은 국민연금 상한(연 ${PENSION_LABEL.maxAnnual})을 넘어, 국민연금이 오른 것은 성과급에 영향을 주지 않습니다.</p>
+<p>위 표는 모두 2026년 요율로 계산했습니다. 2027년에도 소득세율은 같고 보험료율이 올랐습니다(${RATES.care}, ${RATES.employment}). 연봉 1억원은 국민연금 상한(연 ${PENSION_LABEL.maxAnnual})을 넘어, 성과급에는 국민연금이 더 붙지 않습니다.</p>
 ${table(["성과급(연봉 1억원)", "2026년 세후(원)", "2027년 세후(원)", "차이(원)"], EOK.map(({ eok: e, a, b }) => [`${e}억원`, won(a.net), won(b.net), change(a.net, b.net)]))}
 ${CALC}
 `;
@@ -47,7 +47,7 @@ ${CALC}
 const FIVE = [40_000_000, 60_000_000, 80_000_000, 100_000_000].map((salary) => ({ salary, a: bonusNet2026(salary, 50_000_000), b: bonusNet2027(salary, 50_000_000) }));
 const five = `
 <h2>2027년에 받으면</h2>
-<p>위의 표는 모두 2026년 요율입니다. 2027년에도 소득세율은 같고 보험료율이 올랐습니다(${RATES.pension}, ${RATES.care}, ${RATES.employment}). 성과급 5,000만원을 받을 때 남는 돈은 이렇게 달라집니다.</p>
+<p>위 표는 모두 2026년 요율로 계산했습니다. 2027년에도 소득세율은 같고 보험료율이 올랐습니다(${RATES.pension}, ${RATES.care}, ${RATES.employment}). 성과급 5,000만원을 받을 때 남는 돈은 이렇게 달라집니다.</p>
 ${table(["연봉", "2026년 세후(원)", "2027년 세후(원)", "차이(원)"], FIVE.map(({ salary, a, b }) => [manwon(salary), won(a.net), won(b.net), change(a.net, b.net)]))}
 <p>연봉이 국민연금 상한(연 ${PENSION_LABEL.maxAnnual})을 넘으면 차이가 거의 없습니다. 성과급에는 국민연금이 더 붙지 않고, 오른 보험료만큼 소득에서 더 빼 주어 세금이 조금 줄기 때문입니다.</p>
 ${CALC}
@@ -67,7 +67,7 @@ const insuranceOf = (r: BonusNetResult) => r.pensionDelta + r.healthDelta + r.em
 const CEILING = [50_000_000, 70_000_000, PENSION_BASE_2026.MAX_ANNUAL, 120_000_000].map((salary) => ({ salary, a: insuranceOf(bonusNet2026(salary, 100_000_000)), b: insuranceOf(bonusNet2027(salary, 100_000_000)) }));
 const ceiling = `
 <h2>2027년에 성과급 1억원을 받으면</h2>
-<p>본문의 표와 같은 보기를 2027년 요율로 다시 셈했습니다. 4대보험에서 본인이 더 내는 돈입니다.</p>
+<p>본문의 표와 같은 보기를 2027년 요율로 다시 계산했습니다. 성과급 때문에 본인이 더 내는 4대보험료입니다.</p>
 ${table(["연봉", "2026년(원)", "2027년(원)", "차이(원)"], CEILING.map(({ salary, a, b }) => [manwon(salary), won(a), won(b), change(a, b)]))}
 <p>연봉이 국민연금 상한(연 ${PENSION_LABEL.maxAnnual}) 이상이면 건강보험·장기요양과 고용보험만 늘어 금액이 같습니다.</p>
 `;
