@@ -10,7 +10,7 @@ import { ArrowRight, BookOpen, TrendingUp } from "lucide-react";
 // 가이드 본문 전체가 실린다 (2026-08-26 Phase 4 물리 분리)
 import { koGuideCards as allKoGuideCards } from "@/lib/guidesData";
 import { compareGuideDates } from "@/lib/guideDiscovery";
-import { guideLook } from "@/lib/guideLooks";
+import GuidePicture from "@/components/guides/GuidePicture";
 import { TREND_BRIEF_TAG } from "@/lib/trendBriefs/types";
 import "@/components/guides/cards.css";
 
@@ -90,7 +90,6 @@ export default function FeaturedGuides() {
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
  {items.map((guide) => {
  const isSeasonal = prioritySlugs.includes(guide.slug);
- const look = guideLook(guide.category);
  return (
  <Link
  key={guide.slug}
@@ -102,7 +101,7 @@ export default function FeaturedGuides() {
  }`}
  >
  {/* 휴대폰에서는 그림이 왼쪽에 서고 글이 옆에 붙어 카드가 낮아진다(guides/cards.css .ms-guide-card) */}
- {look && <span aria-hidden="true" className="ms-cat" style={look.style}>{look.picture}</span>}
+ <GuidePicture category={guide.category} />
  <span
  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest mb-3 self-start ${
  isSeasonal

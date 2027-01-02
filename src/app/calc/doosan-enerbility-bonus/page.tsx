@@ -12,6 +12,7 @@
 //   2026-12-25 검색에서 그 뒤 타결 보도는 없었다 → 타결이 보도되면 배지·상자 제목·FAQ·시나리오를 함께 바꾼다.
 //   광고 위 문구는 종전보다 넓지 않게만 고친다(bonusDealStatusR4.test.ts 5번).
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -127,7 +128,7 @@ export default function DoosanEnerbilityBonusPage() {
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Hero */}
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Zap className="w-3.5 h-3.5" />
               2026 임단협 교섭안 부결 · 노조 상한 폐지 요구
@@ -143,6 +144,8 @@ export default function DoosanEnerbilityBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="atom" big tap className="ms-art-head" />
           </header>
 
           {/* Calculator */}

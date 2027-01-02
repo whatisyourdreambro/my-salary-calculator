@@ -12,6 +12,7 @@
 // 갱신: ① 2027년 3월쯤 시행규칙이 바뀌면 줄 번호를 다시 본다(국세청 신고안내의 개정안은 국민성장펀드 칸이 생겨 45번부터 밀린다).
 //   ② 2027년 5월에 국세청이 종합소득세 안내를 내면 5월 신고의 환급 날짜(ResultMore 의 #fix)를 다시 본다.
 
+import Art from "@/components/art/Art";
 import TopicNextSteps from '@/components/TopicNextSteps';
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -226,7 +227,8 @@ export default function YearEndTaxResultPage() {
  />
 
  <div className="page-width">
- <div className="text-center mb-8">
+ <div className="relative text-center mb-8">
+ <Art name="receipt" big tap className="ms-art-badge" />
  <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
  <FileText className="w-4 h-4" />
  2026년 귀속

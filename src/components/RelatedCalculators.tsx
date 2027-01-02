@@ -9,48 +9,16 @@
 // dest_tpl) 을 보낸다. 경로는 호출부가 currentPath 로 넘긴다 — 경로를 모르는 레이아웃은 RelatedCalculatorsAuto.
 
 import Link from "@/components/AppLink";
-import {
- ArrowRight,
- Calculator,
- Receipt,
- Home,
- Briefcase,
- Building2,
- Percent,
- Scale,
- CreditCard,
- Gift,
- Laptop,
- Zap,
- TrendingUp,
- PiggyBank,
- Flame,
- Heart,
- Users,
- Fuel,
- RefreshCw,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import ArtPicture from "@/components/art/ArtPicture";
+import { CARD_STILLS } from "@/lib/art/cardStills";
 import { getRelatedCalculators } from "@/lib/relatedCalculators";
 
-const ICON_MAP: Record<string, React.ElementType> = {
- Calculator,
- Receipt,
- Home,
- Briefcase,
- Building2,
- Percent,
- Scale,
- CreditCard,
- Gift,
- Laptop,
- Zap,
- TrendingUp,
- PiggyBank,
- Flame,
- Heart,
- Users,
- Fuel,
- RefreshCw,
+/** 추천 목록(relatedCalculators)이 적은 아이콘 이름 → 입체 그림 */
+const ART: Record<string, keyof typeof CARD_STILLS> = {
+ Calculator: "calculator", Receipt: "receipt", Home: "house", Briefcase: "briefcase", Building2: "company", Percent: "cards", Scale: "scales", CreditCard: "cards",
+ Gift: "gift", Laptop: "laptop", Zap: "plug", TrendingUp: "chart", PiggyBank: "piggy", Flame: "burner", Heart: "heart", Users: "chat", Fuel: "barrel", RefreshCw: "safe",
+ Calendar: "calendar",
 };
 
 interface RelatedCalculatorsProps {
@@ -89,16 +57,14 @@ export default function RelatedCalculators({
  </h2>
  <div className="ms-rise-list grid grid-cols-2 md:grid-cols-4 gap-3">
  {items.map((item) => {
- const Icon = item.icon ? ICON_MAP[item.icon] || Calculator : Calculator;
+ const art = (item.icon && ART[item.icon]) || "calculator";
  return (
  <Link
  key={item.path}
  href={item.path}
  className="group flex flex-col gap-2 p-4 rounded-2xl bg-white border border-canvas-200 hover:border-electric hover:bg-electric-5 transition-all"
  >
- <div className="w-10 h-10 rounded-xl bg-canvas flex items-center justify-center group-hover:bg-electric-10 transition-colors">
- <Icon className="w-5 h-5 text-electric" />
- </div>
+ <ArtPicture name={art} {...CARD_STILLS[art]} lazy className="h-10 w-10" />
  <p className="text-sm font-bold text-navy mt-1 leading-tight">
  {item.title}
  </p>

@@ -11,6 +11,7 @@
 //   이데일리 2026-11-26 https://www.edaily.co.kr/News/Read?newsId=03850726645649656&mediaCodeNo=257 — 경영성과급이 아니라서 계산에는 넣지 않고 FAQ·CalcNewsNote 에만 적는다.
 // 평균 급여 1억 2,752만원(127,516천원): DART 2025 사업보고서 https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331004120
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -125,7 +126,7 @@ export default function GsCaltexBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Fuel className="w-3.5 h-3.5" />
               2026년 초 지급분 반영 · 기본연봉의 25%
@@ -141,6 +142,8 @@ export default function GsCaltexBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="barrel" big tap className="ms-art-head" />
           </header>
 
           <GsCaltexBonusClient />

@@ -36,7 +36,7 @@ const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"]
 export default function CompanyDetailClient({ company, art, numbers, summary, publicCards, entryHref, bonusHref }: {
  company: BodyCompany;
  /** 서버가 그린 업종 그림(<Art />) — 그림 주소 표를 방문자에게 보내지 않는다 */
- art: ReactNode;
+ art?: ReactNode;
  numbers: BodyNumbers;
  summary?: ReactNode;
  /** 급여 공시를 옮긴 공공기관(src/data/publicPay.ts)만 — 맨 위 네 칸을 신입 초임·평균보수·평균 근속·성과급 공시값으로 바꾼다. 칸 수와 구조는 같다 */

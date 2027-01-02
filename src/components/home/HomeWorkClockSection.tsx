@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowRight, CalendarDays, Clock3, LockKeyhole, Play } from "lucide-react";
 import Link from "@/components/AppLink";
 import IslandBoundary, { IslandFallback } from "@/components/IslandBoundary";
@@ -14,7 +14,8 @@ const WorkClockClient = dynamic(() => import("@/app/work-clock/WorkClockClient")
   loading: () => <div className={styles.loading} role="status">월급 시계와 근무 달력을 불러오고 있습니다.</div>,
 });
 
-export default function HomeWorkClockSection() {
+/** art — 서버가 그린 초시계 그림. 글 오른쪽 빈자리에 떠 있어 카드의 높이와 줄바꿈은 그대로다 */
+export default function HomeWorkClockSection({ art }: { art?: ReactNode }) {
   const [opened, setOpened] = useState(false);
 
   return (
@@ -40,6 +41,7 @@ export default function HomeWorkClockSection() {
             </IslandBoundary>
           ) : (
             <div className={styles.intro}>
+              {art}
               <div className={styles.features}>
                 <p><Clock3 size={18} aria-hidden="true" /><span><strong>출근·휴식·퇴근</strong>초마다 달라지는 오늘의 예상 수입</span></p>
                 <p><CalendarDays size={18} aria-hidden="true" /><span><strong>날짜별 근무 달력</strong>오늘과 이번 달의 기록을 한곳에서</span></p>

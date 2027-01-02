@@ -3,6 +3,8 @@
 // 회사 페이지 cross-link — 같은 업종 또는 비슷한 연봉대 회사 추천.
 
 import Link from "@/components/AppLink";
+import Art from "@/components/art/Art";
+import { companyArt } from "@/lib/art/pick";
 import { ArrowRight, Building2 } from "lucide-react";
 import { allCompanies } from "@/data/companies";
 import { publicEntryWon } from "@/data/publicPay";
@@ -74,7 +76,8 @@ export default function RelatedCompanies({
               href={`/salary-db/${c.id}`}
               className="group flex flex-col gap-2 p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 hover:border-electric hover:bg-electric-5 transition-all"
             >
-              <div className="text-2xl" aria-hidden="true">{c.logo}</div>
+              {/* 종전 이모지 줄(32px)의 높이만 차지한다 */}
+              <Art name={companyArt(c)} lazy className="-my-1.5 h-11 w-11" />
               <p className="text-sm font-bold text-navy dark:text-canvas-50 leading-tight line-clamp-1">
                 {c.name.ko}
               </p>

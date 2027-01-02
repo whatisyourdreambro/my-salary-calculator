@@ -1,5 +1,6 @@
 // src/app/year-end-tax/page.tsx
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { ArrowRight } from "lucide-react";
@@ -111,7 +112,9 @@ export default function YearEndTaxPage() {
  <div className="absolute inset-0 bg-gradient-to-br from-primary via-white to-primary/80 -z-10" />
  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/10 rounded-full blur-[120px] -z-10" />
 
- <div className="max-w-3xl mx-auto">
+ <div className="relative max-w-3xl mx-auto">
+ {/* 배지 오른쪽의 빈자리에 떠 있어 높이와 줄바꿈은 그대로다 */}
+ <Art name="clipboard" big tap className="ms-art-badge ms-art-right" />
  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-6">
  💰 13월의 월급
  </div>

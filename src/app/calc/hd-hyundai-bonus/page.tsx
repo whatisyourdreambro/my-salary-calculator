@@ -11,6 +11,7 @@
 // 영업이익: 2025년 2조 375억원(전년 대비 188% 증가) — 비즈워치 2026-02-09 https://news.bizwatch.co.kr/article/industry/2026/02/09/0036
 // ★갱신: 2027년 2월 실적 설명회에서 2026년분의 추가 성과급과 HD현대삼호 비율이 나오는지 본다(2025년분은 2월 9일에 600~800%·1,000%).
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -120,7 +121,7 @@ export default function HdHyundaiBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Ship className="w-3.5 h-3.5" />
               조선 슈퍼사이클 · 2026 763%, 2025 638% 실 지급
@@ -136,6 +137,8 @@ export default function HdHyundaiBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="ship" big tap className="ms-art-head" />
           </header>
 
           <HdHyundaiBonusClient />

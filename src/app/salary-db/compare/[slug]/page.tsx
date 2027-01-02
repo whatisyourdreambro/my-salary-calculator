@@ -1,3 +1,5 @@
+import Art from "@/components/art/Art";
+import { companyArt } from "@/lib/art/pick";
 import type { CSSProperties } from "react";
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -541,6 +543,10 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         <Link href={`/company/compare#${a.id}-vs-${b.id}`} className="absolute right-2 -top-3 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-[13px] font-semibold leading-5 text-link sm:right-4 lg:right-6">
           <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />회사 바꾸기
         </Link>
+        {/* 두 회사가 하는 일의 그림 — 같은 띠의 왼쪽 빈자리. 둘의 그림이 같으면 하나만 */}
+        <span aria-hidden="true" className="absolute left-4 -top-3 flex gap-2 sm:left-6 lg:left-8">
+          {[...new Set([companyArt(a), companyArt(b)])].map((name) => <Art key={name} name={name} className="h-9 w-9" />)}
+        </span>
         <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-navy dark:text-canvas-50 mb-3">
           {`${a.name.ko} vs ${b.name.ko} 연봉 비교`}
         </h1>
@@ -890,8 +896,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   key={c.id}
                   className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700"
                 >
-                  <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-2">
-                    {c.logo} {c.name.ko}
+                  <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-navy dark:text-canvas-50">
+                    <Art name={companyArt(c)} lazy className="-my-1 -ml-2.5 -mr-1 h-7 w-7" />{c.name.ko}
                   </p>
                   <p className="text-xs text-muted-blue dark:text-canvas-300 leading-6 mb-2">
                     문화 점수: <strong className="text-electric">{c.culture.score}/10</strong>{" "}
@@ -934,7 +940,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                 href={`/salary-db/${c.id}`}
                 className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors"
               >
-                <span className="text-2xl">{c.logo}</span>
+                <Art name={companyArt(c)} lazy className="-my-1 -ml-2 -mr-1 h-10 w-10" />
                 <span>
                   <span className="block text-sm font-bold text-navy dark:text-canvas-50">
                     {c.name.ko} 연봉 상세

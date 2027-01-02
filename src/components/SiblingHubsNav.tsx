@@ -7,21 +7,22 @@
 // 사용자를 다른 차원으로 분기시켜 PageRank 양방향 흐름 + 체류시간을 늘린다.
 
 import Link from "@/components/AppLink";
-import { Building2, Briefcase, MapPin, Factory, Trophy } from "lucide-react";
+import Art from "@/components/art/Art";
+import type { ArtName } from "@/lib/art/names";
 import { INDUSTRY_COUNT, JOB_COUNT, REGION_COUNT, companyCountPlus } from "@/config/site";
 
 const HUBS: Array<{
   href: string;
   label: string;
   sub: string;
-  icon: React.ElementType;
+  art: ArtName;
 }> = [
-  { href: "/salary-db", label: "회사별 연봉", sub: `${companyCountPlus} 기업 초봉`, icon: Building2 },
-  { href: "/job", label: "직업별 연봉", sub: `${JOB_COUNT}개 직종 평균`, icon: Briefcase },
-  { href: "/industry", label: "산업별 연봉", sub: `${INDUSTRY_COUNT}개 업종 순위`, icon: Factory },
-  { href: "/region", label: "지역별 연봉", sub: `${REGION_COUNT - 2}개 시도 분포`, icon: MapPin },
+  { href: "/salary-db", label: "회사별 연봉", sub: `${companyCountPlus} 기업 초봉`, art: "company" },
+  { href: "/job", label: "직업별 연봉", sub: `${JOB_COUNT}개 직종 평균`, art: "hardhat" },
+  { href: "/industry", label: "산업별 연봉", sub: `${INDUSTRY_COUNT}개 업종 순위`, art: "factory" },
+  { href: "/region", label: "지역별 연봉", sub: `${REGION_COUNT - 2}개 시도 분포`, art: "map" },
   // /company/compare는 noindex라 크롤 자산 낭비 — 색인되는 랭킹 페이지로 교체 (2026-08-07)
-  { href: "/salary-db/ranking", label: "연봉 랭킹", sub: "대기업 TOP 100", icon: Trophy },
+  { href: "/salary-db/ranking", label: "연봉 랭킹", sub: "대기업 TOP 100", art: "podium" },
 ];
 
 interface Props {
@@ -50,16 +51,13 @@ export default function SiblingHubsNav({
       </div>
       <div className="ms-rise-list grid grid-cols-2 md:grid-cols-4 gap-3">
         {siblings.map((h) => {
-          const Icon = h.icon;
           return (
             <Link
               key={h.href}
               href={h.href}
               className="group flex items-center gap-3 p-3.5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl hover:border-electric hover:shadow-md transition-all"
             >
-              <div className="w-9 h-9 rounded-xl bg-electric-10 flex items-center justify-center shrink-0">
-                <Icon className="w-5 h-5 text-electric" />
-              </div>
+              <Art name={h.art} lazy className="h-9 w-9" />
               <div className="min-w-0">
                 <p className="font-bold text-navy dark:text-canvas-100 text-[13px] group-hover:text-electric transition-colors leading-tight">
                   {h.label}

@@ -8,6 +8,8 @@
 //  - 제목의 해는 현행 요율 연도를 따라 1월 1일에 함께 바뀐다. 금액의 해는 자료에서 나온다.
 // 광고: GuideMid → InArticle → CalcResult → 쿠팡 → HomeTop. 종류·차례·자리는 종전 그대로이고, 광고 위의 높이는 어느 폭에서도 종전보다 커지면 안 된다.
 
+import Art from "@/components/art/Art";
+import { companyArt } from "@/lib/art/pick";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { ArrowRight, Building2 } from "lucide-react";
@@ -133,7 +135,7 @@ function CategoryList({ id, label, note, rows }: { id: string; label: string; no
  <div className="w-8 text-center font-black text-electric text-sm">
  {idx + 1}
  </div>
- <div className="text-xl" aria-hidden>{c.logo}</div>
+ <Art name={companyArt(c)} lazy className="-my-1 -ml-2 -mr-[5px] h-9 w-9" />
  <div className="flex-1 min-w-0">
  <p className="font-bold text-navy text-sm truncate">{c.name.ko}</p>
  <p className="text-[11px] text-faint-blue truncate">{c.industry}</p>

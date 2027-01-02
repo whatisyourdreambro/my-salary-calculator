@@ -9,6 +9,7 @@
 // TAI: 2025년 하반기 대형·중소형 모두 50% (뉴시스·더팩트 2025-12-22) — 접힌 FAQ 의 지난 기록
 // OPI: 연합뉴스·디지털타임스 2026-01-28
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR, CURRENT_RATE_LABELS } from "@/config/currentRates";
@@ -118,7 +119,7 @@ export default function SamsungDisplayBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Monitor className="w-3.5 h-3.5" />
               2026-01 OPI 36% · 2026 하반기 TAI 75·100%
@@ -134,6 +135,8 @@ export default function SamsungDisplayBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="display" big tap className="ms-art-head" />
           </header>
 
           <SamsungDisplayBonusClient />

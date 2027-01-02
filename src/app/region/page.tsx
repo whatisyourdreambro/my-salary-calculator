@@ -1,6 +1,8 @@
 // src/app/region/page.tsx
 // 지역별 평균 연봉 허브 페이지 — "서울 평균 연봉", "부산 연봉" 등 지역 검색어 커버
 
+import Art from "@/components/art/Art";
+import { regionArt } from "@/lib/art/pick";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import Link from "@/components/AppLink";
 import type { Metadata } from "next";
@@ -119,7 +121,7 @@ export default function RegionIndexPage() {
                   {/* 헤더 */}
                   <div className="flex items-center justify-between gap-2">
                     <p className="flex items-center gap-2 text-lg font-black leading-7 text-navy transition-colors group-hover:text-electric dark:text-canvas-50">
-                      <span aria-hidden="true" className="text-2xl">{region.emoji}</span>
+                      <Art name={regionArt(region.id)} lazy className="-my-1 -ml-2.5 -mr-0.5 h-10 w-10" />
                       {region.nameShort}
                       <span className="text-xs font-normal text-muted-blue dark:text-canvas-400">{region.name}</span>
                     </p>

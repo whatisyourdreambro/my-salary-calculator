@@ -4,6 +4,7 @@
 // 키워드: "연말정산 환급금 언제", "환급금 조회", "차감징수세액"(검색 제목·본문, 2026-12-26), "13월의 월급"(H1)
 // 시즌: 매년 1~3월 검색량 폭증
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { buildToolMetadata } from "@/lib/seo";
@@ -101,6 +102,7 @@ export default function JanuaryBonusPage() {
                 <Gift size={12} /> 시즌 1~3월
               </div>
               <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
+              <Art name="clipboard" big tap className="ms-art-badge" />
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               13월의 월급 시뮬레이터

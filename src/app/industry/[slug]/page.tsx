@@ -1,3 +1,6 @@
+import Art from "@/components/art/Art";
+import { companyArt, industryHubArt } from "@/lib/art/pick";
+import { artUrls } from "@/lib/art/urls";
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { permanentRedirect } from "next/navigation";
@@ -145,7 +148,8 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span aria-hidden="true" className="text-3xl">{industry.emoji}</span>
+                  {/* 종전 이모지 줄(36px)의 높이만 차지한다. 광고에서 109px 이라 누르는 그림으로 두지 않는다(120px 넘게 떨어져야 한다) */}
+                  <Art name={industryHubArt(industry.id)} big className="-my-2 h-[3.25rem] w-[3.25rem]" />
                   <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${trendStyle.color}`}>
                     {trendStyle.label}
                   </span>
@@ -208,8 +212,9 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
               <div data-msy-module="industry-list">
                 <CompanyRace
                   className="mb-3 sm:absolute sm:right-6 sm:top-4 sm:mb-0"
+                  pictures={artUrls(aggregate.rows.map(({ company }) => companyArt(company)))}
                   rows={aggregate.rows.map(({ company, entryTotal, seniorTotal }) => ({
-                    id: company.id, name: company.name.ko, logo: company.logo, entry: Math.round(entryTotal / 10_000), senior: Math.round(seniorTotal / 10_000),
+                    id: company.id, name: company.name.ko, art: companyArt(company), entry: Math.round(entryTotal / 10_000), senior: Math.round(seniorTotal / 10_000),
                   }))}
                 />
               </div>
@@ -289,7 +294,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                 >
                   <LinkBar value={ind.salary.overall / Math.max(industry.salary.overall, ...relatedIndustries.map((other) => other.salary.overall))} />
                   <span className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 flex items-center gap-1.5">
-                    <span>{ind.emoji}</span>
+                    <Art name={industryHubArt(ind.id)} lazy className="-my-1 -ml-2.5 -mr-0.5 h-7 w-7" />
                     <span>{ind.name}</span>
                   </span>
                   <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">

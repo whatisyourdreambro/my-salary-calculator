@@ -3,6 +3,8 @@
 // (카운트는 hubs.length 파생 — 종전에는 '5개'가 하드코딩돼 허브 3개 추가 후
 //  메타와 실제 렌더 수가 어긋났다, 2026-09-06 전수검사)
 
+import Art from "@/components/art/Art";
+import type { ArtName } from "@/lib/art/names";
 import TopicNextSteps from '@/components/TopicNextSteps';
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -29,8 +31,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 /** 주제마다 그림과 색(--chart-N) — 카드 오른쪽 아래 빈자리에 둔다(줄 수와 높이는 그대로) */
-const LOOKS: Readonly<Record<string, readonly [picture: string, chart: number]>> = {
-  fire: ["🔥", 5], invest: ["📈", 3], "real-estate": ["🏠", 2], "tax-saving": ["💸", 5], career: ["🚀", 4], insurance: ["☂️", 2], business: ["🏪", 1], "daily-life": ["🧺", 3],
+const LOOKS: Readonly<Record<string, readonly [picture: ArtName, chart: number]>> = {
+  fire: ["piggy", 5], invest: ["chart", 3], "real-estate": ["house", 2], "tax-saving": ["receipt", 5], career: ["rocket", 4], insurance: ["umbrella", 2], business: ["shop", 1], "daily-life": ["cart", 3],
 };
 
 export default function HubIndexPage() {
@@ -67,7 +69,7 @@ export default function HubIndexPage() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </span>
               {LOOKS[hub.id] && (
-                <span aria-hidden="true" className="ms-cat ms-cat-corner" style={{ "--c": `var(--chart-${LOOKS[hub.id][1]})` } as CSSProperties}>{LOOKS[hub.id][0]}</span>
+                <span aria-hidden="true" className="ms-cat ms-cat-corner" style={{ "--c": `var(--chart-${LOOKS[hub.id][1]})` } as CSSProperties}><Art name={LOOKS[hub.id][0]} lazy className="h-[90%] w-[90%]" /></span>
               )}
             </Link>
           ))}

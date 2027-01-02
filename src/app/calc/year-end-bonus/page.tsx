@@ -4,6 +4,7 @@
 // 키워드: "성과급 세금", "성과급 실수령액", "보너스 실수령"
 // /tools/finance/bonus와 차별화: 직급별·연봉별 성과급 시나리오 표 중심.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { buildToolMetadata } from "@/lib/seo";
@@ -107,6 +108,7 @@ export default function YearEndBonusPage() {
                 <Sparkles size={12} /> {CURRENT_RATES_YEAR} 기본세율 · 간이 추정
               </div>
               <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
+              <Art name="ribbon" big tap className="ms-art-badge" />
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               성과급 세금 계산기

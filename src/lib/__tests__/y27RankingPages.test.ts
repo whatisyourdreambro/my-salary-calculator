@@ -520,7 +520,7 @@ describe("대기업 연봉 순위 (/salary-db/ranking)", () => {
       "src/app/insights/page.tsx",
       "src/app/insights/entry-salary-by-industry-2026/page.tsx",
       "src/app/insights/listed-avg-salary-top100-2026/page.tsx",
-      "src/app/salary-db/SalaryDbClient.tsx",
+      "src/app/salary-db/siblingHubs.ts",
       "src/components/CompanyIndustryRank.tsx",
     ]) {
       const source = readFileSync(file, "utf8");

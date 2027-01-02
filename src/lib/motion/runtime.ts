@@ -35,15 +35,12 @@ export function startMotion() {
   document.addEventListener("touchstart", () => {}, { passive: true });
   addEventListener("pageshow", stopProgress);
   const arrive = startReveal();
-  // 그림(components/art)은 그림이 있는 쪽에서만 받는다
-  let art: (() => void) | undefined;
+  // 그림(components/art)은 움직일 수 있는 그림이 있는 쪽에서만 받는다 — 손가락으로는 누르는 그림만, 마우스로는 올리는 그림도
   let asked = false;
   const pictures = () => {
-    if (art) art();
-    else if (!asked && document.querySelector("[data-art]")) {
-      asked = true;
-      import("./art").then((module) => { art = module.startArt(); }, () => {});
-    }
+    if (asked || !document.querySelector(matchMedia("(hover:hover)").matches ? "[data-art]" : "[data-art-tap]")) return;
+    asked = true;
+    import("./art").then(({ startArt }) => startArt(), () => { asked = false; });
   };
   pictures();
   return () => {

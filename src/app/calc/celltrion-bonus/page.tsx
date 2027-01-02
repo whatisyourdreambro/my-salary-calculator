@@ -10,6 +10,7 @@
 // 2025년 실적분(약 43% 선지급·최대 50% 검토): 데일리메디 2026-02-02 https://www.dailymedi.com/news/news_view.php?wr_id=933534
 // 2026년 실적분 지급률은 2026-12-25 검색에서 보도가 없었다 — 보도되면 시나리오·배지·FAQ 를 함께 바꾼다.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -124,7 +125,7 @@ export default function CelltrionBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <FlaskConical className="w-3.5 h-3.5" />
               2025년 실적분 최대 50% · 2024년 실적분 역대 최대 53%
@@ -140,6 +141,8 @@ export default function CelltrionBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="dna" big tap className="ms-art-head" />
           </header>
 
           <CelltrionBonusClient />

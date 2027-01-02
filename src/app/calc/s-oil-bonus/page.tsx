@@ -16,6 +16,7 @@
 // 2026-11-01(DATA-04): 접힌 FAQ 의 '미확정입니다 … 즉시 반영할 예정' 답을 날짜가 붙은 보도 이력 문장으로 바꿨다
 //   (새 사실 없음 — 같은 SBS Biz 보도. 기본 접힘 details 안의 답이라 광고 위 높이 0).
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -141,7 +142,7 @@ export default function SOilBonusPage() {
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Hero */}
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Fuel className="w-3.5 h-3.5" />
               연 1회 경영성과급 · 1,500% → 800% → 250% 변동
@@ -157,6 +158,8 @@ export default function SOilBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="barrel" big tap className="ms-art-head" />
           </header>
 
           {/* 2025년 실적분(2026년 지급) 지급률 보도 없음 안내 — 지급률이 보도되면 이 상자를 그 값으로 교체 */}

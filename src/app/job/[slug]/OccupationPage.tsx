@@ -10,6 +10,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
 import Link from "@/components/AppLink";
+import CornerArt from "@/components/art/CornerArt";
+import { jobArt } from "@/lib/art/pick";
 import JsonLd from "@/components/JsonLd";
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
@@ -328,7 +330,8 @@ export default function OccupationPage({ page }: { page: Page }) {
           </nav>
 
           {/* 답 */}
-          <header className={card}>
+          <header className={`relative ${card}`}>
+            <CornerArt art={jobArt(page.slug, field)} title={name} />
             <div className="sm:flex sm:items-start sm:justify-between sm:gap-4">
               <div>
                 <span className="mb-2 inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">{field}</span>

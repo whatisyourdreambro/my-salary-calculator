@@ -24,15 +24,15 @@ describe("공무원 봉급 묶음 추천 (PT-09)", () => {
     expect(paths("/firefighter-pay-2027")).toEqual(["/police-pay-2027", "/teacher-pay-2027", "/civil-servant-pay-2027", "/calc/civil-servant-net-pay"]);
   });
 
-  it("2027 카드 설명은 봉급표 공포 전후 모두 맞는 말만 쓰고, 아이콘은 RelatedCalculators ICON_MAP 안, 목적지는 실재 라우트", () => {
+  it("2027 카드 설명은 봉급표 공포 전후 모두 맞는 말만 쓰고, 아이콘은 RelatedCalculators 의 그림 표 안, 목적지는 실재 라우트", () => {
     const items = ["publicPay", "teacherPay2027", "policePay2027", "firePay2027"].flatMap((key) => CATEGORY_RECOMMENDATIONS[key]);
     const cards2027 = items.filter((i) => i.path.endsWith("-pay-2027"));
     expect(cards2027).toHaveLength(4);
     for (const card of cards2027) expect(`${card.title} ${card.description}`, card.path).not.toMatch(/예상|예산안|확정표|내년|올해/);
     const src = readFileSync("src/components/RelatedCalculators.tsx", "utf8");
-    const iconMap = /const ICON_MAP[^{]*\{([\s\S]*?)\};/.exec(src)![1];
+    const iconMap = /const ART: [^{]*\{([\s\S]*?)\};/.exec(src)![1];
     for (const i of items) {
-      expect(iconMap, i.icon).toContain(`${i.icon},`);
+      expect(iconMap, i.icon).toContain(`${i.icon}: "`);
       expect(existsSync(`src/app${i.path}/page.tsx`), i.path).toBe(true);
     }
   });

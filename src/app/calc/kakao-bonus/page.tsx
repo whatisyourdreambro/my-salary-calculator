@@ -10,6 +10,7 @@
 // 평균 급여 1억 900만원·3,922명(2025년 사업보고서): https://www.newsis.com/view/NISX20260318_0003554180
 //   급여 총액에 상여·스톡옵션 행사차익 포함(퇴직금 제외): DART 사업보고서 rcpNo 20260318001423 직원 현황 참고 3.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -124,7 +125,7 @@ export default function KakaoBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <MessageCircle className="w-3.5 h-3.5" />
               2026-04 자사주 237억 · 3,540명 RSU 지급
@@ -140,6 +141,8 @@ export default function KakaoBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="chat" big tap className="ms-art-head" />
           </header>
 
           <KakaoBonusClient />

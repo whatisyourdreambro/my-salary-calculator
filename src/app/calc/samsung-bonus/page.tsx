@@ -37,6 +37,7 @@
 // 한 줄 줄어 상쇄되던 자리지만 문단 자체도 늘지 않게). 모델상 이 페이지의 바뀐 문단은 320~1440px 어디서도 줄이 늘지 않는다.
 // 단계 스윕에서 다시 잰다.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { bonusCalcCountKo } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
@@ -355,6 +356,8 @@ export default function SamsungBonusCalculatorPage() {
                 <Sparkles size={12} aria-hidden /> Samsung 성과급 시뮬레이터
               </div>
               <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
+              {/* 배지 줄의 왼쪽 빈자리(넓은 화면은 제목 왼쪽)에 떠 있는 그림 — 높이와 줄바꿈은 그대로다(2027-01-02) */}
+              <Art name="chipcoin" big tap className="sim-art" />
             </div>
             {/* 부제와 아래 #calc-hero-summary 는 모든 광고(첫 광고 = SamsungBonusClient 의 HomeTopAd) 위다. 10/19(579d60bb)에 길어진
                 부제('2026 OPI·OPI2 세후 / TAI 예상')와 요약 첫 문장을 10/19 이전 줄 수로 되돌렸다(2026-11-01 운영자 승인 8번, B37 P2UX-04 b —

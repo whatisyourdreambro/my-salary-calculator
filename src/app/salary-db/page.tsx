@@ -16,6 +16,9 @@ import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, itemListLd } from "@/lib/structuredData";
 import SalaryDbClient, { type CompanyIndexItem, type ListedIndexItem } from "./SalaryDbClient";
+import { SIBLING_HUBS } from "./siblingHubs";
+import { companyArt } from "@/lib/art/pick";
+import { artUrls } from "@/lib/art/urls";
 
 // 표준 업종으로 묶으면 뜻이 달라지는 원문만 따로 적는다 (HD현대·SK스퀘어 지주회사, KIST 같은 연구기관)
 const HUB_INDUSTRY_KO: Record<string, string> = {
@@ -36,7 +39,7 @@ export default function SalaryDBPage() {
  tier: c.tier,
  // 카드 배지 보정(금융기관·빅4 등) — 회사 상세 배지와 같은 말. 보정이 없는 회사는 키도 없다
  ...(displayTierBadge(c) ? { badge: displayTierBadge(c)! } : {}),
- logo: c.logo,
+ art: companyArt(c),
  // 신입 영끌(기본급+평균 인센티브). 알리오 초임이 있는 공공기관은 회사 쪽 표의 첫 줄과 같은 공시 초임이다(2026-12-25)
  entryTotal: companySalaryTableRow(c, "entry").total,
  // 글로벌 본사 기업 — 정렬 시 국내 기업 뒤로 (순위성 노출 방지, 2026-08 점검)
@@ -88,6 +91,7 @@ export default function SalaryDBPage() {
  <SalaryDbClient
  companies={companies}
  industryKo={industryKo}
+ pictures={artUrls([...companies.map((c) => c.art), ...SIBLING_HUBS.map((h) => h.art)])}
  listed={listed}
  related={<RelatedCalculators currentPath="/salary-db" title="회사 연봉 확인했다면, 내 케이스로 계산해 보세요" />}
  />

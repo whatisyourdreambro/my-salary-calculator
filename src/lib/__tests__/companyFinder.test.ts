@@ -123,7 +123,7 @@ describe("찾기 칸", () => {
     for (const [i, card] of cards.entries()) {
       // 그림과 배지 | 이름 | 업종 | 세 줄의 값 | 막대와 '상세 리포트'
       expect(card, props.companies[i].nameKo).toMatch(
-        /^[^>]*><div class="flex justify-between[^"]*"><div [^>]*>[^<]*<\/div><span [^>]*>[^<]+<\/span><\/div><h3 [^>]*>[^<]+<\/h3><p [^>]*>[^<]+<\/p><div class="grid gap-2\.5">(?:<div [^>]*><span [^>]*>.*?<\/span><span [^>]*>[^<]+<\/span><\/div>){3}<\/div><div class="relative mt-5[^"]*"><i class="ms-range"/,
+        /^[^>]*><div class="flex justify-between[^"]*"><span data-art="[a-z]+" aria-hidden="true" [^>]*><picture><source [^>]*\/><img [^>]*\/><\/picture><\/span><span [^>]*>[^<]+<\/span><\/div><h3 [^>]*>[^<]+<\/h3><p [^>]*>[^<]+<\/p><div class="grid gap-2\.5">(?:<div [^>]*><span [^>]*>.*?<\/span><span [^>]*>[^<]+<\/span><\/div>){3}<\/div><div class="relative mt-5[^"]*"><i class="ms-range"/,
       );
     }
     const css = siteCss;

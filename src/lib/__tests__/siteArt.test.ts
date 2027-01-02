@@ -1,55 +1,89 @@
 // 사이트 그림(components/art, 2027-01-01)이 지켜야 할 것: 가볍고, 광고 옆에서는 반응하지 않고, 화면 읽기 도구를 방해하지 않고, 주소 표가 방문자에게 통째로 가지 않는다.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Art from "@/components/art/Art";
+import { BONUS_CALCS } from "@/data/bonusCalcHub";
+import { allCompanies } from "@/data/companies";
+import { industriesData } from "@/data/industriesData";
+import { allOccupationPages } from "@/data/occupations";
+import { CARD_STILLS } from "@/lib/art/cardStills";
+import { GUIDE_STILLS } from "@/lib/art/guideStills";
 import { ART_MOVES } from "@/lib/art/moves";
 import { ART_NAMES } from "@/lib/art/names";
 import { ART_TABLES, companyArt, industryArt, isArtName, jobArt } from "@/lib/art/pick";
 import { ART_STILLS } from "@/lib/art/stills";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { jobsData } from "@/data/jobsData";
+import { regionsData } from "@/data/regionsData";
 
 const read = (file: string) => readFileSync(path.resolve(process.cwd(), file), "utf8").replace(/\r\n/g, "\n");
 const sources = readdirSync("src", { recursive: true, encoding: "utf8" }).map((f) => `src/${f.replace(/\\/g, "/")}`).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__"));
 const folder = "src/assets/art";
 
 describe("그림 파일", () => {
-  it("이름마다 큰 정지 그림과 작은 정지 그림이 있고, 폴더에 남는 파일이 없다", () => {
-    const wanted = ART_NAMES.flatMap((name) => [`${name}.webp`, `${name}-s.webp`, ...(ART_MOVES[name] ? [`${name}.avif`] : [])]);
+  it("이름마다 큰 그림과 작은 그림이 AVIF 와 WebP 로 있고, 폴더에 남는 파일이 없다", () => {
+    const wanted = ART_NAMES.flatMap((name) => [`${name}-big.avif`, `${name}.webp`, `${name}-s.avif`, `${name}-s.webp`, ...(ART_MOVES[name] ? [`${name}.avif`] : [])]);
     expect(readdirSync(folder).sort()).toEqual([...wanted].sort());
     expect(Object.keys(ART_STILLS).sort()).toEqual([...ART_NAMES].sort());
   });
 
-  it("큰 그림 12KB, 작은 그림 5.5KB, 움직이는 그림 130KB 를 넘지 않는다", () => {
+  it("큰 그림 8KB(WebP 10KB), 작은 그림 3KB(WebP 4.5KB), 움직이는 그림 37KB 를 넘지 않는다", () => {
     for (const name of ART_NAMES) {
-      expect(statSync(`${folder}/${name}.webp`).size, name).toBeLessThanOrEqual(12 * 1024);
-      expect(statSync(`${folder}/${name}-s.webp`).size, name).toBeLessThanOrEqual(5.5 * 1024);
-      if (existsSync(`${folder}/${name}.avif`)) expect(statSync(`${folder}/${name}.avif`).size, name).toBeLessThanOrEqual(130 * 1024);
+      const size = (file: string) => statSync(`${folder}/${file}`).size;
+      expect(size(`${name}-big.avif`), name).toBeLessThanOrEqual(8 * 1024);
+      expect(size(`${name}.webp`), name).toBeLessThanOrEqual(10 * 1024);
+      expect(size(`${name}-s.avif`), name).toBeLessThanOrEqual(3 * 1024);
+      expect(size(`${name}-s.webp`), name).toBeLessThanOrEqual(4.5 * 1024);
+      if (ART_MOVES[name]) expect(size(`${name}.avif`), name).toBeLessThanOrEqual(37 * 1024);
     }
   });
 });
 
 describe("그림 부품", () => {
   it("장식이다 — 화면 읽기 도구에 숨기고, 크기를 적어 자리가 밀리지 않고, 첫 화면의 큰 그림과 다투지 않는다", () => {
-    const html = renderToStaticMarkup(createElement(Art, { name: "chip", big: true, auto: true, tap: true, className: "h-14 w-14" }));
+    const html = renderToStaticMarkup(createElement(Art, { name: "chip", big: true, tap: true, className: "h-14 w-14" }));
     expect(html).toContain('data-art="chip"');
-    expect(html).toContain('data-art-auto=""');
     expect(html).toContain('data-art-tap=""');
     expect(html).toContain('aria-hidden="true"');
     expect(html).toMatch(/<img [^>]*alt=""/);
     expect(html).toContain('width="240" height="240"');
     expect(html).toMatch(/fetchPriority="low"/i);
-    expect(renderToStaticMarkup(createElement(Art, { name: "chip", lazy: true }))).toMatch(/loading="lazy"[^>]*>|width="128"/);
+    expect(html).toMatch(/<source srcSet="[^"]*chip-big[^"]*\.avif[^"]*" type="image\/avif"\/>/i);
+    expect(html).not.toContain("loading=");
+    const small = renderToStaticMarkup(createElement(Art, { name: "chip", lazy: true }));
+    expect(small).toContain('width="128" height="128"');
+    expect(small).toContain('loading="lazy"');
   });
 
-  it("그림 주소 표는 서버에서 그리는 부품만 읽는다", () => {
-    for (const file of sources) {
-      const source = read(file);
-      if (!/^["']use client["']/m.test(source.slice(0, 400))) continue;
-      expect(source, file).not.toMatch(/from "@\/(?:components\/art\/Art|lib\/art\/stills)"/);
+  it("그림 주소 표는 방문자 스크립트에 실리지 않는다 — 눌러서 바뀌는 부품이 몇 다리를 건너서도 읽지 않고, 가져오는 이름에 ?art 가 붙어 있다", () => {
+    // use client 파일에서 시작해 가져오기를 끝까지 따라간다(형식만 가져오는 것은 빼고)
+    const all = new Set(sources);
+    const target = (from: string, spec: string) => {
+      const base = spec.startsWith("@/") ? `src/${spec.slice(2)}` : spec.startsWith(".") ? path.posix.join(path.posix.dirname(from), spec) : "";
+      return base && ["", ".tsx", ".ts", "/index.ts", "/index.tsx"].map((end) => base + end).find((file) => all.has(file));
+    };
+    const reached = new Map<string, string>();
+    const queue = sources.filter((file) => /^(?:\s*\/\/[^\n]*\n|\s*\/\*[\s\S]*?\*\/|\s)*["']use client["']/.test(read(file)));
+    for (const file of queue) reached.set(file, "");
+    for (let file = queue.pop(); file; file = queue.pop()) {
+      for (const [, still, late] of read(file).matchAll(/(?:^|\n)\s*(?:import|export)\s+(?!type\b)(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
+        const next = target(file, still || late);
+        if (next && !reached.has(next)) { reached.set(next, file); queue.push(next); }
+      }
+    }
+    for (const table of ["src/lib/art/stills.ts", "src/lib/art/urls.ts", "src/lib/art/pick.ts"]) expect(reached.get(table), table).toBeUndefined();
+    expect(reached.has("src/lib/art/cardStills.ts")).toBe(true); // 추천 카드의 그림 파일은 방문자 쪽 빌드가 내보낸다
+    // Next 는 서버 부품이 가져온 그림도 이름이 .avif·.webp 로 끝나면 방문자 스크립트에 싣는다(320KB) — stills.ts 머리말
+    for (const table of ["stills", "cardStills", "guideStills"]) expect(read(`src/lib/art/${table}.ts`), table).not.toMatch(/\.(?:avif|webp)"/);
+    expect(sources.filter((file) => /^import [^\n]*assets\/art\/[^"]*\.(?:avif|webp)"/m.test(read(file)))).toEqual([]);
+    // 서버와 눌러서 바뀌는 부품이 함께 쓰는 추천 카드만 작은 표(cardStills)를 따로 갖는다 — 열여덟 개를 넘기지 않는다
+    expect(Object.keys(CARD_STILLS).length).toBeLessThanOrEqual(18);
+    for (const [name, { avif, webp }] of [...Object.entries(CARD_STILLS), ...Object.entries(GUIDE_STILLS)]) {
+      expect(avif, name).toContain(`/${name}-s.avif`);
+      expect(webp, name).toContain(`/${name}-s.webp`);
     }
     expect(sources.filter((file) => /^import (?!type).*lib\/art\/moves"/m.test(read(file)))).toEqual(["src/lib/motion/art.ts"]);
   });
@@ -60,12 +94,25 @@ describe("그림 부품", () => {
     }
   });
 
-  it("광고에서 96px 안쪽이면 움직이지도 눌리지도 않는다", () => {
+  it("그림은 저절로 움직이지 않는다 — 누르거나 마우스를 올릴 때만 움직이고, 움직이는 파일과 불꽃은 그때 받는다 (2027-01-02 운영자 결정)", () => {
     const play = read("src/lib/motion/art.ts");
-    expect(play).toContain("export const ART_AD_GAP = 96;");
-    expect(play).toMatch(/busy\.has\(art\)[^\n]*calm\(\) \|\| byAd\(art\)\) return false;/);
-    expect(play).toContain("if (!art || byAd(art)) return;");
+    expect(play).not.toMatch(/IntersectionObserver|data-art-auto|setInterval|^import (?!type)[^\n]*(?:burst|\.css)"/m);
+    expect(play.match(/void play\(/g)).toHaveLength(2); // pointerover(마우스), click(data-art-tap)
+    expect(play).toContain('import("./burst").then(');
     expect(Number(/ART_MS = (\d+)/.exec(play)?.[1])).toBeLessThanOrEqual(5000); // WCAG 2.2.2
+    for (const file of sources) expect(read(file), file).not.toMatch(/data-art-auto|<Art(?:Picture)? [^>]*\bauto\b/);
+    // 손가락으로 쓰는 기기는 누르는 그림이 있는 쪽에서만 이 조각을 받는다
+    expect(read("src/lib/motion/runtime.ts")).toContain('matchMedia("(hover:hover)").matches ? "[data-art]" : "[data-art-tap]"');
+  });
+
+  it("광고에서 120px 안쪽의 그림은 눌리지 않는다 — 광고 바로 아래에 서는 직업·업종 쪽의 그림에는 tap 이 없다", () => {
+    const play = read("src/lib/motion/art.ts");
+    expect(play).toContain("export const ART_AD_GAP = 120;");
+    expect(play).toMatch(/busy\.has\(art\)[^\n]*calm\(\) \|\| byAd\(art\)\) return false;/);
+    expect(play).toContain("if (!art || calm() || byAd(art)) return;");
+    for (const file of ["src/components/art/CornerArt.tsx", "src/app/industry/[slug]/page.tsx", "src/app/job/[slug]/page.tsx", "src/app/job/[slug]/OccupationPage.tsx", "src/app/salary-db/compare/[slug]/page.tsx"]) {
+      expect(read(file), file).not.toMatch(/<Art\b[^>]*\btap\b/);
+    }
   });
 });
 
@@ -78,11 +125,20 @@ describe("고르기", () => {
     expect(Object.keys(ART_TABLES.DETAIL).filter((name) => !raw.has(name))).toEqual([]);
     const jobs = new Set(jobsData.map((job) => job.id));
     expect(Object.keys(ART_TABLES.JOB).filter((id) => !jobs.has(id))).toEqual([]);
+    expect(Object.keys(ART_TABLES.INDUSTRY_HUB).sort()).toEqual(industriesData.map((industry) => industry.id).sort());
+    expect(Object.keys(ART_TABLES.BONUS).sort()).toEqual(BONUS_CALCS.map((calc) => calc.slug).sort());
+    expect(Object.keys(ART_TABLES.REGION).sort()).toEqual(regionsData.map((region) => region.id).sort());
+    const occupations = new Set(allOccupationPages.map((page) => page.slug));
+    expect(Object.keys(ART_TABLES.OCCUPATION).filter((slug) => !occupations.has(slug))).toEqual([]);
   });
 
   it("모든 회사와 주요 직업에 뜻이 맞는 그림이 있다 — 건물 그림(company)이나 가방으로 떨어지지 않는다", () => {
     expect(companyRepository.getAll().filter((c) => companyArt(c) === "company").map((c) => c.id)).toEqual([]);
     expect(jobsData.filter((job) => !(job.id in ART_TABLES.JOB)).map((job) => job.id)).toEqual([]);
+    // 추천 목록은 업종 id 가 없는 자료를 쓴다 — 거기서도 같은 그림이 나온다
+    const byId = new Map(companyRepository.getAll().map((c) => [c.id, companyArt(c)]));
+    for (const c of allCompanies) expect(companyArt({ id: c.id, industry: c.industry }), c.id).toBe(byId.get(c.id) ?? companyArt(c));
+    expect(allCompanies.filter((c) => companyArt(c) === "company").map((c) => c.id)).toEqual([]);
     expect(companyArt({ id: "sk-hynix", industryId: "semiconductor" })).toBe("hbm");
     expect(industryArt("bank")).toBe("bank");
     expect(industryArt(undefined)).toBe("company");

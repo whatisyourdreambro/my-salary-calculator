@@ -10,10 +10,9 @@
 
 import Link from "@/components/AppLink";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { guideLook } from "@/lib/guideLooks";
+import GuidePicture from "@/components/guides/GuidePicture";
 import type { RelatedGuideItem } from "@/lib/relatedGuides";
 import { destTemplate, trackGuideCTAClick } from "@/lib/analytics";
-import "@/components/guides/cards.css";
 
 interface RelatedGuidesProps {
   items: RelatedGuideItem[];
@@ -34,7 +33,6 @@ export default function RelatedGuides({
       </div>
       <div className="ms-rise-list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {items.map((g) => {
-          const look = guideLook(g.category);
           return (
           <Link
             key={g.slug}
@@ -43,7 +41,7 @@ export default function RelatedGuides({
             className="group relative flex flex-col gap-2 p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 hover:border-electric hover:bg-electric-5 transition-all"
           >
             {/* 분류 그림은 오른쪽 위 빈자리에 떠 있다. 글자를 12px 로 키우고 줄 높이는 종전(15px) 그대로 둔다 → 카드 높이가 같다 */}
-            {look && <span aria-hidden="true" className="ms-cat absolute right-3 top-3.5" style={look.style}>{look.picture}</span>}
+            <GuidePicture category={g.category} className="absolute right-3 top-3.5" />
             <div className="flex items-center gap-2 pr-8">
               <span className="text-xs !leading-[15px] font-bold px-2 py-0.5 rounded-full bg-electric-10 text-electric">
                 {g.category}

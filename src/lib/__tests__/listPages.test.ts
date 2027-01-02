@@ -110,7 +110,7 @@ describe("카드", () => {
 
   it("분류마다 그림이 있고, 글 쪽과 같은 분량을 적고, 찾을 때만 제목에 표시가 들어간다", () => {
     const html = renderToStaticMarkup(createElement(GuideListingCard, { guide }));
-    expect(html).toContain('aria-hidden="true" class="ms-cat" style="--c:var(--chart-5)">💸</span>');
+    expect(html).toContain('aria-hidden="true" class="ms-cat" style="--c:var(--chart-5)"><span data-art="receipt" aria-hidden="true"');
     expect(html).toContain(`${Math.ceil(guide.contentChars / 1000)}분 분량`);
     expect(html).toContain(`>${guide.title}</h3>`);
     const english = renderToStaticMarkup(createElement(GuideListingCard, { guide: { ...guide, category: "Tax" }, locale: "en" }));

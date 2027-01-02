@@ -20,6 +20,7 @@
 //   src/lib/__tests__/r4bData2MobisHook.test.ts 가 이 계산기의 2026 타결 값과 같음을 고정).
 //   세후 줄 문구는 게시 가지 next-1120 의 통합 검토 RV-01(8893a94b8) 'X − 공제 Y (실효 Z%)' 다.
 
+import Art from "@/components/art/Art";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -139,7 +140,7 @@ export default function HyundaiMobisBonusPage() {
 
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <header data-ms-enter="each" className="mb-8">
+          <header data-ms-enter="each" className="relative mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Cog className="w-3.5 h-3.5" />
               2026 임단협 타결 반영 + 주식 11/30 지급
@@ -155,6 +156,8 @@ export default function HyundaiMobisBonusPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
+            {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
+            <Art name="gear" big tap className="ms-art-head" />
           </header>
 
           <HyundaiMobisBonusClient />

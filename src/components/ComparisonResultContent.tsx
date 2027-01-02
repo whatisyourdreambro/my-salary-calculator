@@ -4,6 +4,8 @@
 import type { CSSProperties } from "react";
 import { ArrowLeft, Crown, Trophy } from "lucide-react";
 import Link from "@/components/AppLink";
+import Art from "@/components/art/Art";
+import { companyArt } from "@/lib/art/pick";
 import { vars } from "@/components/motion/RowBar";
 import { companies, type CompanyProfile } from "@/lib/companyData";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -76,8 +78,9 @@ export default function ComparisonResultContent({ slug }: { slug: string }) {
           <div data-ms-scene="load" className="mt-3 grid grid-cols-2 gap-3 text-center">
             {[companyA, companyB].map((c) => (
               <div key={c.id} className="relative">
-                <span className={`relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl text-2xl font-bold text-white ${c === winner ? "bg-primary" : "bg-navy"}`} aria-hidden="true">
-                  {c.name[0]}
+                <span className="relative mx-auto block h-14 w-14" aria-hidden="true">
+                  {/* 하는 일의 그림 — 종전 첫 글자 칸(56px)과 같은 자리 */}
+                  <Art name={companyArt(c)} big className="h-14 w-14" />
                   {c === winner && (
                     <span data-ms-late="" style={{ "--ms-late": "1100ms" } as CSSProperties} className="absolute -right-3 -top-3 text-amber-500">
                       <Crown className="h-7 w-7 rotate-12" fill="currentColor" strokeWidth={1.5} />

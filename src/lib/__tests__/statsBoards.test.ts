@@ -87,10 +87,13 @@ describe("고르는 판의 첫 모습은 서버가 그린다", () => {
   });
 
   it("업계 순위: 받은 차례 그대로 열 줄, 줄마다 신입·시니어 금액과 회사 링크", () => {
-    const rows = Array.from({ length: 10 }, (_, i) => ({ id: `c${i}`, name: `회사${i}`, logo: "🏢", entry: 6_000 - i * 100, senior: 10_000 + i * 100 }));
-    const html = render(createElement(CompanyRace, { rows }));
+    const rows = Array.from({ length: 10 }, (_, i) => ({ id: `c${i}`, name: `회사${i}`, art: i % 2 ? "bank" as const : "chip" as const, entry: 6_000 - i * 100, senior: 10_000 + i * 100 }));
+    const html = render(createElement(CompanyRace, { rows, pictures: { chip: { avif: "/chip.avif", webp: "/chip.webp" }, bank: { avif: "/bank.avif", webp: "/bank.webp" } } }));
     expect([...html.matchAll(/href="\/salary-db\/(c\d)"/g)].map((m) => m[1])).toEqual(rows.map((row) => row.id));
-    expect(text(html)).toContain("1 🏢 회사0 신입 6,000만원 시니어 1억원");
+    expect(text(html)).toContain("1 회사0 신입 6,000만원 시니어 1억원");
+    // 업종 그림(종전 이모지)은 장식이라 읽어 주지 않는다
+    expect([...html.matchAll(/<span data-art="(chip|bank)" aria-hidden="true"/g)].map((m) => m[1])).toEqual(rows.map((row) => row.art));
+    expect(html.match(/<img src="\/(?:chip|bank)\.webp" alt=""/g)).toHaveLength(10);
     expect(html.match(/aria-pressed="true"[^>]*>신입 순/g)).toHaveLength(1);
   });
 
