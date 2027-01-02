@@ -232,7 +232,7 @@ export const companyPayPart10: CompanyPayPart = {
       },
       {
         title: "2026년 임금 평균 6.2% 인상",
-        text: "기본 4.1%에 개인 성과 2.1%를 더한 값입니다. 타결금은 상여기초의 200%이고 성과급을 논의할 협의체를 둡니다. 12월 30일 노조 투표에서 가결됐습니다.",
+        text: "기본 4.1%에 성과 평균 2.1%를 더한 값입니다. 타결금은 상여기초의 200%이고 성과급을 논의할 협의체를 둡니다. 12월 30일 노조 투표에서 가결됐습니다.",
       },
       {
         title: "노조의 한국노총 가입",
@@ -246,7 +246,7 @@ export const companyPayPart10: CompanyPayPart = {
     sources: [
       { label: "데일리메디 2026-02-02", url: "https://www.dailymedi.com/news/news_view.php?wr_id=933534" },
       { label: "쿠키뉴스 2026-06-11", url: "https://www.kukinews.com/article/view/kuk202606110023" },
-      { label: "매일경제 2026-12-30", url: "https://www.mk.co.kr/news/business/12245916" },
+      { label: "연합뉴스 2026-12-30", url: "https://www.yna.co.kr/view/AKR20261230070300017" },
       { label: "히트뉴스 2026-12-04", url: "https://www.hitnews.co.kr/news/articleView.html?idxno=81356" },
       { label: "DART 2025 사업보고서(정정)", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515001658" },
     ],

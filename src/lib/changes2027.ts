@@ -253,17 +253,6 @@ export const DATED_CHANGES: ChangeGroup[] = [
         source: `${MOEL_NEWS}20433`,
       },
       {
-        id: "youth-job",
-        change: "취업한 청년이 받는 돈이 늘어납니다",
-        before: "2년 720만원까지",
-        after: "1,800만원까지",
-        // 시행일은 맡은 부처(고용노동부 2026-12-31 보도자료 4쪽)의 1월 25일을 쓴다. 재정경제부 책자 123쪽은 1월 1일로 적었다
-        who: "청년일자리도약장려금(1월 25일 시행, 회사가 신청). 수도권은 조건이 맞으면 480만원, 비수도권은 1,440만~1,800만원",
-        href: "#support",
-        basis: "고용노동부 「2027년부터 이렇게 달라집니다」(2026-12-31, 시행일 1월 25일), 재정경제부 책자 123쪽",
-        source: "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796215",
-      },
-      {
         id: "smb",
         change: "중소기업 소득세 감면이 이어집니다",
         before: "2026년 취업까지",
@@ -349,6 +338,17 @@ export const DATED_CHANGES: ChangeGroup[] = [
     from: "2027-01-02",
     label: "1분기 중",
     rows: [
+      {
+        id: "youth-job",
+        change: "취업한 청년이 받는 돈이 늘어납니다",
+        before: "2년 720만원까지",
+        after: "1,800만원까지",
+        // 시행일은 맡은 부처(고용노동부 2026-12-31 보도자료 4쪽)의 1월 25일을 쓴다. 재정경제부 책자 123쪽은 1월 1일로 적었다
+        who: "청년일자리도약장려금(1월 25일 시행, 회사가 신청). 수도권은 조건이 맞으면 480만원, 비수도권은 1,440만~1,800만원",
+        href: "#support",
+        basis: "고용노동부 「2027년부터 이렇게 달라집니다」(2026-12-31, 시행일 1월 25일), 재정경제부 책자 123쪽",
+        source: "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796215",
+      },
       {
         id: "youth-savings",
         change: "청년미래적금에 소득 기준 없이 듭니다",

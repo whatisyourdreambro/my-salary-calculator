@@ -154,7 +154,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
   it("2027-01-02 공포·고시 반영 목록 — 실제 글이고, 1월 1일 목록과 겹치지 않으며, 사이트맵 날짜만 그날이다", () => {
     expect(GUIDE_FACTS_DAY).toBe("2027-01-02");
     expect(GUIDE_FACTS_DAY <= TODAY_KST).toBe(true);
-    expect(GUIDE_FACTS_SLUGS.size).toBe(19);
+    expect(GUIDE_FACTS_SLUGS.size).toBe(20);
     for (const slug of GUIDE_FACTS_SLUGS) {
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
@@ -185,7 +185,8 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     expect(rows).toHaveLength(Object.keys(GUIDE_SITEMAP_ONLY_REVISED).length);
     for (const { url, date } of rows) {
       const slug = url.slice("https://www.moneysalary.com/guides/".length);
-      expect(date, slug).toBe(SCREEN_RAISED[slug] ?? withReview(slug, GUIDE_SITEMAP_ONLY_REVISED[slug]));
+      // 화면 날짜까지 올린 글도 그 뒤(2027-01-02)에 다시 고쳤으면 사이트맵은 늦은 날이다 — 위 '화면 날짜까지 올린 글' 시험과 같은 식
+      expect(date, slug).toBe(withReview(slug, SCREEN_RAISED[slug] ?? GUIDE_SITEMAP_ONLY_REVISED[slug]));
     }
   }, 35_000);
 });
@@ -229,7 +230,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "one-home-capital-gains-12eok-2026": ["5a35e5d313cce9db", "2026-10-06"],
   "p2p-investment-risk": ["9dfe06cd777e4a0f", "2026-12-25"],
   "parental-leave-6plus6-2026": ["3634f1989e290ab8", "2026-12-25"],
-  "parental-leave-complete-guide": ["52a529ac8f180523", "2026-12-25"],
+  "parental-leave-complete-guide": ["1c361d977b0676be", "2027-01-02"],
   "performance-pay-complete-2026": ["23180f7860fc6d5a", "2026-11-03"],
   "property-downsizing-1home-2026": ["89219683d0a9c50a", "2026-12-25"],
   "public-company-salary-ranking-2026": ["b1f052703c1893b4", "2026-10-03"],
@@ -239,7 +240,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "retirement-planning-30s": ["c8f0117f1e097b74", "2026-11-03"],
   "samsung-bonus-treasury-stock-15-trillion-2026": ["6eb9160a28aca510", "2026-11-20"],
   "samsung-medison-salary-2026": ["ecd2a15f74d1abae", "2026-11-03"],
-  "samsung-opi-forecast-2027": ["38063216a8e42dac", "2026-12-26"],
+  "samsung-opi-forecast-2027": ["55d0bea0831882f9", "2027-01-02"],
   "samsung-opi-tai-complete-2026": ["995857fcfc051ca8", "2026-10-08"],
   "samsung-special-bonus-q3-preview-2027": ["7e7096d32bb41c17", "2026-11-20"],
   "samsung-vs-sk-hynix-stock-bonus-2026": ["8ee92a1823af7b1f", "2026-11-18"],
@@ -370,15 +371,15 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "big-corp-vs-mid-2026": ["7a6c4084a819fef6", "2026-12-26"],
   "career-change-mid-level": ["38321672df93b6f7", "2026-12-26"],
   "industry-best-jobs-2026": ["1aec5af5383ffdfa", "2026-12-26"],
-  "bonus-1eok-net-payment-2026": ["9217abf4ae32fb67", "2027-01-02"],
+  "bonus-1eok-net-payment-2026": ["6a1de1afeb661742", "2027-01-02"],
   "job-change-salary-jump-2026": ["fcc8a491b28fb118", "2026-12-26"],
   "salary-negotiation-real-scripts-2026": ["a10fd9b0d4260d24", "2026-12-26"],
   "salary-negotiation-script-2026": ["6ff81b8788e98bb3", "2026-12-27"],
   "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-26"],
   "youth-jump-account-2026": ["9840a019cbf352a1", "2026-12-27"],
-  "four-insurance-ceiling-summary-2026": ["3b2e8d4d8347f09c", "2027-01-02"],
+  "four-insurance-ceiling-summary-2026": ["9699ffd867e7941b", "2027-01-02"],
   // 2027-01-02 — 표가 2026년 요율인 성과급 글의 "2027년에 받으면"(supplements-bonus-2027.ts)
-  "bonus-5000-net-payment-2026": ["9f1f78f8a417e363", "2027-01-02"],
+  "bonus-5000-net-payment-2026": ["1d29ee0e972b0800", "2027-01-02"],
   "bonus-health-4-percent-2026": ["f12aa11e4b11a1a7", "2027-01-02"],
   "income-tax-8-step-bracket-2026": ["4af32647c08906b6", "2027-01-02"],
 };
