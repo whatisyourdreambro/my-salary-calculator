@@ -501,7 +501,7 @@ const sideHustleSupplement = `
 const unemploymentBenefitsSupplement = `
 <h2>실업급여 자주 묻는 질문</h2>
 <ul>
-<li><strong>Q. 2027년 실업급여 하루 금액은?</strong> — 8시간 근무자는 하루 ${UB_LOWER_2027}원에서 ${UB_UPPER_2027}원 사이입니다. 하한은 최저시급의 80% × 8시간이고, 상한은 2027년 이직자부터 최저시급 × 8시간 × 1.374배의 60%로 바뀌었습니다(고용보험법 시행령 제68조, 2026년 12월 31일 공포). 월급이 약 342만원보다 적으면 하한액, 353만원부터는 상한액을 받습니다. 2026년 이직자는 상한 ${UB_UPPER}원, 하한 ${UB_LOWER}원(최저시급 ${MW_HOURLY}원 기준)이며, 퇴직 전 3개월 평균임금의 60%가 그 사이면 그 금액을 받습니다.</li>
+<li><strong>Q. 2027년 실업급여 하루 금액은?</strong> — 8시간 근무자는 하루 ${UB_LOWER_2027}원에서 ${UB_UPPER_2027}원 사이입니다. 하한은 최저시급의 80% × 8시간이고, 상한은 2027년 이직자부터 최저시급 × 8시간 × 1.374배의 60%로 바뀌었습니다(고용보험법 시행령 제68조, 2026년 12월 31일 공포). 주 40시간 일하고 월급이 모두 통상임금이면 월급 약 298만원까지는 하한액, 308만원부터는 상한액을 받습니다. 평균임금이 통상임금보다 많으면 평균임금으로 계산합니다(고용보험법 제45조). 2026년 이직자는 상한 ${UB_UPPER}원, 하한 ${UB_LOWER}원(최저시급 ${MW_HOURLY}원 기준)이며, 퇴직 전 3개월 평균임금의 60%가 그 사이면 그 금액을 받습니다.</li>
 <li><strong>Q. 50세 이상이면 며칠 받나요?</strong> — 50세 이상·장애인은 가입기간 1년 미만 120일, 1~3년 180일, 3~5년 210일, 5~10년 240일, 10년 이상 270일입니다(고용보험법 별표 1). 1년 이상 구간마다 50세 미만보다 30일 깁니다.</li>
 </ul>
 <p>조기재취업수당은 소정급여일수를 절반 이상 남기고 재취업해 12개월 이상 계속 고용(65세 이상은 6개월)돼야 받을 수 있습니다. 내 평균임금·나이·가입기간으로 계산하려면 <a href="/unemployment-benefit">실업급여 계산기</a>, 권고사직과 자진퇴사 비교는 <a href="/guides/voluntary-vs-recommended-resignation-2026">권고사직 vs 자진퇴사</a>를 이용하세요.</p>
@@ -656,4 +656,10 @@ import { guideSupplementsEitc2027 } from "./supplements-eitc-2027";
 for (const [slug, html] of Object.entries(guideSupplementsEitc2027)) {
   if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
   guideSupplements[slug] = html;
+}
+
+// ── 2027-01-02 표가 2026년 요율인 성과급 글 다섯 편에 '2027년에 받으면' 을 덧붙인다 — 본문은 supplements-bonus-2027.ts. 이미 보강이 있는 글은 그 뒤에 잇는다.
+import { guideSupplementsBonus2027 } from "./supplements-bonus-2027";
+for (const [slug, html] of Object.entries(guideSupplementsBonus2027)) {
+  guideSupplements[slug] = (guideSupplements[slug] ?? "") + html;
 }

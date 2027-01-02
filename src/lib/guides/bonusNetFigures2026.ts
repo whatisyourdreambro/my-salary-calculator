@@ -23,6 +23,8 @@ import {
   earnedIncomeTaxCreditLimit2026,
 } from "@/lib/taxConstants2026";
 import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
+import { pctLabel } from "@/config/currentRates";
+import { UNEMPLOYMENT_BENEFIT_2027 } from "@/config/unemploymentBenefit";
 
 const R = INSURANCE_RATES_2026;
 
@@ -90,6 +92,18 @@ export const HEALTH_CAP_LABEL = {
   /** 근로자 몫 상한에 닿는 월 보수 — 4,591,740 ÷ 3.595% */
   payAtCap: manwon(HEALTH_PREMIUM_LIMITS_2026.MONTHLY_CAP_TOTAL / 2 / R.HEALTH_INSURANCE),
   annualPayAtCap: manwon((HEALTH_PREMIUM_LIMITS_2026.MONTHLY_CAP_TOTAL / 2 / R.HEALTH_INSURANCE) * 12),
+} as const;
+
+/** 2027년 값 — 2026년 글이 '2027년에는 얼마'라고 견줄 때만 쓴다. 2027년에 받는 성과급의 표는 supplements-bonus-2027.ts */
+export const LABEL_2027 = {
+  pensionTotal: pct(INSURANCE_RATES_2027.NATIONAL_PENSION * 2),
+  /** 상한 도달 시 근로자 월 연금보험료 (원) — 기준소득월액 상한은 2027년 6월까지 2026년 값 그대로 */
+  maxPremium: won(PENSION_BASE_2026.MAX_MONTHLY * INSURANCE_RATES_2027.NATIONAL_PENSION),
+  minPremium: won(PENSION_BASE_2026.MIN_MONTHLY * INSURANCE_RATES_2027.NATIONAL_PENSION),
+  employment: pctLabel(INSURANCE_RATES_2027.EMPLOYMENT_INSURANCE),
+  employmentTotal: pctLabel(INSURANCE_RATES_2027.EMPLOYMENT_INSURANCE * 2),
+  /** 구직급여 1일 상한 (원) — 2027년 이직자 */
+  unemploymentUpper: won(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER),
 } as const;
 
 // ── 엔진 호출 ──────────────────────────────────────────────────

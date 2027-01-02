@@ -34,6 +34,7 @@ import {
   HEALTH_CAP_LABEL,
   INSURANCE_BY_SALARY,
   IRP_FULL_CREDIT_HIGH,
+  LABEL_2027,
   manOnly,
   manwon,
   // 요율 → "4.75%" 표기. bonusKeeperFigures 의 pct(숫자 천 단위 구분, % 없음)와 이름이 겹쳐 별칭으로 가져온다 (G2A×G2B 병합)
@@ -569,7 +570,7 @@ const bonus1euk = `
 <p class="lead">연봉 1억원인 직장인이 성과급 5억원을 받으면 세금과 4대보험으로 <strong>약 ${manwon(eokNet(5).totalDeductions)}</strong>이 빠지고 <strong>약 ${manwon(eokNet(5).net)}(${ratio(eokNet(5).net, eokNet(5).gross)})</strong>이 남습니다. 성과급 1억원이면 약 ${manwon(eokNet(1).net)}, 10억원이면 약 ${manwon(eokNet(10).net)}입니다. 2026년 세율·보험료율을 머니샐러리 성과급 엔진에 넣어 셈했고, 본인 1명 기본공제와 4대보험료 공제만 반영했습니다. 기준일 2026-12-26.</p>
 
 <h2>성과급 1억부터 13억까지, 세금과 실수령액</h2>
-<p>연봉 1억원에 성과급을 더 받을 때 늘어나는 금액(원)입니다. 세금은 소득세와 지방소득세를 더한 값입니다.</p>
+<p>2026년 요율, 연봉 1억원 기준의 금액(원)입니다. 세금은 소득세와 지방소득세를 더한 값입니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
 <thead><tr><th>성과급</th><th>세금</th><th>4대보험</th><th>실수령액</th></tr></thead>
 <tbody>
@@ -582,7 +583,7 @@ ${EOK_LADDER.map(({ eok, r }) => `<tr><td>${eok}억</td><td>${manOnly(r.incomeTa
 <p>소득세는 과세표준 1억5,000만원을 넘는 부분에 38%, 3억원을 넘으면 40%, 5억원을 넘으면 42%, 10억원을 넘으면 45%가 붙고, 그 세금의 10%가 지방소득세로 더해집니다. 넘는 부분에만 높은 세율이 붙어 전체 비율은 이보다 낮습니다.</p>
 
 <h2>연봉이 다르면 얼마나 달라지나</h2>
-<p>같은 성과급을 받았을 때의 실수령액입니다.</p>
+<p>같은 성과급의 2026년 실수령액입니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
 <thead><tr><th>연봉</th><th>1억</th><th>3억</th><th>5억</th><th>10억</th></tr></thead>
 <tbody>
@@ -635,7 +636,7 @@ ${FIVE_BY_SALARY.map(({ salary, r }) => `<tr><td>${manwon(salary)}</td><td>${won
 
 <h2>연봉 6,000만원 + 5,000만원, 공제 내역과 세율 구간</h2>
 <div class="overflow-x-auto"><table class="w-full text-sm">
-<thead><tr><th>항목</th><th>금액</th><th>계산 근거</th></tr></thead>
+<thead><tr><th>항목</th><th>금액</th><th>계산 근거(2026년)</th></tr></thead>
 <tbody>
 <tr><td>소득세 증가분</td><td>${won(FIVE_MAIN.incomeTaxDelta)}원</td><td>연간 결정세액 ${won(FIVE_SALARY_ONLY.decidedTax)}원 → ${won(FIVE_WITH_BONUS.decidedTax)}원</td></tr>
 <tr><td>지방소득세</td><td>${won(FIVE_MAIN.localTaxDelta)}원</td><td>소득세 증가분의 ${RATE_LABEL.local}</td></tr>
@@ -651,7 +652,7 @@ ${FIVE_BY_SALARY.map(({ salary, r }) => `<tr><td>${manwon(salary)}</td><td>${won
 
 <h2>성과급 크기별로 보면 — 연봉 6,000만원 기준</h2>
 <div class="overflow-x-auto"><table class="w-full text-sm">
-<thead><tr><th>성과급</th><th>세금·4대보험</th><th>세후 성과급</th><th>남는 비율</th></tr></thead>
+<thead><tr><th>성과급</th><th>세금·4대보험</th><th>2026년 세후</th><th>남는 비율</th></tr></thead>
 <tbody>
 ${FIVE_BY_BONUS.map(({ bonus, r }) => `<tr><td>${manwon(bonus)}</td><td>${won(r.totalDeductions)}원</td><td><strong>${won(r.net)}원</strong></td><td>${ratio(r.net, r.gross)}</td></tr>`).join("\n")}
 </tbody>
@@ -802,7 +803,7 @@ ${HEALTH_BY_BONUS.map((h) => `<tr><td>${manwon(h.bonus)}</td><td>${won(h.health)
 <li><strong>분할 납부</strong>: 추가로 걷을 근로자 몫이 1만 80원(2026년) 이상이면 회사 신청으로 12회까지 나눠 냅니다(같은 조 제4항). 성과급 1억원이면 근로자 몫 약 ${manwon(HEALTH_BY_BONUS[3].total)}을 12회로 나눠 월 약 ${manwon(HEALTH_BY_BONUS[3].total / 12)}씩 내는 식입니다.</li>
 <li><strong>퇴사하면</strong>: 회사가 퇴직 때 그동안 낸 보험료를 다시 계산해 근로자와 정산합니다(같은 조 제2항).</li>
 </ol>
-<p>이렇게 정산으로 낸 보험료는 낸 해의 연말정산에서 보험료 공제를 받습니다. 근로자가 부담한 건강·장기요양·고용보험료는 그 과세기간에 낸 금액만큼 근로소득금액에서 빼 주기 때문입니다(소득세법 제52조 제1항). 2026년 성과급분을 2027년 4월에 정산했다면 2027년 귀속 연말정산에 들어갑니다.</p>
+<p>이렇게 정산으로 낸 보험료는 낸 해의 연말정산에서 보험료 공제를 받습니다. 근로자가 부담한 건강·장기요양·고용보험료는 그 과세기간에 낸 금액만큼 근로소득금액에서 빼 주기 때문입니다(소득세법 제52조 제1항). 2026년 성과급분을 2027년 4월에 정산하면 2027년 귀속 연말정산에 들어갑니다.</p>
 
 <h2>자주 묻는 질문</h2>
 <ul>
@@ -830,25 +831,25 @@ const bonusInsuranceCeiling = `
 <tr><td>산재보험</td><td>없음</td><td>업종별 요율 전액</td><td>—</td></tr>
 </tbody>
 </table></div>
-<p>국민연금 합계 요율은 ${RATE_LABEL.pensionTotal}이고 2027년 10%, 2033년 13%로 매년 0.5%p씩 오릅니다. 건강보험은 보수의 ${RATE_LABEL.healthTotal}를 절반씩 내고(국민건강보험법 시행령 제44조·법 제76조), 고용보험 실업급여 보험료율 1.8%도 절반씩 냅니다. 회사는 여기에 고용안정·직업능력개발 보험료를 상시근로자 150명 미만 0.25%, 1천명 이상 0.85% 등 규모별로 더 냅니다(고용산재보험료징수법 시행령 제12조).</p>
+<p>국민연금 합계 요율은 ${RATE_LABEL.pensionTotal}에서 2027년 ${LABEL_2027.pensionTotal}로 올랐고 2033년 13%까지 매년 0.5%p씩 오릅니다. 건강보험은 보수의 ${RATE_LABEL.healthTotal}, 고용보험은 실업급여분 1.8%(2027년 ${LABEL_2027.employmentTotal})를 절반씩 냅니다. 회사는 여기에 고용안정·직업능력개발 보험료를 상시근로자 150명 미만 0.25%, 1천명 이상 0.85% 등 규모별로 더 냅니다(고용산재보험료징수법 시행령 제12조).</p>
 
 <h2>국민연금 — 월 ${PENSION_LABEL.max}에서 보험료가 멈춘다</h2>
 <p>국민연금 보험료는 실제 월급이 아니라 '기준소득월액'에 요율을 곱합니다. 기준소득월액은 신고한 소득월액을 쓰되 하한보다 적으면 하한, 상한보다 많으면 상한으로 정합니다(국민연금법 시행령 제5조). 상·하한은 보건복지부 장관이 매년 3월 31일까지 고시하고 그해 7월부터 이듬해 6월까지 적용합니다. 2026년 7월~2027년 6월은 하한 ${PENSION_LABEL.min}, 상한 ${PENSION_LABEL.max}으로, 직전 1년(2025년 7월~2026년 6월, 하한 40만원·상한 637만원)보다 올랐습니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
-<thead><tr><th>월 소득</th><th>적용 기준소득월액</th><th>근로자 월 보험료</th></tr></thead>
+<thead><tr><th>월 소득</th><th>적용 기준소득월액</th><th>2026년 월 보험료</th></tr></thead>
 <tbody>
 ${PENSION_BY_PAY.map((p) => `<tr><td>${manwon(p.pay)}</td><td>${manwon(p.base)}</td><td>${won(p.premium)}원</td></tr>`).join("\n")}
 </tbody>
 </table></div>
-<p>월 소득이 ${PENSION_LABEL.max}을 넘으면 근로자 보험료는 월 ${PENSION_LABEL.maxPremium}원에서 더 오르지 않습니다. 회사에 다니는 사업장가입자는 전년도 소득총액을 근무일수로 나눈 금액의 30배로 기준소득월액을 다시 정해 7월부터 1년간 적용합니다(국민연금공단 안내). 성과급을 받으면 그해가 아니라 이듬해 7월부터 보험료에 반영되는 이유입니다.</p>
+<p>월 소득이 ${PENSION_LABEL.max}을 넘으면 근로자 보험료는 월 ${PENSION_LABEL.maxPremium}원(2027년 ${LABEL_2027.maxPremium}원)에서 멈춥니다. 직장인은 전년도 소득총액을 근무일수로 나눈 금액의 30배로 기준소득월액을 다시 정해 7월부터 1년간 적용합니다(국민연금공단 안내). 성과급을 받으면 그해가 아니라 이듬해 7월부터 보험료에 반영되는 이유입니다.</p>
 
 <h2>건강보험·고용보험 — 성과급 거의 전액에 붙는다</h2>
 <p>건강보험도 상한이 있지만 문턱이 매우 높습니다. 2026년 직장가입자 보수월액보험료 상한은 근로자·회사 합계 월 ${HEALTH_CAP_LABEL.total}원, 근로자 몫 ${HEALTH_CAP_LABEL.employee}원입니다(보건복지부고시 제2025-222호). 근로자 몫이 이 상한에 닿으려면 보수월액이 약 ${HEALTH_CAP_LABEL.payAtCap}(연 약 ${HEALTH_CAP_LABEL.annualPayAtCap})이어야 하므로 대부분의 직장인에게는 성과급 전액에 건강보험료가 붙습니다. 성과급분은 보통 이듬해 4월 보수총액 정산에서 고지됩니다. 자세한 정산 절차는 <a href="/guides/bonus-health-4-percent-2026">성과급 건강보험료 4.07%</a>에 정리했습니다.</p>
-<p>고용보험료에는 상한이 아예 없습니다. 근로자가 내는 고용보험료는 자기 보수총액에 실업급여 보험료율의 절반을 곱한 금액이라(고용산재보험료징수법 제13조 제2항) 보수가 늘면 그대로 늘어납니다. 반면 받는 쪽인 구직급여에는 1일 상한 ${UB_UPPER}원(2026년 이직자)이 있어, 성과급이 많아도 실업급여가 그만큼 늘지는 않습니다(고용노동부). 산재보험료는 사업주가 전부 부담합니다(같은 조 제5항).</p>
+<p>고용보험료에는 상한이 아예 없습니다. 근로자가 내는 고용보험료는 자기 보수총액에 실업급여 보험료율의 절반을 곱한 금액이라(고용산재보험료징수법 제13조 제2항) 보수가 늘면 그대로 늘어납니다. 반면 구직급여에는 1일 상한(2026년 이직자 ${UB_UPPER}원, 2027년 ${LABEL_2027.unemploymentUpper}원)이 있어, 성과급이 많아도 그만큼 늘지는 않습니다. 산재보험료는 사업주가 전부 부담합니다(같은 조 제5항).</p>
 
 <h2>성과급 1억원을 받으면 4대보험은 얼마나 늘까</h2>
 <div class="overflow-x-auto"><table class="w-full text-sm">
-<thead><tr><th>연봉</th><th>국민연금</th><th>건강·장기요양</th><th>고용보험</th><th>합계</th></tr></thead>
+<thead><tr><th>연봉</th><th>국민연금</th><th>건강·장기요양</th><th>고용보험</th><th>합계(2026년)</th></tr></thead>
 <tbody>
 ${INSURANCE_BY_SALARY.map((x) => `<tr><td>${manwon(x.salary)}</td><td>${won(x.pension)}원</td><td>${won(x.health)}원</td><td>${won(x.employment)}원</td><td><strong>${won(x.sum)}원</strong></td></tr>`).join("\n")}
 </tbody>
@@ -858,8 +859,8 @@ ${INSURANCE_BY_SALARY.map((x) => `<tr><td>${manwon(x.salary)}</td><td>${won(x.pe
 <h2>자주 묻는 질문</h2>
 <ul>
 <li><strong>Q. 국민연금 상한 ${PENSION_LABEL.max}은 언제 바뀌나요?</strong> — 보건복지부 장관이 매년 3월 31일까지 고시하고 그해 7월부터 이듬해 6월까지 적용합니다(국민연금법 시행령 제5조). 지금 값은 2027년 6월까지 쓰입니다.</li>
-<li><strong>Q. 고용보험료에는 정말 상한이 없나요?</strong> — 없습니다. 근로자 몫은 보수총액 × ${RATE_LABEL.employment}입니다. 대신 구직급여에는 1일 ${UB_UPPER}원 상한이 있어 보험료를 많이 냈다고 실업급여가 비례해 늘지는 않습니다.</li>
-<li><strong>Q. 월급이 적으면 하한이 적용되나요?</strong> — 국민연금은 신고 소득이 월 ${PENSION_LABEL.min}보다 적으면 ${PENSION_LABEL.min}으로 계산해 근로자 보험료가 월 ${PENSION_LABEL.minPremium}원입니다. 건강보험은 월 보험료 합계 ${HEALTH_CAP_LABEL.floorTotal}원이 하한입니다.</li>
+<li><strong>Q. 고용보험료에는 정말 상한이 없나요?</strong> — 없습니다. 근로자 몫은 보수총액 × ${RATE_LABEL.employment}(2027년 ${LABEL_2027.employment})입니다. 대신 구직급여에 1일 상한(2027년 ${LABEL_2027.unemploymentUpper}원)이 있어 그만큼 늘지는 않습니다.</li>
+<li><strong>Q. 월급이 적으면 하한이 적용되나요?</strong> — 국민연금은 소득이 월 ${PENSION_LABEL.min}보다 적으면 ${PENSION_LABEL.min}으로 셈해 본인 몫이 ${PENSION_LABEL.minPremium}원(2027년 ${LABEL_2027.minPremium}원)입니다. 건강보험 하한은 합계 월 ${HEALTH_CAP_LABEL.floorTotal}원입니다.</li>
 <li><strong>Q. 성과급을 받은 달에 4대보험이 한꺼번에 빠지나요?</strong> — 보통은 아닙니다. 건강보험은 이듬해 4월 보수총액 정산, 국민연금은 이듬해 7월 기준소득월액 재결정 때 반영되는 경우가 일반적입니다. 회사 급여 처리 방식에 따라 다를 수 있으니 급여명세서를 확인하세요.</li>
 </ul>
 
@@ -928,7 +929,7 @@ const optionalContinueAfterBonus = `
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 시뮬 — 성과급 큰 임원 퇴직</h2>
 <p>연봉 1.5억 + 성과급 5,000만 임원 퇴직 후:</p>
 <ul class="space-y-2 mt-4">
-<li>· <strong>지역가입자</strong>: 지난 소득과 주택 등 재산으로 보험료 산정 — 소득·재산이 크면 직장 시절 본인 부담보다 커질 수 있음 (월 상한 4,591,740원)</li>
+<li>· <strong>지역가입자</strong>: 지난 소득과 주택 등 재산으로 보험료 산정 — 소득·재산이 크면 직장 시절 본인 부담보다 커질 수 있음 (월 상한 4,715,790원)</li>
 <li>· <strong>임의계속가입</strong>: 퇴직 전 12개월 평균 보수월액 기준 보험료를 최대 36개월</li>
 <li>· <strong>절감액은 사람마다 다름</strong> — 건강보험공단에서 지역보험료 예상액을 확인해 두 금액을 비교</li>
 </ul>
