@@ -37,7 +37,7 @@ export const hotKeywordsGuides = [
 <h3 class="text-lg font-bold text-primary mb-3">1일 구직급여액 계산식</h3>
 <p><strong>퇴직 전 3개월 평균임금 × 60%</strong></p>
 <ul>
-<li>상한: 일 <strong>70,568원</strong> (하한의 103%)</li>
+<li>상한: 일 <strong>70,568원</strong></li>
 <li>하한: 최저시급의 80% × 1일 소정근로시간 (8시간 기준 68,480원)</li>
 </ul>
 <h3 class="text-lg font-bold text-primary mb-3 mt-4">지급 일수 (50세 미만 기준)</h3>
@@ -446,7 +446,7 @@ export const hotKeywordsGuides = [
 <tr class="border-b"><td class="p-2">국민연금</td><td class="p-2 text-right font-bold">5%</td><td class="p-2 text-right">5%</td><td class="p-2 text-right">10%</td></tr>
 <tr class="border-b"><td class="p-2">건강보험</td><td class="p-2 text-right font-bold">3.595%</td><td class="p-2 text-right">3.595%</td><td class="p-2 text-right">7.19%</td></tr>
 <tr class="border-b"><td class="p-2">장기요양보험</td><td class="p-2 text-right font-bold">0.500%</td><td class="p-2 text-right">0.500%</td><td class="p-2 text-right">0.999%</td></tr>
-<tr class="border-b"><td class="p-2">고용보험 (실업급여분)</td><td class="p-2 text-right font-bold">0.9%</td><td class="p-2 text-right">0.9%</td><td class="p-2 text-right">1.8%</td></tr>
+<tr class="border-b"><td class="p-2">고용보험 (실업급여분)</td><td class="p-2 text-right font-bold">1.0%</td><td class="p-2 text-right">1.0%</td><td class="p-2 text-right">2.0%</td></tr>
 <tr><td class="p-2">산재보험</td><td class="p-2 text-right font-bold text-green-600">0% (없음)</td><td class="p-2 text-right">업종별 다름</td><td class="p-2 text-right">업종별</td></tr>
 </table>
 <p class="mt-3 font-bold">근로자 총 부담: 약 10.1% (국민연금 5% + 건강·장기요양 약 4.09% + 고용보험 1.0%)</p>

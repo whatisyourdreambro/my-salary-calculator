@@ -33,7 +33,7 @@ const fourMajorInsurance = `
 <tr><td class="p-3">National Pension</td><td class="p-3">5.0% of the applicable standard monthly income</td><td class="p-3">Coverage, caps and social-security agreement</td></tr>
 <tr><td class="p-3">Health Insurance</td><td class="p-3">3.595% of remuneration basis</td><td class="p-3">Registered remuneration and separate non-salary assessments</td></tr>
 <tr><td class="p-3">Long-term Care</td><td class="p-3">13.9% of health-insurance premium</td><td class="p-3">About 0.5% of remuneration for a covered employee; rounding and exemptions matter</td></tr>
-<tr><td class="p-3">Employment Insurance</td><td class="p-3">0.9% where applicable</td><td class="p-3">Visa, coverage and benefits eligibility</td></tr>
+<tr><td class="p-3">Employment Insurance</td><td class="p-3">1.0% where applicable</td><td class="p-3">Visa, coverage and benefits eligibility</td></tr>
 <tr><td class="p-3">Industrial Accident Insurance</td><td class="p-3">No employee premium</td><td class="p-3">Employer-funded; industry rates vary</td></tr>
 </tbody></table></div>
 <p>Adding the uncapped employee percentages gives roughly 10%, but that is not a universal payroll deduction. Each scheme has its own base, coverage and rounding. Income tax is additional and is not part of that sum.</p>

@@ -1,7 +1,7 @@
 // 2026-12-25 가이드 12 묶음(라이프 사이클 10편·협상 6편) 사실 정정 고정
 import { describe, expect, it } from "vitest";
 import { koGuides } from "@/lib/guidesContent";
-import { UNEMPLOYMENT_BENEFIT_2026 } from "@/config/unemploymentBenefit";
+import { UNEMPLOYMENT_BENEFIT_2027 } from "@/config/unemploymentBenefit";
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 
@@ -13,10 +13,13 @@ const body = (slug: string) => {
 const man = (won: number) => Math.round(won / 10_000);
 
 describe("y27 가이드 12 — 실업·공제·투자", () => {
-  it("실업급여 금액은 2026년 상한(정본 상수)과 같다", () => {
+  // 2027-01-02: 2027년 이직자의 상한(고용보험법 시행령, 대통령령 제37052호)으로 바꿨다. 종전 "하루 최대 6.8만(월 약 204만)"은 2026년 이직자
+  it("실업급여 금액은 2027년 상한(정본 상수)과 같다", () => {
     const text = body("unemployment-insurance-2026");
-    const upper = UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER;
-    expect(text).toContain(`하루 최대 ${(upper / 10_000).toFixed(1)}만(월 약 ${man(upper * 30)}만)`);
+    const upper = UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER;
+    expect(text).toContain(`2027년 하루 최대 ${upper.toLocaleString("ko-KR")}원, 최대 270일`);
+    expect(text).toContain(`하루 상한 ${upper.toLocaleString("ko-KR")}원(30일이면 약 ${man(upper * 30)}만원)`);
+    expect(text).not.toMatch(/6\.8만|204만/);
     // 받은 돈 신고는 금액과 무관하고, 구직활동 횟수는 차수마다 다르다
     expect(text).not.toMatch(/일급 6만|최저 약 90만|월 50만 초과|4주 4회|100% 지원|6개월\+/);
   });
