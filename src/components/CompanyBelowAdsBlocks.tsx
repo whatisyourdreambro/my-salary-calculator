@@ -28,6 +28,7 @@ import { resolveHub } from "@/lib/companyJobsResolve";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { resolveCompanyNextSteps, type CompanyNextStepsContent } from "@/lib/companyNextSteps";
 import { buildCompanyNextStepsGroups } from "@/lib/companyNextStepsMap";
+import { schoolPensionExtra } from "@/lib/companySchoolPension";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { getComparePairBySlug, getComparePairsOf } from "@/lib/salary-data/companyComparePairs";
 import { getListedByStockCode, listedCohort } from "@/lib/salary-data/dartLite";
@@ -86,7 +87,7 @@ function companyPublicPay(path: string) {
 function companyPayExtra(path: string) {
   const id = /^\/salary-db\/([^/]+)$/.exec(path)?.[1];
   const company = id ? companyRepository.getById(id) : undefined;
-  const extra = company ? getCompanyPayNotes(company.id)?.below : undefined;
+  const extra = company && (getCompanyPayNotes(company.id)?.below ?? schoolPensionExtra(company));
   return company && extra ? { name: company.name.ko, extra } : null;
 }
 
