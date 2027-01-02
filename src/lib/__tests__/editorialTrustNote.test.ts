@@ -381,10 +381,10 @@ describe("대조일: 이미 있는 출처 값과 같다 (새 날짜를 만들지
     }
   });
 
-  // 2027-01-01 요율 전환은 세후 금액만 다시 계산했다 — 보도·공시 원문을 다시 열어 본 날(대조일)은 그 전날들 그대로다.
+  // 2027-01-01 요율 전환은 세후 금액만 다시 계산했고 2027-01-02 에는 삼성 쪽에 OPI 예상 투표를 더했다 — 보도·공시 원문을 다시 열어 본 날(대조일)은 그 전날들 그대로다.
   it("삼성전자·SK하이닉스 성과급의 대조일은 화면 수정일('페이지 수정일'·'마지막 갱신')보다 늦지 않다", () => {
     const shown = [...read("src/app/calc/samsung-bonus/page.tsx").matchAll(/페이지 수정일: <time dateTime="(\d{4}-\d{2}-\d{2})">/g)].map((m) => m[1]);
-    expect(shown).toEqual(["2027-01-01"]);
+    expect(shown).toEqual(["2027-01-02"]);
     expect(page("/calc/samsung-bonus")).toBe("2026-12-26");
     expect(page("/calc/sk-hynix-bonus")).toBe("2026-12-26");
     expect(SK_HYNIX_LAST_UPDATED).toBe("2027-01-01");

@@ -85,11 +85,11 @@ export const EDITORIAL_TRUST_PAGES: Readonly<Record<string, EditorialTrustNoteCo
     official: true,
     checkedOn: "2026-08",
   },
-  // metadata modifiedTime — 2026-11-01 R2-HOLD, 종부세법 제9조·농특세법 제5조 원문 대조.
+  // metadata modifiedTime — 2026-11-01 R2-HOLD, 종부세법 제9조·농특세법 제5조 원문 대조. 2027-01-02 특례세율을 2029년분까지 늘린 지방세법(법률 제22177호) 원문 대조.
   "/property-holding-tax-2026": {
     sources: "지방세법·종합부동산세법·농어촌특별세법",
     official: true,
-    checkedOn: "2026-12-25",
+    checkedOn: "2027-01-02",
   },
 };
 
