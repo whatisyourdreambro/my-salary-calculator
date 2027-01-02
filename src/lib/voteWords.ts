@@ -33,10 +33,12 @@ interface Say {
 export function voteSentence(counts: readonly number[], { labels, mine, over, decided }: Say): [string, number, string, string] {
   const total = sum(counts), top = topOf(counts);
   if (!total) return over ? ["", 0, "참여한 분이 없습니다.", ""] : ["", 0, "아직 아무도 답하지 않았습니다.", "첫 번째로 골라 주세요."];
-  if (total === 1 && mine && !over) return ["", 0, "첫 번째로 답해 주셨어요.", "감사합니다!"];
+  if (total === 1 && counts[mine - 1] && !over) return ["", 0, "첫 번째로 답해 주셨어요.", "감사합니다!"];
   if (decided) return ["", total, `이 참여했고, ${people(counts[decided - 1])}이 맞혔습니다.`, ""];
-  return [total < ENOUGH && !over ? "아직 " : "", total, "이 참여했습니다.", mine ? `나와 같은 답은 ${people(counts[mine - 1])}입니다.` : top >= 0 ? `1위는 ‘${labels[top]}’입니다.` : ""];
+  return [total < ENOUGH && !over ? "아직 " : "", total, "이 참여했습니다.", mine ? sameAsMine(counts[mine - 1], over) : top >= 0 ? `1위는 ‘${labels[top]}’입니다.` : ""];
 }
+/** 그 답의 한 명이 나뿐이면 '1명'이라고 하지 않는다 — 다른 사람이 한 명 있다고 읽힌다. 내 표가 아직 세어지지 않은 곳의 0명도 같다 */
+const sameAsMine = (count: number, over?: boolean) => (count > 1 ? `나와 같은 답은 ${people(count)}입니다.` : over ? "같은 답을 고른 분은 없었습니다." : "같은 답을 고른 분은 아직 없습니다.");
 
 /** 화면 읽기 도구에 한 번 읽어 줄 답마다의 수 */
 export const votesAloud = (counts: readonly number[], labels: readonly string[]) =>
