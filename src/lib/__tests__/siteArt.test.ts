@@ -52,19 +52,34 @@ describe("그림 부품", () => {
     expect(html).toMatch(/<img [^>]*alt=""/);
     expect(html).toContain('width="240" height="240"');
     expect(html).toMatch(/fetchPriority="low"/i);
-    expect(html).toMatch(/<source srcSet="[^"]*chip-big[^"]*\.avif" type="image\/avif"\/>/i);
+    expect(html).toMatch(/<source srcSet="[^"]*chip-big[^"]*\.avif[^"]*" type="image\/avif"\/>/i);
     expect(html).not.toContain("loading=");
     const small = renderToStaticMarkup(createElement(Art, { name: "chip", lazy: true }));
     expect(small).toContain('width="128" height="128"');
     expect(small).toContain('loading="lazy"');
   });
 
-  it("그림 주소 표는 서버에서 그리는 부품만 읽는다", () => {
-    for (const file of sources) {
-      const source = read(file);
-      if (!/^["']use client["']/m.test(source.slice(0, 400))) continue;
-      expect(source, file).not.toMatch(/^import (?!type)[^\n]*from "(?:@\/components\/art\/Art|@\/lib\/art\/(?:stills|urls)|\.\/(?:stills|urls))"/m);
+  it("그림 주소 표는 방문자 스크립트에 실리지 않는다 — 눌러서 바뀌는 부품이 몇 다리를 건너서도 읽지 않고, 가져오는 이름에 ?art 가 붙어 있다", () => {
+    // use client 파일에서 시작해 가져오기를 끝까지 따라간다(형식만 가져오는 것은 빼고)
+    const all = new Set(sources);
+    const target = (from: string, spec: string) => {
+      const base = spec.startsWith("@/") ? `src/${spec.slice(2)}` : spec.startsWith(".") ? path.posix.join(path.posix.dirname(from), spec) : "";
+      return base && ["", ".tsx", ".ts", "/index.ts", "/index.tsx"].map((end) => base + end).find((file) => all.has(file));
+    };
+    const reached = new Map<string, string>();
+    const queue = sources.filter((file) => /^(?:\s*\/\/[^\n]*\n|\s*\/\*[\s\S]*?\*\/|\s)*["']use client["']/.test(read(file)));
+    for (const file of queue) reached.set(file, "");
+    for (let file = queue.pop(); file; file = queue.pop()) {
+      for (const [, still, late] of read(file).matchAll(/(?:^|\n)\s*(?:import|export)\s+(?!type\b)(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g)) {
+        const next = target(file, still || late);
+        if (next && !reached.has(next)) { reached.set(next, file); queue.push(next); }
+      }
     }
+    for (const table of ["src/lib/art/stills.ts", "src/lib/art/urls.ts", "src/lib/art/pick.ts"]) expect(reached.get(table), table).toBeUndefined();
+    expect(reached.has("src/lib/art/cardStills.ts")).toBe(true); // 추천 카드의 그림 파일은 방문자 쪽 빌드가 내보낸다
+    // Next 는 서버 부품이 가져온 그림도 이름이 .avif·.webp 로 끝나면 방문자 스크립트에 싣는다(320KB) — stills.ts 머리말
+    for (const table of ["stills", "cardStills", "guideStills"]) expect(read(`src/lib/art/${table}.ts`), table).not.toMatch(/\.(?:avif|webp)"/);
+    expect(sources.filter((file) => /^import [^\n]*assets\/art\/[^"]*\.(?:avif|webp)"/m.test(read(file)))).toEqual([]);
     // 서버와 눌러서 바뀌는 부품이 함께 쓰는 추천 카드만 작은 표(cardStills)를 따로 갖는다 — 열여덟 개를 넘기지 않는다
     expect(Object.keys(CARD_STILLS).length).toBeLessThanOrEqual(18);
     for (const [name, { avif, webp }] of [...Object.entries(CARD_STILLS), ...Object.entries(GUIDE_STILLS)]) {
