@@ -102,7 +102,7 @@ export default function JanuaryBonusPage() {
                 <Gift size={12} /> 시즌 1~3월
               </div>
               <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
-              <Art name="clipboard" big auto tap className="ms-art-badge" />
+              <Art name="clipboard" big tap className="ms-art-badge" />
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               13월의 월급 시뮬레이터

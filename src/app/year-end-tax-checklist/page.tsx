@@ -172,7 +172,7 @@ export default function YearEndTaxChecklistPage() {
 
  <div className="page-width">
  <div className="relative text-center mb-12">
- <Art name="clipboard" big auto tap className="ms-art-badge" />
+ <Art name="clipboard" big tap className="ms-art-badge" />
  <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
  <CheckCircle2 className="w-4 h-4" />
  회사 제출 전 점검

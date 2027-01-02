@@ -169,7 +169,7 @@ export default function BonusCalculatorsHubPage() {
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            {/* 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다. 카드마다 그림이 있어 저절로 움직이지는 않는다(한 쪽 60KB 안쪽) */}
+            {/* 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다. */}
             <Art name="gift" big tap className="ms-art-head" />
           </header>
 

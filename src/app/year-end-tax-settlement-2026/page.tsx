@@ -228,7 +228,7 @@ export default function YearEndTaxResultPage() {
 
  <div className="page-width">
  <div className="relative text-center mb-8">
- <Art name="receipt" big auto tap className="ms-art-badge" />
+ <Art name="receipt" big tap className="ms-art-badge" />
  <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
  <FileText className="w-4 h-4" />
  2026년 귀속

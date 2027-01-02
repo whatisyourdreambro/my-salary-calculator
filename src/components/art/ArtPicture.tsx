@@ -9,16 +9,15 @@ export interface ArtPictureProps {
   webp: string;
   /** 파일의 크기(240 머리 부분, 128 목록) — 보이는 크기는 className 이 정한다 */
   size?: 128 | 240;
-  auto?: boolean;
   tap?: boolean;
   /** 첫 화면 아래의 그림은 가까워질 때 받는다 */
   lazy?: boolean;
   className?: string;
 }
 
-export default function ArtPicture({ name, avif, webp, size = 128, auto, tap, lazy, className }: ArtPictureProps) {
+export default function ArtPicture({ name, avif, webp, size = 128, tap, lazy, className }: ArtPictureProps) {
   return (
-    <span data-art={name} data-art-auto={auto ? "" : undefined} data-art-tap={tap ? "" : undefined} aria-hidden="true" className={className ? `ms-art ${className}` : "ms-art"}>
+    <span data-art={name} data-art-tap={tap ? "" : undefined} aria-hidden="true" className={className ? `ms-art ${className}` : "ms-art"}>
       <picture>
         <source srcSet={avif} type="image/avif" />
         <img src={webp} alt="" width={size} height={size} decoding="async" fetchPriority="low" loading={lazy ? "lazy" : undefined} />

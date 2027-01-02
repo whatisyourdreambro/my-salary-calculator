@@ -150,7 +150,7 @@ export default function KepcoBonusPage() {
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
             {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
-            <Art name="pylon" big auto tap className="ms-art-head" />
+            <Art name="pylon" big tap className="ms-art-head" />
           </header>
 
           <KepcoBonusClient />

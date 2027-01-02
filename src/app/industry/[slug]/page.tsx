@@ -148,8 +148,8 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  {/* 종전 이모지 줄(36px)의 높이만 차지한다 */}
-                  <Art name={industryHubArt(industry.id)} big auto tap className="-my-2 h-[3.25rem] w-[3.25rem]" />
+                  {/* 종전 이모지 줄(36px)의 높이만 차지한다. 광고에서 109px 이라 누르는 그림으로 두지 않는다(120px 넘게 떨어져야 한다) */}
+                  <Art name={industryHubArt(industry.id)} big className="-my-2 h-[3.25rem] w-[3.25rem]" />
                   <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${trendStyle.color}`}>
                     {trendStyle.label}
                   </span>

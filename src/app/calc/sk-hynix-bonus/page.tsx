@@ -269,7 +269,7 @@ export default function SkHynixBonusPage() {
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
             {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
-            <Art name="memcoin" big auto tap className="ms-art-head" />
+            <Art name="memcoin" big tap className="ms-art-head" />
           </header>
 
           {/* 시즌 노티스 — CalcResultAd 위라 종전보다 짧게만 바꾼다. 2026-12-25: 투표율 대신 지급일(뉴시스 NISX20260204_0003502924).

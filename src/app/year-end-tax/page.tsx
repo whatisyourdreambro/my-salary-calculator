@@ -114,7 +114,7 @@ export default function YearEndTaxPage() {
 
  <div className="relative max-w-3xl mx-auto">
  {/* 배지 오른쪽의 빈자리에 떠 있어 높이와 줄바꿈은 그대로다 */}
- <Art name="clipboard" big auto tap className="ms-art-badge ms-art-right" />
+ <Art name="clipboard" big tap className="ms-art-badge ms-art-right" />
  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-6">
  💰 13월의 월급
  </div>

@@ -159,7 +159,7 @@ export default function SOilBonusPage() {
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
             {/* 회사가 하는 일의 그림 — 공유 줄의 오른쪽 빈자리(넓은 화면은 제목 오른쪽)에 떠 있어 높이와 줄바꿈은 그대로다(2027-01-02) */}
-            <Art name="barrel" big auto tap className="ms-art-head" />
+            <Art name="barrel" big tap className="ms-art-head" />
           </header>
 
           {/* 2025년 실적분(2026년 지급) 지급률 보도 없음 안내 — 지급률이 보도되면 이 상자를 그 값으로 교체 */}

@@ -108,7 +108,7 @@ export default function YearEndBonusPage() {
                 <Sparkles size={12} /> {CURRENT_RATES_YEAR} 기본세율 · 간이 추정
               </div>
               <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
-              <Art name="ribbon" big auto tap className="ms-art-badge" />
+              <Art name="ribbon" big tap className="ms-art-badge" />
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               성과급 세금 계산기

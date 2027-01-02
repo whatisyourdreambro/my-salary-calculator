@@ -44,9 +44,8 @@ describe("그림 파일", () => {
 
 describe("그림 부품", () => {
   it("장식이다 — 화면 읽기 도구에 숨기고, 크기를 적어 자리가 밀리지 않고, 첫 화면의 큰 그림과 다투지 않는다", () => {
-    const html = renderToStaticMarkup(createElement(Art, { name: "chip", big: true, auto: true, tap: true, className: "h-14 w-14" }));
+    const html = renderToStaticMarkup(createElement(Art, { name: "chip", big: true, tap: true, className: "h-14 w-14" }));
     expect(html).toContain('data-art="chip"');
-    expect(html).toContain('data-art-auto=""');
     expect(html).toContain('data-art-tap=""');
     expect(html).toContain('aria-hidden="true"');
     expect(html).toMatch(/<img [^>]*alt=""/);
@@ -95,13 +94,25 @@ describe("그림 부품", () => {
     }
   });
 
-  it("광고에서 96px 안쪽이면 저절로 움직이지 않고, 56px 안쪽이면 눌러도 반응하지 않는다", () => {
+  it("그림은 저절로 움직이지 않는다 — 누르거나 마우스를 올릴 때만 움직이고, 움직이는 파일과 불꽃은 그때 받는다 (2027-01-02 운영자 결정)", () => {
     const play = read("src/lib/motion/art.ts");
-    expect(play).toContain("export const ART_AD_GAP = 96;");
-    expect(play).toContain("export const ART_TAP_GAP = 56;");
-    expect(play).toMatch(/busy\.has\(art\)[^\n]*calm\(\) \|\| byAd\(art, asked \? ART_TAP_GAP : ART_AD_GAP\)\) return false;/);
-    expect(play).toContain("if (!art || byAd(art, ART_TAP_GAP)) return;");
+    expect(play).not.toMatch(/IntersectionObserver|data-art-auto|setInterval|^import (?!type)[^\n]*(?:burst|\.css)"/m);
+    expect(play.match(/void play\(/g)).toHaveLength(2); // pointerover(마우스), click(data-art-tap)
+    expect(play).toContain('import("./burst").then(');
     expect(Number(/ART_MS = (\d+)/.exec(play)?.[1])).toBeLessThanOrEqual(5000); // WCAG 2.2.2
+    for (const file of sources) expect(read(file), file).not.toMatch(/data-art-auto|<Art(?:Picture)? [^>]*\bauto\b/);
+    // 손가락으로 쓰는 기기는 누르는 그림이 있는 쪽에서만 이 조각을 받는다
+    expect(read("src/lib/motion/runtime.ts")).toContain('matchMedia("(hover:hover)").matches ? "[data-art]" : "[data-art-tap]"');
+  });
+
+  it("광고에서 120px 안쪽의 그림은 눌리지 않는다 — 광고 바로 아래에 서는 직업·업종 쪽의 그림에는 tap 이 없다", () => {
+    const play = read("src/lib/motion/art.ts");
+    expect(play).toContain("export const ART_AD_GAP = 120;");
+    expect(play).toMatch(/busy\.has\(art\)[^\n]*calm\(\) \|\| byAd\(art\)\) return false;/);
+    expect(play).toContain("if (!art || calm() || byAd(art)) return;");
+    for (const file of ["src/components/art/CornerArt.tsx", "src/app/industry/[slug]/page.tsx", "src/app/job/[slug]/page.tsx", "src/app/job/[slug]/OccupationPage.tsx", "src/app/salary-db/compare/[slug]/page.tsx"]) {
+      expect(read(file), file).not.toMatch(/<Art\b[^>]*\btap\b/);
+    }
   });
 });
 

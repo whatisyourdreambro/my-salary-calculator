@@ -123,7 +123,7 @@ export default function HolidayBonusPage() {
                 <Sparkles size={12} /> 설·추석 시즌
               </div>
               <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
-              <Art name="pouch" big auto tap className="ms-art-badge ms-art-wide" />
+              <Art name="pouch" big tap className="ms-art-badge ms-art-wide" />
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               명절 상여금 세금 계산기

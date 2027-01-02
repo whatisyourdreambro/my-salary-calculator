@@ -544,7 +544,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         </Link>
         {/* 두 회사가 하는 일의 그림 — 같은 띠의 왼쪽 빈자리. 둘의 그림이 같으면 하나만 */}
         <span aria-hidden="true" className="absolute left-4 -top-3 flex gap-2 sm:left-6 lg:left-8">
-          {[...new Set([companyArt(a), companyArt(b)])].map((name, i) => <Art key={name} name={name} auto={!i} className="h-9 w-9" />)}
+          {[...new Set([companyArt(a), companyArt(b)])].map((name) => <Art key={name} name={name} className="h-9 w-9" />)}
         </span>
         <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-navy dark:text-canvas-50 mb-3">
           {`${a.name.ko} vs ${b.name.ko} 연봉 비교`}

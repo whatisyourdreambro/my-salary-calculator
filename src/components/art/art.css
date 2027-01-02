@@ -4,7 +4,6 @@
 /* Only the box can be tapped: what sticks out of it must not lie over a button beside it. */
 .ms-art img { pointer-events: none; position: absolute; left: -17.5%; top: -17.5%; width: 135%; height: 135%; max-width: none; }
 .ms-art[data-art-tap] { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-@media (hover: hover) and (pointer: fine) { .ms-art[data-art-auto] { pointer-events: auto; } }
 @media (forced-colors: active) { .ms-art { forced-color-adjust: none; } }
 @media print { .ms-art { display: none; } }
 /* The places below are out of the flow: the head keeps its height and its line breaks. A tool measured at 156 widths that they touch no text and no button.
