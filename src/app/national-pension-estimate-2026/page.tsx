@@ -227,7 +227,7 @@ export default function NationalPensionEstimate2026Page() {
             <li>
               <strong>월소득 41만~637만원 (전체 가입자의 약 86%)</strong>: 이번 상·하한 조정의
               직접 영향 없음. 단, 7월은 전년도 소득총액을 기준으로 개인별 기준소득월액도 정기
-              재산정되는 달이라, 작년에 연봉이 올랐다면 이 구간이어도 공제액이 함께 늘 수 있습니다
+              재산정되는 달이라, 전년에 연봉이 올랐다면 이 구간이어도 공제액이 함께 늘 수 있습니다
             </li>
           </ul>
           <div className="my-4 p-4 rounded-2xl bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-sm">

@@ -456,8 +456,9 @@ export default function DonationTaxCredit2026Page() {
           <p className="text-xs leading-6 text-muted-blue dark:text-canvas-300">
             소득세 기준 공제율입니다. 20만원을 기부하면 지방소득세까지 합쳐 40% 지역은 약 14만
             4,000원, 50% 지역은 약 15만 5,000원을 공제받습니다. 50%는 행정안전부 지방우대 권역의
-            3권역(강화군·제천시·제주도 등)과 4권역(태백시·금산군·울릉군 등), 25%는 4권역입니다(정부 책자
-            「2027년부터 이렇게 달라집니다」 18쪽). 시·군별 권역은{" "}
+            3권역(강화군·제천시·제주도 등)과 4권역(태백시·금산군·울릉군 등), 25%는 4권역입니다(정부 책자{" "}
+            <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=5fcf4017-3692-49c3-8ff2-aebca4cd4f95&temp=2027&temp2=HALF001" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">「2027년부터 이렇게 달라집니다」</a>{" "}
+            18쪽). 시·군별 권역은{" "}
             <Link href="/calc/smb-income-tax-break#region-tier" className="font-bold text-electric hover:underline">권역 표</Link>
             에 있습니다. 법은 지역을 시행령에서 정하게 했고, 시행령은 2027년 2월에 나올 예정입니다. 도나 광역시에 낸
             기부금은 이 표에 없으니 그때 확인하세요. 특별재난지역에 정해진 기간 안에 기부하면 두 해 모두
