@@ -37,6 +37,16 @@ export const INSURANCE_RATES_2027: InsuranceRates = {
 };
 
 /**
+ * 2027년 직장가입자 보수월액보험료의 월 상·하한(원, 근로자+회사 합계) — 근로자 몫은 절반이다.
+ * 월별 건강보험료액의 상한과 하한에 관한 고시, 보건복지부고시 제2026-280호(2026-12-28), 2027-01-01 시행 (2027-01-02 원문 확인).
+ * 2026년 값은 bonusNetFigures2026.ts HEALTH_PREMIUM_LIMITS_2026 (상한 9,183,480원, 하한은 같다).
+ */
+export const HEALTH_PREMIUM_LIMITS_2027 = { MONTHLY_CAP_TOTAL: 9_431_580, MONTHLY_FLOOR_TOTAL: 20_160 } as const;
+
+/** 2027년 지역가입자 재산보험료부과점수당 금액(원) — 국민건강보험법 시행령 제44조 제2항(대통령령 제37051호, 2027-01-01 시행 조문 확인). 2026년과 같다 */
+export const HEALTH_REGIONAL_POINT_VALUE_2027 = 211.5;
+
+/**
  * 2027 요율 항목별 확정 상태.
  * confirmed = 공식 결정·법령으로 2027 값이 확정됨 / provisional = 2026 값 준용 중(결정 대기).
  * 장기요양은 2026-10-30 장기요양위원회 의결로 확정(위 INSURANCE_RATES_2027 주석).

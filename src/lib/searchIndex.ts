@@ -70,7 +70,7 @@ const seasonPages: SearchEntry[] = [
  { title: "2027 주휴수당 계산기", href: "/weekly-holiday-allowance-2026", category: "계산기", description: "최저시급 10,700원 주 40h 85,600원", priority: 2 },
  { title: "2026 종합소득세 계산기", href: "/income-tax-2026", category: "계산기", description: "8단계 누진세율 + 지방소득세 10%", priority: 1 },
  { title: "2026 부동산 보유세 계산기", href: "/property-holding-tax-2026", category: "계산기", description: "재산세 7·9월 + 종부세 12월", priority: 2 },
- { title: "2026 건강보험료 계산기", href: "/health-insurance-fee-2026", category: "계산기", description: "본인부담 3.595% + 장기요양 합산 약 4.07%", priority: 1 },
+ { title: "2027 건강보험료 계산기", href: "/health-insurance-fee-2026", category: "계산기", description: "본인부담 3.595% + 장기요양 합산 약 4.09%", priority: 1 },
  { title: "2027 국민연금 예상수령액", href: "/national-pension-estimate-2026", category: "계산기", description: "가입기간 비례 소득대체율 43%", priority: 2 },
  { title: "2026 적금·예금 이자 계산기", href: "/savings-interest-2026", category: "계산기", description: "정기적금/예금, 단리/복리, 세후 이자", priority: 2 },
  // 2026-08-08 — 연말정산 롱테일 계산기 3종 (12~2월 시즌 선점)
@@ -111,7 +111,7 @@ const seasonPages: SearchEntry[] = [
  { title: "기초연금 계산기 2026", href: "/basic-pension-2026", category: "계산기", description: "월 349,700원 기준·감액 3종 간이 계산", priority: 2 },
  { title: "실업급여 계산기 2027", href: "/unemployment-benefit", category: "계산기", description: "수령액·기간·신청 조건 즉시 계산", priority: 1 },
  { title: "근로장려금 계산기 2027", href: "/earned-income-credit", category: "계산기", description: "산정표, 단독·홑벌이·맞벌이 수령액", priority: 1, keywords: "근로장려금 산정표 2027|근로장려금 계산식|근로장려금 금액|근로장려금 맞벌이 기준|근로장려금 홑벌이 기준|근로장려금 단독가구|근로장려금 부모님|근로장려금 알바|반기 계산기|EITC" },
- { title: "육아휴직 급여 계산기 2026", href: "/parental-leave", category: "계산기", description: "6+6 부모 육아휴직 수령액 즉시 계산", priority: 2 },
+ { title: "육아휴직 급여 계산기 2027", href: "/parental-leave", category: "계산기", description: "6+6 부모 육아휴직 수령액 즉시 계산", priority: 2 },
  { title: "2027 연봉 계산기 PRO", href: "/calc/2026-year", category: "계산기", description: "최신 세법·티어 카드·자산 시뮬", priority: 2 },
  { title: "성과급 세금 계산기", href: "/calc/year-end-bonus", category: "계산기", description: "연말 성과급 세후 실수령", priority: 2 },
  { title: "연말 보너스 세금 계산기", href: "/calc/year-end-bonus-tax", category: "계산기" },

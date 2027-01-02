@@ -8,22 +8,28 @@ import {
   propertyScoreOfGrade,
 } from "@/lib/healthInsuranceRegionalScore";
 import Slider from "@/components/calc/Slider";
+import { rateLabels } from "@/config/currentRates";
+import { HEALTH_PREMIUM_LIMITS_2027, HEALTH_REGIONAL_POINT_VALUE_2027, INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString("ko-KR");
 }
 
-// 직장가입자 보수월액보험료 월 상·하한의 근로자 몫 — 보건복지부고시 제2025-222호(2026-01-01 시행) 합계 상한 9,183,480원·하한 20,160원의 절반.
-// 같은 값: src/lib/guides/bonusNetFigures2026.ts HEALTH_PREMIUM_LIMITS_2026 (클라이언트에서는 import 하지 않는다 — bonusTaxCalc 번들 유입).
-// 2027 고시 때 함께 갱신. (N2-app-pages-03, 2026-11-15 감사 app-pages-b03-F04 — nhis.or.kr 고시 전문 SEQ=39 로 재확인)
-const EMPLOYEE_HEALTH_FEE_CAP_2026 = 9_183_480 / 2;
-const EMPLOYEE_HEALTH_FEE_FLOOR_2026 = 20_160 / 2;
+// 2027-01-02: 계산을 2027년 요율로 옮겼다 — 요율·월 상하한·점수당 금액은 모두 taxConstants2027.ts 가 정본이다.
+// 2028년으로 옮길 때는 그 파일의 2028년 판을 만들고 이 파일의 import 와 page.tsx 의 연도 글자를 함께 바꾼다.
+// 이 쪽이 견주는 2026년 값은 page.tsx 맨 아래 구역에만 있다(클라이언트에 bonusNetFigures2026 을 들이지 않는다 — bonusTaxCalc 번들 유입).
+const RATES = INSURANCE_RATES_2027;
+const RATE_LABEL = rateLabels(RATES);
+/** 장기요양 비율 '13.9%' — 고시의 13.90% 를 그대로 쓰면 369~372px 에서 이 줄이 두 줄이 되어 아래 광고가 20px 내려간다(2027-01-02, 320~1442px 여섯 상태 실측) */
+const CARE_LABEL = RATE_LABEL.ltcRatio;
+const EMPLOYEE_HEALTH_FEE_CAP = HEALTH_PREMIUM_LIMITS_2027.MONTHLY_CAP_TOTAL / 2;
+const EMPLOYEE_HEALTH_FEE_FLOOR = HEALTH_PREMIUM_LIMITS_2027.MONTHLY_FLOOR_TOTAL / 2;
 
-/** 직장가입자 근로자 몫 월 건강보험료(원) — 보수월액 × 3.595% 에 고시 상·하한을 적용. 보수 0 이하는 0. */
-export function employeeHealthFee2026(monthlyWage: number): number {
-  const rawHealthFee = monthlyWage * 0.03595;
+/** 직장가입자 근로자 몫 월 건강보험료(원) — 보수월액 × 본인 요율에 고시 상·하한을 적용. 보수 0 이하는 0. */
+export function employeeHealthFee(monthlyWage: number): number {
+  const rawHealthFee = monthlyWage * RATES.HEALTH_INSURANCE;
   return monthlyWage > 0
-    ? Math.min(EMPLOYEE_HEALTH_FEE_CAP_2026, Math.max(EMPLOYEE_HEALTH_FEE_FLOOR_2026, rawHealthFee))
+    ? Math.min(EMPLOYEE_HEALTH_FEE_CAP, Math.max(EMPLOYEE_HEALTH_FEE_FLOOR, rawHealthFee))
     : 0;
 }
 
@@ -39,8 +45,8 @@ export default function HealthInsuranceFeeClient() {
 
   const result = useMemo(() => {
     if (type === "workplace") {
-      const healthFee = employeeHealthFee2026(monthlyWage);
-      const longTermCare = healthFee * 0.1314;
+      const healthFee = employeeHealthFee(monthlyWage);
+      const longTermCare = healthFee * RATES.LONG_TERM_CARE_RATIO;
       const totalSelf = healthFee + longTermCare;
       const totalCompany = totalSelf; // 회사도 동일 분담
       return {
@@ -52,10 +58,8 @@ export default function HealthInsuranceFeeClient() {
         annual: totalSelf * 12,
       };
     } else {
-      // 지역가입자 부과점수당 금액: 2026년 211.5원 확정 (국민건강보험법 시행령)
-      const pointValue = 211.5;
-      const healthFee = regionalScore * pointValue;
-      const longTermCare = healthFee * 0.1314;
+      const healthFee = regionalScore * HEALTH_REGIONAL_POINT_VALUE_2027;
+      const longTermCare = healthFee * RATES.LONG_TERM_CARE_RATIO;
       const totalSelf = healthFee + longTermCare;
       return {
         type: "regional" as const,
@@ -132,7 +136,7 @@ export default function HealthInsuranceFeeClient() {
             {/* 결과 광고(CalcResultAd) 위 — 지역가입자 토글 후에만 보이는 안내문. 모든 등급에서 종전(운영) 문단보다 짧게:
                 구간 문구 '공제 후 재산 {구간}.' 하나만 두고, 정확한 금액 조회 안내는 아래 각주(건강보험공단 1577-1000)에 맡긴다 */}
             <p className="mt-2 text-xs text-faint-blue">
-              ※ 재산 점수 기준(자동차 부과는 2024년 폐지, 소득은 정률 7.19% 별도). 공제 후 재산 {propertyGradeRangeText(regionalGrade)}.
+              ※ 재산 점수 기준(자동차 부과는 2024년 폐지, 소득은 정률 {RATE_LABEL.healthTotal} 별도). 공제 후 재산 {propertyGradeRangeText(regionalGrade)}.
             </p>
           </div>
         )}
@@ -150,7 +154,7 @@ export default function HealthInsuranceFeeClient() {
               <span>{fmt(result.healthFee)}원</span>
             </div>
             <div className="flex justify-between text-muted-blue dark:text-canvas-300">
-              <span>장기요양보험료 (건보료의 13.14%)</span>
+              <span>장기요양보험료 (건보료의 {CARE_LABEL})</span>
               <span>+{fmt(result.longTermCare)}원</span>
             </div>
             {result.type === "workplace" && (
@@ -167,8 +171,8 @@ export default function HealthInsuranceFeeClient() {
         </div>
 
         <p className="mt-4 text-xs text-faint-blue leading-relaxed">
-          ※ 2026년 보험료율: 직장가입자 7.19%(본인 3.595% + 회사 3.595%) + 장기요양 13.14%(건보료의).
-          지역가입자 점수당 211.5원(2026년 확정) 기준. 정확한 금액은 건강보험공단(1577-1000) 또는 건보공단 홈페이지에서 조회하세요.
+          ※ 2027년 보험료율: 직장가입자 {RATE_LABEL.healthTotal}(본인 {RATE_LABEL.health} + 회사 {RATE_LABEL.health}) + 장기요양 {CARE_LABEL}(건보료의).
+          지역가입자 점수당 {HEALTH_REGIONAL_POINT_VALUE_2027}원(2027년 확정) 기준. 정확한 금액은 건강보험공단(1577-1000) 또는 건보공단 홈페이지에서 조회하세요.
         </p>
       </div>
     </section>
