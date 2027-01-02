@@ -8,10 +8,15 @@
 @media print { .ms-art { display: none; } }
 /* Google puts automatic ads into the page at places nobody can foresee, also into the boxes the floating pictures stand in.
    When one comes into the same box the picture goes away: it must never lie over an ad. (.ms-art-float: floating pictures placed by a page's own style) */
-:has(> .google-auto-placed) > :is(.ms-art-head, .ms-art-corner, .ms-art-badge, .ms-art-float) { display: none; }
+:has(> .google-auto-placed) > :is(.ms-art-company, .ms-art-head, .ms-art-corner, .ms-art-badge, .ms-art-float) { display: none; }
 /* The places below are out of the flow: the head keeps its height and its line breaks. A tool measured at 156 widths that they touch no text and no button.
    Their size also keeps them smaller than the title and the first text: a picture must never be the largest first paint (it would delay the LCP).
-   Head of a calculator (badge, title, text, share row): at the free end of the share row, whose five round buttons take 268px (236px below 360px);
+   Head of a company: stands on the 56px box that held the first letter of the name and reaches a little beyond it. From 768 to 1000px the largest text of a
+   company with a short description is only 10,600 square px, and the picture is drawn 135% wide: 4.5rem is the limit there (5.25rem made it the LCP). */
+.ms-art.ms-art-company { position: absolute; left: -0.375rem; bottom: 0; width: 4.25rem; aspect-ratio: 1; }
+@media (min-width: 768px) { .ms-art.ms-art-company { left: -0.5rem; bottom: -0.25rem; width: 4.5rem; } }
+@media (min-width: 1024px) { .ms-art.ms-art-company { left: -0.75rem; bottom: -0.5rem; width: 5rem; } }
+/* Head of a calculator (badge, title, text, share row): at the free end of the share row, whose five round buttons take 268px (236px below 360px);
    from 1024px beside the title. */
 .ms-art.ms-art-head { position: absolute; right: 0; bottom: -0.25rem; width: clamp(2.75rem, calc(100vw - 304px), 3.75rem); aspect-ratio: 1; }
 @media (min-width: 1024px) { .ms-art.ms-art-head { top: 1rem; bottom: auto; right: 1rem; width: 6.5rem; } }

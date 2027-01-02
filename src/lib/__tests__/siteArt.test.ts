@@ -118,13 +118,24 @@ describe("그림 부품", () => {
   });
 });
 
+describe("첫 화면의 크기", () => {
+  it("회사 쪽의 그림은 가장 짧은 글보다 작다 — 그림이 첫 화면에서 가장 큰 것이 되면 LCP 가 그림을 기다린다", () => {
+    const css = read("src/components/art/art.css");
+    expect(read("src/app/salary-db/[id]/page.tsx")).toContain('<Art name={companyArt(company)} big tap className="ms-art-company" />');
+    const widths = [...css.matchAll(/\.ms-art\.ms-art-company \{[^}]*\bwidth: ([\d.]+)rem;/g)].map((match) => Number(match[1]) * 16);
+    expect(widths).toHaveLength(3);
+    // 그림은 상자의 135% 로 그려진다. 2027-01-02 에 설명이 짧은 회사 열여섯 곳에서 잰 가장 큰 글의 넓이: 휴대폰 9,360, 768px 부터 10,600, 1024px 부터 13,392
+    [9_360, 10_600, 13_392].forEach((text, i) => expect((widths[i] * 1.35) ** 2, `${widths[i]}px`).toBeLessThan(text * 0.92));
+  });
+});
+
 describe("자동광고", () => {
   it("떠 있는 그림은 광고 위에 놓이지 않는다 — 구글이 같은 상자에 광고를 넣으면 그림이 사라진다", () => {
     const css = read("src/components/art/art.css").replace(/\/\*[\s\S]*?\*\//g, "");
     const gone = /:has\(> \.google-auto-placed\) > :is\(([^)]*)\) \{ display: none; \}/.exec(css)![1].split(", ").map((name) => name.slice(1));
     // art.css 에서 그림을 띄우는 이름은 모두 들어 있다
     const floating = [...css.matchAll(/\.ms-art\.(ms-art-[\w-]+) \{ position: absolute;/g)].map((match) => match[1]);
-    expect(floating).toEqual(["ms-art-head", "ms-art-corner", "ms-art-badge"]);
+    expect(floating).toEqual(["ms-art-company", "ms-art-head", "ms-art-corner", "ms-art-badge"]);
     expect(gone).toEqual([...floating, "ms-art-float"]);
     // 쪽의 스타일로 띄우는 두 곳은 ms-art-float 를 함께 단다
     expect(read("src/app/HomeClient.tsx")).toContain("className={`ms-art-float ${clockStyles.art}`}");
