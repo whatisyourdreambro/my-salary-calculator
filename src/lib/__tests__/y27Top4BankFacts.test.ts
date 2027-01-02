@@ -159,7 +159,7 @@ describe("회사 자료 문구", () => {
   it("인센티브 칸: 공시된 등급표와 보도된 지급률은 기준을, 환산한 은행은 '추정'을 적는다", () => {
     const card = (id: string) => renderToStaticMarkup(createElement(CompanyDetailClient, { company: get(id), numbers: bodyNumbers(get(id)) })).replace(/<[^>]+>/g, "|");
     expect(card("ibk")).toMatch(/인센티브 범위\|+최대 10%\|+S등급 지급 기준/);
-    expect(card("hyundai-marine")).toMatch(/인센티브 범위\|+최대 30%\|+2022년분 지급 기준/);
+    expect(card("hyundai-marine")).toMatch(/최근 성과급\|+0원\|+2026년 초/); // 제목에 '성과급'이 든 회사(2027-01-01) — y27CompanyBonusTitles.test.ts
     for (const id of ["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "nh-securities"])
       expect(card(id), id).toMatch(/인센티브 범위\|+최대 \d+%\|+연봉 대비 추정/);
   });

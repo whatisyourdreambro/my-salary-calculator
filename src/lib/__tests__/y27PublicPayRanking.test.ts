@@ -1,4 +1,5 @@
 // 공공기관·지방공기업 순위(2026-12-26) — 자료가 이미 쓰던 공시 값과 같고, 화면의 문장이 자료에서 나온다.
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -53,6 +54,13 @@ describe("화면", () => {
   it("기업은행은 표에 있지만 평균의 범위가 다른 회사 쪽으로 잇지 않는다", () => {
     expect(html).toContain("기업은행(중소기업은행)");
     expect(html).not.toContain("/salary-db/ibk");
+  });
+
+  it("긴 이름은 줄이 모자랄 때만 나뉜다 — 평균연봉 순서나 '지방'을 고른 390~459px 에서 표가 칸 밖으로 나가 금액이 잘렸다(2027-01-02)", () => {
+    expect(readFileSync("src/components/stats/looks.css", "utf8")).toContain(".wage-max-389px-break-all { @apply max-[389px]:!break-all; overflow-wrap: anywhere; }");
+    const names = html.match(/<tbody>[\s\S]*?<\/tbody>/g)!.flatMap((body) => body.match(/<th scope="row"[^>]*>/g) ?? []);
+    expect(names).toHaveLength(5 + publicPayRows.length);
+    expect(names.filter((cell) => !cell.includes("wage-max-389px-break-all"))).toEqual([]);
   });
 
   it("제목에 기관 수가 있고 길지 않다", () => {

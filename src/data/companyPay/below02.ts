@@ -7,6 +7,7 @@ export const companyPayBelow02: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["성과급", "임금협상", "평균 급여"],
     meta: "2026년 2월 성과급은 월 기본급의 400%였습니다(보도).",
+    card: ["400%", "2026년 2월, 기본급"],
     points: [
       {
         title: "2025년분 성과급 400%",
@@ -73,6 +74,7 @@ export const companyPayBelow02: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["성과급", "임금협상", "평균 급여"],
     meta: "2026년 2월 성과급은 연봉의 방산 13.1%, ICT 20%입니다.",
+    card: ["13.1~20%", "2026년 2월, 연봉"],
     points: [
       {
         title: "2025년분 성과급 13.1%와 20%",
@@ -337,6 +339,7 @@ export const companyPayBelow02: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["성과급", "임금협상", "채용"],
     meta: "2026년 8월 확정된 성과급은 300%+500만원입니다(보도).",
+    card: ["300%", "+500만원, 2026년"],
     points: [
       {
         title: "2026년 성과급 300%+500만원",
@@ -370,6 +373,7 @@ export const companyPayBelow02: CompanyPayBelowPart = {
     checkedOn: "2026-12-26",
     topics: ["성과급", "임금협상", "평균 급여"],
     meta: "포스코는 성과금 등이 해마다 기본급의 1,200%라고 설명했습니다(2026년 9월 보도).",
+    card: ["1,200%", "포스코(철강) 기본급"],
     points: [
       {
         title: "성과금 등은 해마다 1,200%",

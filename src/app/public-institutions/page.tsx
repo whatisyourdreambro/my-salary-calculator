@@ -52,10 +52,11 @@ export default function PublicInstitutionsPage() {
         }),
         faqLd(FAQ),
       ]} />
-      <div className="mx-auto max-w-6xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
-        <Breadcrumbs path={PATH} leafName="공기업·공공기관 연봉 순위" className="mb-5" />
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-4 sm:px-6 sm:pt-10">
+        <Breadcrumbs path={PATH} leafName="공기업·공공기관 연봉 순위" className="mb-3 sm:mb-5" />
         <header data-ms-enter="each" className="wage-head">
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accent-foreground"><Building2 aria-hidden="true" className="h-4 w-4" />알리오·클린아이 {PUBLIC_PAY_ALL_YEAR}년 결산 공시</p>
+          {/* 휴대폰에서는 같은 말이 다섯 곳 아래 글에 있어 뺀다 — 첫 화면에 답이 다 들어오게. inline-flex 는 지우지 않고 max-sm:hidden 을 더한다(자동광고가 배운 클래스 경로) */}
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accent-foreground max-sm:hidden"><Building2 aria-hidden="true" className="h-4 w-4" />알리오·클린아이 {PUBLIC_PAY_ALL_YEAR}년 결산 공시</p>
           <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">공기업 연봉 순위 {CURRENT_RATES_YEAR}<br /><span className="text-link">공공기관 {publicPayRows.length}곳 신입 초봉</span></h1>
           <p className="speakable-summary mt-4 max-w-3xl text-base leading-7 text-muted-foreground">{PUBLIC_PAY_LEAD}</p>
           {/* 첫 화면의 답. 바로 아래가 광고라 머리의 움직임(data-ms-enter)에서 뺀다(looks.css .wage-top). 1024px 부터는 제목 옆 */}
@@ -79,12 +80,13 @@ export default function PublicInstitutionsPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">세전 1년 금액입니다. 평균연봉에는 성과급이 들어 있고, 이 다섯 곳의 신입 초봉에는 빠져 있습니다.</p>
+            {/* 마지막 줄의 링크와 광고 사이를 늘 세 줄로 띄우는 글이기도 하다 — 폭을 좁혀(wage-note) 어느 화면에서나 세 줄이다 */}
+            <p className="wage-note mt-3 text-sm leading-6 text-muted-foreground">알리오 {PUBLIC_PAY_ALL_YEAR}년 결산 공시의 세전 1년 금액입니다. 신입 초봉은 대졸 사무직 기준이고 성과급이 빠져 있습니다. 평균연봉에는 들어 있습니다.</p>
           </div>
         </header>
 
         {/* 첫 광고 — 소재가 들어와도 순위표가 밀리지 않게 회사 쪽 상단 광고(K1)와 같은 높이를 비워 둔다 */}
-        <aside aria-label="광고" data-msy-ad="public-top" className="my-8 min-h-[344px] lg:min-h-[324px]">
+        <aside aria-label="광고" data-msy-ad="public-top" className="my-10 min-h-[344px] lg:min-h-[324px]">
           <HomeTopAd />
         </aside>
 

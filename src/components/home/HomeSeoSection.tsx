@@ -68,12 +68,13 @@ export default function HomeSeoSection() {
           <h2 className="text-2xl font-semibold text-foreground tracking-tight sm:text-3xl mb-2">
             연봉 구간별 실수령액 보기
           </h2>
-          {/* 마지막 광고 바로 아래의 첫 글 — 회사 쪽으로 이어지는 링크 셋(2027-01-01). 종전에는 회사 링크가 이 아래 2,700px 뒤에 처음 나왔다 */}
-          <p className="text-muted-foreground text-[15px] font-medium mb-6">
-            {CURRENT_RATES_YEAR}년 예상 월 실수령액입니다. 회사가 궁금하다면{" "}
-            <Link href="/salary-db/ranking" className="text-link underline underline-offset-4">대기업 연봉 순위 100곳</Link>,{" "}
-            <Link href={pairHref("samsung-electronics-vs-sk-hynix")} className="text-link underline underline-offset-4">삼성전자와 SK하이닉스 비교</Link>,{" "}
-            <Link href="/insights/bonus-payout-history-2026" className="text-link underline underline-offset-4">성과급 지급일 표</Link>를 보세요.
+          {/* 마지막 광고 바로 아래의 첫 글 — 회사 쪽으로 이어지는 링크 셋(2027-01-01). 종전에는 회사 링크가 이 아래 2,700px 뒤에 처음 나왔다.
+              링크 이름은 줄 사이에서 나뉘지 않고, 줄 간격을 넓혀 손가락으로 골라 누르기 쉽다 */}
+          <p className="text-muted-foreground text-[15px] font-medium leading-8 mb-6">
+            {CURRENT_RATES_YEAR}년 예상 월 실수령액입니다. 회사 연봉이 궁금하다면{" "}
+            <Link href="/salary-db/ranking" className="whitespace-nowrap text-link underline underline-offset-4">대기업 연봉 순위 100곳</Link>,{" "}
+            <Link href={pairHref("samsung-electronics-vs-sk-hynix")} className="whitespace-nowrap text-link underline underline-offset-4">삼성전자와 SK하이닉스 비교</Link>,{" "}
+            <Link href="/insights/bonus-payout-history-2026" className="whitespace-nowrap text-link underline underline-offset-4">성과급 지급일 표</Link>를 보세요.
           </p>
           <div className="flex flex-wrap gap-2.5">
             {POPULAR_SALARY_LINKS.map(({ label, amount }) => (

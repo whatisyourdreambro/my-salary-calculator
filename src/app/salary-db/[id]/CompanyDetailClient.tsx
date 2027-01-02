@@ -120,9 +120,9 @@ export default function CompanyDetailClient({ company, art, numbers, summary, pu
  />
  <StatCard
  icon={Zap}
- label="인센티브 범위"
- value={company.incentiveCard?.value ?? (company.salary.entry.incentive.max > 0 ? `최대 ${company.salary.entry.incentive.max}%` : paysStock ? "주식 보상 별도" : "현금 중심 보상")}
- sub={company.incentiveCard?.sub ?? (company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : paysStock ? "추정 연봉에는 넣지 않음" : "별도 인센티브 없이 연봉 중심 책정")}
+ label={numbers.bonus ? "최근 성과급" : "인센티브 범위"}
+ value={numbers.bonus?.value ?? company.incentiveCard?.value ?? (company.salary.entry.incentive.max > 0 ? `최대 ${company.salary.entry.incentive.max}%` : paysStock ? "주식 보상 별도" : "현금 중심 보상")}
+ sub={numbers.bonus?.sub ?? company.incentiveCard?.sub ?? (company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : paysStock ? "추정 연봉에는 넣지 않음" : "별도 인센티브 없이 연봉 중심 책정")}
  color="text-primary"
  href={bonusHref}
  arrow
