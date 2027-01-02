@@ -107,7 +107,7 @@ The owner chose votes only: no comments, no board, no free text. Two votes stand
 - The count is kept in the edge cache for 3 minutes plus one second per vote (at most 12 hours), because counting reads every row of that poll: up to 40,000 votes one edge location reads at most 200,000 rows a day for one poll, and the free D1 limit is five million a day for the whole account. New votes are added to the kept count, so a visitor always sees their own vote at once; other edge locations see it at their next count.
 - Off switch: set the Pages variable `PARTICIPATION_VOTES_ENABLED` to `0` (any other value or none means on) and publish again. The page then says that votes cannot be taken; everything else works and the stored votes stay.
 - Changing the meaning or number of answers needs a new poll name (`opi27.…`), otherwise old and new votes are counted together.
-- **When the pay figures of the companies are renewed (every April), change `PAY_POLL` in `src/lib/voteContract.ts`** (`pay` → `pay27`) in the same commit, together with `pay.` in the vote tests and in the query below. The older votes were answers about the old figures and would look like answers about the new ones. They go by themselves after their year.
+- **When the pay figures of the companies are renewed (every April), change `PAY_POLL` in `src/lib/voteContract.ts`** (`pay` → `pay27`) in the same commit, together with `pay.` in the vote tests and in the queries below. The older votes were answers about the old figures and would look like answers about the new ones. They go by themselves after their year.
 - Closing the OPI vote: `OPI_VOTE_RESULT` in `src/data/opiVote.ts`, see [the announcement kit](bonus-announcement-kit.md). Without it the vote ends by itself on 1 February 2027.
 
 Read-only questions for the owner's D1 console:
@@ -120,11 +120,11 @@ WHERE bucket_key >= 'vote:opi26.' AND bucket_key < 'vote:opi26/' AND expires_at 
 GROUP BY poll, answer ORDER BY poll, answer;
 
 -- Companies whose pay figures visitors doubt most: look at these numbers again.
-SELECT substr(bucket_key, 10, instr(substr(bucket_key, 10), ':') - 1) AS company,
+SELECT substr(bucket_key, 6, instr(substr(bucket_key, 6), ':') - 1) AS poll,
        SUM(attempts = 1) AS similar, SUM(attempts = 2) AS shown_too_high, SUM(attempts = 3) AS shown_too_low
 FROM feedback_rate_limits
 WHERE bucket_key >= 'vote:pay.' AND bucket_key < 'vote:pay/' AND expires_at > unixepoch()
-GROUP BY company HAVING COUNT(*) >= 10 ORDER BY SUM(attempts > 1) * 1.0 / COUNT(*) DESC LIMIT 30;
+GROUP BY poll HAVING COUNT(*) >= 10 ORDER BY SUM(attempts > 1) * 1.0 / COUNT(*) DESC LIMIT 30;
 ```
 
 Votes are answers of self-selected browsers, a mood and not a survey: never quote them as the real pay of a company or as a forecast.
