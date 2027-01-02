@@ -364,6 +364,7 @@ const parentalLeaveGuideSupplement = `
 <h2>육아휴직 급여 계산과 부모 동시 사용</h2>
 <p>2025년 개편 기준(1~3개월 월 250만원·4~6개월 200만원·7개월 이후 160만원 상한, 사후지급금 폐지)으로 내 통상임금에 맞춘 월별 급여는 <a href="/parental-leave">육아휴직 급여 계산기</a>에서, 생후 18개월 이내 자녀를 둔 부모가 함께 쓰는 경우는 <a href="/guides/parental-leave-6plus6-2026">6+6 부모 육아휴직 가이드</a>에서 확인하세요.</p>
 <p>1~6개월 통상임금 100%·7개월부터 80%를 휴직 중 매월 모두 받고, 근로시간 단축은 만 12세(초6) 이하 자녀까지, 매주 최초 10시간 단축분은 통상임금 100%(상한 250만원, 나머지 단축분 80%는 상한 160만원)입니다. 육아휴직 18개월은 부모가 각각 3개월 이상 쓰는 경우 등에 한해 1년에 6개월이 더해지는 기간입니다(남녀고용평등법 제19조 제2항, 2025년 2월 23일 시행).</p>
+<p>위 표의 출산휴가 급여 상한 월 225만원은 2027년 금액입니다. 2026년은 월 220만원이었습니다(<a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811" target="_blank" rel="noopener noreferrer">고용노동부고시 제2026-118호</a>, <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=bd56f92a-bcd8-420a-a9ac-d8229d09b00d&amp;temp=2027&amp;temp2=HALF001" target="_blank" rel="noopener noreferrer">「2027년부터 이렇게 달라집니다」</a> 126쪽).</p>
 <p><em>출처: 고용노동부 2025년 육아지원제도 개편 안내, 고용노동부 2025년 12월 16일 고용보험법 시행령 개정(2026년 1월 1일 시행), 남녀고용평등법 제19조·제19조의2</em></p>
 `;
 
