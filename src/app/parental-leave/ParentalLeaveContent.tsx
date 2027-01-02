@@ -93,7 +93,7 @@ export default function ParentalLeaveContent() {
    <div className="text-center mb-8">
     <div className="inline-flex items-center gap-2 parental-pink-500-10 dark:text-pink-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
      <Baby className="w-4 h-4" />
-     2026년 기준
+     2027년 기준
     </div>
     <h1 className="text-3xl font-bold text-foreground mb-3">
      육아휴직 급여 계산기
@@ -452,19 +452,24 @@ export default function ParentalLeaveContent() {
     </table>
     <p className="mt-4 text-sm leading-7 text-muted-foreground">
      출산휴가 90일이면 고용보험이 주는 돈은 675만원까지입니다. 직원이 많은 회사는 첫 60일을 회사가 주고, 마지막 30일만 고용보험이
+     줍니다. 표의 나머지 세 휴가는 중소기업(우선지원대상기업) 직원만 고용보험에서 받습니다. 큰 회사는 유급인 날의 임금을 회사가
      줍니다. 1인 자영업자와 프리랜서는 2027년 6월부터 육아수당 150만원을 받을 예정입니다. 아이가 태어난 지 12개월 안이고 소득이 일정
      수준 이상이어야 합니다.
     </p>
     <p className="mt-3 text-xs leading-6 text-muted-foreground">
      근거: 고용보험법 시행령 제95조(대통령령 제37052호),{" "}
+     <a href="https://www.law.go.kr/법령/고용보험법/제76조" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+      고용보험법 제76조
+     </a>
+     ,{" "}
      <a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
       고용노동부고시 제2026-118호
      </a>
      ,{" "}
-     <a href="https://www.econedu.go.kr/mec/ots/dif/main.do" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-      정부 책자 「2027년부터 이렇게 달라집니다」
-     </a>{" "}
-     122·126쪽
+     정부 책자 「2027년부터 이렇게 달라집니다」{" "}
+     <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=802737fd-4670-4ae7-920f-3f28f7b7ee81&temp=2027&temp2=HALF001" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">122쪽</a>
+     ·
+     <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=bd56f92a-bcd8-420a-a9ac-d8229d09b00d&temp=2027&temp2=HALF001" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">126쪽</a>
     </p>
    </div>
 

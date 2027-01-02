@@ -272,13 +272,13 @@ const childSupportSupplement = `
 </table>
 <p>2026년 보육료로 계산했습니다. 0세는 부모급여 100만원에서 보육료를 빼고 남은 돈을 받습니다. 1세는 보육료가 부모급여 50만원보다 많아 현금이 남지 않습니다. 아동수당은 어린이집에 다녀도 줄지 않습니다.</p>
 <h2>2027년생은 이름과 금액이 달라집니다</h2>
-<p>보건복지부는 2027년 1월 1일 이후 태어난 아이에게 아동수당 대신 아동기본수당을 주겠다고 발표했습니다. 달마다 20만원이고 우대지역은 30만원입니다. 절반은 현금, 절반은 지역사랑상품권 등으로 줍니다. 2027년 7월에 시작하면서 1~6월에 받은 아동수당과의 차액을 정산합니다. 2026년까지 태어난 아이는 아동수당을 계속 받습니다. 예산은 정해졌지만 근거가 되는 법안은 2026년 12월 31일까지 국회 본회의를 통과하지 못했으니, 세부 기준은 보건복지부 안내로 확인하세요. 출산 때 받는 돈의 변화는 <a href="/guides/newlywed-child-birth-benefit-2026">출산 지원 글</a>에 적었습니다.</p>
+<p>보건복지부는 2027년 1월 1일 이후 태어난 아이에게 아동수당 대신 아동기본수당을 주겠다고 발표했습니다. 달마다 20만원이고 우대지역은 30만원입니다. 절반은 현금, 절반은 지역사랑상품권 등으로 줍니다. 2027년 7월에 시작하면서 1~6월에 받은 아동수당과의 차액을 정산합니다. 2026년까지 태어난 아이는 아동수당을 계속 받습니다. 예산은 정해졌지만 근거가 되는 법안은 2027년 1월 2일 현재 국회 본회의를 통과하지 않았으니, 세부 기준은 보건복지부 안내로 확인하세요. 출산 때 받는 돈의 변화는 <a href="/guides/newlywed-child-birth-benefit-2026">출산 지원 글</a>에 적었습니다.</p>
 <h2>외국에 오래 나갈 때, 자녀세액공제를 받을 때</h2>
 <ul>
 <li>아이가 외국에 90일 이상 머물면 90일이 된 날이 든 달의 다음 달부터 멈춥니다. 돌아온 달의 다음 달부터 다시 받습니다.</li>
 <li>자녀세액공제와는 나이가 겹치지 않습니다. 세액공제는 2026년 귀속 9세, 2027년 귀속 10세부터이고 2017년생은 13세가 될 때까지 빠집니다.</li>
 </ul>
-<p><em>출처: <a href="https://www.law.go.kr/법령/아동수당법/(22101,20261020)" target="_blank" rel="noopener noreferrer">아동수당법(법률 제22101호) 제9조·제10조·제10조의2·제13조, 부칙 제2조·제3조</a>, 법률 제21489호 부칙 제2조, <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792116" target="_blank" rel="noopener noreferrer">보건복지부 「2027년 양육지원급여 개편방안」(2026-12-03)</a>, <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=626&amp;csmfldClsfSeq=2&amp;itrfldNo=2&amp;itritmNo=3&amp;itrrlNo=1" target="_blank" rel="noopener noreferrer">생활법령정보 「보육료 지원대상 및 지원액」</a> — 2026년 12월 25일 확인</em></p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/아동수당법/(22101,20261020)" target="_blank" rel="noopener noreferrer">아동수당법(법률 제22101호) 제9조·제10조·제10조의2·제13조, 부칙 제2조·제3조</a>, 법률 제21489호 부칙 제2조, <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792116" target="_blank" rel="noopener noreferrer">보건복지부 「2027년 양육지원급여 개편방안」(2026-12-03)</a>, <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=626&amp;csmfldClsfSeq=2&amp;itrfldNo=2&amp;itritmNo=3&amp;itrrlNo=1" target="_blank" rel="noopener noreferrer">생활법령정보 「보육료 지원대상 및 지원액」</a> — 2026년 12월 25일, 법안은 2027년 1월 2일 확인</em></p>
 `;
 
 const childcareSupplement = `
@@ -298,7 +298,7 @@ const childcareSupplement = `
 <ul>
 <li>어린이집 보육료는 0세반이 한 달 58만 4천원, 1세반이 51만 5천원, 2세반이 42만 6천원입니다.</li>
 <li>3~5세반은 28만원입니다. 부모 소득은 보지 않습니다.</li>
-<li>4~5세는 2026년 3월부터 부모가 더 내던 돈도 지원합니다. 어린이집은 한 달 7만원, 사립유치원은 11만원, 공립유치원은 2만원입니다. 교육부는 2027년에 3세까지 넓힐 계획입니다.</li>
+<li>4~5세는 2026년 3월부터 부모가 더 내던 돈도 지원합니다. 어린이집은 한 달 7만원, 사립유치원은 11만원, 공립유치원은 2만원입니다. 2027년 3월부터는 3세도 받습니다.</li>
 <li>초등학생에게는 한 해 50만원어치 방과후 프로그램 이용권을 줍니다. 2026년에는 3학년, 2027년부터는 3·4학년이 받습니다.</li>
 </ul>
 <p>반은 만 나이가 아니라 태어난 해로 정합니다. 2026년에는 2025년 1월 1일 이후 태어난 아이가 0세반입니다.</p>
@@ -320,7 +320,7 @@ const childcareSupplement = `
 <li>아이가 90일 이상 외국에 머물면 그동안 양육수당이 멈춥니다.</li>
 <li>세 자녀 이상이면 전기, 도시가스, 난방 요금 감면을 따로 신청합니다. 출생신고 때 정부24 행복출산에서 한꺼번에 낼 수 있습니다.</li>
 </ul>
-<p><em>출처: <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=626&amp;csmfldClsfSeq=2&amp;itrfldNo=2&amp;itritmNo=3&amp;itrrlNo=1" target="_blank" rel="noopener noreferrer">법제처 생활법령정보 「보육료 지원액」(2026년도 보육사업안내)</a>, <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=626&amp;csmfldClsfSeq=2&amp;itrfldNo=3&amp;itritmNo=1&amp;itrrlNo=1" target="_blank" rel="noopener noreferrer">「양육수당」</a>, <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156746963" target="_blank" rel="noopener noreferrer">교육부 「유아 무상교육·보육 4~5세 확대」(2026-03-03)</a>, <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794927" target="_blank" rel="noopener noreferrer">인구전략위원회 「2027년 인구정책 22선」(2026-12-22)</a>, 소득세법 제59조의2와 부칙(자녀세액공제 연령), 아동수당법 제4조 — 2026년 12월 25일 확인</em></p>
+<p><em>출처: <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=626&amp;csmfldClsfSeq=2&amp;itrfldNo=2&amp;itritmNo=3&amp;itrrlNo=1" target="_blank" rel="noopener noreferrer">법제처 생활법령정보 「보육료 지원액」(2026년도 보육사업안내)</a>, <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=626&amp;csmfldClsfSeq=2&amp;itrfldNo=3&amp;itritmNo=1&amp;itrrlNo=1" target="_blank" rel="noopener noreferrer">「양육수당」</a>, <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156746963" target="_blank" rel="noopener noreferrer">교육부 「유아 무상교육·보육 4~5세 확대」(2026-03-03)</a>, <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794927" target="_blank" rel="noopener noreferrer">인구전략위원회 「2027년 인구정책 22선」(2026-12-22)</a>, 소득세법 제59조의2와 부칙(자녀세액공제 연령), 아동수당법 제4조, 정부 책자 <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=baef334d-f1d0-4329-9c69-95c0b44729ea&amp;temp=2027&amp;temp2=HALF001" target="_blank" rel="noopener noreferrer">「2027년부터 이렇게 달라집니다」</a> 77쪽 — 2026년 12월 25일, 3세 지원은 2027년 1월 2일 확인</em></p>
 `;
 
 const childBirthSupplement = `
@@ -337,7 +337,7 @@ const childBirthSupplement = `
 </tbody>
 </table>
 <p>2026년생의 한 달 110만원은 부모급여 100만원과 아동수당 10만원이고, 2027년생의 50만원은 아동기본수당 20만원과 가정보육 가산금 30만원입니다. 어린이집에 보내면 가산금은 없습니다. 아이맞이지원금은 석 달마다 네 번에 나눠 현금으로 줍니다. 둘째는 1,200만원, 셋째부터는 1,500만원이고 우대지역은 500만원씩 더 줍니다.</p>
-<p>보건복지부 발표에 따르면 새 급여는 2027년 7월부터 줍니다(근거 법안은 2026년 12월 31일까지 국회에 남아 있습니다). 1~6월에 태어난 아이는 종전 급여를 먼저 받고 7월 이후에 차액을 정산받습니다. 우대지역은 행정안전부가 나눈 3·4권역이고, 내 시·군은 <a href="/calc/smb-income-tax-break#region-tier">권역 표</a>에서 찾을 수 있습니다(정부 책자 「2027년부터 이렇게 달라집니다」 115쪽). 지급 날짜는 보건복지부 안내로 확인하세요.</p>
+<p>보건복지부 발표에 따르면 새 급여는 2027년 7월부터 줍니다(근거 법안은 2027년 1월 2일 현재 국회 본회의를 통과하지 않았습니다). 1~6월에 태어난 아이는 종전 급여를 먼저 받고 7월 이후에 차액을 정산받습니다. 우대지역은 행정안전부가 나눈 3·4권역이고, 내 시·군은 <a href="/calc/smb-income-tax-break#region-tier">권역 표</a>에서 찾을 수 있습니다(정부 책자 <a href="https://www.econedu.go.kr/mec/ots/dif/view.do?difSer=59dddb15-e9ae-4082-afad-b1f726bba7c9&amp;temp=2027&amp;temp2=HALF001" target="_blank" rel="noopener noreferrer">「2027년부터 이렇게 달라집니다」</a> 115쪽). 지급 날짜는 보건복지부 안내로 확인하세요.</p>
 <h2>임신부터 돌까지 챙길 날짜</h2>
 <table>
 <thead><tr><th>할 일</th><th>기한</th></tr></thead>
@@ -359,7 +359,7 @@ const childBirthSupplement = `
 <p>아이가 태어난 뒤의 휴직 급여는 <a href="/guides/parental-leave-6plus6-2026">6+6 육아휴직 글</a>에 통상임금별로 계산해 두었습니다.</p>
 <h2>집을 살 계획이 있다면</h2>
 <p>2028년 12월 31일까지 아이를 낳은 부모가 출산일부터 5년 안에 12억원 이하 집을 사면 취득세를 500만원까지 깎아 줍니다. 아이와 함께 살 집이어야 하고, 산 날부터 3개월 안에 1가구 1주택이 되어야 합니다. 출산 전 1년 안에 산 집도 됩니다. 산 날부터 3년 안에 팔거나 세를 놓으면 깎아 준 세금을 다시 냅니다.</p>
-<p><em>출처: <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792116" target="_blank" rel="noopener noreferrer">보건복지부 「2027년 예산 확정」 붙임 2(2026-12-03)</a>, <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156775938" target="_blank" rel="noopener noreferrer">「양육지원급여 개편 질의응답」(2026-08-28)</a>, <a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811" target="_blank" rel="noopener noreferrer">고용노동부고시 제2026-118호</a>, <a href="https://www.gov.kr/portal/onestopSvc/happyBirth" target="_blank" rel="noopener noreferrer">정부24 행복출산</a>, 근로기준법 제74조, 고용보험법 제75조·제76조, 국민건강보험법 시행령 제23조, 남녀고용평등법 제18조의2, 지방세특례제한법 제36조의5 — 2026년 12월 25일 확인</em></p>
+<p><em>출처: <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792116" target="_blank" rel="noopener noreferrer">보건복지부 「2027년 예산 확정」 붙임 2(2026-12-03)</a>, <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156775938" target="_blank" rel="noopener noreferrer">「양육지원급여 개편 질의응답」(2026-08-28)</a>, <a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261201811" target="_blank" rel="noopener noreferrer">고용노동부고시 제2026-118호</a>, <a href="https://www.gov.kr/portal/onestopSvc/happyBirth" target="_blank" rel="noopener noreferrer">정부24 행복출산</a>, 근로기준법 제74조, 고용보험법 제75조·제76조, 국민건강보험법 시행령 제23조, 남녀고용평등법 제18조의2, 지방세특례제한법 제36조의5 — 2026년 12월 25일, 고시와 법안은 2027년 1월 2일 확인</em></p>
 `;
 
 const kPassSupplement = `
