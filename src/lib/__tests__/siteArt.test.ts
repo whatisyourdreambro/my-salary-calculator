@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Art from "@/components/art/Art";
+import { relatedArt } from "@/components/RelatedCalculators";
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
 import { allCompanies } from "@/data/companies";
 import { industriesData } from "@/data/industriesData";
@@ -15,6 +16,7 @@ import { ART_MOVES } from "@/lib/art/moves";
 import { ART_NAMES } from "@/lib/art/names";
 import { ART_TABLES, companyArt, industryArt, isArtName, jobArt } from "@/lib/art/pick";
 import { ART_STILLS } from "@/lib/art/stills";
+import { CATEGORY_RECOMMENDATIONS } from "@/lib/relatedCalculators";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { jobsData } from "@/data/jobsData";
 import { regionsData } from "@/data/regionsData";
@@ -79,8 +81,8 @@ describe("그림 부품", () => {
     // Next 는 서버 부품이 가져온 그림도 이름이 .avif·.webp 로 끝나면 방문자 스크립트에 싣는다(320KB) — stills.ts 머리말
     for (const table of ["stills", "cardStills", "guideStills"]) expect(read(`src/lib/art/${table}.ts`), table).not.toMatch(/\.(?:avif|webp)"/);
     expect(sources.filter((file) => /^import [^\n]*assets\/art\/[^"]*\.(?:avif|webp)"/m.test(read(file)))).toEqual([]);
-    // 서버와 눌러서 바뀌는 부품이 함께 쓰는 추천 카드만 작은 표(cardStills)를 따로 갖는다 — 열여덟 개를 넘기지 않는다
-    expect(Object.keys(CARD_STILLS).length).toBeLessThanOrEqual(18);
+    // 서버와 눌러서 바뀌는 부품이 함께 쓰는 추천 카드만 작은 표(cardStills)를 따로 갖는다 — 쓰는 그림만 담는다(아래 '추천 카드'), 스물여섯 개를 넘기지 않는다
+    expect(Object.keys(CARD_STILLS).length).toBeLessThanOrEqual(26);
     for (const [name, { avif, webp }] of [...Object.entries(CARD_STILLS), ...Object.entries(GUIDE_STILLS)]) {
       expect(avif, name).toContain(`/${name}-s.avif`);
       expect(webp, name).toContain(`/${name}-s.webp`);
@@ -116,7 +118,43 @@ describe("그림 부품", () => {
   });
 });
 
+describe("첫 화면의 크기", () => {
+  it("회사 쪽의 그림은 가장 짧은 글보다 작다 — 그림이 첫 화면에서 가장 큰 것이 되면 LCP 가 그림을 기다린다", () => {
+    const css = read("src/components/art/art.css");
+    expect(read("src/app/salary-db/[id]/page.tsx")).toContain('<Art name={companyArt(company)} big tap className="ms-art-company" />');
+    const widths = [...css.matchAll(/\.ms-art\.ms-art-company \{[^}]*\bwidth: ([\d.]+)rem;/g)].map((match) => Number(match[1]) * 16);
+    expect(widths).toHaveLength(3);
+    // 그림은 상자의 135% 로 그려진다. 2027-01-02 에 설명이 짧은 회사 열여섯 곳에서 잰 가장 큰 글의 넓이: 휴대폰 9,360, 768px 부터 10,600, 1024px 부터 13,392
+    [9_360, 10_600, 13_392].forEach((text, i) => expect((widths[i] * 1.35) ** 2, `${widths[i]}px`).toBeLessThan(text * 0.92));
+  });
+});
+
+describe("자동광고", () => {
+  it("떠 있는 그림은 광고 위에 놓이지 않는다 — 구글이 같은 상자에 광고를 넣으면 그림이 사라진다", () => {
+    const css = read("src/components/art/art.css").replace(/\/\*[\s\S]*?\*\//g, "");
+    const gone = /:has\(> \.google-auto-placed\) > :is\(([^)]*)\) \{ display: none; \}/.exec(css)![1].split(", ").map((name) => name.slice(1));
+    // art.css 에서 그림을 띄우는 이름은 모두 들어 있다
+    const floating = [...css.matchAll(/\.ms-art\.(ms-art-[\w-]+) \{ position: absolute;/g)].map((match) => match[1]);
+    expect(floating).toEqual(["ms-art-company", "ms-art-head", "ms-art-corner", "ms-art-badge"]);
+    expect(gone).toEqual([...floating, "ms-art-float"]);
+    // 쪽의 스타일로 띄우는 두 곳은 ms-art-float 를 함께 단다
+    expect(read("src/app/HomeClient.tsx")).toContain("className={`ms-art-float ${clockStyles.art}`}");
+    expect(read("src/app/calc/samsung-bonus/page.tsx")).toContain('className="ms-art-float sim-art"');
+  });
+});
+
 describe("고르기", () => {
+  it("추천 카드의 그림은 데려가는 곳에 맞는다 — 뜻이 넓은 아이콘 이름을 그대로 물건 그림으로 옮기지 않고, 표에는 쓰는 그림만 있다", () => {
+    const items = Object.values(CATEGORY_RECOMMENDATIONS).flat();
+    const art = (path: string) => relatedArt(items.find((item) => item.path === path)!);
+    // 2027-01-02: 소방 봉급표에 가스레인지, 교사에 말풍선, 복리에 전기 플러그, 단위 변환기에 금고가 섰었다
+    expect(["/firefighter-pay-2027", "/teacher-pay-2027", "/police-pay-2027", "/civil-servant-pay-2027", "/military-pay-2026"].map(art)).toEqual(["firehelmet", "blackboard", "policecap", "gov", "armyhelmet"]);
+    expect(["/tools/finance/compound", "/fire-calculator", "/national-pension-estimate-2026", "/tools/life/unit-converter", "/hub/daily-life", "/hub/insurance"].map(art)).toEqual(["plant", "piggy", "piggy", "ruler", "cart", "umbrella"]);
+    // 같은 곳으로 가는 카드는 어느 목록에서나 같은 그림이다
+    for (const item of items) expect(relatedArt(item), item.path).toBe(art(item.path));
+    expect([...new Set(items.map(relatedArt))].sort()).toEqual(Object.keys(CARD_STILLS).sort());
+  });
+
   it("표에 적은 이름은 모두 있는 그림이고, 없는 회사나 직업을 적지 않았다", () => {
     for (const table of Object.values(ART_TABLES)) for (const name of Object.values(table)) expect(isArtName(name), name).toBe(true);
     const ids = new Set(companyRepository.getAll().map((c) => c.id));

@@ -52,7 +52,7 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
         9/19 에 이 광고 위로 들어갔던 UI 라 광고 아래로 내렸다(2026-10-05 운영자 승인 #6, A03·ADS-01). 광고 위로 되돌리지 말 것.
         섹션 위 여백(28~36px)이 있어 광고 아래 첫 탭 대상은 32px 보다 멀다. */}
     <div className="page-width"><HomeTopAd /></div>
-    <HomeWorkClockSection art={<Art name="stopwatch" big lazy tap className={clockStyles.art} />} />
+    <HomeWorkClockSection art={<Art name="stopwatch" big lazy tap className={`ms-art-float ${clockStyles.art}`} />} />
     {socialProof}
     <div className="bg-background py-8"><SeasonalBanner seed={seasonalSeed} /></div>
 

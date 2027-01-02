@@ -33,7 +33,7 @@ export type ArtName = (typeof ART_NAMES)[number];
 
 const id = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
 write("src/lib/art/stills.ts", `// 정지 그림의 주소 — 서버에서 그리는 부품만 읽는다. 눌러서 바뀌는 부품(use client)은 이 표를 통째로 방문자에게 보내게 되므로,
-// 서버가 만든 <Art /> 나 주소 몇 개(artUrl)를 넘겨받는다(src/lib/__tests__/siteArt.test.ts 가 지킨다).
+// 서버가 만든 <Art /> 나 주소 몇 개(artUrls)를 넘겨받는다(src/lib/__tests__/siteArt.test.ts 가 지킨다).
 // 큰 그림 240px(머리 부분), 작은 그림 128px(목록). 둘은 같은 자리에 같은 크기로 놓이게 잘랐다.
 // ?art 를 떼지 않는다: Next 는 서버 부품이 가져온 그림 파일(이름이 .avif·.webp 로 끝나는 것)을 모두 방문자 스크립트에도 싣는다.
 //   444개의 미리보기까지 320KB 가 쪽마다 실렸다(2027-01-02 실측). 물음표가 붙으면 그 대상이 아니고, 파일 주소는 그대로 해시 이름이다.
