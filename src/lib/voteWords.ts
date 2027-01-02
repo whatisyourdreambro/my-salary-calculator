@@ -6,11 +6,11 @@ export const ENOUGH = 10;
 export const people = (n: number) => `${n.toLocaleString("ko-KR")}명`;
 const sum = (counts: readonly number[]) => counts.reduce((all, n) => all + n, 0);
 
-/** 그 답의 몫. 열 명이 모이기 전에는 빈 글 */
+/** 그 답의 몫. 열 명이 모이기 전에는 빈 글. 고른 사람이 있는 답은 0%라고 하지 않고, 다른 답을 고른 사람이 있으면 100%라고 하지 않는다 */
 export function percentOf(counts: readonly number[], i: number): string {
-  const total = sum(counts);
+  const total = sum(counts), count = counts[i], share = Math.round((count / total) * 100);
   if (total < ENOUGH) return "";
-  return counts[i] > 0 && counts[i] * 200 < total ? "1% 미만" : `${Math.round((counts[i] / total) * 100)}%`;
+  return count && !share ? "1% 미만" : `${count < total ? Math.min(share, 99) : share}%`;
 }
 
 /** 혼자 가장 많은 답의 자리(0부터). 열 명이 안 됐거나 공동 1위면 -1 */

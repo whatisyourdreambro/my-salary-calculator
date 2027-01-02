@@ -31,7 +31,8 @@ const Coins = ({ n }: { n: number }) => (
     <ellipse cx="12" cy={(12 - n * 1.7).toFixed(1)} rx="7.5" ry="2.7" strokeDasharray={n ? undefined : "2.6 2.4"} />
   </svg>
 );
-const ROWS: BallotRow[] = ["예상이 빗나가면 좋겠어요", "조금 아쉬운 예상이네요", "가운데를 고르셨네요", "상한에 가까운 예상이네요", "상한을 꽉 채우셨네요!"]
+// 한마디는 320px 에서 수천 명이 적혀도 한 줄에 드는 길이여야 한다 — 넘치면 누른 줄이 높아져 아래 답이 밀린다(qa-votes.mjs 가 본다)
+const ROWS: BallotRow[] = ["빗나가면 좋겠어요", "조금 아쉬운 예상이네요", "가운데를 고르셨네요", "거의 상한이네요", "상한을 꽉 채우셨네요!"]
   .map((react, n) => ({ label: OPI_ANSWERS[n].label, icon: <Coins n={n} />, react }));
 
 const pollOf = (id: OpiGroupId) => `opi26.${id}`;
@@ -73,7 +74,7 @@ export default function OpiVote() {
       ref={closeUp}
       id="opi-vote-title"
       className="ms-vote-first max-w-4xl"
-      eyebrow={open ? undefined : "투표를 마쳤습니다"}
+      eyebrow={open ? undefined : "투표가 끝났습니다"}
       title={open ? "2027년 1월에 받을 OPI, 몇 %로 예상하세요?" : rate === undefined ? "2026년 실적분 OPI, 모두의 예상" : `${label} OPI는 연봉의 ${rate}%로 정해졌습니다`}
       lead={open && "내 사업부를 고르고, 연봉의 몇 %일지 하나만 눌러 주세요."}
       more={<>

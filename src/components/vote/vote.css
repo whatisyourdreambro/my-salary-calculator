@@ -8,10 +8,11 @@
 .ms-vote-first[data-snug] { margin-top: 1rem; }
 .ms-ballot-row { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.5rem; padding: 0.5rem 0.875rem 0.5rem 0.5625rem; border: 1px solid hsl(var(--border)); border-radius: 0.875rem; color: hsl(var(--card-foreground)); font-size: 0.9375rem; line-height: 1.4; text-align: start; transition: border-color var(--motion-normal), box-shadow var(--motion-normal); }
 /* The bar runs in from the left and overshoots a little: the full length lies outside the row and is moved in by the share (--v).
-   After a tap the tick comes first and the bars a moment later (--after). */
+   After a tap the tick comes first and the bars a moment later (--after). transform, not translate: its length is a number the visitor
+   reads, and a browser that does not know translate (before Chrome 104) would draw every bar full. */
 .ms-vote { --bar: var(--link); }
 .dark .ms-vote { --bar: 217 92% 60%; }
-.ms-ballot-row > i { position: absolute; inset: 0; z-index: -1; border-radius: 0 0.625rem 0.625rem 0; background: linear-gradient(90deg, hsl(var(--bar) / 0.08), hsl(var(--bar) / 0.24)); translate: calc((var(--v, 0) - 1) * 100%) 0; transition: translate 820ms cubic-bezier(0.25, 1.12, 0.4, 1) calc(var(--after, 0ms) + var(--i) * 70ms); }
+.ms-ballot-row > i { position: absolute; inset: 0; z-index: -1; border-radius: 0 0.625rem 0.625rem 0; background: linear-gradient(90deg, hsl(var(--bar) / 0.08), hsl(var(--bar) / 0.24)); transform: translateX(calc((var(--v, 0) - 1) * 100%)); transition: transform 820ms cubic-bezier(0.25, 1.12, 0.4, 1) calc(var(--after, 0ms) + var(--i) * 70ms); }
 .ms-ballot [data-fresh] { --after: 120ms; }
 .ms-ballot-row[data-on] { border-color: hsl(var(--link)); box-shadow: inset 0 0 0 1px hsl(var(--link)); }
 .ms-ballot-row[data-on] > i { background: linear-gradient(90deg, hsl(var(--bar) / 0.16), hsl(var(--bar) / 0.4)); }

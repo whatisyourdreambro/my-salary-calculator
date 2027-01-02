@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { OPI_ANSWERS, OPI_GROUPS } from "@/data/opiVote";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { uuidV4 } from "@/lib/uuidV4";
-import { isPollOpen, isVoterId, parsePoll, parseVote, parseVoteCounts, PAY_ANSWERS } from "@/lib/voteContract";
+import { isPollOpen, parsePoll, parseVote } from "@/lib/server/votePolls";
+import { isVoterId, parseVoteCounts, PAY_ANSWERS } from "@/lib/voteContract";
 import { percentOf, topOf, votesAloud, voteSentence } from "@/lib/voteWords";
 
 const voter = "21926472-c435-4fe1-87c2-67d735a302bf";
@@ -23,7 +24,7 @@ describe("무엇을 받는가", () => {
 
   it("회사 쪽 430곳의 id 를 모두 받고, 회사가 아닌 쪽과 모르는 이름은 받지 않는다", () => {
     for (const { id } of companyRepository.getAll()) expect(parsePoll(`pay.${id}`)?.company, id).toBe(id);
-    // /salary-db 바로 아래의 회사 아닌 쪽 — 새로 생기면 voteContract.ts 의 NOT_COMPANIES 에 넣는다
+    // /salary-db 바로 아래의 회사 아닌 쪽 — 새로 생기면 votePolls.ts 의 NOT_COMPANIES 에 넣는다
     const pages = readdirSync("src/app/salary-db", { withFileTypes: true }).filter((dir) => dir.isDirectory() && /^[a-z]/.test(dir.name)
       && readdirSync(`src/app/salary-db/${dir.name}`).includes("page.tsx")).map((dir) => dir.name);
     expect(pages.sort()).toEqual(["listed", "ranking"]);
@@ -88,10 +89,12 @@ describe("결과를 말로", () => {
     expect([0, 1, 2].map((i) => percentOf([3, 5, 1], i))).toEqual(["", "", ""]);
     expect([0, 1, 2].map((i) => percentOf([5, 5, 0], i))).toEqual(["50%", "50%", "0%"]);
     expect(percentOf([6, 1228, 0], 0)).toBe("1% 미만");
+    // 다른 답을 고른 사람이 한 명이라도 있으면 100%라고 하지 않는다
+    expect([percentOf([1, 999, 0], 1), percentOf([0, 999, 0], 1), percentOf([1, 9, 0], 1)]).toEqual(["99%", "100%", "90%"]);
     expect(topOf([1, 2, 3])).toBe(-1);
     expect(topOf([1, 2, 9])).toBe(2);
     expect(topOf([5, 5, 0])).toBe(-1);
-    expect(votesAloud([6, 1228, 0], labels)).toBe("비슷해요 6명 1% 미만, 실제보다 높아요 1,228명 100%, 실제보다 낮아요 0명 0%");
+    expect(votesAloud([6, 1228, 0], labels)).toBe("비슷해요 6명 1% 미만, 실제보다 높아요 1,228명 99%, 실제보다 낮아요 0명 0%");
     expect(votesAloud([0, 0, 0], labels)).toBe("");
   });
 });

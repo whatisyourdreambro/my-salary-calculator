@@ -7,7 +7,7 @@
 // 한 쪽마다
 //  1) 스크립트가 돌기 전과 뒤 모두 투표가 모든 광고 아래에 있고 120px 넘게 떨어져 있다. 바로 위 광고 묶음이 비면 빈자리를 남기지 않고, 거기에 무엇이 나타나면 다시 물러난다
 //  2) 열고 끝까지 훑는 동안 서버에 묻지 않는다
-//  3) 누르면 그 답만 골라지고, 사람 수와 막대가 맞고, 줄과 상자의 높이가 그대로이고, 한꺼번에 12개 넘게 움직이지 않고, 막대 위의 글이 또렷하다
+//  3) 누르면 그 답만 골라지고, 사람 수와 막대가 맞고, 줄과 상자의 높이가 그대로이고(320px 에서는 모든 답을, 수천 명일 때로), 한꺼번에 12개 넘게 움직이지 않고, 막대 위의 글이 또렷하다
 //  4) 다른 답을 누르면 표가 옮겨 가고, 다시 열면 서버에 묻지 않고도 내 답이 보인다
 //  5) 키보드만으로 결과를 보고 표를 준다. 결과는 낭독 구역에서 한 번 말한다
 //  6) '동작 줄이기'에서는 바로 끝 모습이다
@@ -41,20 +41,20 @@ function fakeServer(start) {
     if (state.mode === 'offline') throw new TypeError('Synthetic offline response');
     const over = state.mode === 'CLOSED';
     if (state.mode !== 'ok' && (body || !over)) return new Response(JSON.stringify({ ok: false, error: state.mode }), { status: { RATE_LIMITED: 429, CLOSED: 409 }[state.mode] || 503, headers: { 'Retry-After': '1200' } });
-    const counts = polls[poll] ||= [...start[poll.startsWith('pay.') ? 'pay' : 'opi']];
+    const counts = polls[poll] ||= [...start[poll.startsWith('opi') ? 'opi' : 'pay']];
     if (body) { if (mine[poll]) counts[mine[poll] - 1]--; counts[body.answer - 1]++; mine[poll] = body.answer; }
     return new Response(JSON.stringify({ ok: true, open: !over, counts }), { headers: { 'Content-Type': 'application/json' } });
   };
 }
 
-async function open(browser, route, width, { theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, fake = true } = {}) {
+async function open(browser, route, width, { theme = 'light', reducedMotion = 'no-preference', javaScriptEnabled = true, fake = true, start = START } = {}) {
   const mobile = width < 768;
   const ctx = await browser.newContext({ viewport: { width, height: mobile ? 800 : 900 }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1, serviceWorkers: 'block', reducedMotion, colorScheme: theme, javaScriptEnabled });
   const errors = [], network = [];
   ctx.on('request', request => { if (new URL(request.url()).pathname.startsWith('/api/participation/votes')) network.push(request.method()); });
   if (javaScriptEnabled) {
     await ctx.addInitScript(value => { try { localStorage.setItem('theme', value); sessionStorage.setItem('msy_sharebar_dismissed', '1'); } catch { /* 저장소가 막힌 화면 */ } }, theme);
-    if (fake) await ctx.addInitScript(fakeServer, START);
+    if (fake) await ctx.addInitScript(fakeServer, start);
   }
   const page = await ctx.newPage();
   page.on('pageerror', error => errors.push(String(error).slice(0, 200)));
@@ -232,6 +232,19 @@ async function check(browser, route, width) {
   return { ...(before.ads ? { before: Math.round(before.above), after: Math.round(after.above) } : {}), most, contrast: contrast[0] };
 }
 
+/** 가장 좁은 화면에서 답마다 수천 명이 적혀도 어느 답을 누르든 줄의 높이가 그대로다 */
+async function steady(browser, route, answers) {
+  const { ctx, page } = await open(browser, route, 320, { reducedMotion: 'reduce', start: { opi: [1031, 1290, 2310, 4402, 7786], pay: [2310, 1400, 1050] } });
+  const rows = () => shape(page).then(([, ...each]) => each), still = await rows();
+  for (let n = 1; n <= answers; n++) {
+    await press(page, n, true);
+    await page.waitForFunction(([vote, n]) => document.querySelectorAll(`${vote} .ms-ballot-row`)[n - 1].querySelector('small') && window.__VOTES__.calls.length === n && !document.querySelector(`${vote} .ms-ballot-wait`), [VOTE, n]);
+    await settle(page);
+    assert.deepEqual(await rows(), still, `${n}번 답을 누르니 줄의 높이나 자리가 달라졌다`);
+  }
+  await close({ ctx, page });
+}
+
 /** 키보드와 낭독, 동작 줄이기, 어두운 화면 */
 async function keyboard(browser, route) {
   const { ctx, page, errors } = await open(browser, route, 390, { theme: 'dark', reducedMotion: 'reduce' });
@@ -331,6 +344,7 @@ const run = async (label, work) => {
 };
 try {
   for (const width of widths) for (const route of ['/calc/samsung-bonus', ...companies.map(id => `/salary-db/${id}`)]) await run(`${width}px ${route}`, () => check(browser, route, width));
+  for (const [route, answers] of [['/calc/samsung-bonus', 5], ['/salary-db/hanwha-ocean', 3]]) await run(`모든 답의 줄 높이 320px ${route}`, () => steady(browser, route, answers));
   for (const route of ['/calc/samsung-bonus', '/salary-db/hanwha-ocean']) await run(`키보드·낭독·동작 줄이기·어두운 화면 ${route}`, () => keyboard(browser, route));
   await run('광고 묶음과의 사이', () => keepsAway(browser));
   await run('계산기에서 고른 부문', () => follows(browser));
