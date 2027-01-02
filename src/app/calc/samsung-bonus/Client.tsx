@@ -46,10 +46,10 @@ import Slider from "@/components/calc/Slider";
 import { fill, SplitBar } from "@/components/motion/Meter";
 import NumberInput from "@/components/NumberInput";
 import { readBack, room } from "@/lib/moneyWords";
-import type { OpiGroupId } from "@/data/opiVote";
-import { tellOpiGroup } from "@/lib/opiGroupSignal";
+import { opiGroup } from "@/lib/opiGroup";
 import { DX_GROUPS, OPI1_MAX_RATE, OPI_DX_OUTLOOK, OPI_LATEST, OPI_LATEST_BOTTOM, opiRateSummary } from "./opiData";
 import { initialProfitTrillion } from "./annualOp";
+import type { OpiGroupId } from "@/data/opiVote";
 import { parseShareHash, type SamsungShareState } from "./shareState";
 import { computePersonalBonus } from "./personalBonus";
 import SavedScenarios from "./SavedScenarios";
@@ -835,9 +835,9 @@ function MySalaryCalculator({
   const selected = dx ? { ...division, id: dx.id, label: `DX부문 ${dx.label}`, shortLabel: "DX", color: "#0145F2", buPart: 0, saPart: 0, total: 0 } : division;
   const pickDx = (group: (typeof DX_GROUPS)[number] | null) => {
     setDxId(group && group.id);
-    tellOpiGroup((group?.id ?? "ds") as OpiGroupId); // 마지막 광고 아래의 투표가 같은 사업부를 묻는다
     setOpi1Rate(group ? group.rate : FIXED_OPI1_RATE);
     if (group) setCompareAll(false);
+    opiGroup.set(group ? (group.id as OpiGroupId) : "ds"); // 쪽 아래의 OPI 투표가 같은 부문을 묻는다
   };
   const [compareAll, setCompareAll] = useState(false);
 
@@ -1018,7 +1018,7 @@ function MySalaryCalculator({
                   key={d.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => { if ("rate" in d) pickDx(d); else { setSelectedDivId(d.id); tellOpiGroup("ds"); } }}
+                  onClick={() => { if ("rate" in d) pickDx(d); else { setSelectedDivId(d.id); opiGroup.set("ds"); } }}
                   className={`min-h-12 md:min-h-10 rounded-xl px-3 py-2 text-[13px] font-black border transition-all inline-flex items-center justify-center gap-1.5 ${
                     active
                       ? "text-white scale-[1.02] shadow-md"

@@ -2,10 +2,12 @@
 // 주소·메타데이터·404·리디렉트는 모두 본 쪽(src/app/salary-db/[id]/page.tsx)이 정한다.
 import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import CompanyVote from "@/components/vote/CompanyVote";
+import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 
 export const dynamic = "force-static";
 
 export default async function CompanyBelow({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <CompanyBelowAdsBlocks path={`/salary-db/${id}`} Vote={CompanyVote} />;
+  const company = companyRepository.getById(id);
+  return <CompanyBelowAdsBlocks path={`/salary-db/${id}`} vote={company && <CompanyVote company={company} />} />;
 }

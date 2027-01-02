@@ -5,7 +5,6 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import qaSafety from './lib/qa-safety.cjs';
 import { assessGradientContrast } from './lib/qa-contrast-gradient.mjs';
-import { auditVotes } from './lib/qa-votes.mjs';
 const { assertLocalQaTarget, assertQaEnvironment, isAllowedQaRequest, launchQaBrowser } = qaSafety;
 const { chromium } = createRequire(import.meta.url)('playwright-core');
 const base = assertLocalQaTarget(process.env.BASE_URL || 'http://127.0.0.1:3100');
@@ -16,14 +15,12 @@ const receiptMode = process.env.QA_RECEIPT_MODE || '';
 const sharePrivacyMode = process.env.QA_SHARE_PRIVACY_MODE === '1';
 const civilRulesMode = process.env.QA_CIVIL_RULES_MODE === '1';
 const accuracyLayoutMode = process.env.QA_ACCURACY_LAYOUT_MODE === '1';
-// One-tap votes (2027-01-01): keyboard, names, errors, distance from the last ad, and no request before a tap.
-const votesMode = process.env.QA_VOTES_MODE === '1';
 if (!['', 'public', 'legacy'].includes(receiptMode)) throw new Error('QA_RECEIPT_MODE must be public or legacy.');
 if (receiptMode && contrastOnly) throw new Error('Receipt and contrast audits must run separately.');
 if (sharePrivacyMode && (receiptMode || contrastOnly)) throw new Error('Share privacy must run separately from receipt and contrast audits.');
 const runLabel = process.env.QA_RUN_LABEL || '';
 if (runLabel && !/^[a-z0-9][a-z0-9-]{0,63}$/.test(runLabel)) throw new Error('QA_RUN_LABEL must be a short lowercase name without paths.');
-const output = path.resolve('.artifacts/experience-qa', runLabel || (votesMode ? 'votes' : accuracyLayoutMode ? 'accuracy-layout' : civilRulesMode ? 'civil-rules' : receiptMode ? `receipt-${receiptMode}` : contrastOnly ? 'contrast' : '.'));
+const output = path.resolve('.artifacts/experience-qa', runLabel || (accuracyLayoutMode ? 'accuracy-layout' : civilRulesMode ? 'civil-rules' : receiptMode ? `receipt-${receiptMode}` : contrastOnly ? 'contrast' : '.'));
 const routes = process.env.QA_ROUTES?.split(',') || ['/calc', '/calc/refinance-break-even', '/calc/advertising-profit-roas', '/', '/en', '/home-loan', '/year-end-tax', '/calc/samsung-bonus', '/calc/jeonse-loan', '/calc/year-end-bonus-tax', '/savings-interest-2026', '/tools/finance/compound', '/money-check'];
 const report = [];
 const interactionReport = [];
@@ -36,9 +33,6 @@ if (civilRulesMode && (sharePrivacyMode || receiptMode || contrastOnly || partic
 }
 if (accuracyLayoutMode && (civilRulesMode || sharePrivacyMode || receiptMode || contrastOnly || participationMode || process.env.QA_ROUTES)) {
   throw new Error('Accuracy layout QA must run alone, without other modes or QA_ROUTES.');
-}
-if (votesMode && (accuracyLayoutMode || civilRulesMode || sharePrivacyMode || receiptMode || contrastOnly || participationMode || process.env.QA_ROUTES)) {
-  throw new Error('Votes QA must run alone, without other modes or QA_ROUTES.');
 }
 const participationTargets = {
   '/calc/samsung-bonus': 'samsung_bonus',
@@ -1114,8 +1108,7 @@ async function auditContrastCases(browser) {
 await fs.mkdir(output, { recursive: true });
 const browser = await launchQaBrowser(chromium, base, { headless: true, ...(process.platform === 'win32' ? { channel: 'chrome' } : {}) });
 try {
-  if (votesMode) await auditVotes(browser, base, { auditPage, report, output });
-  else if (accuracyLayoutMode) await auditAccuracyLayout(browser);
+  if (accuracyLayoutMode) await auditAccuracyLayout(browser);
   else if (civilRulesMode) await auditCivilRules(browser);
   else if (sharePrivacyMode) await auditSharePrivacy(browser);
   else if (receiptMode) await auditReceiptCompatibility(browser);
@@ -1336,12 +1329,10 @@ try {
   assert.deepEqual(errors, []);
   }
 } finally {
-  await fs.writeFile(path.join(output, 'summary.json'), JSON.stringify({ mode: votesMode ? 'votes' : accuracyLayoutMode ? 'accuracy-layout' : civilRulesMode ? 'civil-rules' : sharePrivacyMode ? 'share-privacy' : receiptMode ? `receipt-${receiptMode}` : contrastOnly ? 'contrast-only' : 'experience', report, interactionReport, errors }, null, 2));
+  await fs.writeFile(path.join(output, 'summary.json'), JSON.stringify({ mode: accuracyLayoutMode ? 'accuracy-layout' : civilRulesMode ? 'civil-rules' : sharePrivacyMode ? 'share-privacy' : receiptMode ? `receipt-${receiptMode}` : contrastOnly ? 'contrast-only' : 'experience', report, interactionReport, errors }, null, 2));
   await browser.close();
 }
-console.log(votesMode
-  ? `PASS: ${report.length} vote cases; no request before a tap, keyboard, names, changes, errors, closing and distance from the last ad.`
-  : accuracyLayoutMode
+console.log(accuracyLayoutMode
   ? `PASS: ${report.length} initial-state accuracy layout cases; content geometry and screenshots recorded for cross-build comparison, without advertising.`
   : civilRulesMode
   ? `PASS: ${report.length} mobile civil-pay cases; explicit pension status, family allowance, fixed pre-ad geometry and no forbidden transport.`

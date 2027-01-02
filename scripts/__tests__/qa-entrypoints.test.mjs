@@ -78,7 +78,7 @@ test('QA runner cannot execute archived or arbitrary scripts', () => {
 // Every allowlisted runner that opens BASE_URL. qa-number-inputs only reads source files.
 const urlRunners = ['scripts/ad-depth-audit.mjs', 'scripts/qa-pages-navigation.mjs', 'scripts/qa-focus-input.mjs', 'scripts/qa-interaction-states.mjs',
   'scripts/qa-screen-reader.mjs', 'scripts/__tests__/qa-saved-recalculation.mjs', 'scripts/qa-calculator-experience.mjs', 'scripts/qa-calculator-routes.mjs',
-  'scripts/qa-money-check.mjs', 'scripts/qa-motion.mjs', 'scripts/qa-crawl.ts', 'scripts/qa-english.ts'];
+  'scripts/qa-money-check.mjs', 'scripts/qa-motion.mjs', 'scripts/qa-votes.mjs', 'scripts/qa-crawl.ts', 'scripts/qa-english.ts'];
 
 test('every runner in the qa-run allowlist is in the production URL check below', () => {
   const source = readFileSync(path.join(root, 'scripts/qa-run.mjs'), 'utf8');

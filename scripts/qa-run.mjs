@@ -17,6 +17,7 @@ const allowed = new Set([
   'scripts/qa-money-check.mjs',
   'scripts/qa-motion.mjs',
   'scripts/qa-number-inputs.mjs',
+  'scripts/qa-votes.mjs',
   'scripts/qa-crawl.ts',
   'scripts/qa-english.ts',
   'scripts/qa-pages-navigation.mjs',

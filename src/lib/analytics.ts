@@ -89,11 +89,6 @@ export function trackSavedSalaryRecalculate(action: "request" | "apply" | "saved
   trackEvent("saved_salary_recalculate", { action, flow_version: "1" });
 }
 
-/** One event for each vote (first tap of this browser on a question). Only which question: never the answer, the division or the number of votes. */
-export function trackVote(question: "opi_rate" | "company_pay"): void {
-  trackEvent("vote_cast", { question });
-}
-
 export function trackCalcResultView(calcType: string, origin: "default" | "user", pagePath?: string): void {
   trackEvent("result_view", { ...calculationParams(calcType, pagePath), result_origin: origin });
 }
@@ -308,6 +303,14 @@ export function trackShareOutcome(channel: string, contentType: string, outcome:
     outcome,
     ...(errorKind && ["permission", "unsupported", "invalid", "busy", "unavailable"].includes(errorKind) ? { error_kind: errorKind } : {}),
   });
+}
+
+/**
+ * 한 번 누르는 투표 — 서버가 첫 표를 받은 뒤에 한 사람의 한 물음에 한 번(답을 바꾼 것은 세지 않는다, voteClient.ts). 어느 투표인지만 보내고 고른 답과 사업부는 보내지 않는다.
+ * 값은 이미 등록된 맞춤 측정기준 position 으로 나간다(콘솔에 새로 등록할 것이 없다).
+ */
+export function trackVote(kind: "opi" | "pay"): void {
+  trackEvent("vote_cast", { position: `vote-${kind}`, page_path: typeof location !== "undefined" ? location.pathname : "" });
 }
 
 /**

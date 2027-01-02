@@ -130,7 +130,7 @@ describe('Pages route ownership and failure boundary', { timeout: 30_000 }, () =
       expect(response!.headers.get('cache-control')).toContain('public');
     }
     calls.length = 0;
-    for (const [path, method, allow] of [['/api/contact', 'GET', 'POST'], ['/api/feedback', 'OPTIONS', 'POST'], ['/api/participation/opinions', 'GET', 'POST'], ['/api/participation/reactions', 'GET', 'POST'], ['/api/participation/summary', 'POST', 'GET'], ['/api/salary-table', 'POST', 'GET, HEAD'], ['/widget/company', 'DELETE', 'GET, HEAD']]) {
+    for (const [path, method, allow] of [['/api/contact', 'GET', 'POST'], ['/api/feedback', 'OPTIONS', 'POST'], ['/api/participation/opinions', 'GET', 'POST'], ['/api/participation/reactions', 'GET', 'POST'], ['/api/participation/summary', 'POST', 'GET'], ['/api/participation/votes', 'PUT', 'GET, POST'], ['/api/participation/votes', 'HEAD', 'GET, POST'], ['/api/salary-table', 'POST', 'GET, HEAD'], ['/widget/company', 'DELETE', 'GET, HEAD']]) {
       const response = await handlePagesDynamic(request(path, { method }), env);
       expect(response!.status).toBe(405);
       expect(response!.headers.get('allow')).toBe(allow);
@@ -263,6 +263,23 @@ describe('Pages participation routes receive only the request environment', () =
     const result = await handlePagesDynamic(post('/api/participation/opinions', { ...opinion, body: 'ㅅ\u200bㅂ' }), env);
     expect(await result!.json()).toEqual({ ok: false, error: 'CONTENT_NOT_ALLOWED' });
     expect(batch.mock.calls.every(([items]) => items.length === 1)).toBe(true);
+  });
+  it('answers votes only about Samsung divisions and about companies that have a page in this build', async () => {
+    const { env } = participationEnv();
+    const batch = vi.fn(async (items: FeedbackStatement[]) => items.map(() => ({ success: true, meta: {}, results: [{ answer: 2, votes: 7 }] })));
+    const counted = { ...env, FEEDBACK_DB: { ...env.FEEDBACK_DB!, batch } };
+    const isPage = (path: string) => path === '/salary-db/samsung-electronics' || path === '/salary-db/ranking';
+    const ask = (poll: string) => handlePagesDynamic(request(`/api/participation/votes?poll=${poll}`), counted, isPage);
+    const known = await ask('pay.samsung-electronics');
+    expect(known!.status).toBe(200);
+    expect(await known!.json()).toEqual({ ok: true, open: true, counts: [0, 7, 0] });
+    expect((await ask('opi26.ds'))!.status).toBe(200);
+    expect(batch).toHaveBeenCalledTimes(2);
+    for (const poll of ['pay.unknown-company', 'pay.ranking', 'pay.listed', 'pay.constructor', 'opi26.foundry', 'opi25.ds', 'samsung_bonus', '']) expect((await ask(poll))!.status, poll).toBe(400);
+    // Without the page list (another entry point) no company is known.
+    expect((await handlePagesDynamic(request('/api/participation/votes?poll=pay.samsung-electronics'), counted))!.status).toBe(400);
+    expect(batch).toHaveBeenCalledTimes(2);
+    expect((await handlePagesDynamic(request('/api/participation/votes?poll=opi26.ds'), assetsEnv().env))!.status).toBe(503);
   });
   it('returns only the current public count contract and responds to an independent summary switch', async () => {
     const { env, generatedAt } = participationEnv();

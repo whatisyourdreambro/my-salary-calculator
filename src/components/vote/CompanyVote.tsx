@@ -1,37 +1,27 @@
-"use client";
+// 회사 쪽(/salary-db/[id])의 투표 — "이 연봉, 실제와 비슷한가요?" (2027-01-01 운영자 결정)
+// 무엇을 묻는지 알 수 있게 위 직급별 표의 두 금액(신입, 6~10년차의 총 연봉)을 다시 적는다. 금액은 표와 같은 함수에서 온다.
+// ★ 자리: CompanyBelowAdsBlocks 가 마지막 광고 아래, 비교·순위 상자 바로 위에 둔다(그 위에는 늘 직업 연봉 상자가 있어 광고에서 120px 넘게 떨어진다).
+// ★ 이 파일은 @below/[id]/page.tsx 만 부른다 — CompanyBelowAdsBlocks 가 부르면 투표가 없는 비교 쪽·상장사 쪽도 투표의 모양과 스크립트를 받는다.
+import PayBallot from "@/components/vote/PayBallot";
+import VoteCard from "@/components/vote/VoteCard";
+import { companySalaryTableRow } from "@/data/publicEntryPay";
+import { formatManwonKorean } from "@/lib/manwonFormat";
+import { PAY_POLL } from "@/lib/voteContract";
+import type { CompanyProfile, JobLevel } from "@/types/company";
 
-// 회사 쪽(/salary-db/[id])의 투표 — 이 쪽에 적힌 연봉이 실제와 비슷한지. CompanyBelowAdsBlocks 가 마지막 광고 아래, 비교 블록 바로 앞에 그린다
-// (회사 쪽 @below/[id] 만 넘긴다).
-import { PAY_ANSWERS } from "@/lib/voteContract";
-import VoteBox, { Line } from "./VoteBox";
-
-/** 같음, 위, 아래 */
-const MARKS = ["M5 9h14M5 15h14", "m5 12 7-7 7 7M12 19V5", "M12 5v14m7-7-7 7-7-7"].map((d) => <Line key={d} d={d} />);
-const REPLIES = ["비슷하다니 다행입니다.", "실제로는 더 적군요. 알려 주셔서 고맙습니다.", "실제로는 더 많군요. 알려 주셔서 고맙습니다."];
-
-export interface CompanyVoteProps {
-  id: string;
-  name: string;
-  /** 무엇을 두고 묻는지 — 위 직급별 표의 두 금액 */
-  entry: string;
-  senior: string;
-  /** 바로 위가 광고다 */
-  far?: boolean;
-}
-
-export default function CompanyVote({ id, name, entry, senior, far }: CompanyVoteProps) {
+export default function CompanyVote({ company }: { company: CompanyProfile }) {
+  const row = (rank: JobLevel) => companySalaryTableRow(company, rank);
+  const pay = (rank: JobLevel) => formatManwonKorean(Math.round(row(rank).total / 10_000));
+  const name = company.name.ko.replace(/\s*\([^()]*\)$/, "");
+  const basis = row("entry").official ? "신입은 공시, 6~10년차는 추정" : "모두 추정";
   return (
-    <VoteBox
-      poll={`pay.${id}`}
-      headingId="company-vote-title"
-      heading="이 연봉, 실제와 비슷한가요?"
-      labels={PAY_ANSWERS}
-      marks={MARKS}
-      replies={REPLIES}
-      className={`${far ? "ms-vote-far " : ""}max-w-5xl`}
-      note="한 브라우저에 한 표이고 다른 답을 누르면 바뀝니다. 방문자 투표이며 공시 자료가 아닙니다. 이름과 연봉은 받지 않고, 고른 답만 1년 동안 셉니다."
+    <VoteCard
+      id="pay-vote-title"
+      className="my-10 max-w-5xl"
+      title="이 연봉, 실제와 비슷한가요?"
+      lead={`이 페이지에는 ${name}의 세전 총 연봉이 신입 ${pay("entry")}, 6~10년차 ${pay("senior")}으로 적혀 있습니다(${basis}). 다니고 있거나 다녀 본 분의 답이 다음 사람에게 도움이 됩니다.`}
     >
-      <p>{name}의 직급별 표에는 총 연봉(세전)이 신입 <strong>{entry}</strong>, 시니어(6~10년차) <strong>{senior}</strong>으로 적혀 있습니다.</p>
-    </VoteBox>
+      <PayBallot poll={`${PAY_POLL}.${company.id}`} labelledBy="pay-vote-title" />
+    </VoteCard>
   );
 }

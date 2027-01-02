@@ -91,6 +91,13 @@ export function sanitizeAnalyticsParams(name: string, params: Record<string, unk
     if (params.stage === "rejected" && ["expired", "invalid", "storage_unavailable", "missing"].includes(String(params.reason))) safe.reason = params.reason;
     return safe;
   }
+  if (name === "vote_cast") {
+    // 고른 답·사업부·브라우저 번호가 실수로 실려도 나가지 않는다
+    return {
+      ...(params.position === "vote-opi" || params.position === "vote-pay" ? { position: params.position } : {}),
+      page_path: sanitizeAnalyticsUrl(String(params.page_path ?? "")),
+    };
+  }
   const isCalculation = name === "calc_start" || name === "calc_success" || name === "result_view" || name === "calc_submit";
   const urlOptions = { keepPublicAmountPath: PAGE_SCOPED_MEASUREMENT_EVENTS.has(name) };
   const safe: Record<string, unknown> = {};

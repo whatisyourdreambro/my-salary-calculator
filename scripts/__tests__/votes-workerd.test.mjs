@@ -39,7 +39,15 @@ test('votes live in the existing rate table of real D1 and disturb neither clean
         return handleVotes(synthetic, env, id => pages.has('/salary-db/' + id), now);
       return await handlePagesDynamic(synthetic, env, path => pages.has(path)) ?? new Response('Not found', { status: 404 });
     } });
-  `, resolveDir: root, sourcefile: 'synthetic-votes.ts', loader: 'ts' }, bundle: true, write: false, platform: 'browser', format: 'esm', logLevel: 'silent' });
+  `, resolveDir: root, sourcefile: 'synthetic-votes.ts', loader: 'ts' }, bundle: true, write: false, platform: 'browser', format: 'esm', logLevel: 'silent',
+  // The vote is tested open, also after the announced rates have been filled in (src/data/opiVote.ts OPI_VOTE_RESULT).
+  plugins: [{ name: 'vote-still-open', setup(api) {
+    api.onLoad({ filter: /[\\/]src[\\/]data[\\/]opiVote\.ts$/ }, ({ path }) => {
+      const contents = readFileSync(path, 'utf8').replace(/export const OPI_VOTE_RESULT = [\s\S]*?;\r?\n/, 'export const OPI_VOTE_RESULT = null as OpiVoteResult | null;\n');
+      assert.match(contents, /OPI_VOTE_RESULT = null as/);
+      return { contents, loader: 'ts' };
+    });
+  } }] });
   let outbound = 0;
   const deny = () => { outbound++; return new Response('Outbound denied', { status: 403 }); };
   const options = convertV4MiniflareOptions({ name: 'votes-synthetic-local-d1', host: '127.0.0.1', port: 0,
@@ -117,22 +125,28 @@ test('votes live in the existing rate table of real D1 and disturb neither clean
   // Long after the kept count has run out the answer is counted again from the rows.
   assert.deepEqual(await look('pay.naver', { now: NOW + 3000 }), closed([14, 13, 13]));
 
-  // One address may bring 60 votes an hour, then it is asked to wait; what it chose before stays, and others go on.
+  // One address may bring 60 OPI votes an hour, then it is asked to wait; what it chose before stays, and others go on.
   const flood = [];
-  for (let i = 0; i < 400 && flood.length < 400; i++) flood.push(await vote('pay.samsung', 2, 1000 + i, { ip: '203.0.113.9' }));
+  for (let i = 0; i < 400; i++) flood.push(await vote('opi26.vd-da-nw-med', 2, 1000 + i, { ip: '203.0.113.9' }));
   assert.equal(flood.filter(([status]) => status === 200).length, 60);
   const [status, refused] = flood.at(-1);
   assert.deepEqual([status, refused], [429, { ok: false, error: 'RATE_LIMITED' }]);
-  const held = await send('/api/participation/votes', { body: { poll: 'pay.samsung', answer: 2, voter: voter(1399) }, ip: '203.0.113.9' });
+  const held = await send('/api/participation/votes', { body: { poll: 'opi26.vd-da-nw-med', answer: 2, voter: voter(1399) }, ip: '203.0.113.9' });
   assert.ok(Number(held.headers.get('retry-after')) > 0 && Number(held.headers.get('retry-after')) <= 3600);
   assert.equal(held.headers.get('cache-control'), 'private, no-store');
-  assert.equal((await votes('pay.samsung')).length, 61);
-  assert.equal((await vote('pay.samsung', 2, 5000, { ip: '203.0.113.10' }))[0], 200);
+  assert.equal((await votes('opi26.vd-da-nw-med')).length, 60);
+  assert.equal((await vote('opi26.vd-da-nw-med', 2, 5000, { ip: '203.0.113.10' }))[0], 200);
+  // A company has few votes, so one address may bring only five an hour about it, however many browsers it opens.
+  const crowding = [];
+  for (let i = 0; i < 30; i++) crowding.push((await vote('pay.samsung', 2, 2000 + i, { ip: '203.0.113.11' }))[0]);
+  assert.deepEqual(crowding, [...Array(5).fill(200), ...Array(25).fill(429)]);
+  assert.equal((await votes('pay.samsung')).length, 6);
   // The address that has used up its votes may still write to the operator: the limits of the older forms are other rows.
   const contact = { submissionId: voter(7000), type: 'privacy', pagePath: '/contact', body: 'Synthetic request', inquiryConsent: true };
   assert.equal((await send('/api/contact', { body: contact, ip: '203.0.113.9' })).status, 201);
   // And the next hour it votes again.
-  assert.equal((await vote('pay.samsung', 2, 1399, { ip: '203.0.113.9', now: NOW + 3600 }))[0], 200);
+  assert.equal((await vote('opi26.vd-da-nw-med', 2, 1399, { ip: '203.0.113.9', now: NOW + 3600 }))[0], 200);
+  assert.equal((await vote('pay.samsung', 2, 2029, { ip: '203.0.113.11', now: NOW + 3600 }))[0], 200);
 
   // The twice-a-day cleanup removes the spent limits and keeps every vote for a year; the public summaries do not see votes.
   const kept = (await rows("bucket_key LIKE 'vote:%'")).length;

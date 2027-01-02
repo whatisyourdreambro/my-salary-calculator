@@ -72,9 +72,9 @@ describe("salary-db/@below 가 그리는 것", () => {
     renderToStaticMarkup(createElement("div", null, await page({ params: Promise.resolve(params) })));
   const modules = (markup: string) => [...markup.matchAll(/data-msy-module="([^"]+)"/g)].map((match) => match[1]);
 
-  it("회사 쪽은 육아휴직·유연근무 현황, 직업 링크, 비교·성과급 블록, 그 회사 이름으로", async () => {
-    expect(modules(await html(CompanyBelow, { id: "samsung-electronics" }))).toEqual(["company-bonus-line", "company-welfare", "job-related", "company-after-ads"]);
-    expect(modules(await html(CompanyBelow, { id: "kb-bank" }))).toEqual(["company-bonus-line", "company-welfare", "job-related", "company-pay-extra", "company-after-ads"]);
+  it("회사 쪽은 육아휴직·유연근무 현황, 직업 링크, 투표, 비교·성과급 블록, 그 회사 이름으로", async () => {
+    expect(modules(await html(CompanyBelow, { id: "samsung-electronics" }))).toEqual(["company-bonus-line", "company-welfare", "job-related", "vote", "company-after-ads"]);
+    expect(modules(await html(CompanyBelow, { id: "kb-bank" }))).toEqual(["company-bonus-line", "company-welfare", "job-related", "company-pay-extra", "vote", "company-after-ads"]);
     expect(await html(CompanyBelow, { id: "naver" })).toContain('href="/calc/naver-bonus"');
     for (const { id } of companyRepository.getAll()) expect(modules(await html(CompanyBelow, { id })), id).toContain("company-after-ads");
   }, 20_000);

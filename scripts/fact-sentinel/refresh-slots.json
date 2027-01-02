@@ -98,13 +98,13 @@
       "id": "samsung-opi",
       "title": "삼성 OPI 발표 24h 런북 → opiAnnouncement.ts 4필드 + 배너 게이트(opiData.ts 단일 소스)",
       "window": { "from": "12-28", "to": "01-31" },
-      "files": ["src/data/opiAnnouncement.ts", "src/app/calc/samsung-bonus/opiData.ts"],
+      "files": ["src/data/opiAnnouncement.ts", "src/data/opiVote.ts", "src/app/calc/samsung-bonus/opiData.ts"],
       "pages": ["/calc/samsung-bonus", "/calc/bonus-calculators"],
       "docRefs": [
         { "ref": "docs/next-upgrade-plan-2026-09-11.md:120", "anchor": "OPI(1월 말)" },
         { "ref": "docs/revenue-100x-plan-2026-09.md:127", "anchor": "opiData.ts 단일 소스" }
       ],
-      "note": "2025년 실적분은 예상 2025-12-30, 확정 2026-01-16, 지급 2026-01-30 순으로 보도됐다 — 창을 12월 28일부터 연다. 예상 지급률은 opiAnnouncement.ts 에 넣지 않는다(확정 전용)."
+      "note": "2025년 실적분은 예상 2025-12-30, 확정 2026-01-16, 지급 2026-01-30 순으로 보도됐다 — 창을 12월 28일부터 연다. 예상 지급률은 opiAnnouncement.ts 에 넣지 않는다(확정 전용). 확정되면 opiVote.ts 의 OPI_VOTE_RESULT 로 계산기 쪽의 예상 투표를 닫는다."
     },
     {
       "id": "hometax-simplified",

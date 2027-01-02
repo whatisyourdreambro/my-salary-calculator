@@ -10,7 +10,7 @@ import ts from 'typescript';
 import qa from './lib/qa-safety.cjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const PATHS = new Set(['/api/contact', '/api/feedback', '/api/participation/opinions', '/api/participation/reactions', '/api/participation/summary', '/__qa-body-limit-missing']);
+const PATHS = new Set(['/api/contact', '/api/feedback', '/api/participation/opinions', '/api/participation/reactions', '/api/participation/summary', '/api/participation/votes', '/__qa-body-limit-missing']);
 const hash = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 export function parsePort(args = []) {
   if (args.length === 0) return 3319;
@@ -52,6 +52,7 @@ export function smokeCases() {
     { name: 'opinion-overflow', route: '/api/participation/opinions', chunks: [Buffer.alloc(2049, 120)], status: 413 },
     { name: 'reaction-overflow', route: '/api/participation/reactions', chunks: [Buffer.alloc(1025, 120)], status: 413 },
     { name: 'summary-post-overflow', route: '/api/participation/summary', chunks: [Buffer.alloc(1025, 120)], status: 413 },
+    { name: 'vote-overflow', route: '/api/participation/votes', chunks: [Buffer.alloc(513, 120)], status: 413 },
     { name: 'opinion-chunked-overflow', route: '/api/participation/opinions', chunks: [Buffer.alloc(1024, 120), Buffer.alloc(1025, 120)], chunked: true, status: 413 },
     { name: 'unknown-overflow', route: '/__qa-body-limit-missing', chunks: [Buffer.alloc(65537, 120)], status: 413 },
     { name: 'feedback-chunked-overflow', route: '/api/feedback', chunks: [Buffer.alloc(512, 120), Buffer.alloc(513, 120)], chunked: true, status: 413 },

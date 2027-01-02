@@ -164,6 +164,7 @@ jobs:
           QA_CONTRAST_ONLY=1 QA_ROUTES="/table/2026/monthly,/table/2027/monthly,/job/safety-engineer,/job/software-engineer" npm run qa:run -- scripts/qa-calculator-experience.mjs
           QA_FOCUS_FORCED_COLORS=1 npm run qa:run -- scripts/qa-focus-input.mjs
           npm run qa:run -- scripts/qa-interaction-states.mjs
+          npm run qa:run -- scripts/qa-votes.mjs
       - name: 로컬 화면 및 대비 검증 근거
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

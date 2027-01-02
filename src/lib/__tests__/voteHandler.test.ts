@@ -3,10 +3,18 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+// 확정 지급률을 채운 뒤에도 열려 있는 투표를 시험한다. 상수로 닫는 것은 voteOpi.test.ts 가 본다
+vi.mock("@/data/opiVote", async (original) => {
+  const real = await original<typeof import("@/data/opiVote")>();
+  return { ...real, OPI_VOTE_RESULT: null, isOpiVoteOpen: (now: number) => real.isOpiVoteOpen(now, null) };
+});
+
 import * as route from "@/app/api/participation/votes/route";
 import type { FeedbackDatabase, FeedbackResult, FeedbackStatement } from "@/lib/server/feedbackStorage";
 import type { ParticipationBindings } from "@/lib/server/participationRuntime";
 import { handleVotes, VOTE_KEEP_SECONDS, voteCacheSeconds } from "@/lib/server/voteHandler";
+import { VOTE_SQL } from "@/lib/server/voteSql";
 
 // Node 22 의 내장 SQLite — @types/node 20 에는 아직 없는 이름이라 쓰는 만큼만 적는다
 interface Sqlite { exec(sql: string): void; prepare(sql: string): { all(...values: unknown[]): unknown[]; run(...values: unknown[]): { changes: number | bigint } } }
@@ -14,7 +22,7 @@ const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as { Data
 const ORIGIN = "https://www.moneysalary.com"; // 시험용 Request 에 적는 이름일 뿐이다 — 아무 데도 보내지 않는다
 const NOW = Date.parse("2027-01-10T12:20:00+09:00");
 const voter = (n: number) => `21926472-c435-4fe1-87c2-${String(n).padStart(12, "0")}`;
-const isCompany = (id: string) => ["naver", "samsung-electronics"].includes(id);
+const isCompany = (id: string) => /^(?:naver|samsung-electronics|company-\d+)$/.test(id);
 
 type Sql = FeedbackStatement & { sql: string; values: (string | number | null)[] };
 function database() {
@@ -112,6 +120,13 @@ describe("한 표", () => {
     // 횟수 제한의 줄은 64자 16진수라 표의 줄과 겹치지 않는다
     expect(keys.filter((key) => !key.startsWith("vote:")).every((key) => /^[0-9a-f]{64}$/.test(key))).toBe(true);
   });
+
+  it("처리방침에 담는 것과 담아 두는 기간이 그대로 적혀 있다 — 지울 때(1년 뒤)를 적으므로 누른 시각도 담는 셈이다", () => {
+    const notice = readFileSync("src/app/privacy/page.tsx", "utf8");
+    expect(notice).toContain("투표 이름, 고른 답, 누른 시각, 되돌릴 수 없게 바꾼 브라우저 번호만 저장해 답마다 몇 명인지 공개하며, 이름·연봉·원본 IP는 저장하지 않습니다.");
+    expect(VOTE_KEEP_SECONDS).toBe(365 * 86400);
+    expect(notice).toContain("• 한 번 누르는 투표: 누른 날부터 1년 동안 보관하고, 그 뒤 정기 삭제 작업으로 지웁니다.");
+  });
 });
 
 describe("받지 않는 것", () => {
@@ -151,6 +166,15 @@ describe("받지 않는 것", () => {
     expect((await route.POST(new Request("http://127.0.0.1/api/participation/votes", { method: "POST", body: JSON.stringify(vote) }))).status).toBe(503);
   });
 
+  it("끄는 것은 정확히 0 일 때뿐이다 — 운영에서 따로 켤 것은 없다", async () => {
+    for (const value of [undefined, "1", "", "false"]) expect((await get("?poll=pay.naver", NOW, { ...env, PARTICIPATION_VOTES_ENABLED: value })).status, String(value)).toBe(200);
+  });
+
+  it("이미 있는 표(table) 하나만 쓴다 — 운영 데이터베이스를 바꾸지 않는다", () => {
+    for (const [name, sql] of Object.entries(VOTE_SQL)) expect(new Set([...sql.matchAll(/\b(?:FROM|INTO|UPDATE|JOIN)\s+(?!SET\b)(\w+)/g)].map(([, table]) => table)), name).toEqual(new Set(["feedback_rate_limits"]));
+    expect(readFileSync("migrations/0001_private_contact.sql", "utf8")).toMatch(/CREATE TABLE (?:IF NOT EXISTS )?feedback_rate_limits/);
+  });
+
   it("모든 답은 저장하지 말라고 적혀 나간다", async () => {
     for (const response of [await get("?poll=pay.naver"), await get("?poll="), await post({ poll: "pay.naver", answer: 1, voter: voter(1) })]) {
       expect(response.headers.get("cache-control")).toBe("private, no-store");
@@ -159,19 +183,34 @@ describe("받지 않는 것", () => {
   });
 });
 
-describe("한 연결에서 한 시간에 60표", () => {
-  it("넘으면 언제 다시 되는지 알려 주고, 앞서 고른 답은 그대로 둔다", async () => {
+describe("한 연결에서 한 시간에 받는 표", () => {
+  it("OPI 예상은 60표까지 — 넘으면 언제 다시 되는지 알려 주고, 앞서 고른 답은 그대로 둔다", async () => {
     let last!: Response;
     let taken = 0;
-    for (let i = 0; i < 300; i++) { last = await post({ poll: "pay.naver", answer: 2, voter: voter(i) }); taken += Number(last.status === 200); }
+    for (let i = 0; i < 300; i++) { last = await post({ poll: "opi26.ds", answer: 2, voter: voter(i) }); taken += Number(last.status === 200); }
     expect(taken).toBe(60);
     expect(last.status).toBe(429);
     expect(Number(last.headers.get("retry-after"))).toBe(40 * 60); // 12시 20분 → 1시
     // 이미 투표한 사람이 답을 바꾸려 해도 기다려야 하고, 그동안 앞의 답이 남는다
-    expect((await post({ poll: "pay.naver", answer: 1, voter: voter(0) })).status).toBe(429);
-    expect((await post({ poll: "pay.naver", answer: 2, voter: voter(0) })).status).toBe(200); // 같은 답은 표를 쓰지 않는다
-    expect(await say(await get("?poll=pay.naver"))).toEqual(ok([0, 60, 0]));
-    expect((await post({ poll: "pay.naver", answer: 2, voter: voter(999) }, { ip: "192.0.2.2" })).status).toBe(200);
+    expect((await post({ poll: "opi26.ds", answer: 1, voter: voter(0) })).status).toBe(429);
+    expect((await post({ poll: "opi26.ds", answer: 2, voter: voter(0) })).status).toBe(200); // 같은 답은 표를 쓰지 않는다
+    expect(await say(await get("?poll=opi26.ds"))).toEqual(ok([0, 60, 0, 0, 0]));
+    expect((await post({ poll: "opi26.ds", answer: 2, voter: voter(999) }, { ip: "192.0.2.2" })).status).toBe(200);
+  });
+
+  it("회사 쪽은 한 회사에 5표까지 — 한 사람이 새 브라우저를 열어 가며 결과를 채우지 못한다. 여러 회사를 모두 더해도 60표다", async () => {
+    /** 한 연결에서 서로 다른 브라우저 스무 개가 누른다 */
+    const taken = async (company: string, from: number) => {
+      let count = 0;
+      for (let i = 0; i < 20; i++) count += Number((await post({ poll: `pay.${company}`, answer: 2, voter: voter(from + i) })).status === 200);
+      return count;
+    };
+    expect(await taken("naver", 0)).toBe(5);
+    expect(await say(await get("?poll=pay.naver"))).toEqual(ok([0, 5, 0]));
+    expect((await post({ poll: "pay.naver", answer: 1, voter: voter(999) }, { ip: "192.0.2.2" })).status).toBe(200);
+    let all = 5;
+    for (let company = 0; company < 40; company++) all += await taken(`company-${company}`, 1000 + company * 20);
+    expect(all).toBe(60);
   });
 });
 

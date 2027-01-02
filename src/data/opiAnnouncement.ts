@@ -10,6 +10,7 @@
 //   발표 확인 후에만 announced=true·rate(대표 사업부 지급률 %)·date(YYYY-MM-DD)·
 //   source(보도 URL)를 한 번에 채운다. 하나라도 비면 announced 를 true 로 바꾸지 말 것.
 //   계산기 본문의 수치는 src/app/calc/samsung-bonus/opiData.ts, 성과급 허브 발표 줄은 src/data/bonusAnnouncements.ts 를 같은 날 고친다.
+//   계산기 쪽의 예상 투표도 같은 날 닫는다: src/data/opiVote.ts OPI_VOTE_RESULT (voteOpi.test.ts 가 둘이 함께 채워졌는지 본다).
 
 /** 2026년 실적분 OPI 확정 발표 상태. 발표 전에는 모든 값이 null/false 이어야 한다. */
 export const OPI_2026_ANNOUNCEMENT: {
