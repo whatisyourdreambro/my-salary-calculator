@@ -1,15 +1,15 @@
 // 2027-01-02 — 2026년 12월 말에 공포·고시된 2027년 기준과 성과급 보도로 글이나 금액을 고친 쪽.
 // 고용보험법 시행령(제37052호)·보험료징수법 시행령(제37053호), 출산휴가 급여 상한·두루누리·산재·건강보험료 상한 고시, 행정안전부 지방우대 권역,
 // 정부 책자 「2027년부터 이렇게 달라집니다」(2026-12-31), HD현대중공업 763%·농협 200%+500만원·우리은행 218%·삼성SDS OPI 예상 2~3%·삼성바이오로직스 임단협(보도),
-// 건강보험료 계산기의 2027년 전환, 국민연금 계산기 첫 상자의 1월 요율 안내.
+// 건강보험료 계산기의 2027년 전환, 국민연금 계산기 첫 상자의 1월 요율 안내, 2029년분까지 이어지는 재산세 특례세율(지방세법 제22177호).
 // 사이트맵 lastmod 와 정적 쪽 JSON-LD dateModified 에 쓴다(src/config/pageContentRevisions.ts). 관련 카드 한 줄만 바뀐 쪽은 넣지 않는다.
 // 글은 src/lib/guideReview20270102.ts 가 맡는다. 게시일이 1월 2일이 아니면 두 파일의 날짜를 그날로 함께 바꾼다. 서버 전용.
 const BY_PREFIX: Readonly<Record<string, string>> = {
   '/': `
-    donation-tax-credit-2026 glossary health-insurance-dependent health-insurance-fee-2026 national-pension-estimate-2026 parental-leave qna
+    donation-tax-credit-2026 glossary health-insurance-dependent health-insurance-fee-2026 national-pension-estimate-2026 parental-leave property-holding-tax-2026 qna
     social-insurance-rates-2027 tax-reform-2026 unemployment-benefit year-end-tax-2027`,
   '/calc/': `
-    bonus-calculators civil-servant-net-pay daily-pay hd-hyundai-bonus hourly-to-yearly samsung-biologics-bonus smb-income-tax-break unemployment-benefit`,
+    bonus-calculators civil-servant-net-pay daily-pay hd-hyundai-bonus hourly-to-yearly property-tax-quick samsung-biologics-bonus smb-income-tax-break unemployment-benefit`,
   '/company/': `
     simulator`,
   '/glossary/': `

@@ -251,8 +251,8 @@ export default function PropertyHoldingTax2026Page() {
           </ul>
           <p>
             ※ 1세대 1주택자는 공시 9억원 이하 주택에 한해 표준세율보다 구간별 0.05%p 낮은
-            0.05~0.35% 특례세율이 적용됩니다 — 2026년 납부분까지 한시 적용되는 것으로 안내되어
-            있습니다.
+            0.05~0.35% 특례세율이 적용됩니다. 2026년 12월 31일 공포된 법으로 2029년분까지
+            이어집니다.
           </p>
 
           <h2 className="text-xl font-black text-navy dark:text-canvas-50 mt-10">
