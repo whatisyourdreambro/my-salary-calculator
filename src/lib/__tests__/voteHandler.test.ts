@@ -120,6 +120,13 @@ describe("한 표", () => {
     // 횟수 제한의 줄은 64자 16진수라 표의 줄과 겹치지 않는다
     expect(keys.filter((key) => !key.startsWith("vote:")).every((key) => /^[0-9a-f]{64}$/.test(key))).toBe(true);
   });
+
+  it("처리방침에 담는 것과 담아 두는 기간이 그대로 적혀 있다 — 지울 때(1년 뒤)를 적으므로 누른 시각도 담는 셈이다", () => {
+    const notice = readFileSync("src/app/privacy/page.tsx", "utf8");
+    expect(notice).toContain("투표 이름, 고른 답, 누른 시각, 되돌릴 수 없게 바꾼 브라우저 번호만 저장해 답마다 몇 명인지 공개하며, 이름·연봉·원본 IP는 저장하지 않습니다.");
+    expect(VOTE_KEEP_SECONDS).toBe(365 * 86400);
+    expect(notice).toContain("• 한 번 누르는 투표: 누른 날부터 1년 동안 보관하고, 그 뒤 정기 삭제 작업으로 지웁니다.");
+  });
 });
 
 describe("받지 않는 것", () => {
