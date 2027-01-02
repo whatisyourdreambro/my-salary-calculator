@@ -231,7 +231,7 @@ export async function main() {
       ['/guides/nurse-salary', ['guide-supplement']],
       ['/guides', []],
       ['/guides/salary-negotiation-script-2026', ['guide-supplement']],
-      ['/guides/bonus-tax-rate', []], // 보강 글이 없는 가이드 — 앞 글의 보강 글이 남아 있지 않아야 한다
+      ['/guides/bonus-payout-timing-2026', []], // 보강 글이 없는 가이드(2027-01-02 bonus-tax-rate 에 '2027년에 받으면' 칸이 생겨 바꿈) — 앞 글의 보강 글이 남아 있지 않아야 한다
       ['/guides/category/salary', []],
       ['/guides/unemployment-insurance-2026', ['guide-supplement']],
       ['back', []],
