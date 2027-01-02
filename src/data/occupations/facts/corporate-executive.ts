@@ -1,9 +1,9 @@
-// 대기업 임원 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 f1d06180673d
+// 임원 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 b9ae40a6d7c2
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
   "slug": "corporate-executive",
-  "name": "대기업 임원",
+  "name": "임원",
   "checkedOn": "2026-12-26",
   "lead": "대기업 임원 보수는 회사의 임원 보수 규정과 그해 실적으로 정해지고, 상장사는 그 평균을 사업보고서에 공개합니다. 2025년 미등기임원(이사회에 들지 않는 임원)의 1인 평균은 SK하이닉스 9억200만원, 삼성전자 7억4,400만원, 현대자동차 5억6,300만원이었습니다.",
   "blocks": [

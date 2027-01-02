@@ -373,7 +373,8 @@ export async function generateMetadata({ params: pendingParams }: Props): Promis
   // 병기 사명(예: 마이크로소프트 (Microsoft)·삼성E&A (삼성엔지니어링)) 조합 5건은 ' | 머니샐러리' 포함 60자를 넘어 SERP에서 잘림 —
   // 핵심 키워드("A vs B 연봉 비교 2026")는 유지하고 뒤쪽 수식 구절만 생략. 60자 이내 페이지는 기존 타이틀 그대로.
   // 전면 최적화 (운영자 지시 2026-09-02)
-  const baseTitle = `${a.name.ko} vs ${b.name.ko} 연봉 비교 2026`;
+  // 2027년에 처음 내는 짝(사람들이 찾는 짝 144개)은 해를 적지 않는다 — 새 쪽의 제목이 지난해로 시작하지 않게. 자료의 해는 설명에 있다(2027-01-02)
+  const baseTitle = `${a.name.ko} vs ${b.name.ko} 연봉 비교${pair.demand ? "" : " 2026"}`;
   const hookTitle = `${baseTitle} — 초봉·직급별 어디가 높을까`;
   const title = `${hookTitle} | 머니샐러리`.length <= 60 ? hookTitle : baseTitle;
 

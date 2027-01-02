@@ -1,11 +1,11 @@
 // 소위에서 소장까지 장교의 월급 쪽 글. 규칙은 kit.ts 머리말.
 // 소령부터는 시간외근무수당이 없고, 대신 받는 관리업무수당은 비율이 공개돼 있지 않아 세후 표에서 뺐다고 적는다.
 import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
-import { MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
+import { MILITARY_MEAL, MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
-import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
+import { HEAD_YEAR, allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import {
-  BUDGET_PASSED, JUNIOR_RAISE, about, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netGap, netRange, overtimeRow, payGap, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  APPROVED_RELEASE, DEFENCE_BUDGET, JUNIOR_ANNOUNCED, JUNIOR_RAISE, MEAL_ROW, about, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netGap, netRange, overtimeRow, payGap, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -24,6 +24,7 @@ const HOUSING: FactRow = { label: "주택수당", value: "월 160,000원 (관사
 export function sowi(): RankContent {
   // 사관학교 졸업자는 의무복무가 10년이라 단기복무 장교에게 없는 정근수당 가산금(5년 미만 월 30,000원)을 받는다
   const academy = stepPay("소위", 3, { longTerm: true });
+  const academyHead = stepPay("소위", 3, { longTerm: true, year: HEAD_YEAR });
   return {
     title: stepTitle("소위", 1),
     description: `${Y}년 소위 1호봉은 봉급 ${payWon("소위", 1)}, 세후 ${net("소위", 1)}입니다. 사관학교를 졸업하면 3호봉(${about(academy.net)})에서 시작합니다. 수당, 의무복무기간, 중위 진급을 정리했습니다.`,
@@ -31,7 +32,7 @@ export function sowi(): RankContent {
       `소위 1호봉은 ${Y}년 봉급 ${payWon("소위", 1)}에 세후 ${net("소위", 1)}입니다.`,
       `사관학교 4년을 졸업하면 3호봉에서 시작합니다. 봉급은 ${payWon("소위", 3)}이고, 단기복무 장교에게 없는 정근수당 가산금까지 넣으면 세후 ${about(academy.net)}입니다.`,
     ],
-    cards: [card("1호봉 세후", "소위", 1), card("2호봉 세후", "소위", 2), ["3호봉 세후", `${(academy.net / 10_000).toFixed(1)}만원`, "사관학교 졸업, 가산금 포함"]],
+    cards: [card("1호봉 세후", "소위", 1), card("2호봉 세후", "소위", 2), ["3호봉 세후", `${(academyHead.net / 10_000).toFixed(1)}만원`, "사관학교 졸업, 가산금 포함"]],
     tableNotes: [
       `소위 봉급표는 세 칸이 전부입니다.${evenStep("소위", 1, 3) ? ` 한 칸에 ${evenStep("소위", 1, 3)}씩 오릅니다.` : ""}`,
       "의무복무기간이 3년 이하인 단기복무 장교는 매월 주는 정근수당 가산금을 받지 않아 표에서도 뺐습니다. 사관학교 졸업자처럼 의무복무가 3년을 넘는 장교는 표보다 세전 30,000원이 많습니다.",
@@ -46,6 +47,7 @@ export function sowi(): RankContent {
         positionRow("소위", "중사·중위와 같음"),
         overtimeRow("소위", "3호봉 봉급에 근속가봉 3번을 더해 계산"),
         ...bonusRows("소위", 1, "1호봉, 근무 2년 미만"),
+        MEAL_ROW,
         HOUSING,
         performanceRow(2_255_800, "중위와 같음"),
       ],
@@ -76,8 +78,8 @@ export function sowi(): RankContent {
     next: {
       intro: CONFIRMED
         ? `소위 1호봉은 2027년 봉급표에서 ${raised("소위", 1)} 오른 ${payWon("소위", 1)}입니다. 사관학교를 졸업한 3호봉은 ${payWon("소위", 3)}을 받습니다.`
-        : "2027년 예산에는 소위·중위와 하사·중사의 기본급 5.9% 인상이 반영됐습니다. 그런데 호봉마다 몇 %씩 오르는지는 2026년 12월 29일 국무회의 의결 보도자료에도 나오지 않았습니다. 그래서 아래 예상에는 공무원 전체 인상률인 3.9%만 넣었습니다. 실제 금액은 이보다 높을 수 있습니다.",
-      sources: [JUNIOR_RAISE, BUDGET_PASSED],
+        : "소위는 2027년에 기본급이 5.9% 오르는 계급입니다. 공무원 공통 인상률 3.9%에 2%포인트를 더한 비율이고, 국방부가 2026년 12월 31일에 발표했습니다. 아래 예상은 세 호봉에 같은 비율을 넣었습니다. 호봉마다 조금씩 다를 수 있어 금액은 새 봉급표가 공포되면 확정됩니다.",
+      sources: [JUNIOR_ANNOUNCED, APPROVED_RELEASE],
       steps: [["소위", 1], ["소위", 2], ["소위", 3]],
       items: [
         {
@@ -90,7 +92,7 @@ export function sowi(): RankContent {
     },
     faq: [
       { question: "사관학교를 졸업하면 소위 몇 호봉인가요?", answer: `교육 기간의 50%를 인정합니다. 4년이면 2년이 되어 3호봉이고, ${Y}년 봉급 ${payWon("소위", 3)}을 받습니다. 인정받는 기간 없이 1호봉에서 시작하면 ${payWon("소위", 1)}입니다.` },
-      { question: "소위는 임관 몇 년 만에 중위가 되나요?", answer: `소위로 1년을 채우면 진급 대상이 됩니다(2026년 기준). 그때 봉급은 ${payGap(["소위", 2], ["중위", 1])} 늘어납니다.` },
+      { question: "소위는 임관 몇 년 만에 중위가 되나요?", answer: `소위로 1년을 채우면 진급 대상이 됩니다(2027년 기준). 그때 봉급은 ${payGap(["소위", 2], ["중위", 1])} 늘어납니다.` },
       { question: "소위 연봉이 5,000만원인가요?", answer: `국방부가 밝힌 목표도 그보다 낮습니다. 2029년까지 소위·하사 초임 연봉이 약 4,000만원(실적수당 제외)이 되도록 재정 당국과 협의하겠다는 것입니다. ${Y}년 1호봉이 시간외근무 10시간과 정근수당, 명절휴가비까지 받으면 한 해 세전 ${about(stepPay("소위", 1).annual)}입니다.` },
     ],
   };
@@ -117,6 +119,7 @@ export function jungwi(): RankContent {
         overtimeRow("중위", "7호봉 봉급의 60%로 계산"),
         ...bonusRows("중위", 2, "2호봉, 근무 2년"),
         { label: "항공수당", value: "월 738,200원 (공군 비행부대에서 전투기를 조종하는 중위)", source: SPECIAL_2 },
+        MEAL_ROW,
         HOUSING,
         performanceRow(2_255_800),
       ],
@@ -145,8 +148,8 @@ export function jungwi(): RankContent {
     next: {
       intro: CONFIRMED
         ? `중위 봉급은 2027년 1호봉에서 ${raised("중위", 1)}, 마지막 7호봉에서 ${raised("중위", 7)} 올랐습니다.`
-        : "중위도 초급간부 인상(최대 5.9%)에 들어 있습니다. 2026년에는 1호봉이 6.6% 올랐지만 5호봉부터는 3.5%였습니다. 2027년에 어떻게 나뉠지는 공고에 없어, 모든 호봉에 3.9%를 똑같이 넣은 예상만 싣습니다.",
-      sources: [JUNIOR_RAISE],
+        : "중위도 기본급이 5.9% 오르는 초급간부입니다. 2026년에는 1호봉이 6.6% 올랐지만 5호봉부터는 3.5%였습니다. 2027년에 호봉마다 어떻게 나뉘는지는 국방부 발표에 없어, 1호봉에는 5.9%를, 2호봉부터는 공통 인상률 3.9%를 넣은 예상을 싣습니다.",
+      sources: [JUNIOR_ANNOUNCED, APPROVED_RELEASE],
       steps: [["중위", 1], ["중위", 2], ["중위", 7]],
       items: [
         {
@@ -162,9 +165,9 @@ export function jungwi(): RankContent {
       ],
     },
     faq: [
-      { question: "중위는 언제 대위가 되나요?", answer: "2026년 기준 중위로 2년을 채우고 임관 뒤 모두 3년이 지나야 합니다. 군의·치의·법무 장교는 계급별 기간만 봅니다." },
+      { question: "중위는 언제 대위가 되나요?", answer: "2027년 기준 중위로 2년을 채우고 임관 뒤 모두 3년이 지나야 합니다. 군의·치의·법무 장교는 계급별 기간만 봅니다." },
       { question: "중위 1호봉과 2호봉은 무엇이 다른가요?", answer: `임관 뒤 복무기간입니다. 2년 미만이면 1호봉 ${payWon("중위", 1)}, 2년 이상이면 2호봉 ${payWon("중위", 2)}입니다(${Y}년). 소위로 1년을 보낸 중위는 1호봉에서 시작합니다.` },
-      { question: "중위에도 계급정년이 있나요?", answer: "없습니다. 장교 가운데 계급정년이 있는 것은 준장·소장·중장뿐입니다. 중위는 43세 연령정년과 15년 근속정년이 있습니다(2026년 기준)." },
+      { question: "중위에도 계급정년이 있나요?", answer: "없습니다. 장교 가운데 계급정년이 있는 것은 준장·소장·중장뿐입니다. 중위는 43세 연령정년과 15년 근속정년이 있습니다(2027년 기준)." },
     ],
   };
 }
@@ -185,7 +188,7 @@ export function daewi(): RankContent {
       title: "대위의 시간외수당과 특수근무 수당",
       facts: [
         { text: `${Y}년 시간외근무수당은 1시간에 ${hour("대위").now}입니다.${highestOvertime ? " 군인 가운데 가장 높은 단가입니다." : ""} 8호봉 봉급으로 계산해 1호봉도 12호봉도 같은 금액을 받습니다.`, source: [OVERTIME_SCOPE, allowanceTable("12")] },
-        { text: "소령부터는 이 수당이 없으므로 진급하면 시간외근무를 해도 따로 받지 않습니다.", source: OVERTIME_SCOPE },
+        { text: "소령부터는 이 수당이 없습니다. 2026년 10월부터는 실무를 맡은 소령에게 초과근무보전수당을 줄 수 있게 됐습니다.", source: [OVERTIME_SCOPE, DEFENCE_BUDGET] },
       ],
       rows: [
         positionRow("대위", "5급·경정과 같음"),
@@ -193,6 +196,7 @@ export function daewi(): RankContent {
         ...bonusRows("대위", 5, "5호봉, 근무 7년"),
         { label: "항공수당", value: "월 960,500원 (전투기를 조종하는 대위)", source: SPECIAL_2 },
         { label: "함정근무수당", value: "잠수함 월 742,000원, 전투함 월 324,200원", source: SPECIAL_2 },
+        MEAL_ROW,
         HOUSING,
         performanceRow(3_217_300, "기준액이 중위보다 961,500원 많음"),
       ],
@@ -235,8 +239,8 @@ export function daewi(): RankContent {
       ],
     },
     faq: [
-      { question: "소령 진급은 대위 몇 년 차부터 가능한가요?", answer: "2026년 기준 대위로 6년, 임관 뒤 모두 11년이 최저 기간입니다. 법은 영관급 진급의 최저 기간을 1년 줄이거나 2년까지 늘릴 수 있게 했습니다. 군의·치의관과 군법무관은 임관 기간을 보지 않고 대위 6년만 채우면 됩니다." },
-      { question: "소령으로 진급하지 못하면 언제까지 복무하나요?", answer: "대위는 임관 뒤 15년이 근속정년이고, 나이로는 43세입니다. 둘 가운데 하나라도 차면 전역합니다(2026년 기준)." },
+      { question: "소령 진급은 대위 몇 년 차부터 가능한가요?", answer: "2027년 기준 대위로 6년, 임관 뒤 모두 11년이 최저 기간입니다. 법은 영관급 진급의 최저 기간을 1년 줄이거나 2년까지 늘릴 수 있게 했습니다. 군의·치의관과 군법무관은 임관 기간을 보지 않고 대위 6년만 채우면 됩니다." },
+      { question: "소령으로 진급하지 못하면 언제까지 복무하나요?", answer: "대위는 임관 뒤 15년이 근속정년이고, 나이로는 43세입니다. 둘 가운데 하나라도 차면 전역합니다(2027년 기준)." },
       { question: "대위 3호봉은 임관 몇 년 차인가요?", answer: `복무 5년 이상 6년 미만이고, ${Y}년 봉급 ${payWon("대위", 3)}, 세후 ${net("대위", 3)}을 받습니다.` },
     ],
   };
@@ -256,6 +260,7 @@ export function soryeong(): RankContent {
       title: "소령이 되면 수당이 이렇게 바뀝니다",
       facts: [
         { text: "시간외근무수당은 대위까지만 받으므로 소령으로 진급하면 없어집니다.", source: OVERTIME_SCOPE },
+        { text: "초과근무를 명령할 권한이 없는 실무직 소령은 2026년 10월부터 미리 지정되면 초과근무보전수당을 받습니다. 한 달 시간외근무에서 25시간을 뺀 나머지에 시간당 17,754원을 곱한 금액입니다(2026년).", source: [allowance("제17조의2"), allowanceTable("13의2"), DEFENCE_BUDGET] },
         { text: "대신 관리업무수당이 있습니다. 국방부장관이 관계 부처와 협의해 정하는데 규정에 비율이 적혀 있지 않아, 이 쪽의 세전과 세후에는 넣지 않았습니다.", source: allowanceTable("13") },
       ],
       rows: [
@@ -263,6 +268,7 @@ export function soryeong(): RankContent {
         ...bonusRows("소령", 6, "6호봉, 근무 11년"),
         { label: "항공수당", value: "월 1,201,900원 (전투기를 조종하는 영관 장교)", source: SPECIAL_2 },
         { label: "조종사 장려수당", value: "월 1,000,000원 (임용 16~21년차의 전투기·수송기·고정익 조종사, 항공수당과 따로)", source: SPECIAL_2 },
+        MEAL_ROW,
         HOUSING,
         performanceRow(4_453_100),
       ],
@@ -329,6 +335,7 @@ export function jungryeong(): RankContent {
       rows: [
         positionRow("중령", "소령보다 100,000원 많고 일반직 3급·경무관과 같음"),
         ...bonusRows("중령", 9, "9호봉, 근무 17년"),
+        MEAL_ROW,
         { label: "함정근무수당", value: "잠수함 월 952,000원, 전투함 월 394,100원 (영관 장교)", source: SPECIAL_2 },
         performanceRow(5_635_700, "기준액이 소령보다 1,182,600원 많음"),
       ],
@@ -362,15 +369,15 @@ export function jungryeong(): RankContent {
       items: [],
     },
     faq: [
-      { question: "중령에게 정해진 정년은 몇 살인가요?", answer: "2026년 기준 53세입니다. 군의·치의 장교와 교수 장교는 재임용 심사를 통과하면 60세까지 복무할 수 있습니다. 대령 정년은 이보다 3년 늦은 56세입니다." },
-      { question: "중령으로 진급하려면 얼마나 걸리나요?", answer: `소령으로 5년을 채우고 임관 17년이 되어야 진급 대상입니다(2026년 기준). 이때 봉급은 소령 12호봉 ${payWon("소령", 12)}에서 중령 9호봉 ${payWon("중령", 9)}으로 바뀝니다.` },
+      { question: "중령에게 정해진 정년은 몇 살인가요?", answer: "2027년 기준 53세입니다. 군의·치의 장교와 교수 장교는 재임용 심사를 통과하면 60세까지 복무할 수 있습니다. 대령 정년은 이보다 3년 늦은 56세입니다." },
+      { question: "중령으로 진급하려면 얼마나 걸리나요?", answer: `소령으로 5년을 채우고 임관 17년이 되어야 진급 대상입니다(2027년 기준). 이때 봉급은 소령 12호봉 ${payWon("소령", 12)}에서 중령 9호봉 ${payWon("중령", 9)}으로 바뀝니다.` },
       { question: "중령 15호봉은 언제 되나요?", answer: `임관 뒤 복무 23년부터입니다. 중령 봉급표의 마지막 칸으로 ${Y}년 ${payWon("중령", 15)}입니다.` },
     ],
   };
 }
 
 /** 대령 — 봉급, 정근수당과 가산금, 명절휴가비, 직급보조비만 더한 한 해 금액(급식비·관리업무수당·성과상여금 제외) */
-const colonelYear = (step: number) => stepPay("대령", step).annual - 160_000 * 12;
+const colonelYear = (step: number) => stepPay("대령", step).annual - MILITARY_MEAL[Y] * 12;
 
 export function daeryeong(): RankContent {
   const over = colonelYear(15) >= 100_000_000;
@@ -394,6 +401,7 @@ export function daeryeong(): RankContent {
       rows: [
         positionRow("대령", "치안감과 같음"),
         ...bonusRows("대령", 11, "11호봉, 근무 22년"),
+        MEAL_ROW,
         performanceRow(6_183_000),
       ],
     },
@@ -429,7 +437,7 @@ export function daeryeong(): RankContent {
         question: "대령 연봉은 1억원이 넘나요?",
         answer: `${over ? "최고 호봉이면 넘습니다. " : ""}${Y}년 15호봉은 봉급, 정근수당과 그 가산금, 명절휴가비, 직급보조비만 더해 한 해 ${formatManwonKorean(Math.round(colonelYear(15) / 10_000))}입니다. 갓 진급한 11호봉은 같은 계산으로 ${formatManwonKorean(Math.round(colonelYear(11) / 10_000))}입니다. 급식비, 관리업무수당, 성과상여금은 뺀 값입니다.`,
       },
-      { question: "대령은 몇 살에 전역하나요?", answer: "56세에 정년이 되고, 그달의 다음 달 말일에 전역합니다(2026년 기준). 국방부장관은 인력을 조정할 때 영관 장교의 정년을 2년까지 줄일 수 있습니다. 장성인 준장의 연령정년은 58세입니다." },
+      { question: "대령은 몇 살에 전역하나요?", answer: "56세에 정년이 되고, 그달의 다음 달 말일에 전역합니다(2027년 기준). 국방부장관은 인력을 조정할 때 영관 장교의 정년을 2년까지 줄일 수 있습니다. 장성인 준장의 연령정년은 58세입니다." },
       { question: "대령 1호봉 봉급을 실제로 받는 사람이 있나요?", answer: `1호봉은 복무 13년 미만이어야 하는데, 대령 진급의 최저 기간이 임관 뒤 22년입니다. 그래서 일반 장교는 1호봉을 거치지 않습니다. 최저 기간에 진급한 사람도 11호봉이라 ${Y}년 봉급 ${payWon("대령", 11)}부터 시작합니다.` },
     ],
   };
@@ -438,7 +446,7 @@ export function daeryeong(): RankContent {
 export function general(): RankContent {
   const { 중장: three, 대장: four } = MILITARY_PAY_FULL[Y]!.extra;
   return {
-    title: `준장 월급 ${Y} — 소장까지 세후, 중장·대장 봉급`,
+    title: `준장 월급 ${HEAD_YEAR} — 소장까지 세후${CONFIRMED ? "" : " 예상"}, 중장·대장 봉급`,
     description: `${Y}년 준장 1호봉은 봉급 ${payWon("준장", 1)}, 소장 1호봉은 ${payWon("소장", 1)}입니다. 임관 26년에 준장이 되면 9호봉, 세후 ${net("준장", 9)}. 중장·대장 봉급과 계급정년 6년까지 정리했습니다.`,
     lead: [
       `${Y}년 준장 봉급은 ${payWon("준장", 1)}에서 ${payWon("준장", 13)}, 소장은 ${payWon("소장", 1)}에서 ${payWon("소장", 13)}입니다.`,
@@ -456,6 +464,7 @@ export function general(): RankContent {
       rows: [
         { label: "직급보조비", value: "준장 월 750,000원, 소장 월 900,000원", source: allowanceTable("15") },
         ...bonusRows("준장", 9, "준장 9호봉, 근무 26년"),
+        MEAL_ROW,
         { label: "성과상여금 1년", value: `지급기준액 준장 ${won(7_147_500)}, 소장 ${won(7_642_400)}. S등급은 172.5%, B등급은 85%`, source: [rule("공무원보수 등의 업무지침", "제8장 성과상여금 지급기준액"), allowanceTable("2의4")] },
       ],
     },
@@ -488,9 +497,9 @@ export function general(): RankContent {
       items: [],
     },
     faq: [
-      { question: "준장 계급정년은 몇 년인가요?", answer: "2026년 기준 6년입니다. 소장도 6년, 중장은 4년입니다. 나이로는 준장 58세, 소장 59세이고, 계급정년이 먼저 차면 나이가 남아 있어도 전역합니다." },
+      { question: "준장 계급정년은 몇 년인가요?", answer: "2027년 기준 6년입니다. 소장도 6년, 중장은 4년입니다. 나이로는 준장 58세, 소장 59세이고, 계급정년이 먼저 차면 나이가 남아 있어도 전역합니다." },
       { question: "4성 장군 월급은 얼마인가요?", answer: `4성 장군인 대장은 ${Y}년 봉급으로 월 ${won(four)}을 받습니다. 직급보조비 1,650,000원(2026년)이 따로 붙습니다. 3성 장군인 중장은 봉급이 ${won(three)}이고, 두 계급 모두 호봉이 없습니다.` },
-      { question: "준장 진급에 정해진 나이가 있나요?", answer: "법에 정해진 진급 나이는 없습니다. 대령으로 3년, 임관 뒤 모두 26년을 채웠는지를 봅니다(2026년 기준). 준장의 연령정년은 58세입니다." },
+      { question: "준장 진급에 정해진 나이가 있나요?", answer: "법에 정해진 진급 나이는 없습니다. 대령으로 3년, 임관 뒤 모두 26년을 채웠는지를 봅니다(2027년 기준). 준장의 연령정년은 58세입니다." },
     ],
   };
 }

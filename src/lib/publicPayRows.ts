@@ -4,6 +4,7 @@ import { tenureYears } from "@/data/publicPay";
 import { PUBLIC_INSTITUTIONS } from "@/data/publicInstitutions";
 import { PUBLIC_PAY_ALL, PUBLIC_PAY_ALL_YEAR } from "@/data/publicPayAll";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
+import { jobPayMonthlyNet } from "./jobPayNet";
 import { formatManwonKorean } from "./manwonFormat";
 import { calculatePublicInstitutionSalary } from "./publicInstitutionSalary";
 import { PUBLIC_PAY_KINDS, type PublicPayRow } from "./publicPayRanking";
@@ -12,15 +13,29 @@ import { PUBLIC_PAY_KINDS, type PublicPayRow } from "./publicPayRanking";
 const pageByName = new Map(PUBLIC_INSTITUTIONS.map((item) => [item.name, `/public-institutions/${item.slug}`]));
 const pageByApba = new Map([...officialEntryPayById].filter(([id]) => id !== "ibk").map(([id, entry]) => [entry.apbaId, `/salary-db/${id}`]));
 
-/** 세전 연봉(천원) → 세후 월급(만원). 계산기 처음 화면과 같은 조건: 본인 1명, 비과세 월 20만원 */
-export function netMonthlyManwon(thousandWon: number): number | null {
-  const result = calculatePublicInstitutionSalary({ annualPay: thousandWon * 1000, additionalBonus: 0, nonTaxableMonthly: 200_000, dependents: 1, children: 0, pensionSystem: "national" });
+/**
+ * 직원이 국민연금과 고용보험이 아니라 사학연금에 드는 기관이면 그 까닭 한 문장, 아니면 null.
+ * 국립대병원과 국립대치과병원은 사립학교교직원 연금법 제60조의4 제6항·제7항, 한국기술교육대학교는 사립학교라 제3조다(공시에 사립학교법 제30조의 회계연도를 쓴다고 적혀 있다).
+ * 본인이 내는 몫은 기준소득월액의 9%이고(같은 법 제44조 제4항) 고용보험료는 없다(고용보험법 제10조 제1항 제4호). 국민연금 5%로 셈하면 세후가 한 달에 10만원쯤
+ * 많게 나온다(2027-01-02 고침). 대학원을 둔 연구기관은 지정과 신청이 있어야 해서(제60조의4 제1항) 확인하지 못한 한국학중앙연구원은 국민연금으로 둔다.
+ */
+export function schoolPension(name: string): string | null {
+  if (/대학교(?:치과)?병원$/.test(name)) return "국립대병원 직원은 국민연금과 고용보험 대신 사학연금에 듭니다(사립학교교직원 연금법 제60조의4).";
+  if (name === "한국기술교육대학교") return "이 대학은 사립학교라 직원이 국민연금과 고용보험 대신 사학연금에 듭니다(사립학교교직원 연금법 제3조).";
+  return null;
+}
+
+const NON_TAXABLE = 200_000;
+/** 세전 연봉(천원) → 세후 월급(만원). 계산기 처음 화면과 같은 조건: 본인 1명, 비과세 월 20만원. 기관 이름을 주면 그 기관의 연금으로 셈한다 */
+export function netMonthlyManwon(thousandWon: number, name = ""): number | null {
+  if (schoolPension(name)) return jobPayMonthlyNet(thousandWon / 10, { fund: "civil", mealIncluded: true }, NON_TAXABLE);
+  const result = calculatePublicInstitutionSalary({ annualPay: thousandWon * 1000, additionalBonus: 0, nonTaxableMonthly: NON_TAXABLE, dependents: 1, children: 0, pensionSystem: "national" });
   return result.ok ? Math.round(result.monthlyBeforeBonus.netPay / 10_000) : null;
 }
 
 /** 신입 초봉이 높은 순(값이 없는 곳은 맨 뒤) — 첫 화면의 순서와 같다 */
 export const publicPayRows: readonly PublicPayRow[] = PUBLIC_PAY_ALL.map(([apbaId, name, kind, place, entry, average, tenure, bonus, short]): PublicPayRow => {
-  const row = [name, kind, place, entry && Math.round(entry / 10), entry && netMonthlyManwon(entry), Math.round(average / 10), tenure && tenureYears(tenure), pageByName.get(name) ?? pageByApba.get(apbaId) ?? null, bonus] as const;
+  const row = [name, kind, place, entry && Math.round(entry / 10), entry && netMonthlyManwon(entry, name), Math.round(average / 10), tenure && tenureYears(tenure), pageByName.get(name) ?? pageByApba.get(apbaId) ?? null, bonus] as const;
   return short ? [...row, short] : row;
 }).sort((a, b) => (b[3] ?? 0) - (a[3] ?? 0) || a[0].localeCompare(b[0], "ko"));
 

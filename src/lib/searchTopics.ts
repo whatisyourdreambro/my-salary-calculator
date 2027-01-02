@@ -115,7 +115,7 @@ export const SEARCH_OCCUPATIONS: readonly SearchTopic[] = [
   ["customs-broker", "관세사"],
   ["claims-adjuster", "손해사정사"],
   ["administrative-attorney", "행정사"],
-  ["corporate-executive", "대기업 임원", "기업 대표"],
+  ["corporate-executive", "임원", "대기업 임원", "대기업 임원 연봉", "기업 대표"],
   ["secretary", "비서"],
   ["bookkeeper", "경리", "경리사무원"],
   ["general-affairs-clerk", "총무", "총무팀"],

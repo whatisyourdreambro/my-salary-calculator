@@ -9,7 +9,8 @@
 //   - 근무연수(정근수당과 가산금): 경찰·소방·일반직은 '호봉 − 1'. 군인은 군인보수법 별표 2 의 복무기간(호봉 − 1 이 아니다).
 //     교감·교장은 '호봉 − 10'(4년제 사범대를 나와 9호봉에서 시작하고 1급 정교사가 되어 한 호봉이 오른 사람)
 //   - 연봉제(5급·4급·경정·총경)는 봉급표의 금액으로 연봉을 정하는 지침의 방법
-// 화면의 해는 그 묶음의 봉급표가 공포된 가장 새 해다. 2027년 표가 자료에 들어오면 모든 쪽의 글과 금액이 저절로 2027년이 된다.
+// 글과 표의 해는 그 묶음의 봉급표가 공포된 가장 새 해다(rankYear). 2027년 표가 자료에 들어오면 모든 쪽의 글과 금액이 저절로 2027년이 된다.
+// 제목과 첫 화면은 그 전에도 2027년을 말한다(HEAD_YEAR, 2027-01-02) — 공포 전에는 '예상'이라고 적고, 호봉표와 글에는 공포된 2026년 금액을 둔다.
 
 import {
   CIVIL_DEFAULT_INPUT,
@@ -20,6 +21,7 @@ import {
   overtimePricesOf,
   type CivilNetPayResult,
 } from "./civilServantNetPay";
+import { NEW_PAGES_PUBLISHED } from "@/config/siteDates";
 import { MILITARY_PAY_FULL, MILITARY_RANKS, type MilitaryRank } from "./militaryPayFull";
 import { MILITARY_YEAR, hasOvertime, militaryPayOf, officerPay, officerPosition, officerUnitPrices } from "./militaryNetPay";
 import { GENERAL_GRADES_FULL, GENERAL_PAY_FULL_2026, POLICE_FIRE_PAY_FULL_2026, POLICE_FIRE_RANKS_FULL } from "./payTablesFull2026";
@@ -47,14 +49,18 @@ const isTeacher = (name: string): name is "교감" | "교장" => name === "교�
 export const rankYear = (family: RankFamily): PayYear => (family === "military" ? MILITARY_YEAR : CIVIL_PAY_YEAR);
 export const yearOfRank = (name: SteppedRank): PayYear => (isMilitary(name) ? MILITARY_YEAR : CIVIL_PAY_YEAR);
 
+/** 제목과 첫 화면의 해. 이 해의 봉급표가 공포되기 전에는 예상 금액이다 */
+export const HEAD_YEAR: PayYear = 2027;
+export const rankConfirmed = (family: RankFamily): boolean => rankYear(family) === HEAD_YEAR;
+export const headConfirmed = (name: SteppedRank): boolean => yearOfRank(name) === HEAD_YEAR;
+
 /** 개정 수당규정까지 공포된 뒤인지 — 봉급표보다 먼저 켜지지 않는다 */
 export const allowancesConfirmed = (family: RankFamily): boolean => rankYear(family) === 2027 && ALLOWANCE_2027_CONFIRMED;
 const rulesOf = (year: PayYear): CivilAllowanceRules => (year === 2027 ? RULES_IN_FORCE_2027 : CIVIL_RULES_2026);
 
 /** 쪽의 수정일 — 처음 낸 날, 2027년 봉급표가 들어오면 그 표를 확인한 날 */
-export const RANK_PAGES_PUBLISHED = "2026-12-26";
 export function rankPagesModified(family: RankFamily): string {
-  if (rankYear(family) === 2026) return RANK_PAGES_PUBLISHED;
+  if (rankYear(family) === 2026) return NEW_PAGES_PUBLISHED;
   return family === "military" ? MILITARY_PAY_FULL[2027]!.amended : PAY_2027_PAGES_MODIFIED;
 }
 
@@ -85,25 +91,56 @@ export function lastStep(name: SteppedRank): number {
   return table.filter((row) => row[columnOf(name)] !== null).length;
 }
 
+/** 1호봉이 7~9급과 같은 비율로 오르는 경찰·소방 계급. 2026년분도 '7~9급(상당) 1호봉'이라고 발표했고, 그때 이 계급들의 1호봉이 9급과 같은 6.6% 올랐다(인사혁신처 2025·2026년 봉급표를 칸마다 견줌, 2027-01-02) */
+const UNIFORM_ENTRY: readonly SteppedRank[] = ["순경", "경장", "경사", "경위", "소방사", "소방교", "소방장", "소방위"];
+/** 하사·중사와 소위·중위의 기본급 인상률 — 국방부 2026-12-31 발표('2027년 국방부 이렇게 달라집니다') */
+const JUNIOR_RATE = 0.059;
+
 /**
- * 7~9급과 순경·소방사의 1호봉 — 2026년 12월 29일 국무회의가 의결한 1호봉 인상률(5.9%)로 셈한 2027년 봉급, 백원 단위.
- * 봉급표가 공포되면 null 이라 그 표를 쓴다. 다른 호봉은 공통 인상률이다.
+ * 공포되기 전의 예상에서 공통 인상률(3.9%)보다 더 오른다고 발표된 칸의 인상률. 봉급표가 공포되면 null 이라 그 표를 쓴다.
+ *   - 7~9급과 그에 상당하는 경찰·소방 계급의 1호봉(국무회의 의결, 인사혁신처 2026-12-29)
+ *   - 하사·소위의 모든 호봉, 중사·중위의 1호봉. 국방부는 네 계급의 기본급이라고만 밝혔고, 2026년분은 중사 7호봉과 중위 5호봉부터 공통 인상률이었다 → 두 계급은 1호봉에만 넣는다
  */
-function approvedEntry(name: SteppedRank, step: number, year: PayYear): number | undefined {
-  if (year !== 2027 || step !== 1 || PAY_FULL_2027 || !PAY_APPROVAL_2027) return undefined;
-  if (!["9급", "8급", "7급"].includes(name) && !(PAY_APPROVAL_2027.entryRateCoversPoliceFire && (name === "순경" || name === "소방사"))) return undefined;
-  return Math.round((payCase({ name, hobong: 1, years: 0 }, { year: 2026 }).pay * (1 + PAY_APPROVAL_2027.entryRate)) / 100) * 100;
+function announcedRate(name: SteppedRank, step: number): number | null {
+  if (isMilitary(name)) {
+    if (MILITARY_PAY_FULL[2027]) return null;
+    return name === "하사" || name === "소위" || (step === 1 && (name === "중사" || name === "중위")) ? JUNIOR_RATE : null;
+  }
+  if (step !== 1 || PAY_FULL_2027 || !PAY_APPROVAL_2027) return null;
+  const covered = name === "9급" || name === "8급" || name === "7급" || (PAY_APPROVAL_2027.entryRateCoversPoliceFire && UNIFORM_ENTRY.includes(name));
+  return covered ? PAY_APPROVAL_2027.entryRate : null;
+}
+/**
+ * 발표된 인상률로 셈한 2027년 봉급(백원 단위). 그 위의 호봉은 공통 인상률로 셈하면 1호봉보다 적어질 수 있는데(순경 2호봉 등), 봉급은 호봉을 따라 오르므로 1호봉 금액을 바닥으로 둔다.
+ * 해당하지 않으면 undefined.
+ */
+function announcedPay(name: SteppedRank, step: number, year: PayYear): number | undefined {
+  if (year !== 2027) return undefined;
+  const rate = announcedRate(name, step);
+  if (rate !== null) return Math.round((tablePay(name, step, 2026) * (1 + rate)) / 100) * 100;
+  if (step === 1 || announcedRate(name, 1) === null) return undefined;
+  const [first, own] = [announcedPay(name, 1, year)!, rawPay(name, step, year)];
+  return own < first ? first : undefined;
 }
 /** 공포되기 전의 예상에 넣은 인상률(%) — '5.9' 또는 '3.9' */
-export const draftRaise = (name: SteppedRank, step: number): string => (approvedEntry(name, step, 2027) ? (PAY_APPROVAL_2027!.entryRate * 100).toFixed(1) : "3.9");
-
-/** 봉급표의 월 봉급. 공포되지 않은 해는 의결된 인상률을 넣은 예상(공통 3.9%, 7~9급·순경·소방사 1호봉 5.9%) */
-export function tablePay(name: SteppedRank, step: number, year: PayYear = yearOfRank(name)): number {
-  if (isMilitary(name)) return militaryPayOf(name, step, year);
-  if (isAnnualGrade(name)) return annualGradeTablePay(name, step, year);
-  if (isTeacher(name)) return civilPayOf("teacher", 0, step, year);
-  return approvedEntry(name, step, year) ?? payCase({ name, hobong: step, years: 0 }, { year }).pay;
+export function draftRaise(name: SteppedRank, step: number): string {
+  const rate = announcedRate(name, step);
+  return rate === null ? "3.9" : (rate * 100).toFixed(1);
 }
+/** 예상이 1호봉 금액에 걸린 칸 — 실제 봉급은 이보다 많다 */
+export const draftFloor = (name: SteppedRank, step: number): boolean => step > 1 && announcedRate(name, step) === null && announcedPay(name, step, 2027) !== undefined;
+
+const rawPay = (name: SteppedRank, step: number, year: PayYear): number =>
+  isMilitary(name)
+    ? militaryPayOf(name, step, year)
+    : isAnnualGrade(name)
+      ? annualGradeTablePay(name, step, year)
+      : isTeacher(name)
+        ? civilPayOf("teacher", 0, step, year)
+        : payCase({ name, hobong: step, years: 0 }, { year }).pay;
+
+/** 봉급표의 월 봉급. 공포되지 않은 해는 예상 — 공통 인상률 3.9%, 더 오른다고 발표된 칸은 그 인상률(announcedRate) */
+export const tablePay = (name: SteppedRank, step: number, year: PayYear = yearOfRank(name)): number => announcedPay(name, step, year) ?? rawPay(name, step, year);
 
 export interface StepPay {
   step: number;
@@ -168,7 +205,7 @@ export function stepPay(name: SteppedRank, step: number, options: PayOptions = {
   const month = options.month ?? "regular";
   if (isMilitary(name)) {
     // 2027년 예상은 시행 중인 수당 값(2026년)으로, 공포된 뒤에는 그해의 값으로 셈한다
-    const r = officerPay({ rank: name, hobong: step, years, hours, longTerm: options.longTerm }, { year, rules: rulesOf(year), month });
+    const r = officerPay({ rank: name, hobong: step, years, hours, longTerm: options.longTerm }, { year, rules: rulesOf(year), month, pay: announcedPay(name, step, year) });
     return { step, years, pay: r.pay, gross: r.gross, net: r.net, contribution: r.contribution, health: r.health, tax: r.tax, annual: r.annualGross };
   }
   if (isAnnualGrade(name)) {
@@ -182,7 +219,7 @@ export function stepPay(name: SteppedRank, step: number, options: PayOptions = {
     const input = { ...CIVIL_DEFAULT_INPUT, kind: "teacher" as const, hobong: step, yearsOfService: years, overtimeHours: 0, otherTaxableMonthly: head.position + head.keep + extra };
     return fromCivil(step, years, computeCivilNetPay(input, { year, rules: rulesOf(year), month }));
   }
-  return fromCivil(step, years, payCase({ name, hobong: step, years, hours, field: options.field }, { year, month, pay: approvedEntry(name, step, year) }));
+  return fromCivil(step, years, payCase({ name, hobong: step, years, hours, field: options.field }, { year, month, pay: announcedPay(name, step, year) }));
 }
 
 /** 1호봉부터 마지막 호봉까지 */

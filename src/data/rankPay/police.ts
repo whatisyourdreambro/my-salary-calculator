@@ -7,7 +7,7 @@ import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import { PROMOTION_RAISE_2026, annualGradePay, performancePay, promotedSalary } from "@/lib/annualGradePay";
 import { HAZARD_2027 } from "@/lib/publicPay2027";
 import {
-  BUDGET_PASSED, APPROVED_RELEASE, aboutRange, about, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, fieldRow, isConfirmed, law, net, netGap, netRange, overtimeRow, pay, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  BUDGET_PASSED, APPROVED_RELEASE, aboutRange, about, allowance, allowanceTable, annualCard, annualLimit, annualTitle, bonusRows, card, fieldRow, isConfirmed, law, net, netGap, netRange, overtimeRow, pay, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -91,9 +91,9 @@ export function sungyeong(): RankContent {
       ],
     },
     faq: [
-      { question: "순경 승진시험은 없어졌나요?", answer: "순경에서 경장으로 오르는 시험은 없어졌습니다. 2026년에는 심사승진, 4년 근속승진, 특별승진으로 경장이 됩니다. 경장에서 경사로 오를 때부터는 시험이 있습니다." },
-      { question: "군대를 다녀오면 순경 몇 호봉에서 시작하나요?", answer: `2026년 기준 18개월을 복무했다면 2호봉이고 6개월이 남습니다. 임용 전 경찰 교육 기간도 호봉에 들어가므로 둘을 더해 2년 이상이면 3호봉에서 시작합니다. ${Y}년 3호봉 봉급은 ${payWon("순경", 3)}입니다.` },
-      { question: "경장이 되려면 순경으로 몇 년 일해야 하나요?", answer: "2026년 기준 심사승진은 1년 이상, 근속승진은 4년 이상 재직해야 합니다. 근속승진 임용일은 매월 1일입니다." },
+      { question: "순경 승진시험은 없어졌나요?", answer: "순경에서 경장으로 오르는 시험은 없어졌습니다. 2027년에는 심사승진, 4년 근속승진, 특별승진으로 경장이 됩니다. 경장에서 경사로 오를 때부터는 시험이 있습니다." },
+      { question: "군대를 다녀오면 순경 몇 호봉에서 시작하나요?", answer: `2027년 기준 18개월을 복무했다면 2호봉이고 6개월이 남습니다. 임용 전 경찰 교육 기간도 호봉에 들어가므로 둘을 더해 2년 이상이면 3호봉에서 시작합니다. ${Y}년 3호봉 봉급은 ${payWon("순경", 3)}입니다.` },
+      { question: "경장이 되려면 순경으로 몇 년 일해야 하나요?", answer: "2027년 기준 심사승진은 1년 이상, 근속승진은 4년 이상 재직해야 합니다. 근속승진 임용일은 매월 1일입니다." },
     ],
   };
 }
@@ -149,8 +149,8 @@ export function gyeongjang(): RankContent {
     next: {
       intro: CONFIRMED
         ? `경장 봉급은 2027년 1호봉 ${payWon("경장", 1)}에서 31호봉 ${payWon("경장", 31)}까지입니다.`
-        : "2026년 12월 국회를 통과한 예산에는 공무원 보수 3.9% 인상이 들어 있습니다. 경장 봉급표에 이 비율을 그대로 넣으면 아래 금액이 됩니다. 새 봉급표가 공포되기 전의 예상입니다.",
-      sources: [BUDGET_PASSED],
+        : "2026년 12월 국회를 통과한 예산에는 공무원 보수 3.9% 인상이 들어 있습니다. 경장 4호봉과 10호봉에는 이 비율을 그대로 넣었습니다. 1호봉은 8급 1호봉처럼 5.9% 오른다고 보았습니다. 모두 새 봉급표가 공포되기 전의 예상입니다.",
+      sources: [BUDGET_PASSED, APPROVED_RELEASE],
       steps: [["경장", 1], ["경장", 4], ["경장", 10]],
       items: [
         {
@@ -162,8 +162,8 @@ export function gyeongjang(): RankContent {
       ],
     },
     faq: [
-      { question: "경장에서 경사로 오를 때 승진시험이 있나요?", answer: "있습니다. 승진 예정 인원의 30%가 시험 몫이고, 과목은 2026년 기준 형법, 형사소송법, 실무종합입니다. 경찰에서 이보다 아래인 경장 승진에는 시험이 없습니다." },
-      { question: "경사 승진까지 최소 몇 년이 필요한가요?", answer: "심사나 시험은 경장 1년 뒤부터 볼 수 있습니다. 뽑히지 않아도 5년을 채우면 근속승진 대상이 되고, 근속승진 임용일은 매월 1일입니다(2026년 기준)." },
+      { question: "경장에서 경사로 오를 때 승진시험이 있나요?", answer: "있습니다. 승진 예정 인원의 30%가 시험 몫이고, 과목은 2027년 기준 형법, 형사소송법, 실무종합입니다. 경찰에서 이보다 아래인 경장 승진에는 시험이 없습니다." },
+      { question: "경사 승진까지 최소 몇 년이 필요한가요?", answer: "심사나 시험은 경장 1년 뒤부터 볼 수 있습니다. 뽑히지 않아도 5년을 채우면 근속승진 대상이 되고, 근속승진 임용일은 매월 1일입니다(2027년 기준)." },
       { question: "경장 5호봉은 월급이 얼마이고 언제 되나요?", answer: `${Y}년 봉급은 ${payWon("경장", 5)}, 세후 ${net("경장", 5)}입니다. 순경 1호봉에서 시작해 4년 만에 근속승진한 사람은 경장 4호봉에서 시작해 1년 뒤 5호봉이 됩니다.` },
     ],
   };
@@ -226,7 +226,8 @@ export function gyeongsa(): RankContent {
     next: {
       intro: CONFIRMED
         ? `경사 10호봉은 새 봉급표에서 ${payWon("경사", 10)}입니다. 2026년과 견주면 ${raised("경사", 10)} 많습니다.`
-        : "봉급은 3.9% 오른다고 놓았습니다. 정부 예산에 적힌 총보수 인상률이고, 경사 봉급표의 실제 금액은 공포된 규정에서 확인해야 합니다.",
+        : "봉급은 3.9% 오른다고 놓았습니다. 정부 예산에 적힌 총보수 인상률이고, 경사 봉급표의 실제 금액은 공포된 규정에서 확인해야 합니다. 1호봉만 7급 1호봉과 같은 5.9%로 셈했습니다.",
+      sources: [APPROVED_RELEASE],
       steps: [["경사", 1], ["경사", 8], ["경사", 14]],
       items: [
         {
@@ -237,9 +238,9 @@ export function gyeongsa(): RankContent {
       ],
     },
     faq: [
-      { question: "경위로 승진하는 데 걸리는 기간은 얼마인가요?", answer: "승진시험이나 심사에 뽑히면 경사 1년 만에도 됩니다. 근속승진은 6년 6개월이 걸리고, 최근 3년 근무성적평정 평균이 37.5점 이상이어야 합니다(2026년 기준)." },
+      { question: "경위로 승진하는 데 걸리는 기간은 얼마인가요?", answer: "승진시험이나 심사에 뽑히면 경사 1년 만에도 됩니다. 근속승진은 6년 6개월이 걸리고, 최근 3년 근무성적평정 평균이 37.5점 이상이어야 합니다(2027년 기준)." },
       { question: "경사 10호봉 월급은 얼마인가요?", answer: `${Y}년 봉급 ${payWon("경사", 10)}에 직급보조비 180,000원, 정액급식비 160,000원, 정근수당 가산금 50,000원, 시간외근무 10시간을 더하고 기여금과 보험료, 세금을 빼면 ${net("경사", 10)}입니다. 부양가족이 없고 근무 9년인 사람을 놓은 계산입니다.` },
-      { question: "경사 승진시험은 어떻게 보나요?", answer: "경장이 경사로 오르는 시험입니다. 2026년 기준 형법 35%, 형사소송법 35%, 실무종합 30%이고, 시험으로 뽑는 인원은 승진 예정 인원의 30%입니다." },
+      { question: "경사 승진시험은 어떻게 보나요?", answer: "경장이 경사로 오르는 시험입니다. 2027년 기준 형법 35%, 형사소송법 35%, 실무종합 30%이고, 시험으로 뽑는 인원은 승진 예정 인원의 30%입니다." },
     ],
   };
 }
@@ -298,7 +299,8 @@ export function gyeongwi(): RankContent {
     next: {
       intro: CONFIRMED
         ? `경위 1호봉은 2027년에 ${payWon("경위", 1)}이 됐습니다.`
-        : "경위가 받을 2027년 봉급은 봉급표가 공포되는 날 정해집니다. 그때까지는 총보수 인상률 3.9%로 어림한 금액을 참고하세요.",
+        : "경위가 받을 2027년 봉급은 봉급표가 공포되는 날 정해집니다. 그때까지는 총보수 인상률 3.9%로 어림한 금액을 참고하세요. 1호봉은 2026년에 순경과 똑같이 6.6% 올랐기에 이번에도 저연차 인상률 5.9%를 넣었습니다.",
+      sources: [APPROVED_RELEASE],
       steps: [["경위", 1], ["경위", 3], ["경위", 13], ["경위", 31]],
       items: [
         {
@@ -310,8 +312,8 @@ export function gyeongwi(): RankContent {
     },
     faq: [
       { question: "경찰대 졸업자는 경위 몇 호봉부터 시작하나요?", answer: `경찰대학 4년의 절반인 2년까지 경력으로 넣을 수 있어 3호봉이 됩니다. ${Y}년 봉급은 3호봉이 ${payWon("경위", 3)}, 경력이 없는 1호봉이 ${payWon("경위", 1)}입니다.` },
-      { question: "경위가 경감으로 오르는 기간은 어떻게 되나요?", answer: "경위 1년이면 심사나 시험을 볼 수 있고, 근속승진은 8년부터입니다. 근속승진은 1월 1일과 7월 1일에 하며 한 해에 대상자의 50%까지만 임용합니다(2026년 기준)." },
-      { question: "경위는 계급정년 때문에 일찍 퇴직할 수 있나요?", answer: "아닙니다. 경찰의 계급정년은 경정에서 치안감까지만 있고, 경위는 60세까지 일할 수 있습니다(2026년 기준)." },
+      { question: "경위가 경감으로 오르는 기간은 어떻게 되나요?", answer: "경위 1년이면 심사나 시험을 볼 수 있고, 근속승진은 8년부터입니다. 근속승진은 1월 1일과 7월 1일에 하며 한 해에 대상자의 50%까지만 임용합니다(2027년 기준)." },
+      { question: "경위는 계급정년 때문에 일찍 퇴직할 수 있나요?", answer: "아닙니다. 경찰의 계급정년은 경정에서 치안감까지만 있고, 경위는 60세까지 일할 수 있습니다(2027년 기준)." },
     ],
   };
 }
@@ -381,8 +383,8 @@ export function gyeonggam(): RankContent {
     },
     faq: [
       { question: "경감 30호봉과 마지막 호봉은 얼마인가요?", answer: `${Y}년 봉급은 30호봉이 월 ${payWon("경감", 30)}, 마지막 32호봉이 월 ${payWon("경감", 32)}입니다. 세후로는 ${net("경감", 30)}과 ${net("경감", 32)}입니다.` },
-      { question: "경감에서 경정으로는 어떻게 승진하나요?", answer: "2026년 기준 경감으로 2년 이상 재직해야 하고, 심사 70%와 시험 30%로 뽑습니다. 근속승진은 없습니다." },
-      { question: "경감은 계급정년 없이 60세까지 일하나요?", answer: "그렇습니다. 다만 경정으로 승진하면 그때부터 14년 계급정년이 적용되고, 징계로 경정에서 강등된 경감도 그 계급정년을 따릅니다(2026년 기준)." },
+      { question: "경감에서 경정으로는 어떻게 승진하나요?", answer: "2027년 기준 경감으로 2년 이상 재직해야 하고, 심사 70%와 시험 30%로 뽑습니다. 근속승진은 없습니다." },
+      { question: "경감은 계급정년 없이 60세까지 일하나요?", answer: "그렇습니다. 다만 경정으로 승진하면 그때부터 14년 계급정년이 적용되고, 징계로 경정에서 강등된 경감도 그 계급정년을 따릅니다(2027년 기준)." },
     ],
   };
 }
@@ -399,7 +401,7 @@ export function gyeongjeong(): RankContent {
   const [low, high] = [annualGradePay("경정", limit.min, limit.year), annualGradePay("경정", limit.max, limit.year)];
   const tenth = stepPay("경정", 10);
   return {
-    title: annualTitle("경정 월급", "경정", 10, { year: limit.year, low: low.net, high: high.net }),
+    title: annualTitle("경정 월급", "경정", 15, { year: limit.year, low: low.net, high: high.net }),
     description:
       limit.year === Y
         ? `경정은 연봉제입니다. ${Y}년 연봉은 ${won(limit.min)}에서 ${won(limit.max)}이고 세후로는 월 ${aboutRange(low.net, high.net)}입니다. 봉급표로 정한 연봉, 계급정년 14년을 정리했습니다.`
@@ -414,7 +416,7 @@ export function gyeongjeong(): RankContent {
             `경정은 월급이 아니라 연봉을 열두 달로 나눠 받습니다. ${Y}년 봉급표 10호봉으로 정한 연봉은 ${won(tenth.salary!)}이고, 세후로는 한 달에 ${about(tenth.net)}입니다.`,
             `연봉의 하한과 상한은 ${limit.year}년에 ${won(limit.min)}과 ${won(limit.max)}이었습니다.`,
           ],
-    cards: [card("1호봉 세후", "경정", 1, `연봉 ${won(stepPay("경정", 1).salary!)}`), card("15호봉 세후", "경정", 15, `연봉 ${won(stepPay("경정", 15).salary!)}`), card("30호봉 세후", "경정", 30, `연봉 ${won(stepPay("경정", 30).salary!)}`)],
+    cards: [annualCard("경정", 1), annualCard("경정", 15), annualCard("경정", 30)],
     tableNotes: ["봉급표의 금액은 월급이 아니라 연봉을 처음 정할 때 쓰는 기준입니다. 정해진 뒤의 연봉은 해마다 인상률과 성과연봉에 따라 달라집니다."],
     extras: {
       title: "연봉에 들어 있는 것과 따로 받는 것",
@@ -469,9 +471,9 @@ export function gyeongjeong(): RankContent {
       ],
     },
     faq: [
-      { question: "경정 계급정년은 폐지됐나요?", answer: "폐지되지 않았습니다. 2026년 12월에 시행 중인 경찰공무원법에 14년으로 적혀 있습니다. 특수 부문 지정을 받으면 4년까지 늘릴 수 있습니다." },
+      { question: "경정 계급정년은 폐지됐나요?", answer: "폐지되지 않았습니다. 2027년 1월에 시행 중인 경찰공무원법에 14년으로 적혀 있습니다. 특수 부문 지정을 받으면 4년까지 늘릴 수 있습니다." },
       { question: "경정 30호봉이면 봉급표 금액을 그대로 받나요?", answer: `받지 않습니다. 봉급표의 30호봉은 ${Y}년 ${payWon("경정", 30)}이지만 이 표는 연봉을 처음 정할 때 씁니다. 월급은 기본연봉과 성과연봉을 합쳐 열두 달로 나눈 금액입니다.` },
-      { question: "경정 승진시험 과목은 무엇인가요?", answer: "2026년 기준 일반경찰은 1차 헌법과 경찰행정학, 2차 형사소송법입니다. 배점은 30%, 30%, 40%입니다." },
+      { question: "경정 승진시험 과목은 무엇인가요?", answer: "2027년 기준 일반경찰은 1차 헌법과 경찰행정학, 2차 형사소송법입니다. 배점은 30%, 30%, 40%입니다." },
     ],
   };
 }
@@ -483,7 +485,7 @@ export function chonggyeong(): RankContent {
   const promoted = promotedSalary(from, "총경");
   const tenth = stepPay("총경", 10);
   return {
-    title: annualTitle("총경 월급", "총경", 10, { year: limit.year, low: low.net, high: high.net }),
+    title: annualTitle("총경 월급", "총경", 14, { year: limit.year, low: low.net, high: high.net }),
     description:
       limit.year === Y
         ? `${Y}년 총경 연봉은 ${won(limit.min)}에서 ${won(limit.max)}입니다. 직급보조비를 더한 세후는 월 ${aboutRange(low.net, high.net)}. 승진할 때 오르는 연봉, 계급정년 11년을 정리했습니다.`
@@ -494,11 +496,8 @@ export function chonggyeong(): RankContent {
         : `${Y}년 봉급표 10호봉으로 정한 총경 연봉은 ${won(tenth.salary!)}입니다. 달마다 직급보조비와 급식비를 더하고 기여금과 세금을 빼면 ${about(tenth.net)}이 들어옵니다.`,
       `기본연봉 ${formatManwonKorean(from / 10_000)}인 경정이 2026년에 승진하면 총경 기본연봉은 ${won(promoted)}으로 계산합니다.`,
     ],
-    cards: [
-      card("1호봉 세후", "총경", 1, `연봉 ${won(stepPay("총경", 1).salary!)}`),
-      card("14호봉 세후", "총경", 14, `연봉 ${won(stepPay("총경", 14).salary!)}`),
-      card("28호봉 세후", "총경", 28, `연봉 ${won(stepPay("총경", 28).salary!)}`),
-    ],
+    // 낮은 호봉은 하한액이 연봉이라(2027년 하한액은 아직 없다) 하한액을 넘는 호봉부터 보인다
+    cards: [annualCard("총경", 10), annualCard("총경", 14), annualCard("총경", 28)],
     tableNotes: [
       "총경은 대부분 연봉제인 경정에서 승진하므로 실제 연봉은 이 표가 아니라 승진 전 기본연봉에 정해진 금액을 더해 나옵니다. 표는 봉급표로 연봉을 새로 정할 때의 금액입니다.",
       limit.year === Y
@@ -550,9 +549,9 @@ export function chonggyeong(): RankContent {
       ],
     },
     faq: [
-      { question: "총경 승진은 시험으로 하나요?", answer: "아닙니다. 2026년 기준 승진심사로 뽑습니다. 경정으로 2년 이상 재직해야 심사 대상이 됩니다. 2026년 11월 10일부터는 특별승진도 가능합니다." },
-      { question: "총경은 한 해에 얼마나 승진하나요?", answer: "예정 인원은 총경 정원의 20%를 넘을 수 없습니다. 실제 결원과 예상 결원이 그보다 많으면 부족한 만큼 더할 수 있습니다(2026년 기준)." },
-      { question: "총경의 계급정년은 언제 오나요?", answer: "총경이 된 지 11년입니다(2026년 기준). 60세 연령정년과 비교해 먼저 닿는 쪽이 적용됩니다. 특수 부문에서 일하도록 지정받은 총경은 최대 4년 더 일할 수 있습니다." },
+      { question: "총경 승진은 시험으로 하나요?", answer: "아닙니다. 2027년 기준 승진심사로 뽑습니다. 경정으로 2년 이상 재직해야 심사 대상이 됩니다. 2026년 11월 10일부터는 특별승진도 가능합니다." },
+      { question: "총경은 한 해에 얼마나 승진하나요?", answer: "예정 인원은 총경 정원의 20%를 넘을 수 없습니다. 실제 결원과 예상 결원이 그보다 많으면 부족한 만큼 더할 수 있습니다(2027년 기준)." },
+      { question: "총경의 계급정년은 언제 오나요?", answer: "총경이 된 지 11년입니다(2027년 기준). 60세 연령정년과 비교해 먼저 닿는 쪽이 적용됩니다. 특수 부문에서 일하도록 지정받은 총경은 최대 4년 더 일할 수 있습니다." },
     ],
   };
 }

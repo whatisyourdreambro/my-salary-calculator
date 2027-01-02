@@ -25,7 +25,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareButtons from "@/components/ShareButtons";
 import { MILITARY_SAVINGS_2026 } from "@/lib/civilServantPay";
 import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
-import { ENLISTED_PAY, MILITARY_2027_CONFIRMED, MILITARY_YEAR, militaryPayOf, officerPay } from "@/lib/militaryNetPay";
+import { ENLISTED_PAY, MILITARY_2027_CONFIRMED, MILITARY_MEAL, MILITARY_YEAR, militaryPayOf, officerPay } from "@/lib/militaryNetPay";
 import { RULES_IN_FORCE_2027, man } from "@/lib/publicPay2027";
 import CitationCopyButton from "@/components/CitationCopyButton";
 import MilitaryPayFullTable from "@/components/MilitaryPayFullTable";
@@ -95,7 +95,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "하사·소위 첫 월급은 얼마인가요?",
-    answer: `${MILITARY_YEAR}년 봉급은 하사 1호봉 ${fmt(SERGEANT)}원, 소위 1호봉 ${fmt(SECOND_LIEUTENANT)}원입니다. 직급보조비, 정액급식비, 시간외근무 10시간을 더하고 기여금과 보험료, 세금을 빼면 평달에 하사 약 ${netPayOf("하사")}만원, 소위 약 ${netPayOf("소위")}만원이 들어옵니다. 관사에 살지 않으면 주택수당 16만원이 더 나옵니다.${MILITARY_2027_CONFIRMED ? "" : " 2027년 금액은 공무원보수규정 별표 13이 공포되면 확정됩니다."}`,
+    answer: `${MILITARY_YEAR}년 봉급은 하사 1호봉 ${fmt(SERGEANT)}원, 소위 1호봉 ${fmt(SECOND_LIEUTENANT)}원입니다. 직급보조비, 급식비, 시간외근무 10시간을 더하고 기여금과 보험료, 세금을 빼면 평달에 하사 약 ${netPayOf("하사")}만원, 소위 약 ${netPayOf("소위")}만원이 들어옵니다. 관사에 살지 않으면 주택수당 16만원이 더 나옵니다.${MILITARY_2027_CONFIRMED ? "" : " 2027년 금액은 공무원보수규정 별표 13이 공포되면 확정됩니다."}`,
   },
   {
     question: "병사 월급에서 세금이나 4대보험을 떼나요?",
@@ -233,8 +233,7 @@ export default function MilitaryPay2026Page() {
                 ))}
               </div>
               <p className="text-xs text-faint-blue mt-4">
-                ※ 간부는 봉급 외 정액급식비(월 16만원)·직급보조비·특수근무 수당이 더해지고,
-                일반 공무원처럼 소득세·기여금이 공제됩니다. 하사부터 소장까지 모든 호봉은{" "}
+                {`※ 간부는 봉급 외 급식비(월 ${MILITARY_MEAL[MILITARY_YEAR] / 10_000}만원)·직급보조비·특수근무 수당이 더해지고, 일반 공무원처럼 소득세·기여금이 공제됩니다. 하사부터 소장까지 모든 호봉은 `}
                 <a href="#all-ranks" className="text-electric font-bold hover:underline">
                   아래 봉급표 전체
                 </a>

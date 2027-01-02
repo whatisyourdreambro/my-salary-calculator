@@ -2,10 +2,10 @@
 // 9급·7급·5급은 새 쪽을 만들지 않고 /job/civil-servant-9·7·5 의 마지막 광고 아래에 같은 표를 넣는다(JobStepPay.tsx).
 import { CIVIL_PAY_YEAR as Y } from "@/lib/civilServantNetPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
-import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
+import { HEAD_YEAR, allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import { PROMOTION_RAISE_2026, annualGradePay, performancePay, promotedSalary } from "@/lib/annualGradePay";
 import {
-  BUDGET_PASSED, APPROVED_RELEASE, POSITION_TABLE, about, aboutRange, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, table, won,
+  BUDGET_PASSED, APPROVED_RELEASE, POSITION_TABLE, about, aboutRange, allowance, allowanceTable, annualCard, annualLimit, annualTitle, bonusRows, card, headNet, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -16,12 +16,11 @@ const ACTING_GUIDE = rule("공무원보수 등의 업무지침", "제7장 별표
 const CONFIRMED = isConfirmed("general");
 const DECREE = allowancesConfirmed("general");
 const hour = (name: Parameters<typeof overtimeHour>[0]) => ({ before: won(overtimeHour(name, 2026)), now: won(overtimeHour(name)) });
-const manwon = (name: Parameters<typeof stepPay>[0], step: number) => (stepPay(name, step).net / 10_000).toFixed(0);
 const acting = (amount: number, who: string): FactRow => ({ label: "대우공무원수당", value: `10호봉이면 월 ${won(amount)} (${who})`, source: [ACTING_GUIDE, allowance("제6조의2")], year: 2026 });
 
 export function grade8(): RankContent {
   return {
-    title: `8급 공무원 월급 ${Y} — 1호봉 세후 ${manwon("8급", 1)}만원·호봉표`,
+    title: `8급 공무원 월급 ${HEAD_YEAR} — 1호봉 세후 ${headNet("8급", 1)}·호봉표`,
     description: `${Y}년 8급 공무원 1호봉은 봉급 ${payWon("8급", 1)}, 세후 ${net("8급", 1)}입니다. 9급에서 근속승진한 5호봉은 ${net("8급", 5)}. 31호봉까지의 세후 실수령액, 7급 승진 기간, 지방직 단축을 정리했습니다.`,
     lead: [
       `8급 공무원은 ${Y}년 1호봉 봉급이 ${payWon("8급", 1)}이고, 다달이 세후 ${net("8급", 1)}을 받습니다. 9급 1호봉보다 봉급이 ${payGap(["9급", 1], ["8급", 1])} 많습니다.`,
@@ -81,7 +80,7 @@ export function grade8(): RankContent {
       ],
     },
     faq: [
-      { question: "8급에서 7급으로 가는 근속승진은 몇 년인가요?", answer: "7년입니다(2026년 기준). 재난 업무를 2년 이상 했다면 지방직은 2년을 줄여 주고, 국가직은 1년을 줄일 수 있습니다. 기다리지 않고 승진 심사로 오르려면 8급으로 1년 이상 재직하면 됩니다." },
+      { question: "8급에서 7급으로 가는 근속승진은 몇 년인가요?", answer: "7년입니다(2027년 기준). 재난 업무를 2년 이상 했다면 지방직은 2년을 줄여 주고, 국가직은 1년을 줄일 수 있습니다. 기다리지 않고 승진 심사로 오르려면 8급으로 1년 이상 재직하면 됩니다." },
       { question: "8급 1호봉이면 한 달에 얼마를 받나요?", answer: `${Y}년 봉급 ${payWon("8급", 1)}에 직급보조비 175,000원, 정액급식비 160,000원, 정근수당 가산금 30,000원, 시간외근무 10시간을 더하면 세전 ${about(stepPay("8급", 1).gross)}입니다. 기여금과 보험료, 세금을 빼면 ${net("8급", 1)}이 들어옵니다.` },
       { question: "8급 간호직은 월급이 더 많나요?", answer: "봉급표는 같습니다. 간호 업무를 직접 하면 2026년 의료업무수당 월 100,000원이 더 붙습니다. 지방직도 같은 금액입니다." },
     ],
@@ -90,7 +89,7 @@ export function grade8(): RankContent {
 
 export function grade6(): RankContent {
   return {
-    title: `6급 공무원 월급 ${Y} — 10호봉 세후 ${manwon("6급", 10)}만원·호봉표`,
+    title: `6급 공무원 월급 ${HEAD_YEAR} — 10호봉 세후 ${headNet("6급", 10)}·호봉표`,
     description: `6급 공무원은 ${Y}년 1호봉 봉급 ${payWon("6급", 1)}, 32호봉 ${payWon("6급", 32)}입니다. 9급에서 근속승진만으로 오르면 21호봉, 세후 ${net("6급", 21)}. 호봉별 세후와 5급 승진 방법을 정리했습니다.`,
     lead: [
       `6급 공무원은 ${Y}년 1호봉이 봉급 ${payWon("6급", 1)}, 마지막 32호봉이 ${payWon("6급", 32)}입니다. 수당을 더하고 세금과 기여금을 뺀 세후는 ${aboutRange(stepPay("6급", 1).net, stepPay("6급", 32).net)}입니다.`,
@@ -151,9 +150,9 @@ export function grade6(): RankContent {
       ],
     },
     faq: [
-      { question: "6급이 5급이 되려면 얼마나 걸리나요?", answer: "2026년 기준 6급으로 2년 이상 재직해야 합니다. 근속승진이 없어서 결원이 있을 때 승진시험이나 심사로만 오릅니다." },
+      { question: "6급이 5급이 되려면 얼마나 걸리나요?", answer: "2027년 기준 6급으로 2년 이상 재직해야 합니다. 근속승진이 없어서 결원이 있을 때 승진시험이나 심사로만 오릅니다." },
       { question: "6급 10호봉 공무원은 얼마를 받나요?", answer: `${Y}년 봉급은 ${payWon("6급", 10)}이고 세후로는 ${net("6급", 10)}입니다. 같은 호봉의 7급과 봉급이 ${payGap(["6급", 10], ["7급", 10])} 차이 납니다. 부양가족이 없고 시간외근무 10시간을 넣은 계산입니다.` },
-      { question: "6급으로 승진할 때 시험을 보나요?", answer: "보통은 심사로 합니다. 2026년 기준 7급 이하 승진은 승진 심사를 거치고, 소속 장관이 필요하면 필기나 실기시험을 볼 수 있습니다. 승진시험이 승진 방법으로 법에 적혀 있는 것은 5급 승진입니다." },
+      { question: "6급으로 승진할 때 시험을 보나요?", answer: "보통은 심사로 합니다. 2027년 기준 7급 이하 승진은 승진 심사를 거치고, 소속 장관이 필요하면 필기나 실기시험을 볼 수 있습니다. 승진시험이 승진 방법으로 법에 적혀 있는 것은 5급 승진입니다." },
     ],
   };
 }
@@ -176,13 +175,14 @@ export function grade4(): RankContent {
         : `${Y}년 봉급표 10호봉으로 정한 4급 공무원의 연봉은 ${won(tenth.salary!)}입니다. 직급보조비와 급식비를 더하고 세금과 기여금을 뺀 세후는 한 달 ${about(tenth.net)}입니다.`,
       `기본연봉 5,500만원인 5급이 2026년에 승진하면 4급 기본연봉은 ${won(example)}, 세후 월 ${about(after.net)}으로 계산합니다.`,
     ],
-    cards: current
+    // 하한액과 상한액은 그해의 표가 있어야 한다 — 2027년 값이 나오기 전에는 호봉으로 정한 연봉을 보인다
+    cards: limit.year === HEAD_YEAR
       ? [
           ["하한액 세후", `${(low.net / 10_000).toFixed(1)}만원`, `연봉 ${won(limit.min)}`],
           ["승진 예시 세후", `${(after.net / 10_000).toFixed(1)}만원`, `연봉 ${won(example)}`],
           ["상한액 세후", `${(high.net / 10_000).toFixed(1)}만원`, `연봉 ${won(limit.max)}`],
         ]
-      : [10, 19, 28].map((step) => card(`${step}호봉 세후`, "4급", step, `연봉 ${won(stepPay("4급", step).salary!)}`)),
+      : [10, 19, 28].map((step) => annualCard("4급", step)),
     tableNotes: [
       "4급은 5급에서 승진해 오는 자리라 실제 연봉은 승진 전 기본연봉에서 이어집니다. 이 표는 봉급표로 연봉을 새로 정할 때의 금액입니다.",
       limit.year === Y
@@ -239,8 +239,8 @@ export function grade4(): RankContent {
     },
     faq: [
       { question: "4급 서기관 연봉은 얼마인가요?", answer: `${limit.year}년 연봉 한계액은 ${won(limit.min)}에서 ${won(limit.max)}입니다. 업무지침의 승진 예시에서는 기본연봉이 68,741,000원입니다(2026년). 직급보조비 월 400,000원은 연봉에 들어 있지 않습니다.` },
-      { question: "5급에서 4급으로 승진하려면 몇 년이 필요한가요?", answer: "최저 기간은 5급 3년입니다(2026년 기준). 시험은 없고, 승진후보자 명부의 높은 순위부터 심사를 받습니다." },
-      { question: "4급 공무원도 호봉으로 월급을 받나요?", answer: "받지 않습니다. 봉급표에 28호봉까지 있지만 4급은 연봉제입니다. 호봉 금액은 승진하거나 처음 임용될 때 연봉을 정하는 기준으로 씁니다(2026년 기준)." },
+      { question: "5급에서 4급으로 승진하려면 몇 년이 필요한가요?", answer: "최저 기간은 5급 3년입니다(2027년 기준). 시험은 없고, 승진후보자 명부의 높은 순위부터 심사를 받습니다." },
+      { question: "4급 공무원도 호봉으로 월급을 받나요?", answer: "받지 않습니다. 봉급표에 28호봉까지 있지만 4급은 연봉제입니다. 호봉 금액은 승진하거나 처음 임용될 때 연봉을 정하는 기준으로 씁니다(2027년 기준)." },
     ],
   };
 }

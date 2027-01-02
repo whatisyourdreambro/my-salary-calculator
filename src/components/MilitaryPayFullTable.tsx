@@ -1,5 +1,6 @@
 // 군인 계급별 전체 호봉표 — 공무원보수규정 별표 13 원문(src/lib/militaryPayFull.ts). 마지막 광고 아래에만 둔다.
 // 새해 봉급표가 공포되면 자료 파일에 그해 표가 생기고, 이 표는 저절로 가장 새 연도와 지난해 대비 인상률을 보여 준다.
+// 휴대폰에서는 칸 여백을 줄여 다섯 칸이 상자 안에 든다 — 종전에는 320px 에서 원사·준위 칸이 화면 밖으로 잘렸다(2027-01-02)
 import Link from "@/components/AppLink";
 import { MILITARY_PAY_FULL, MILITARY_RANKS, type MilitaryRank } from "@/lib/militaryPayFull";
 
@@ -40,12 +41,12 @@ export default function MilitaryPayFullTable() {
           const columns = group.ranks.map((rank) => MILITARY_RANKS.indexOf(rank));
           const raise = militaryRaise(year, group.ranks);
           return (
-            <details key={group.title} open={groupIndex === 0} className="rounded-2xl border border-canvas-200 bg-white p-4 sm:p-6">
+            <details key={group.title} open={groupIndex === 0} className="rounded-2xl border border-canvas-200 bg-white p-4 max-[359px]:px-2 sm:p-6">
               <summary className="min-h-11 cursor-pointer text-base font-bold leading-[2.75rem] text-navy">
                 {group.title} <span className="text-sm font-normal text-faint-blue">{group.ranks.join("·")}</span>
               </summary>
               {raise && <p className="mb-3 text-sm text-muted-blue">{year - 1}년보다 {raise.min === raise.max ? `${raise.min}%` : `${raise.min}~${raise.max}%`} 올랐습니다.</p>}
-              <table className="ms-tight-table w-full text-xs tabular-nums sm:text-sm [&_td]:text-right [&_thead_th:not(:first-child)]:text-right">
+              <table className="ms-tight-table w-full text-xs tabular-nums max-[409px]:[&_:is(td,th)]:!px-0.5 max-[359px]:[&_:is(td,th)]:!text-xs sm:text-sm [&_td]:text-right [&_thead_th:not(:first-child)]:text-right">
                 <caption className="sr-only">{year}년 {group.title} 호봉별 월 봉급</caption>
                 <thead><tr><th scope="col">호봉</th>{group.ranks.map((rank) => <th key={rank} scope="col">{rank}</th>)}</tr></thead>
                 <tbody>

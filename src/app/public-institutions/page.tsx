@@ -95,7 +95,7 @@ export default function PublicInstitutionsPage() {
           <ul className="mt-5 list-disc space-y-1.5 pl-5 text-sm leading-7 text-muted-foreground">
             <li>신입 초봉은 대졸 사무직, 군 미필, 무경력 신입이 대졸 최하위 직급에서 1년 동안 받는 세전 금액입니다.</li>
             <li>평균연봉은 정규직 1인당 금액이고 성과상여금이 들어 있습니다. 1만원 미만은 반올림했습니다.</li>
-            <li>세후 월급은 신입 초봉을 12로 나누고 {CURRENT_RATES_YEAR}년 요율로 계산한 값입니다(본인 1명, 비과세 월 20만원).</li>
+            <li>세후 월급은 신입 초봉을 12로 나누고 {CURRENT_RATES_YEAR}년 요율로 계산한 값입니다(본인 1명, 비과세 월 20만원). 국립대병원과 한국기술교육대학교는 국민연금 대신 사학연금 9%를 뺐습니다.</li>
             <li>지방공기업은 클린아이의 신입사원 평균임금(성과급 제외)입니다. 직원 평균의 80%를 넘거나 전년과 20% 넘게 다른 값은 잘못 신고됐을 수 있어 비웠습니다.</li>
           </ul>
         </section>

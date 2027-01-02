@@ -1,8 +1,9 @@
 // src/lib/militaryNetPay.ts
 //
 // 군 간부(하사~소장)의 월급 세후 — /military-pay-2026 과 계급별 월급 쪽(/military-pay/[rank]). 공무원 실수령액 계산기(civilServantNetPay.ts)에는 군 간부가 없다.
-// 셈은 그 엔진과 같다: 봉급 + 과세 수당 + 정액급식비 − 기여금 − 건강·장기요양보험료 − 소득세(간이세액표) − 지방소득세.
+// 셈은 그 엔진과 같다: 봉급 + 과세 수당 + 급식비 − 기여금 − 건강·장기요양보험료 − 소득세(간이세액표) − 지방소득세.
 // 군인만 다른 것:
+//   - 급식비는 해마다 예산으로 정한다(아래 MILITARY_MEAL). 2026년에는 공무원 정액급식비 16만원보다 적다
 //   - 기여금 7%, 상한은 공무원 평균 기준소득월액의 180% (군인연금법 제42조)
 //   - 직급보조비 별표 15 의 군인 칸, 정근수당 가산금 별표 2 제2호의 군인 칸(5년 이상 7년 미만 40,000원). 의무복무가 3년 이하인
 //     군인은 가산금이 없다(별표 2 비고 나). 소위와 중위는 단기복무 장교로 본다. 의무복무가 10년인 사관학교 졸업자는 longTerm 으로 셈한다
@@ -10,10 +11,10 @@
 //     업무지침(예규 제226호) 별표 2 의 단가 11,198원·10,883원과 같아진다
 //   - 소령부터는 시간외근무수당이 없다(업무지침 제7장 별표 1). 대신 받는 관리업무수당은 국방부장관이 정하고 비율이 공개돼 있지 않아
 //     (수당규정 별표 13 비고 1) 넣지 않는다 — 쪽마다 뺐다고 적는다
-// 검산(2026-12-26): 여덟 계급의 2026년 시간외 단가가 업무지침 별표 2 와 같고, 하사 1호봉 평달 세후는 2,262,940원이다.
+// 검산(2026-12-26): 여덟 계급의 2026년 시간외 단가가 업무지침 별표 2 와 같다. 하사 1호봉 평달 세후는 2,239,940원이다(2027-01-02, 급식비를 국방부 값으로 고침).
 
 import { MILITARY_PAY_FULL, MILITARY_RANKS, type MilitaryRank } from "./militaryPayFull";
-import { CIVIL_HOLIDAY_BONUS_RATE_2026, CIVIL_MEAL_ALLOWANCE_2026, CIVIL_PENSION_2026 } from "./civilServantAllowances2026";
+import { CIVIL_HOLIDAY_BONUS_RATE_2026, CIVIL_PENSION_2026 } from "./civilServantAllowances2026";
 import { civilRulesOf, floor10, jeonggeunPct, overtimePricesOf, type CivilPayMonth, type OvertimePrices } from "./civilServantNetPay";
 import type { CivilAllowanceRules } from "./civilServantAllowances2027";
 import { forecast2027 } from "./civilServantPay";
@@ -34,6 +35,12 @@ const { extra } = MILITARY_PAY_FULL[MILITARY_YEAR]!;
 /** 병 봉급(별표 13 비고 6) */
 export const ENLISTED_PAY = { 이병: extra.이등병, 일병: extra.일등병, 상병: extra.상등병, 병장: extra.병장 } as const;
 
+/**
+ * 부대 밖에 사는 군 간부의 급식비(월, 원). 수당규정 제18조의 정액급식비는 월 16만원이지만 '예산의 범위에서' 주는 돈이고, 군 간부의 몫은 국방예산에 따로 적힌다.
+ * 국방부 2027년 국방예산 확정 보도자료(2026-12-03, https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792063):
+ * '영외 거주간부 급식비 (2026) 월 13.7만원 → (2027) 16만원'. 국방부가 밝힌 하사 1호봉의 2026년 월평균 보수 282만5,680원도 16만원을 넣으면 2만원 넘친다.
+ */
+export const MILITARY_MEAL: Readonly<Record<PayYear, number>> = { 2026: 137_000, 2027: 160_000 };
 const PENSION_RATE = 0.07;
 const PENSION_CAP = CIVIL_PENSION_2026.avgBaseIncome * 1.8;
 
@@ -133,7 +140,8 @@ export function officerPay(
   const extra = month === "january" ? jeonggeunEach - overtime : month === "february" ? holidayBonusEach : 0;
   const incomeTax = floor10(withholdingIncomeTax2026(taxable + extra, 1, 0));
   const tax = incomeTax + floor10(incomeTax * rates.LOCAL_INCOME_TAX_RATIO);
-  const gross = taxable + CIVIL_MEAL_ALLOWANCE_2026 + extra;
+  const meal = MILITARY_MEAL[year];
+  const gross = taxable + meal + extra;
   return {
     pay,
     gross,
@@ -143,6 +151,6 @@ export function officerPay(
     tax,
     jeonggeunEach,
     holidayBonusEach,
-    annualGross: (taxable + CIVIL_MEAL_ALLOWANCE_2026) * 12 + bonuses,
+    annualGross: (taxable + meal) * 12 + bonuses,
   };
 }

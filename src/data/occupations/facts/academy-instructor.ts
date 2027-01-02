@@ -1,4 +1,4 @@
-// 학원강사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 072fd3f9ed75
+// 학원강사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 7d8c10371abd
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -89,7 +89,7 @@ export const facts: OccupationFacts = {
     },
     {
       "href": "/tools/finance/freelance-tax",
-      "label": "3.3% 떼는 강사의 세금 계산"
+      "label": "강사료에서 3.3%·2.2%를 떼면 얼마인지 보기"
     },
     {
       "href": "/guides/freelancer-tax-essentials",

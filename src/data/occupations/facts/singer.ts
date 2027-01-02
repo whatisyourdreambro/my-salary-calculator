@@ -1,4 +1,4 @@
-// 가수 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 ba015cbb3a23
+// 가수 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 5a4a2b3df2ce
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -82,7 +82,7 @@ export const facts: OccupationFacts = {
     },
     {
       "href": "/tools/finance/freelance-tax",
-      "label": "정산금에서 떼는 3.3% 계산"
+      "label": "정산금에서 3.3%·2.2%를 떼면 얼마인지 보기"
     }
   ],
   "sources": [

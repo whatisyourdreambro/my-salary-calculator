@@ -40,6 +40,7 @@ import { occupationFacts } from "@/data/occupations/facts";
 import { guideCards } from "@/lib/guidesMeta.generated";
 import { jobPayMonthlyNet } from "@/lib/jobPayNet";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import { MILITARY_MEAL } from "@/lib/militaryNetPay";
 import { getStaticMonthlyAmounts } from "@/lib/monthlyStaticParams";
 import { hasNamesakeLicence, HUMANITIES_SHARE, NO_COLLEGE_SHARE, occupationNeighbors, occupationRanking, newPagesNearJob, rankingByField, shortRankings } from "@/lib/occupationRanking";
 import {
@@ -47,11 +48,11 @@ import {
   occupationFaq,
   occupationLead,
   OCCUPATION_DESCRIPTION_MAX,
-  MILITARY_MEAL,
   OCCUPATION_PENSIONS,
   OCCUPATION_TITLE_MAX,
   occupationTitle,
   occupationView,
+  payTableNote,
   outlookLine,
   quartileNote,
   rankLine,
@@ -182,7 +183,13 @@ describe("새 직업 쪽 111개", () => {
       // 설명 끝의 한 문장은 급여 사실에서 온다 — 거기에는 공시·통계의 평균이 나올 수 있다
       const description = occupationDescription(view).replace(occupationFacts[page.slug].lead.split(/(?<=[.?!])\s+/)[0], "");
       const own = [occupationTitle(view), description, ...occupationLead(view), surveyNote(view), quartileNote(view), ...sourceNotes(view), rankText(view), rankLine(view)].join(" ");
-      expect(own.replace("직업마다 평균 30명", ""), page.slug).not.toMatch(/평균/);
+      // 임원 쪽의 '여덟 곳의 평균'은 사업보고서의 값이다
+      expect(own.replace("직업마다 평균 30명", "").replace("여덟 곳의 평균은", ""), page.slug).not.toMatch(/평균/);
+      // 그림(100명의 언덕)도 중위를 평균이라고 부르지 않는다
+      const html = htmlOf.get(page.slug)!;
+      expect(html, page.slug).toContain(`<b>${page.slug === "army-officer" ? "가운데" : "중위"}</b>`);
+      expect(html, page.slug).toContain("파란 쪽은 이 금액보다 적게 받는 사람입니다.");
+      expect(html, page.slug).not.toMatch(/<b>평균<\/b>|파란 쪽은 이 평균/);
     }
   });
 
@@ -199,7 +206,8 @@ describe("새 직업 쪽 111개", () => {
       // 장교 쪽에서는 '중위'가 계급으로 읽혀 한가운데 값을 '가운데'라고 부른다
       const middle = page.slug === "army-officer" ? "가운데" : "중위";
       expect([pay, pay.replace(/원$/, "")].some((p) => title.includes(`${middle} ${p}`)), title).toBe(true);
-      expect(title, title).toMatch(/세후 월 [\d,]+만원$/);
+      // 임원만 세후 대신 대기업의 금액을 적는다
+      expect(title, title).toMatch(page.slug === "corporate-executive" ? /대기업 8곳은 4억~9억원$/ : /세후 월 [\d,]+만원$/);
       expect(meta.description!.length, page.slug).toBeLessThanOrEqual(OCCUPATION_DESCRIPTION_MAX);
       // 답(중위와 세후) 뒤에 이 직업의 급여를 정하는 것 한 문장 — 쪽마다 다르다
       expect(meta.description, page.slug).toContain(`${page.searchName} 연봉은 2025년 재직자 조사에서 ${middle} ${pay}`);
@@ -277,7 +285,13 @@ describe("새 직업 쪽 111개", () => {
       const low = Math.round((page.pay[0] * 10_000) / 12 / 209) < MINIMUM_WAGE_2025.hourly;
       expect(textOf(htmlOf.get(page.slug)!).includes("2025년 최저임금 10,030원보다 낮은 칸"), page.slug).toBe(low);
     }
-    expect(surveyNote(occupationView(occupationPages.find((page) => page.slug === "corporate-executive")!))).toContain("대기업 임원만의 값이 아닙니다");
+    // 임원 — 조사는 회사 크기를 가리지 않아 이름도 '임원'이고, 대기업의 금액은 표의 값으로 따로 말한다(2027-01-02)
+    const executive = occupationView(occupationPages.find((page) => page.slug === "corporate-executive")!);
+    const averages = executive.facts!.blocks[0].rows!.map(([, value]) => /^([^(]+)\(/.exec(value)![1]);
+    expect(averages).toHaveLength(8);
+    expect(surveyNote(executive)).toContain(`미등기임원이 100명 넘는 여덟 곳의 평균은 ${averages.at(-1)!.replace(/만원$/, "")}만~${averages[0]}입니다(2025년)`);
+    expect(occupationTitle(executive)).toBe("임원 연봉 2027 — 중위 1억원, 대기업 8곳은 4억~9억원");
+    expect(occupationLead(executive).join(" ")).not.toContain("대기업");
     expect(surveyNote(occupationView(occupationPages.find((page) => page.slug === "semiconductor-operator")!))).toContain("반도체 공장만의 값이 아닙니다");
   });
 
@@ -486,12 +500,13 @@ describe("검색과 사이트맵", () => {
     expect(pairs).toEqual(occupationPages.map((page) => `${page.slug} ${page.searchName}`).sort());
     for (const page of occupationPages) {
       expect(searchEntries(`${page.searchName} 연봉`, 3)[0]?.href, page.searchName).toBe(`/job/${page.slug}`);
-      // '임원'은 직급을 묻는 말로도 쓰여 '대기업 임원 월급' 은 대기업 업계 쪽이 먼저다
+      // '임원'은 직급을 묻는 말로도 쓰여 '임원 월급' 은 다른 쪽이 먼저일 수 있다
       if (page.slug !== "corporate-executive") expect(searchEntries(`${page.searchName} 월급`, 3)[0]?.href, page.searchName).toBe(`/job/${page.slug}`);
     }
   });
 
   it.each([
+    ["대기업 임원 연봉", "/job/corporate-executive"],
     ["부사관 연봉", "/job/non-commissioned-officer"],
     ["하사 월급", "/military-pay/hasa"],
     ["직업군인 연봉", "/job/soldier"],
@@ -561,6 +576,35 @@ describe("급여 사실(facts)", () => {
     expect(files.sort()).toEqual(facts.map(([slug]) => slug).sort());
     // 손으로 고친 .ts 는 다음에 옮길 때 덮이지 않는다 — JSON 을 고치고 다시 옮긴다
     for (const slug of files) expect(isHandEdited(readFileSync(`src/data/occupations/facts/${slug}.ts`, "utf8")), slug).toBe(false);
+  });
+
+  it("2027년에 바뀐 최저임금과 원천징수는 새 값으로 적는다 — 2026년 값은 견줄 때만, 2027년 값과 함께", () => {
+    for (const [slug, fact] of facts) {
+      const all = factTexts(fact).join(" ");
+      // 부처가 2026년 공고에 적은 금액은 그대로 둔다(graphic-designer)
+      if (slug !== "graphic-designer" && /1만320원|215만6,880원/.test(all)) expect(all, slug).toMatch(/1만700원|223만6,300원/);
+      for (const text of [...factTexts(fact), ...fact.links.map((link) => link.label)]) {
+        if (/1만320원|215만6,880원/.test(text) && !/육지/.test(text)) expect(fact.blocks.some((block) => block.rows?.flat().includes(text)) || text.includes("2026년"), `${slug}: ${text}`).toBe(true);
+        // 일반 사업소득은 2027년 지급분부터 2.2%. 보험모집만 3.3% 그대로다(소득세법 제129조 제1항 제3호)
+        if (/(?<!\d)3\.3%/.test(text)) expect(slug === "insurance-planner" || text.includes("2.2%"), `${slug}: ${text}`).toBe(true);
+      }
+    }
+  });
+
+  it("봉급표에서 나온 금액에는 어느 해의 표인지와 2027년 표의 상태를 적는다 — 그 밖의 직업에는 적지 않는다", () => {
+    const noted = facts.filter(([, fact]) => payTableNote(fact)).map(([slug]) => slug).sort();
+    expect(noted).toEqual(["bodyguard", "chef", "coast-guard", "correctional-officer", "curator", "kindergarten-director", "librarian", "medical-laboratory-technologist", "paramedic", "safety-manager", "secretary", "special-education-teacher", "stenographer", "tax-officer"]);
+    for (const [slug, fact] of facts) {
+      const note = payTableNote(fact);
+      const text = textOf(htmlOf.get(slug)!);
+      if (!note) { expect(text, slug).not.toContain("위의 공무원 봉급은"); continue; }
+      expect(text, slug).toContain(note.text);
+      expect(routeExists(note.href), slug).toBe(true);
+      // 본문이 2026년 금액이라고 말하는 쪽에만 붙는다
+      expect(factTexts(fact).join(" "), slug).toContain("2026년");
+    }
+    // 군인 두 쪽은 질문답에 국방부 발표까지 적었다
+    for (const slug of ["army-officer", "non-commissioned-officer"]) expect(factTexts(occupationFacts[slug]).join(" "), slug).toMatch(/2026년 12월 31일 발표|국방부 발표/);
   });
 
   it("사이트 안 링크는 모두 실재한다", () => {

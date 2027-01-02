@@ -17,10 +17,9 @@ import { listedCohort, type DartLiteCompany } from "@/lib/salary-data/dartLite";
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { getPublicPay } from "@/data/publicPay";
 import { PUBLIC_INSTITUTIONS } from "@/data/publicInstitutions";
-import { PUBLIC_PAY_ALL } from "@/data/publicPayAll";
 import { occupationPages } from "@/data/occupations";
 import { middleWord } from "@/lib/occupationText";
-import { plainName, publicInstitutionPath } from "@/lib/publicInstitutionPages";
+import { plainName, publicInstitutionAliases, publicInstitutionPath } from "@/lib/publicInstitutionPages";
 import { jobsData } from "@/data/jobsData";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
@@ -318,11 +317,10 @@ export const listedSearchEntry = (c: DartLiteCompany): SearchEntry => ({
 const listedEntries: SearchEntry[] = listedCohort.filter((c) => !companyNames.has(c.nameKo)).map(listedSearchEntry);
 
 // 기관별 연봉 쪽이 있는 공공기관·지방공기업 (2027-01-01) — 금액은 그 쪽의 신입 초봉(알리오·클린아이 공시)과 같다
-const institutionShort = new Map(PUBLIC_PAY_ALL.map((row) => [row[1], row[8]]));
 const institutionEntries: SearchEntry[] = PUBLIC_INSTITUTIONS.map((item) => {
  const name = plainName(item);
- // 괄호 안의 정식 이름·약칭과 줄임말로도 찾는다
- const others = [...(/\((.+)\)/.exec(item.name)?.[1].split(",") ?? []), ...(institutionShort.get(item.name)?.split(" ") ?? [])].map((text) => text.trim()).filter((text) => text && text !== name);
+ // 줄임말·옛 이름으로도 찾는다("경북대병원"·"감정원"). 영문 머리글자("KOTI")는 주소에서 읽는다(searchEngine.ts)
+ const others = publicInstitutionAliases(item);
  return {
   title: name,
   href: publicInstitutionPath(item),

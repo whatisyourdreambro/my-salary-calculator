@@ -1,6 +1,6 @@
 // /public-institutions/[slug] — 공공기관·지방공기업 한 곳의 신입 초봉, 평균연봉, 공무직 평균, 채용 인원.
 // 값은 모두 알리오·클린아이 공시 원문이다(src/data/publicInstitutions.ts). 추정은 없고, 공시에 없는 칸은 줄째 빠진다.
-// 첫 화면은 신입 초봉과 세후 월급, 같은 유형 안의 자리(PayHero) → 초봉의 내용 → 추이와 평균 → 채용과 비교 → 질문 차례다.
+// 첫 화면은 신입 초봉과 세후 월급, 같은 유형 안의 자리(PayHero) → 이 기관만의 숫자 셋 → 초봉의 내용 → 추이와 평균 → 채용과 비교 → 질문 차례다.
 // 광고는 상장사 공시 쪽과 같은 다섯이고, 둘이 맞닿지 않게 사이마다 글을 둔다(2027-01-01). 단추나 막대 바로 옆에도 두지 않는다.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -21,11 +21,12 @@ import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { tenureYears } from "@/data/publicPay";
 import { PUBLIC_INSTITUTIONS, PUBLIC_INSTITUTIONS_READ_ON, type PublicInstitution } from "@/data/publicInstitutions";
 import {
-  entryPayslip, getPublicInstitution, money, PUBLIC_INSTITUTION_YEAR as YEAR, publicInstitutionPath, publicInstitutionPeers, publicInstitutionPlace, publicInstitutionText,
+  entryPayslip, getPublicInstitution, money, notableGroup, PUBLIC_INSTITUTION_YEAR as YEAR, publicInstitutionNotable, publicInstitutionPath, publicInstitutionPeers, publicInstitutionPlace, publicInstitutionText,
 } from "@/lib/publicInstitutionPages";
 import { josa } from "@/lib/josa";
 import { formatManwonShort } from "@/lib/manwonFormat";
 import { payParts } from "@/lib/payParts";
+import { schoolPension } from "@/lib/publicPayRows";
 import { jobSalaryHref } from "@/lib/salaryStaticParams";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, faqLd } from "@/lib/structuredData";
@@ -46,6 +47,12 @@ const note = "mt-3 text-sm leading-7 text-muted-foreground";
 const table = "ms-tight-table mt-4 w-full text-sm [&_tbody_th]:bg-transparent [&_td]:text-right [&_td]:tabular-nums [&_thead_th:not(:first-child)]:text-right";
 const Dot = ({ color }: { color: string }) => <i aria-hidden="true" className="mr-2 inline-block h-2.5 w-2.5 rounded-full" style={{ background: color }} />;
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
+const NEXT = [
+  ["공기업·공공기관 연봉 순위 521곳", "/public-institutions"],
+  ["2027년 공무원 봉급표와 실수령액", "/civil-servant-pay-2027"],
+  ["공무원·공공기관 월급 계산기", "/calc/civil-servant-net-pay"],
+  ["직업별 연봉 순위 461개", "/job"],
+] as const;
 
 /** 첫 월급에서 떼는 돈 — 항목별 금액이 공시에 없는 지방공기업의 첫 상자 */
 function Payslip({ item, name }: { item: PublicInstitution; name: string }) {
@@ -73,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const text = publicInstitutionText(item);
   return buildPageMetadata({
     title: text.title, description: text.description, path: publicInstitutionPath(item),
-    keywords: [`${text.name} 연봉`, `${text.name} 초봉`, `${text.name} 신입 연봉`, `${text.name} 공무직 연봉`, `${text.name} 성과급`],
+    keywords: [`${text.name} 연봉`, `${text.name} 초봉`, `${text.name} 신입 연봉`, `${text.name} 공무직 연봉`, `${text.name} 성과급`, ...(text.called ? [`${text.called} 연봉`, `${text.called} 초봉`] : [])],
   });
 }
 
@@ -90,6 +97,8 @@ export default async function PublicInstitutionPage({ params }: Props) {
   const entry = item.entry!;
   const manwon = Math.round(entry[0] / 10);
   const place = publicInstitutionPlace(item);
+  // 사학연금에 드는 기관은 직장인의 세후로 셈하는 금액 쪽(/salary)과 막대로 잇지 않는다 — 직업 쪽의 공무원·교원과 같은 규칙
+  const school = schoolPension(item.name);
   const cards = [
     ["정규직 평균연봉", money(item.average[0]), item.tenure ? `근속 ${tenureYears(item.tenure)}년` : "클린아이 공시"],
     item.contract && ["공무직 평균연봉", money(item.contract[0]), item.contract[1] ? `근속 ${tenureYears(item.contract[1])}년` : "무기계약직"],
@@ -97,10 +106,12 @@ export default async function PublicInstitutionPage({ params }: Props) {
     item.contract && [`${YEAR}년 정규직 채용`, people(item.hires?.[0][0]), item.hires?.[1] ? `${YEAR + 1}년은 9월까지 ${people(item.hires[1])}` : "무기계약직 제외"],
   ].filter((card): card is string[] => Boolean(card));
   const most = Math.max(...item.average);
+  // 성과상여금이 없는 곳(국립대병원 등)은 다섯 해가 모두 0원으로 공시된다 — 그 칸은 그리지 않는다
+  const bonuses = item.averageBonus?.slice(0, text.years).some((value) => value >= 100) ? item.averageBonus : null;
   // 막대의 표시 — 공무직 평균이 초봉과 정규직 평균 사이에 있을 때만 가운데에 적는다
   const contract = item.contract ? Math.round(item.contract[0] / 10) : 0;
   const averageManwon = Math.round(item.average[0] / 10);
-  const marks: [string, number][] = [["신입", manwon], ...(contract > manwon && contract < averageManwon ? [["공무직", contract] as [string, number]] : []), ["정규직 평균", averageManwon]];
+  const marks: [string, number][] = [["신입", manwon], ...(contract > manwon && contract < averageManwon ? [["공무직", contract] as [string, number]] : []), ["평균", averageManwon]];
   const groups = [
     ["정규직 전체", item.average[0], item.tenure, null],
     ["정규직 남성", item.men?.[0], item.men?.[1], null],
@@ -129,7 +140,9 @@ export default async function PublicInstitutionPage({ params }: Props) {
           <PayHero
             label={`신입 초봉 (${YEAR}년 결산)`}
             amount={formatManwonShort(manwon)}
-            aside={<Link href={jobSalaryHref(manwon)} className={`${ASIDE} bg-electric text-white transition-colors hover:bg-electric/90`}><span>세후 월 약<br /> {text.net}만원 →</span></Link>}
+            aside={school
+              ? <p className={`${ASIDE} border border-electric/30 bg-white text-electric dark:bg-canvas-900`}><span>세후 월 약<br /> {text.net}만원</span></p>
+              : <Link href={jobSalaryHref(manwon)} className={`${ASIDE} bg-electric text-white transition-colors hover:bg-electric/90`}><span>세후 월 약<br /> {text.net}만원 →</span></Link>}
             place={{ name: "여기", value: manwon, others: place.others }}
             note={`신입 초봉이 공시된 ${text.kindText} ${place.total}곳 가운데 ${place.rank}위입니다. 1년치 세전 금액이고, 줄의 숫자는 만원입니다.`}
           />
@@ -143,6 +156,19 @@ export default async function PublicInstitutionPage({ params }: Props) {
             </div>
           ))}
         </dl>
+
+        <section aria-labelledby="notable-heading" className={card}>
+          <h2 id="notable-heading" className={heading}>다른 곳과 무엇이 다른가요?</h2>
+          <ul className="mt-3 divide-y divide-border">
+            {publicInstitutionNotable(item).map((fact) => (
+              <li key={fact.id} className="flex items-center gap-3 py-3">
+                <strong className="min-w-[4.25rem] shrink-0 whitespace-nowrap text-lg tabular-nums text-link sm:min-w-[6rem] sm:text-xl">{fact.figure}</strong>
+                <span className="min-w-0 break-keep text-sm leading-6 text-muted-foreground">{fact.text} <b className="font-semibold text-foreground">{fact.rank}</b></span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 break-keep text-xs leading-5 text-muted-foreground">순위는 머니샐러리가 {source}의 자세한 공시를 옮겨 둔 {notableGroup(item)} 안에서 셌습니다. 항목마다 값이 있는 곳의 수가 다릅니다.</p>
+        </section>
 
         <section aria-labelledby="entry-heading" className={card}>
           <h2 id="entry-heading" className={heading}>{item.entryParts ? `신입 초봉 ${money(entry[0])}, 무엇이 들어 있나요?` : "첫 월급에서 얼마를 떼나요?"}</h2>
@@ -160,7 +186,12 @@ export default async function PublicInstitutionPage({ params }: Props) {
             </>
           ) : <Payslip item={item} name={text.name} />}
           {text.entryNotes.map((sentence) => <p key={sentence} className={note}>{sentence}</p>)}
-          <p className={note}>{item.apbaId ? "대졸 사무직, 군 미필, 무경력 신입이 대졸 최하위 직급에서 받는 금액이 기준입니다. " : ""}세후 월급은 초봉을 12로 나누고 {CURRENT_RATES_YEAR}년 요율로 계산했습니다(본인 1명, 비과세 월 20만원).</p>
+          <p className={note}>
+            {item.apbaId ? "대졸 사무직, 군 미필, 무경력 신입이 대졸 최하위 직급에서 받는 금액이 기준입니다. " : ""}
+            {school
+              ? `세후 월급은 초봉을 12로 나눠 사학연금 9%와 ${CURRENT_RATES_YEAR}년 건강보험료, 소득세를 뺀 값입니다(본인 1명, 비과세 월 20만원). ${school}`
+              : `세후 월급은 초봉을 12로 나누고 ${CURRENT_RATES_YEAR}년 요율로 계산했습니다(본인 1명, 비과세 월 20만원).`}
+          </p>
         </section>
       </main>
 
@@ -173,27 +204,29 @@ export default async function PublicInstitutionPage({ params }: Props) {
           <div className={BARS}>
           <table className={table}>
             <caption className="sr-only">{text.name} 연도별 신입 초봉과 정규직 평균</caption>
-            <thead><tr><th scope="col">연도</th><th scope="col">신입 초봉</th><th scope="col">정규직 평균</th>{item.averageBonus && <th scope="col">그중 성과급</th>}</tr></thead>
+            <thead><tr><th scope="col">연도</th><th scope="col">신입 초봉</th><th scope="col">정규직 평균</th>{bonuses && <th scope="col">그중 성과급</th>}</tr></thead>
             <tbody>{item.average.slice(0, text.years).map((value, index) => (
-              <tr key={index} data-ms-quiet=""><th scope="row"><RowBar value={value / most} />{YEAR - index}</th><td>{entry[index] ? money(entry[index]) : "-"}</td><td>{value ? money(value) : "-"}</td>{item.averageBonus && <td>{money(item.averageBonus[index])}</td>}</tr>
+              <tr key={index} data-ms-quiet=""><th scope="row"><RowBar value={value / most} />{YEAR - index}</th><td>{entry[index] ? money(entry[index]) : "-"}</td><td>{value ? money(value) : "-"}</td>{bonuses && <td>{bonuses[index] >= 100 ? money(bonuses[index]) : "-"}</td>}</tr>
             ))}</tbody>
           </table>
           </div>
         </section>
 
-        <div className="mt-8">
-          <PaySlide
-            title={`${text.name}에서 연봉이 오르면`}
-            name={text.name}
-            from={manwon}
-            to={averageManwon}
-            start={manwon}
-            marks={marks}
-            money={formatManwonShort}
-            href={jobSalaryHref}
-            span="신입 초봉부터 정규직 평균까지"
-          />
-        </div>
+        {!school && (
+          <div className="mt-8">
+            <PaySlide
+              title={`${text.name}에서 연봉이 오르면`}
+              name={text.name}
+              from={manwon}
+              to={averageManwon}
+              start={manwon}
+              marks={marks}
+              money={formatManwonShort}
+              href={jobSalaryHref}
+              span="신입 초봉부터 정규직 평균까지"
+            />
+          </div>
+        )}
 
         {groups.length > 1 && (
           <section aria-labelledby="group-heading" className={card}>
@@ -294,6 +327,16 @@ export default async function PublicInstitutionPage({ params }: Props) {
       </div>
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <CoupangBanner responsive={{ mobile: "mobile-banner", desktop: "leaderboard" }} />
+        {/* 마지막 광고와 공유 단추 사이 — 누를 것이 광고에 바로 닿지 않게 글을 먼저 둔다 */}
+        <nav aria-labelledby="more-heading" data-msy-module="institution-more" className="my-10">
+          <h2 id="more-heading" className="text-lg font-bold">이어서 보기</h2>
+          <p className="mt-1 break-keep text-sm leading-6 text-muted-foreground">다른 기관의 초봉과 세후 금액, 공무원과의 차이를 볼 수 있습니다.</p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {NEXT.map(([label, href]) => (
+              <li key={href}><Link href={href} className="flex min-h-12 items-center rounded-xl border border-border bg-card px-4 text-sm font-semibold text-link transition-colors hover:bg-accent">{label}</Link></li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <AutoShareSection contentType="company" maxWidth="5xl" className="pb-16" />
     </div>

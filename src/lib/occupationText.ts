@@ -3,7 +3,7 @@
 // 말의 규칙: '평균'과 '중위'를 섞지 않는다. 재직자 조사는 그 직업의 값, 고용보험·채용공고는 소분류 묶음의 값이라 묶음 이름을 함께 적는다.
 // 모든 쪽에 똑같이 나오는 글은 셈한 법과 자료의 뜻뿐이다. 숫자만 다른 정보(보수의 변화·전망·순위)는 문장으로 되풀이하지 않고 표와 짧은 이름표로 적는다.
 // 해가 바뀌어도 맞게 연도를 쓴다(올해·내년 금지). ★ 서버 전용.
-import { CURRENT_RATES_YEAR, type RateYear } from "@/config/currentRates";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { MINIMUM_WAGE_2025, MINIMUM_WAGE_2026, MONTHLY_HOURS } from "@/config/minimumWage";
 import {
   getOccupationFacts,
@@ -18,6 +18,8 @@ import {
 import { CIVIL_MEAL_ALLOWANCE_2026 } from "@/lib/civilServantAllowances2026";
 import { jobPayMonthlyNet } from "@/lib/jobPayNet";
 import { josaParticle } from "@/lib/josa";
+import { MILITARY_MEAL } from "@/lib/militaryNetPay";
+import { PAY_APPROVAL_2027, PAY_FULL_2027, ratePct } from "@/lib/payTablesFull2027";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { rankedOccupation } from "@/lib/occupationRanking";
 import { netMonthlyManwon } from "@/lib/salary-data/listedCompanyText";
@@ -45,12 +47,7 @@ const PENSION_TEXT = {
   military: "군인연금 기여금 7%",
 } as const;
 
-/**
- * 부대 밖에 사는 군 간부의 급식비(월, 원) — 공무원 정액급식비(16만원)와 2026년 금액이 다르다.
- * 국방부 2027년 국방예산 확정 보도자료(2026-12-03): 영외 거주간부 급식비 2026년 월 13.7만원 → 2027년 16만원
- */
-export const MILITARY_MEAL: Readonly<Record<RateYear, number>> = { 2026: 137_000, 2027: 160_000 };
-/** 세후를 셈할 때 비과세로 빼는 급식비(월, 원) */
+/** 세후를 셈할 때 비과세로 빼는 급식비(월, 원) — 군 간부의 2026년 급식비는 공무원 정액급식비와 다르다(militaryNetPay.ts) */
 const mealOf = (pension: "civil" | "teacher" | "military"): number => (pension === "military" ? MILITARY_MEAL[CURRENT_RATES_YEAR] : CIVIL_MEAL_ALLOWANCE_2026);
 
 /** 세전 연봉(만원) → 월 실수령액(만원) */
@@ -105,12 +102,19 @@ export function occupationView(page: OccupationPage): OccupationView {
 // ── 제목·설명·첫 문단 ─────────────────────────────────────────────────
 /** 사이트 이름 앞의 제목 길이 — 넘으면 '만원'의 '원'과 쉼표를 차례로 줄인다 */
 export const OCCUPATION_TITLE_MAX = 40;
+/**
+ * 세후 대신 제목 끝에 적는 말. 임원은 '대기업 임원 연봉'으로 찾는 사람이 많은데 조사의 중위(1억원)는 회사 크기를 가리지 않은 값이라,
+ * 대기업의 금액(쪽의 표 — 미등기임원이 100명 넘는 여덟 곳의 평균)을 함께 적는다(2027-01-02, 쪽 이름도 '대기업 임원'에서 '임원'으로 고침)
+ */
+const TITLE_TAILS: Readonly<Record<string, string>> = { "corporate-executive": "대기업 8곳은 4억~9억원" };
 export const OCCUPATION_DESCRIPTION_MAX = 155;
 
 export function occupationTitle({ page, rows: [, middle] }: OccupationView): string {
   const head = `${page.searchName} 연봉 ${CURRENT_RATES_YEAR} — ${middleWord(page.slug).short} `;
   const pay = won(middle.annual);
   const net = `세후 월 ${count(middle.net)}만원`;
+  const tail = TITLE_TAILS[page.slug];
+  if (tail) return `${head}${pay}, ${tail}`;
   const shorter = pay.replace(/원$/, "");
   const forms = [`${head}${pay}, ${net}`, `${head}${shorter}, ${net}`, `${head}${shorter}·${net}`];
   return forms.find((title) => title.length <= OCCUPATION_TITLE_MAX) ?? forms[2];
@@ -136,7 +140,7 @@ export function occupationLead({ page, rows: [low, middle, high] }: OccupationVi
 
 /** 찾는 이름보다 조사한 직업이 넓거나 좁은 곳 — 조사 이름만 적어서는 오해하기 쉬운 직업 */
 const SCOPE_NOTES: Readonly<Record<string, string>> = {
-  "corporate-executive": "조사 이름은 ‘기업 대표 및 기업 고위 임원’이고 회사 크기를 가리지 않아, 대기업 임원만의 값이 아닙니다.",
+  "corporate-executive": "조사 이름은 ‘기업 대표 및 기업 고위 임원’이고 회사 크기를 가리지 않습니다. 대기업은 훨씬 많아서, 미등기임원이 100명 넘는 여덟 곳의 평균은 4억4,600만~9억200만원입니다(2025년).",
   "semiconductor-operator": "조사 이름은 ‘전자 부품 및 제품 생산기계 조작원’이라, 반도체 공장만의 값이 아닙니다.",
   "auto-assembler": "조사 이름은 ‘자동차조립원’이고 회사 크기를 가리지 않아, 완성차 대기업만의 값이 아닙니다.",
   farmer: "조사 이름은 ‘곡식작물재배원’으로 벼 같은 곡식을 기르는 사람의 값입니다. 채소와 과일 농사는 따로 조사합니다.",
@@ -267,6 +271,27 @@ export function outlookLine({ page }: OccupationView): OutlookLine | null {
     };
   }
   return { change: GRADE_TEXT[outlook.grade], basis: `워크피디아 직업전망, 앞으로 10년${outlook.writtenYear ? `(${outlook.writtenYear}년에 쓴 글)` : ""}` };
+}
+
+/** 봉급표가 경찰·소방·교원의 것인 직업은 그 표의 쪽으로 잇는다. 나머지는 일반직 */
+const PAY_2027_PAGES: Readonly<Record<string, readonly [href: string, label: string]>> = {
+  "coast-guard": ["/police-pay-2027", "2027년 경찰 봉급 보기"],
+  paramedic: ["/firefighter-pay-2027", "2027년 소방 봉급 보기"],
+  "kindergarten-director": ["/teacher-pay-2027", "2027년 교사 봉급 보기"],
+  "special-education-teacher": ["/teacher-pay-2027", "2027년 교사 봉급 보기"],
+};
+
+/**
+ * 급여 사실이 공무원 봉급표에서 나온 직업(교도관·학예사·특수교사 등)에 붙이는 한 줄 — 본문의 봉급이 어느 해의 표인지, 2027년 표가 어디까지 왔는지 (2027-01-02).
+ * 봉급표가 공포되면(PAY_FULL_2027) 저절로 바뀐 문장이 된다. 군인 두 쪽은 국방부 발표까지 질문답에 따로 적혀 있어 붙이지 않는다. 그 밖의 직업은 null.
+ */
+export function payTableNote(facts: OccupationFacts): { text: string; href: string; label: string } | null {
+  if (OCCUPATION_PENSIONS[facts.slug] === "military" || !facts.sources.some((source) => /공무원\s?보수규정/.test(source.label))) return null;
+  const [href, label] = PAY_2027_PAGES[facts.slug] ?? ["/civil-servant-pay-2027", "2027년 공무원 봉급 보기"];
+  if (PAY_FULL_2027) return { text: "위의 공무원 봉급은 2026년 금액입니다. 2027년 봉급표는 공포됐습니다.", href, label };
+  if (!PAY_APPROVAL_2027) return null;
+  const { date, commonRate, entryRate } = PAY_APPROVAL_2027;
+  return { text: `위의 공무원 봉급은 공포된 2026년 봉급표의 금액입니다. 2027년 봉급을 ${ratePct(commonRate)}%(7~9급 1호봉은 ${ratePct(entryRate)}%) 올리는 개정안은 ${date} 국무회의에서 의결됐고, 공포되면 확정됩니다.`, href, label };
 }
 
 // ── 질문답 ────────────────────────────────────────────────────────────

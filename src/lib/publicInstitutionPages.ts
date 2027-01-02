@@ -1,6 +1,7 @@
 // 기관별 연봉 쪽(/public-institutions/[slug])의 값과 문장 — 모든 숫자는 src/data/publicInstitutions.ts(공시 원문)와 순위 자료에서 나온다.
 // 추정은 없다. 공시에 없는 칸은 문장째 빠진다. 서버에서만 쓴다.
 import { PUBLIC_INSTITUTIONS, type PublicInstitution } from "@/data/publicInstitutions";
+import { INSTITUTION_NICKNAMES } from "@/data/publicInstitutionNicknames";
 import { PUBLIC_PAY_ALL } from "@/data/publicPayAll";
 import { tenureYears } from "@/data/publicPay";
 import { formatManwonKorean } from "./manwonFormat";
@@ -22,6 +23,15 @@ const percent = (now: number, before: number) => Math.round((now / before - 1) *
 const people = (count: number) => `${Math.round(count).toLocaleString("ko-KR")}명`;
 /** 괄호 안의 정식 이름·약칭을 뺀 이름 */
 export const plainName = (item: PublicInstitution) => item.name.replace(/\(.*\)/, "");
+
+const shortNames = new Map(PUBLIC_PAY_ALL.map((row) => [row[1], row[8]]));
+/** 검색에서 함께 찾는 이름 — 줄임말·옛 이름·괄호 속 이름. 영문 머리글자는 주소와 같아(koti → KOTI) 검색이 주소에서 읽는다(searchEngine.ts) */
+export function publicInstitutionAliases(item: PublicInstitution): string[] {
+  const nick = INSTITUTION_NICKNAMES[item.slug];
+  const all = [nick?.called, ...(nick?.search?.split("|") ?? []), ...(/\((.+)\)/.exec(item.name)?.[1].split(",") ?? []), ...(shortNames.get(item.name)?.split(" ") ?? [])];
+  const seen = new Set([plainName(item).toUpperCase(), item.slug.toUpperCase()]);
+  return all.flatMap((text) => { const name = text?.trim(); if (!name || seen.has(name.toUpperCase())) return []; seen.add(name.toUpperCase()); return [name]; });
+}
 
 const byEntry = PUBLIC_PAY_ALL.filter((row) => row[4] !== null).sort((a, b) => b[4]! - a[4]!);
 const byAverage = [...PUBLIC_PAY_ALL].sort((a, b) => b[5] - a[5]);
@@ -90,8 +100,10 @@ const change = (now: number, before: number) => {
 
 export function publicInstitutionText(item: PublicInstitution) {
   const name = plainName(item);
+  // 널리 쓰는 줄임말은 첫 문장에 한 번만 — "경북대학교병원(경북대병원)의 신입 초봉은 …"
+  const called = INSTITUTION_NICKNAMES[item.slug]?.called ?? null;
   const entry = item.entry?.[0] ?? null;
-  const net = entry ? netMonthlyManwon(entry) : null;
+  const net = entry ? netMonthlyManwon(entry, item.name) : null;
   const [average] = item.average;
   const bonusInEntry = item.entryParts ? item.entryParts[4] >= 10 : false;
   const bonus = item.averageBonus?.[0] ?? 0;
@@ -99,11 +111,12 @@ export function publicInstitutionText(item: PublicInstitution) {
   // 세운 지 얼마 안 된 곳은 그 전 해의 칸이 0으로 공시된다 — 값이 있는 해까지만 보인다
   const years = item.average.findLastIndex((value) => value > 0) + 1;
 
-  const title = entry
-    ? `${name} 연봉 — 신입 초봉 ${money(entry)}·평균 ${money(average)}`
-    : `${name} 연봉 — 정규직 평균 ${money(average)}`;
+  // "경북대병원 연봉"처럼 줄임말로 찾는 사람이 많다 → 사이트 이름까지 60자 안이면 제목에도 적는다
+  const figures = entry ? `신입 초봉 ${money(entry)}·평균 ${money(average)}` : `정규직 평균 ${money(average)}`;
+  const long = `${name}(${called}) 연봉 — ${figures}`;
+  const title = called && `${long} | 머니샐러리`.length <= 60 ? long : `${name} 연봉 — ${figures}`;
   const lead = [
-    entry && `${name}의 신입 초봉은 ${money(entry)}, 세후로 월 ${net}만원쯤입니다.`,
+    entry && `${name}${called ? `(${called})` : ""}의 신입 초봉은 ${money(entry)}, 세후로 월 ${net}만원쯤입니다.`,
     `정규직 평균연봉은 ${money(average)}${item.tenure ? `(평균 근속 ${tenureYears(item.tenure)}년)` : ""}${contract ? `이고 공무직은 평균 ${money(contract)}입니다.` : "입니다."}`,
   ].filter(Boolean).join(" ");
   const description = `${lead} ${item.kind === 3 ? `남녀 평균과 ${years}년 추이까지 클린아이` : years > 1 ? `성과급, 신규채용 인원, ${years}년 추이까지 알리오` : "성과급과 신규채용 인원까지 알리오"} 공시 그대로 정리했습니다.`;
@@ -180,5 +193,154 @@ export function publicInstitutionText(item: PublicInstitution) {
   ].filter((entryItem): entryItem is { question: string; answer: string } => Boolean(entryItem));
 
   const kindText = PUBLIC_PAY_KINDS[item.kind];
-  return { name, kindText, title, lead, description, net, entryNotes, years, trend, gender, hiring, rank, faq };
+  return { name, called, kindText, title, lead, description, net, entryNotes, years, trend, gender, hiring, rank, faq };
+}
+
+// ── 이 기관만의 숫자 (2027-01-02) ─────────────────────────────────────
+// 기관마다 눈에 띄는 것이 다르다: 공무직이 정규직만큼 받는 곳, 초봉이 많이 오른 곳, 성과급 비중이 큰 곳. 여러 비율을 모두 셈해 놓고
+// 다른 곳과 견줘 끝에 가까운 것부터 셋을 고른다 → 쪽마다 다른 사실과 다른 순위가 나온다. 모두 공시 값의 나눗셈이고 추정은 없다.
+// 자동으로 만드는 문장이라 드문 값(내린 초봉, 여성이 더 받는 곳, 남성 0명, 공무직 1명)에서 말이 틀리기 쉽다 — y27PublicInstitutionPages.test.ts 가 164곳을 모두 본다.
+interface Measure {
+  id: string;
+  value: (item: PublicInstitution) => number | null;
+  /** 큰 글씨로 적는 숫자 */
+  figure: (value: number, item: PublicInstitution) => string;
+  text: (value: number, item: PublicInstitution) => string;
+  /** 값이 큰 쪽·작은 쪽을 부르는 말 — "비중이 큽니다"·"많이 올랐습니다". 앞에 '130곳 가운데 3번째로'가 붙는다 */
+  most: string;
+  least: string;
+  /** 순위로 말하면 틀리는 값의 문장 — 오르지 않은 곳을 '적게 올랐습니다'라고 하지 않게 한다 */
+  place?: (value: number, all: readonly number[], rank: number) => string | null;
+}
+const ratio = (a: number | null | undefined, b: number | null | undefined) => (a && b ? a / b : null);
+const pct = (value: number) => `${Math.round(value * 100)}%`;
+const pct1 = (value: number) => `${Math.abs(Math.round(value * 1000) / 10)}%`;
+/** 오름폭 — 소수 첫째 자리까지 반올림한 값으로 오름·그대로·내림을 가른다 */
+const moved = (value: number) => Math.sign(Math.round(value * 1000));
+const growthFigure = (value: number) => `${moved(value) < 0 ? "−" : ""}${pct1(value)}`;
+const growthText = (what: string, before: string, value: number) =>
+  moved(value) === 0 ? `${what} ${five}년과 같은 ${before}입니다.` : `${what} ${five}년 ${before}에서 ${pct1(value)} ${moved(value) > 0 ? "올랐습니다" : "내렸습니다"}.`;
+const growthPlace: Measure["place"] = (value, all, rank) =>
+  moved(value) > 0 ? null : moved(value) === 0 ? `${all.length}곳 가운데 ${all.filter((other) => moved(other) > 0).length}곳은 올랐습니다.` : `${all.length}곳 가운데 ${rank === 1 ? "가장" : `${rank}번째로`} 많이 내렸습니다.`;
+const five = PUBLIC_INSTITUTION_YEAR - 4;
+
+const MEASURES: readonly Measure[] = [
+  {
+    id: "growth",
+    value: (item) => (item.entry && item.entry[4] > 0 ? item.entry[0] / item.entry[4] - 1 : null),
+    figure: growthFigure,
+    text: (v, item) => growthText("신입 초봉이", money(item.entry![4]), v),
+    most: "많이 올랐습니다", least: "적게 올랐습니다", place: growthPlace,
+  },
+  {
+    id: "contract",
+    value: (item) => ratio(item.contract?.[0], item.average[0]),
+    figure: pct,
+    text: (v, item) => `공무직 평균연봉 ${money(item.contract![0])}은 정규직 평균의 ${pct(v)}입니다.`,
+    most: "정규직에 가깝습니다", least: "정규직과 차이가 큽니다",
+  },
+  {
+    id: "bonus",
+    value: (item) => (item.averageBonus && item.averageBonus[0] >= 100 ? item.averageBonus[0] / item.average[0] : null),
+    figure: pct,
+    text: (v, item) => `정규직 평균연봉에서 성과상여금 ${money(item.averageBonus![0])}이 ${pct(v)}를 차지합니다.`,
+    most: "비중이 큽니다", least: "비중이 작습니다",
+  },
+  {
+    id: "ladder",
+    value: (item) => ratio(item.average[0], item.entry?.[0]),
+    figure: (v) => `${v.toFixed(1)}배`,
+    text: (v) => `정규직 평균연봉은 신입 초봉의 ${v.toFixed(1)}배입니다.`,
+    most: "차이가 큽니다", least: "차이가 작습니다",
+  },
+  {
+    id: "tenure",
+    value: (item) => item.tenure,
+    figure: (v) => `${tenureYears(v)}년`,
+    text: (v) => `정규직은 평균 ${tenureYears(v)}년을 근무했습니다.`,
+    most: "오래 다닙니다", least: "근속이 짧습니다",
+  },
+  {
+    id: "women",
+    value: (item) => ratio(item.women?.[0], item.men?.[0]),
+    figure: pct,
+    text: (v, item) => `여성 정규직의 평균연봉은 남성의 ${pct(v)}입니다(여성 ${money(item.women![0]!)}).`,
+    // 여성이 더 받는 곳(108%)도 있어 위쪽을 '차이가 작다'고 부르지 않는다
+    most: "높은 비율입니다", least: "남녀 차이가 큽니다",
+  },
+  {
+    id: "hiring",
+    value: (item) => ratio(item.hires?.[0][0], item.staff?.[0]),
+    figure: pct,
+    text: (v, item) => `${PUBLIC_INSTITUTION_YEAR}년에 뽑은 정규직 ${people(item.hires![0][0]!)}은 지금 인원의 ${pct(v)}입니다.`,
+    most: "높은 비율입니다", least: "낮은 비율입니다",
+  },
+  {
+    id: "fathers",
+    value: (item) => (item.leave && item.leave[0] + item.leave[1] >= 10 ? item.leave[0] / (item.leave[0] + item.leave[1]) : null),
+    figure: (v) => (v === 0 ? "없음" : pct(v)),
+    text: (v, item) => `${PUBLIC_INSTITUTION_YEAR}년에 육아휴직을 쓴 ${people(item.leave![0] + item.leave![1])} 가운데 ${v === 0 ? "남성은 없습니다" : `남성이 ${pct(v)}입니다`}.`,
+    most: "남성의 비율이 높습니다", least: "남성의 비율이 낮습니다",
+  },
+  {
+    id: "mix",
+    value: (item) => (item.staff?.[1] ? item.staff[1] / (item.staff[0] + item.staff[1]) : null),
+    // 수천 명 가운데 몇 명뿐이면 0%로 반올림된다 — 사람 수로 말한다
+    figure: (v, item) => (Math.round(v * 100) ? pct(v) : people(item.staff![1]!)),
+    text: (v, item) => (Math.round(v * 100) ? `직원의 ${pct(v)}가 공무직입니다(${people(item.staff![1]!)}).` : `공무직은 ${people(item.staff![1]!)}이고 정규직은 ${people(item.staff![0])}입니다.`),
+    most: "공무직 비율이 높습니다", least: "공무직 비율이 낮습니다",
+  },
+  {
+    id: "size",
+    // 지방공기업은 항목이 적어 정원과 평균의 오름폭도 함께 본다
+    value: (item) => (item.kind === 3 ? item.staff?.[0] ?? null : null),
+    figure: (v) => people(v),
+    text: (v) => `정원은 ${people(v)}입니다.`,
+    most: "큽니다", least: "작습니다",
+  },
+  {
+    id: "average-growth",
+    value: (item) => (item.kind === 3 && item.average[4] > 0 ? item.average[0] / item.average[4] - 1 : null),
+    figure: growthFigure,
+    text: (v, item) => growthText("정규직 평균연봉이", money(item.average[4]), v),
+    most: "많이 올랐습니다", least: "적게 올랐습니다", place: growthPlace,
+  },
+];
+
+/** 알리오 130곳과 클린아이 34곳은 공시하는 항목이 달라 따로 견준다 */
+const measured = new Map(
+  MEASURES.flatMap((measure) =>
+    [false, true].map((local) => [
+      `${measure.id}:${local}`,
+      PUBLIC_INSTITUTIONS.filter((item) => (item.kind === 3) === local).flatMap((item) => { const v = measure.value(item); return v === null ? [] : [v]; }).sort((a, b) => b - a),
+    ] as const),
+  ),
+);
+
+export interface NotableFact { id: string; figure: string; text: string; rank: string }
+/** 순위를 셀 때 견준 곳 — 이 사이트가 자세한 공시를 옮겨 둔 기관(그 밖의 기관도 알리오에는 공시가 있다) */
+export const notableGroup = (item: PublicInstitution) => (item.kind === 3 ? `지방공기업 ${PUBLIC_INSTITUTIONS.filter((other) => other.kind === 3).length}곳` : `공공기관 ${PUBLIC_INSTITUTIONS.filter((other) => other.kind !== 3).length}곳`);
+/** 이보다 가운데에 가까운 순위는 적지 않고 가운데 값과 견준다 */
+const EDGE = 0.3;
+
+/** 이 기관이 다른 곳과 가장 다른 점 셋 — 순위가 끝에 가까운 것부터 */
+export function publicInstitutionNotable(item: PublicInstitution, count = 3): NotableFact[] {
+  const local = item.kind === 3;
+  return MEASURES.flatMap((measure, order) => {
+    const value = measure.value(item);
+    const all = measured.get(`${measure.id}:${local}`)!;
+    if (value === null || all.length < 20) return [];
+    const top = all.indexOf(value) + 1;
+    const bottom = all.length - all.lastIndexOf(value);
+    const high = top <= bottom;
+    const rank = high ? top : bottom;
+    const edge = rank / all.length;
+    const place = edge <= EDGE
+      ? measure.place?.(value, all, rank) ?? `${all.length}곳 가운데 ${rank === 1 ? "가장" : `${rank}번째로`} ${high ? measure.most : measure.least}.`
+      : `${all.length}곳의 가운데 값은 ${measure.figure(all[Math.floor(all.length / 2)], item)}입니다.`;
+    return [{ id: measure.id, order, edge, figure: measure.figure(value, item), text: measure.text(value, item), rank: place }];
+  })
+    .sort((a, b) => a.edge - b.edge || a.order - b.order)
+    .slice(0, count)
+    .map(({ id, figure, text, rank }) => ({ id, figure, text, rank }));
 }

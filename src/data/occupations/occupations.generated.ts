@@ -149,7 +149,7 @@ export const OCCUPATION_PAY_GROUPS: Readonly<Record<string, OccupationPayGroup>>
 };
 
 export const occupations: readonly Occupation[] = [
-  {"code":"K000000847","name":"기업 대표 및 기업 고위 임원","field":0,"payGroup":"011","pay":[8000,10000,12000],"surveyYear":2025,"education":[0,0,0,58,32,10],"majors":[3,42,0,42,10,3,0],"licences":["CIA(외국)","경영지도사(국가전문)","기술지도사(국가전문)"],"outlook":{"grade":"유지"},"searchName":"대기업 임원","slug":"corporate-executive"},
+  {"code":"K000000847","name":"기업 대표 및 기업 고위 임원","field":0,"payGroup":"011","pay":[8000,10000,12000],"surveyYear":2025,"education":[0,0,0,58,32,10],"majors":[3,42,0,42,10,3,0],"licences":["CIA(외국)","경영지도사(국가전문)","기술지도사(국가전문)"],"outlook":{"grade":"유지"},"searchName":"임원","slug":"corporate-executive"},
   {"code":"K000000933","name":"행정부고위공무원","field":0,"payGroup":"011","pay":[8640,9300,10250],"surveyYear":2025,"education":[0,0,0,47,37,17],"majors":[0,86,0,7,7,0,0],"licences":[],"outlook":null},
   {"code":"K000000919","name":"마케팅 및 광고·홍보 관리자","field":0,"payGroup":"012","pay":[4875,6550,8625],"surveyYear":2025,"education":[0,0,3,59,32,6],"majors":[18,50,3,12,9,3,6],"licences":["기술지도사(국가전문)","품질경영(산업)기사(국가기술)"],"outlook":null},
   {"code":"K000001059","name":"경영 지원 관리자","field":0,"payGroup":"012","pay":[8000,10000,15000],"surveyYear":2025,"education":[0,0,6,62,29,3],"majors":[0,66,0,23,11,0,0],"licences":["ERP정보관리사(물류/생산/인사/회계)(국가공인 민간)","전산세무1급 전산세무2급 전산회계1급 전산회계2급"],"outlook":null},

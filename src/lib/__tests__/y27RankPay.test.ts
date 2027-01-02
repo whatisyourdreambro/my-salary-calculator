@@ -124,7 +124,7 @@ describe("표의 숫자는 이미 있는 엔진과 같다", () => {
   it("의무복무가 3년을 넘는 소위(사관학교 졸업자)는 정근수당 가산금 30,000원을 더 받는다 — 별표 2 비고", () => {
     const [short, long] = [stepPay("소위", 3, Y26), stepPay("소위", 3, { ...Y26, longTerm: true })];
     expect(long.gross - short.gross).toBe(30_000);
-    expect([short.net, long.net]).toEqual([2_408_740, 2_432_590]);
+    expect([short.net, long.net]).toEqual([2_385_740, 2_409_590]);
     // 다른 계급은 이미 가산금이 들어 있어 달라지지 않는다
     expect(stepPay("대위", 3, { ...Y26, longTerm: true })).toEqual(stepPay("대위", 3, Y26));
   });
@@ -155,6 +155,6 @@ describe("표의 숫자는 이미 있는 엔진과 같다", () => {
   });
 
   it("대령 15호봉의 한 해는 급식비를 빼고 106,922,520원이다", () => {
-    expect(stepPay("대령", 15, Y26).annual - 160_000 * 12).toBe(106_922_520);
+    expect(stepPay("대령", 15, Y26).annual - 137_000 * 12).toBe(106_922_520);
   });
 });

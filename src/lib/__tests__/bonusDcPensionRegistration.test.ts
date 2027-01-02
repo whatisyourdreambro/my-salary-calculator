@@ -11,6 +11,7 @@ import { ROUTE_OVERRIDES, staticRouteLastModified } from "@/app/sitemap";
 import { CALC_AFTER_ADS_GROUPS } from "@/components/CalcAfterAdsLink";
 import LinksView from "@/components/calc-after/LinksView";
 import { CALC_AFTER_ADS_LINKS, calcAfterAdsLinkFor } from "@/components/calc-after/all";
+import { NEW_PAGES_PUBLISHED } from "@/config/siteDates";
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
 import { CALC_TO_GUIDES, STATIC_CALC_CARDS } from "@/lib/crossLink";
 import { guideSupplements } from "@/lib/guides/supplements";
@@ -51,13 +52,13 @@ describe("헤더 검색", () => {
 });
 
 describe("사이트맵과 URL 원장", () => {
-  it("정적 목록에 한 번, 만든 날 2026-12-26, 콘텐츠 검토 원장과 URL 원장에 기록", () => {
+  it("정적 목록에 한 번, 처음 낸 날, 콘텐츠 검토 원장과 URL 원장에 기록", () => {
     expect(read("src/app/sitemap.ts").match(/^ '\/calc\/bonus-dc-pension',$/gm)).toHaveLength(1);
     // 한국 자정. '이어서 확인할 내용' 상자 때문에 걸리는 링크 검토일(10/19)보다 늦어야 그날로 나간다
-    expect(ROUTE_OVERRIDES[HREF].lastModified!.toISOString()).toBe("2026-12-25T15:00:00.000Z");
+    expect(ROUTE_OVERRIDES[HREF].lastModified).toEqual(new Date(`${NEW_PAGES_PUBLISHED}T00:00:00+09:00`));
     expect(staticRouteLastModified(HREF)).toEqual(ROUTE_OVERRIDES[HREF].lastModified);
     const reviews = JSON.parse(read("scripts/sitemap-content-reviews.json")) as { routes: Record<string, { contentDate: string; files: string[] }> };
-    expect(reviews.routes[HREF].contentDate).toBe("2026-12-26");
+    expect(reviews.routes[HREF].contentDate).toBe(NEW_PAGES_PUBLISHED);
     for (const file of ["article.ts", "Client.tsx", "page.tsx"]) expect(reviews.routes[HREF].files).toContain(`src/app${HREF}/${file}`);
     expect(reviews.routes[HREF].files).toContain("src/lib/bonusDcPension.ts");
     expect(ledger.sitemap.filter((path) => path === HREF)).toHaveLength(1);
@@ -87,9 +88,9 @@ describe("이 쪽에서 나가는 추천", () => {
 });
 
 describe("이 쪽으로 오는 링크는 마지막 광고 아래에만", () => {
-  it("SK하이닉스 성과급·퇴직금 비교 계산기: 마지막 광고 아래 링크 줄 하나씩", () => {
+  it("SK하이닉스·현대차 성과급, 퇴직금 비교 계산기: 마지막 광고 아래 링크 줄 하나씩", () => {
     const from = [...CALC_AFTER_ADS_LINKS].filter(([, items]) => items.some((item) => item.href === HREF)).map(([path]) => path);
-    expect(from).toEqual(["/calc/sk-hynix-bonus", "/calc/severance-vs-pension"]);
+    expect(new Set(from)).toEqual(new Set(["/calc/sk-hynix-bonus", "/calc/hyundai-bonus", "/calc/severance-vs-pension"]));
     for (const path of from) {
       // 화면은 글을 묶음으로 나눠 그 쪽에서만 받는다(next/dynamic, 2026-12-27) — 여기서는 같은 그림(LinksView)에 글을 바로 넣어 본다.
       // 그 쪽이 묶음에 올라 있는지도 함께 본다(글과 묶음이 어긋나는지는 calcAfterSlots.test.ts).

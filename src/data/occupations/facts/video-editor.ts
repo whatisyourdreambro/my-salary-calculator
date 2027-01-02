@@ -1,4 +1,4 @@
-// 영상편집자 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 19a6f5ec774f
+// 영상편집자 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 d0ae65fbcf44
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -79,7 +79,7 @@ export const facts: OccupationFacts = {
     },
     {
       "q": "프리랜서 영상편집자 월급에서는 무엇을 떼나요?",
-      "a": "건별로 받는 사업소득이면 소득세와 지방소득세를 더한 3.3%를 떼고 받은 뒤 이듬해 5월에 종합소득세를 신고합니다. 회사의 지시를 받으며 정해진 시간에 일한다면 근로계약을 맺고 4대 보험에 드는 것이 원칙입니다."
+      "a": "건별로 받는 사업소득이면 소득세와 지방소득세를 더한 2.2%(2026년 지급분까지는 3.3%)를 떼고 받은 뒤 이듬해 5월에 종합소득세를 신고합니다. 회사의 지시를 받으며 정해진 시간에 일한다면 근로계약을 맺고 4대 보험에 드는 것이 원칙입니다."
     }
   ],
   "links": [

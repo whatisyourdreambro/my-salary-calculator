@@ -50,7 +50,7 @@ describe("성과급 계산기 → 전망·비교 가이드·리포트 링크 (RL
         "/guides/sk-hynix-ps-history-2026-prospect",
         "/guides/samsung-vs-sk-hynix-stock-bonus-2026",
       ],
-      "/calc/hyundai-bonus": ["/guides/lg-hyundai-posco-bonus-2026"],
+      "/calc/hyundai-bonus": ["/guides/lg-hyundai-posco-bonus-2026", "/calc/bonus-dc-pension"], // 2027-01-02 노사가 합의한 퇴직연금 적립
       "/calc/kia-bonus": ["/guides/lg-hyundai-posco-bonus-2026", "/insights/bonus-payout-history-2026"],
       "/calc/lg-energy-bonus": ["/guides/lg-hyundai-posco-bonus-2026"],
       "/calc/lg-display-bonus": ["/guides/lg-hyundai-posco-bonus-2026"],
