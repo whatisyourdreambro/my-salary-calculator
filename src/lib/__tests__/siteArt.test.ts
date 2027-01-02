@@ -123,9 +123,9 @@ describe("첫 화면의 크기", () => {
     const css = read("src/components/art/art.css");
     expect(read("src/app/salary-db/[id]/page.tsx")).toContain('<Art name={companyArt(company)} big tap className="ms-art-company" />');
     const widths = [...css.matchAll(/\.ms-art\.ms-art-company \{[^}]*\bwidth: ([\d.]+)rem;/g)].map((match) => Number(match[1]) * 16);
-    expect(widths).toHaveLength(3);
-    // 그림은 상자의 135% 로 그려진다. 2027-01-02 에 설명이 짧은 회사 열여섯 곳에서 잰 가장 큰 글의 넓이: 휴대폰 9,360, 768px 부터 10,600, 1024px 부터 13,392
-    [9_360, 10_600, 13_392].forEach((text, i) => expect((widths[i] * 1.35) ** 2, `${widths[i]}px`).toBeLessThan(text * 0.92));
+    expect(widths).toHaveLength(2);
+    // 그림은 상자의 135% 로 그려진다. 2027-01-02 에 이름과 설명이 짧은 회사 열여섯 곳에서 잰 가장 큰 글의 넓이: 1,024px 아래 9,350, 그 위 13,392
+    [9_350, 13_392].forEach((text, i) => expect((widths[i] * 1.35) ** 2, `${widths[i]}px`).toBeLessThan(text * 0.92));
   });
 });
 
