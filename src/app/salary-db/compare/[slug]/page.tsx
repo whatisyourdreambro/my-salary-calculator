@@ -498,13 +498,15 @@ export default async function ComparePage({ params: pendingParams }: Props) {
     },
   ];
 
-  // 추정치가 같은 쪽(초봉 72쌍·시니어만 18쌍)까지 한 회사가 유리하다고 단정하지 않는다 — 도입문과 같은 규칙.
+  // 추정치가 같은 쪽(초봉 72쌍·시니어만 18쌍)까지 한 회사가 유리하다고 단정하지 않는다 — 도입문과 같은 규칙. 둘 다 같은 회사가 높으면 이름을 한 번만 적는다(2027-01-02, 문장은 짧아지기만 한다).
   const joinAdvice =
     aEntry === bEntry && aSenior === bSenior
       ? "초봉과 시니어 연봉 추정은 두 회사가 같습니다."
       : aSenior === bSenior
         ? `초봉을 우선시한다면 ${josa(entryWinner.name.ko, "이/가")} 유리하고, 시니어 연봉은 두 회사가 같습니다.`
-        : `${aEntry === bEntry ? "초봉은 두 회사가 같고" : `초봉을 우선시한다면 ${entryWinner.name.ko}`}, 장기 커리어와 시니어 연봉 상승을 본다면 ${josa(seniorWinner.name.ko, "이/가")} 유리할 수 있습니다.`;
+        : sameWinner
+          ? `초봉과 시니어 연봉 추정 모두 ${josa(entryWinner.name.ko, "이/가")} 더 높습니다.`
+          : `${aEntry === bEntry ? "초봉은 두 회사가 같고" : `초봉을 우선시한다면 ${entryWinner.name.ko}`}, 장기 커리어와 시니어 연봉 상승을 본다면 ${josa(seniorWinner.name.ko, "이/가")} 유리할 수 있습니다.`;
 
   // 둘 다 대기업·공공기관이면 안정성으로 한쪽을 권하지 않는다 — 종전에는 근거 없이 늘 앞 회사를 가리켰다(2026-12-25). 문장은 짧아지기만 한다(광고 위)
   const isStable = (c: CompanyProfile) => c.tier === "conglomerate" || c.tier === "public";
