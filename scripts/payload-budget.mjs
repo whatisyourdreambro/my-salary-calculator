@@ -48,7 +48,8 @@ export const SAMPLES = [
  *   calc 23,961/6,852 · 41,138/17,008, salary 27,691/9,851, 홈 29,756/11,949.
  */
 export const BUDGETS = {
-  "salary-db/samsung-electronics": { htmlBr: 45_428, rscBr: 22_883 }, // 41,298 / 20,802
+  // 2027-01-02: 업종 그림, 한 번 누르는 투표, 많이 찾는 비교 링크를 더함(운영자 허락 2027-01-01). 지금 판 44,490 / 22,170 에서 +1,368 / +847. 종전 상한 45,428 / 22,883.
+  "salary-db/samsung-electronics": { htmlBr: 50_444, rscBr: 25_319 }, // 45,858 / 23,017
   "salary-db/listed/000020": { htmlBr: 26_616, rscBr: 11_610 }, // 24,196 / 10,554 (2026-12-26 연차별 연봉·세후 월급 표와 신입 초봉을 더함, 종전 21,713 / 8,444)
   "salary-db/compare/11st-vs-musinsa": { htmlBr: 25_568, rscBr: 10_444 }, // 23,243 / 9,494
   // 2026-12-28 화면 개편: 가이드 본문·간이 계산기의 글·홈의 글이 스크립트에서 서버로 옮겨 와 RSC 가 늘었다. 쪽 전체(HTML+스크립트+스타일, gzip)는
@@ -56,7 +57,7 @@ export const BUDGETS = {
   "guides/annual-leave-allowance": { htmlBr: 30_994, rscBr: 15_069 }, // 28,176 / 13,699
   "guides/nurse-salary": { htmlBr: 34_201, rscBr: 17_549 }, // 31,091 / 15,953
   "calc/bmi-quick": { htmlBr: 26_916, rscBr: 9_768 }, // 24,183 / 8,880
-  "calc/samsung-bonus": { htmlBr: 44_985, rscBr: 18_403 }, // 40,895 / 16,730
+  "calc/samsung-bonus": { htmlBr: 49_664, rscBr: 19_617 }, // 45,149 / 17,833 (2027-01-02 OPI 예상 투표와 그림, 종전 40,895 / 16,730)
   "salary/50000000": { htmlBr: 32_471, rscBr: 14_121 }, // 29,519 / 12,837
   index: { htmlBr: 35_394, rscBr: 17_683 }, // 32,176 / 16,075
 };
