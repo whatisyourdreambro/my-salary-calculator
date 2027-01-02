@@ -120,19 +120,21 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  // 2026-12-25: 신입~10년차 인센티브를 2024~2026년에 지급된 성과급과 타결 일시금의 평균으로 바로잡았다. 종전 신입 800만원은 2025년 일시금 640만원과 638%에 크게 못 미쳤다.
  //   2024년 377%+470만원 http://www.haesanews.com/news/articleView.html?idxno=130247 · https://www.metroseoul.co.kr/article/20241121500709
  //   2025년 638%+특별금 100%+640만원 https://www.fnnews.com/news/202512301745275677 · http://www.haesanews.com/news/articleView.html?idxno=141778
- //   2026년 일시금 200%+1,150만원·포인트 30만원 https://www.news2day.co.kr/article/20261027500331 (12월 31일 성과급은 지급률 보도가 없어 넣지 않았다) → 평균 438%+약 760만원.
+ //   2026년 일시금 200%+1,150만원·포인트 30만원 https://www.news2day.co.kr/article/20261027500331 · 12월 31일 성과급 763% https://www.ddaily.co.kr/page/view/2026123015594780071
+ //   → 평균 693%+약 763만원(2027-01-02 다시 셈함. 763% 가 보도되기 전인 12월 25일 판은 438%+약 760만원으로 신입 1,600만·2~5년차 1,800만·6~10년차 2,100만원이었다).
  //   100% = 고정연봉의 약 1/28 — 회사 보고서의 2024년 비관리직 고정연봉(남 6,100만·여 5,600만원)과 총급여(7,300만·6,900만원)의 차이에서 377%+470만원으로 되짚었다(남 1/32, 여 1/25 의 가운데).
  //   https://www.hd-ksoe.com/upload/files/2025/06/1e05cc09-7913-45e7-8ec6-e48df3d7fee5.pdf (148쪽). 종전 신입 총액 6,800만원은 2025년 보도 '대졸 신입 7,000만~8,000만원 선'
  //   (https://www.nanews.co.kr/news/articleView.html?idxno=50904)보다 조금 낮다. 2026년 2월에 더 준 2025년분은 정확한 비율이 없어 뺐다. 이 지급률은 사무직 선임 이하까지다.
- // 2026-12-25 다시: 신입은 위 보도 범위의 아래 끝 7,000만원. 6~10년차 1억600만·리드 1억3,500만원은 사업보고서 1인 평균 1억1,422만원에 맞춘 추정이다.
+ // 신입 총액 7,500만원은 위 보도 범위의 가운데다. 6~10년차 1억1,400만원은 2025년 사업보고서 1인 평균 1억1,422만원과 비슷하고, 리드 1억3,500만원(책임, 연봉제)은 그 평균에 맞춘 추정 그대로다(763% 는 비연봉제 몫).
+ //   성과급 칸의 target 은 평균 성과급 ÷ 기본급, max 는 가장 많이 준 해(2026년 963%+1,180만원)의 비율을 5% 단위로 올린 값이다.
  //   회사가 2026년에 낸 보고서(정정) 167쪽의 '총급여'(관리직 남 1억2,400만·비관리직 남 8,700만원)는 고정연봉과 변동연봉만 더해 수당이 빠진 값이라 그대로 쓰지 않는다 —
  //   인원으로 평균하면 2025년 9,478만·2024년 8,119만원으로, 같은 해 사업보고서(1억1,422만·9,757만원)보다 두 해 모두 약 17% 낮다(두 번째 확인에서 바로잡음).
  //   임원 합계 4억2,300만원 = 2025년 사업보고서 미등기임원 1인평균(148명). 기본급은 추정, 나머지를 성과급 칸에 둔다.
  //   https://kind.krx.co.kr/external/2026/08/20/000399/20260818000648/2025%20HD%ED%95%9C%EA%B5%AD%EC%A1%B0%EC%84%A0%ED%95%B4%EC%96%91%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%28%EC%A0%95%EC%A0%95%29.pdf
  salary: {
- entry: { base: 54000000, incentive: { target: 30, max: 40, avgAmount: 16000000 } },
- junior: { base: 67000000, incentive: { target: 27, max: 40, avgAmount: 18000000 } },
- senior: { base: 85000000, incentive: { target: 25, max: 35, avgAmount: 21000000 } },
+ entry: { base: 54000000, incentive: { target: 39, max: 60, avgAmount: 21000000 } },
+ junior: { base: 67000000, incentive: { target: 36, max: 55, avgAmount: 24000000 } },
+ senior: { base: 85000000, incentive: { target: 34, max: 50, avgAmount: 29000000 } },
  lead: { base: 100000000, incentive: { target: 35, max: 45, avgAmount: 35000000 } },
  executive: { base: 200000000, incentive: { target: 100, max: 120, avgAmount: 223000000 } },
  },
@@ -163,7 +165,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  "현장 안전사고 리스크",
  ],
  },
- lastUpdated: "2026-12-25",
+ lastUpdated: "2027-01-02",
  },
  {
  id: "hanwha-ocean",

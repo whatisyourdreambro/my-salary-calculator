@@ -231,7 +231,7 @@ function incentiveCompareText(a: CompanyProfile, b: CompanyProfile): string {
   const lower = ai.ratio > bi.ratio ? b : a;
   const hRatio = ai.ratio > bi.ratio ? ai.ratio : bi.ratio;
   const lRatio = ai.ratio > bi.ratio ? bi.ratio : ai.ratio;
-  return `${josa(higher.name.ko, "은/는")} 기본급 대비 인센티브 비중이 약 ${hRatio}%로 ${lower.name.ko}(${lRatio}%)보다 변동성이 큰 구조입니다. 성과에 따라 보상 격차가 벌어질 수 있습니다.`;
+  return `${josa(higher.name.ko, "은/는")} 기본급 대비 인센티브 비중이 ${hRatio}%로 ${lower.name.ko}(${lRatio}%)보다 변동성이 큰 구조입니다. 성과에 따라 보상 격차가 벌어질 수 있습니다.`;
 }
 
 /** 워라밸 비교 문구. 근무시간·연차 사용률은 출처 없는 DB 입력값이라 '추정'을 붙인다(2026-12-25, 종전 '평균·실제'와 글자 수가 같아 줄 수는 그대로). */
@@ -343,7 +343,7 @@ function deepVerdictText(
     const cumWinner = s.aCum15 >= s.bCum15 ? a : b;
     if (cumWinner.id === salaryWinner.id && diff >= 100000000) {
       const ahead = s.aSenior === s.bSenior ? "신입 연봉과 15년 누적에서" : "신입·시니어·15년 누적 전 구간에서";
-      return `${ahead} ${josa(cumWinner.name.ko, "이/가")} 앞서는 조합으로, 15년 재직 가정 시 세전 누적 격차가 약 ${formatSalaryKorean(diff)}까지 벌어집니다.`;
+      return `${ahead} ${josa(cumWinner.name.ko, "이/가")} 앞서는 조합으로, 세전 누적 격차가 약 ${formatSalaryKorean(diff)}까지 벌어집니다.`;
     }
     if (diff < 10000000) {
       return `15년 누적 세전 소득 격차가 1,000만원 미만으로, 장기 보상 총량은 사실상 동일한 조합입니다. 연봉 이외의 근무 조건이 결정 변수가 됩니다.`;
@@ -469,9 +469,9 @@ export default async function ComparePage({ params: pendingParams }: Props) {
   const faqItems = [
     {
       question: `${josa(a.name.ko, "과/와")} ${b.name.ko} 중 신입 연봉이 더 높은 곳은?`,
-      answer: `신입 영끌 연봉(기본급+평균 인센티브) 기준 ${josa(a.name.ko, "은/는")} 약 ${formatSalaryKorean(
+      answer: `신입 영끌 연봉(기본급+인센티브)은 ${a.name.ko} 약 ${formatSalaryKorean(
         aEntry
-      )}, ${josa(b.name.ko, "은/는")} 약 ${formatSalaryKorean(bEntry)}입니다. ${compareText(
+      )}, ${b.name.ko} 약 ${formatSalaryKorean(bEntry)}입니다. ${compareText(
         a.name.ko,
         aEntry,
         b.name.ko,
@@ -480,9 +480,9 @@ export default async function ComparePage({ params: pendingParams }: Props) {
     },
     {
       question: `${josa(a.name.ko, "과/와")} ${b.name.ko} 시니어 연봉은 어디가 높나요?`,
-      answer: `시니어(6~10년) 영끌 연봉은 ${a.name.ko} 약 ${formatSalaryKorean(
+      answer: `시니어(6~10년) 영끌 연봉은 ${a.name.ko} ${formatSalaryKorean(
         aSenior
-      )}, ${b.name.ko} 약 ${formatSalaryKorean(bSenior)} 수준으로 ${compareText(
+      )}, ${b.name.ko} ${formatSalaryKorean(bSenior)} 수준으로 ${compareText(
         a.name.ko,
         aSenior,
         b.name.ko,
@@ -619,22 +619,22 @@ export default async function ComparePage({ params: pendingParams }: Props) {
 
         <GuideMidAd />
 
-        {/* 상세 분석 (확장) */}
+        {/* 상세 분석 (확장). 2027-01-02: 금액이 바뀌어 글자 폭이 달라져도 줄이 늘지 않도록(아래 광고가 내려가지 않게) 겹치는 낱말을 뺐다 — '신입 비교'의 '신입',
+            '순위 격차'의 '순위', '15년 재직 가정 시' 등. 이 쪽의 문장을 다시 길게 쓸 때는 320~1442px 를 다시 잰다 */}
         <section className="my-8 prose prose-slate dark:prose-invert max-w-none text-[15px] leading-7 text-muted-blue dark:text-canvas-300">
           <h2 className="text-lg font-black text-navy dark:text-canvas-50">
             상세 분석: {josa(a.name.ko, "과/와")} {b.name.ko}의 보상 격차는 어디서 오는가
           </h2>
           <p>
-            <strong>신입 비교</strong> — {a.name.ko}의 신입 영끌 연봉은{" "}
-            {formatSalaryKorean(aEntry)}, {josa(b.name.ko, "은/는")} {formatSalaryKorean(bEntry)},{" "}
+            <strong>신입 비교</strong> — 영끌 연봉은 {a.name.ko}{" "}
+            {formatSalaryKorean(aEntry)}, {b.name.ko} {formatSalaryKorean(bEntry)},{" "}
             {compareText(a.name.ko, aEntry, b.name.ko, bEntry)}.
           </p>
           <p>
-            <strong>시니어 비교</strong> — 경력 6~10년 시니어급은 {a.name.ko}{" "}
+            <strong>시니어 비교</strong> — 6~10년 시니어급은 {a.name.ko}{" "}
             {formatSalaryKorean(aSenior)}, {b.name.ko} {formatSalaryKorean(bSenior)},{" "}
-            {compareText(a.name.ko, aSenior, b.name.ko, bSenior)}. 신입 대비 시니어의 연봉
-            상승률은 {a.name.ko} {pct(aSenior, aEntry)}%, {b.name.ko} {pct(bSenior, bEntry)}%
-            수준입니다.
+            {compareText(a.name.ko, aSenior, b.name.ko, bSenior)}. 신입 대비 상승률은{" "}
+            {a.name.ko} {pct(aSenior, aEntry)}%, {b.name.ko} {pct(bSenior, bEntry)}% 수준입니다.
           </p>
           {/* incentiveBasis(현재 SK하이닉스만, 운영자 2026-11-22)가 없으면 세 식은 종전 글자('의 인센티브 타깃은 기본급의 '·' 타깃 '·
               '% 수준으로 봅니다.' — 회사가 밝힌 값이 아닌 추정이라 2026-12-25 '책정되어 있습니다'에서 줄였다)를 돌려준다.
@@ -689,7 +689,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                     <strong className="text-electric">{bRank.rank}위</strong>
                     (상위 {bRank.topPercent}%)
                     {aRank.rank !== bRank.rank
-                      ? ` — 순위 격차 ${Math.abs(aRank.rank - bRank.rank)}계단입니다.`
+                      ? ` — 격차 ${Math.abs(aRank.rank - bRank.rank)}계단입니다.`
                       : " — 전국 순위가 나란히 붙어 있습니다."}
                   </p>
                   <p className="mt-1 text-xs text-faint-blue">
@@ -705,11 +705,11 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                     실질 시급 (실근무시간 반영)
                   </p>
                   <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300">
-                    {a.name.ko} 약{" "}
+                    {a.name.ko}{" "}
                     <strong className="text-electric">
                       {formatWon(aHourly.hourly)}
                     </strong>
-                    (주 {aHourly.weeklyRealHours}시간) vs {b.name.ko} 약{" "}
+                    (주 {aHourly.weeklyRealHours}시간) vs {b.name.ko}{" "}
                     <strong className="text-electric">
                       {formatWon(bHourly.hourly)}
                     </strong>
@@ -742,7 +742,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                     .{" "}
                     {Math.abs(aCum15.cumulative - bCum15.cumulative) < 10000000
                       ? "누적 격차가 1,000만원 미만으로 사실상 동일한 수준입니다."
-                      : `15년 재직 가정 시 ${josa((aCum15.cumulative >= bCum15.cumulative ? a : b).name.ko, "이/가")} 약 ${formatSalaryKorean(Math.abs(aCum15.cumulative - bCum15.cumulative))} 더 모읍니다.`}
+                      : `${josa((aCum15.cumulative >= bCum15.cumulative ? a : b).name.ko, "이/가")} ${formatSalaryKorean(Math.abs(aCum15.cumulative - bCum15.cumulative))} 더 모읍니다.`}
                   </p>
                   <p className="mt-1 text-xs text-faint-blue">
                     ※ 직급별 평균 영끌 연봉을 연차 구간(신입 1~2년·주니어

@@ -129,7 +129,7 @@ export default function CompanyUniqueStats({
             )}
             <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
               신입 영끌 연봉을 주 실근무 {hourlyWage.weeklyRealHours}시간 ×
-              52주로 나눈 실질 시급으로
+              52주로 나눈 시급으로
               {hourlyWage.industryAvgHourly !== null &&
               hourlyWage.diffPercent !== null
                 ? `, 업종 평균 시급 약 ${fmt(hourlyWage.industryAvgHourly)}원 대비 ${signedPercent(hourlyWage.diffPercent)} 수준입니다.`
@@ -156,8 +156,10 @@ export default function CompanyUniqueStats({
             <p className="text-2xl font-black text-navy dark:text-canvas-50 mb-1">
               세전 약 {formatSalaryKorean(lastPoint.cumulative)}
             </p>
+            {/* 마지막(15년차)은 바로 위의 큰 금액과 같아 적지 않는다 — 금액이 길어져도 줄이 늘지 않는다(광고 위, 2027-01-02) */}
             <p className="text-sm font-bold text-electric mb-2 tabular-nums">
               {cumulativeIncome
+                .slice(0, -1)
                 .map((p) => `${p.label} ${formatSalaryKorean(p.cumulative)}`)
                 .join(" → ")}
             </p>
