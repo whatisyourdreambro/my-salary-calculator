@@ -6,6 +6,9 @@
 .ms-art[data-art-tap] { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 @media (forced-colors: active) { .ms-art { forced-color-adjust: none; } }
 @media print { .ms-art { display: none; } }
+/* Google puts automatic ads into the page at places nobody can foresee, also into the boxes the floating pictures stand in.
+   When one comes into the same box the picture goes away: it must never lie over an ad. (.ms-art-float: floating pictures placed by a page's own style) */
+:has(> .google-auto-placed) > :is(.ms-art-head, .ms-art-corner, .ms-art-badge, .ms-art-float) { display: none; }
 /* The places below are out of the flow: the head keeps its height and its line breaks. A tool measured at 156 widths that they touch no text and no button.
    Their size also keeps them smaller than the title and the first text: a picture must never be the largest first paint (it would delay the LCP).
    Head of a calculator (badge, title, text, share row): at the free end of the share row, whose five round buttons take 268px (236px below 360px);

@@ -231,4 +231,15 @@ describe("코드의 한계", () => {
     expect(bytes).toBeGreaterThan(2_000);
     expect(bytes).toBeLessThanOrEqual(6 * 1024);
   });
+
+  it("그림을 움직이는 조각은 누르는 그림이 있는 쪽에서만 따로 받고, 그 크기는 gzip 4KB 를 넘지 않는다", async () => {
+    expect(read("src/lib/motion/runtime.ts")).toContain('import("./art").then(');
+    const result = await build({
+      entryPoints: ["src/lib/motion/art.ts"], bundle: true, minify: true, write: false, format: "esm", target: "es2022", logLevel: "silent",
+      external: ["./burst"], alias: { "@": path.resolve("src") },
+    });
+    const bytes = gzipSync(result.outputFiles[0].contents, { level: 9 }).length;
+    expect(bytes).toBeGreaterThan(1_000);
+    expect(bytes).toBeLessThanOrEqual(4 * 1024);
+  });
 });
